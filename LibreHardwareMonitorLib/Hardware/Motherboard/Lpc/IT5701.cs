@@ -23,9 +23,9 @@ internal class IT5701 : ISuperIO
     // Register offsets from BaseAddress, one byte per fan or sensor unless noted.
     private const ushort VersionRegister = 0x00; // Major, then minor.
     private const ushort TemperatureRegister = 0x02; // °C; 0x00 or 0xFF when no sensor is connected.
-    private const ushort DutyRegister = 0x06; // 0 hands the fan back to the BIOS curve.
     private const ushort PwmRegister = 0x08; // Applied duty; always reads 0 on some boards.
     private const ushort FanSpeedRegister = 0x0A; // RPM, 16-bit little-endian.
+    private const ushort FanCurveRegister = 0x30; // A GigabyteFanCurve per fan.
     private const int RegisterCount = FanSpeedRegister + 2 * FanCount;
 
     private const ushort ControllerEnableRegister = 0x947;
@@ -33,6 +33,7 @@ internal class IT5701 : ISuperIO
     private readonly IGigabyteController _controller;
     private readonly IT879xEcioPort _ecioPort;
     private readonly LpcPort _ecioSession;
+    private readonly byte[][] _initialFanCurves = new byte[FanCount][];
     private readonly bool[] _restoreDefaultFanControlRequired = new bool[FanCount];
 
     private IT5701()
@@ -105,15 +106,23 @@ internal class IT5701 : ISuperIO
 
         try
         {
-            // Only hand back fans this instance has taken, so another program's settings are left alone.
-            if (!value.HasValue && !_restoreDefaultFanControlRequired[index])
-                return;
+            if (value.HasValue)
+            {
+                // The first time, save the fan's curve and flatten it, so the EC holds the duty at any temperature.
+                // The EC only follows its curves while the Gigabyte controller is enabled (EC 0x947).
+                if (!_restoreDefaultFanControlRequired[index] && SaveDefaultFanControl(index))
+                {
+                    EnableController();
+                    GigabyteFanCurve.Flatten(GetFanCurve(index), Write);
+                }
 
-            Write((ushort)(DutyRegister + index), value ?? 0);
-            _restoreDefaultFanControlRequired[index] = value.HasValue;
-
-            // Duty writes are only applied while the Gigabyte controller is enabled (EC 0x947).
-            EnableController();
+                if (_restoreDefaultFanControlRequired[index])
+                    GigabyteFanCurve.SetDuty(GetFanCurve(index), value.Value, Write);
+            }
+            else
+            {
+                RestoreDefaultFanControl(index);
+            }
         }
         finally
         {
@@ -129,16 +138,20 @@ internal class IT5701 : ISuperIO
         try
         {
             byte[] registers = new byte[RegisterCount];
-            bool valid = Read(registers);
+            bool valid = Read(0, registers);
 
             for (int i = 0; i < Fans.Length; i++)
             {
                 Fans[i] = valid ? registers[FanSpeedRegister + 2 * i] | (registers[FanSpeedRegister + 2 * i + 1] << 8) : null;
 
-                // Where the applied duty reads 0 (e.g. X870E AORUS MASTER X3D ICE), report the written one.
-                // Both 0 means the BIOS curve is in control.
-                byte duty = registers[PwmRegister + i] != 0 ? registers[PwmRegister + i] : registers[DutyRegister + i];
-                Controls[i] = valid && duty != 0 ? (float)Math.Round(duty * 100.0 / 255.0) : null;
+                // Where the applied duty reads 0 (e.g. X870E AORUS MASTER X3D ICE), report the duty in the curve of a fan
+                // this instance holds. Otherwise 0 means the BIOS curve is in control.
+                byte[] duty = { registers[PwmRegister + i] };
+                bool hasDuty = duty[0] != 0;
+                if (!hasDuty && _restoreDefaultFanControlRequired[i])
+                    hasDuty = Read((ushort)(GetFanCurve(i) + GigabyteFanCurve.DutyRegister), duty);
+
+                Controls[i] = valid && hasDuty ? (float)Math.Round(duty[0] * 100.0 / 255.0) : null;
             }
 
             for (int i = 0; i < Temperatures.Length; i++)
@@ -166,8 +179,9 @@ internal class IT5701 : ISuperIO
         if (!Mutexes.WaitIsaBus(100))
             return r.ToString();
 
-        byte[] registers = new byte[0x20];
-        bool valid = Read(registers);
+        // Up to the end of the last fan curve.
+        byte[] registers = new byte[FanCurveRegister + GigabyteFanCurve.Stride * FanCount];
+        bool valid = Read(0, registers);
         Mutexes.ReleaseIsaBus();
 
         r.AppendLine("      00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F");
@@ -208,6 +222,32 @@ internal class IT5701 : ISuperIO
         return port;
     }
 
+    private static ushort GetFanCurve(int index)
+    {
+        return (ushort)(FanCurveRegister + GigabyteFanCurve.Stride * index);
+    }
+
+    private bool SaveDefaultFanControl(int index)
+    {
+        byte[] curve = new byte[GigabyteFanCurve.Length];
+        if (!Read(GetFanCurve(index), curve))
+            return false;
+
+        _initialFanCurves[index] = curve;
+        _restoreDefaultFanControlRequired[index] = true;
+        return true;
+    }
+
+    private void RestoreDefaultFanControl(int index)
+    {
+        // Only hand back fans this instance has taken, so another program's settings are left alone.
+        if (_restoreDefaultFanControlRequired[index])
+        {
+            GigabyteFanCurve.Restore(GetFanCurve(index), _initialFanCurves[index], Write);
+            _restoreDefaultFanControlRequired[index] = false;
+        }
+    }
+
     private void EnableController()
     {
         if (_controller != null)
@@ -216,14 +256,15 @@ internal class IT5701 : ISuperIO
             _ecioPort.Write(ControllerEnableRegister, 1);
     }
 
-    private bool Read(byte[] buffer)
+    private bool Read(ushort register, byte[] buffer)
     {
+        ushort offset = (ushort)(BaseAddress + register);
         if (_controller != null)
-            return _controller.Read(BaseAddress, buffer);
+            return _controller.Read(offset, buffer);
 
         for (int i = 0; i < buffer.Length; i++)
         {
-            if (!_ecioPort.Read((ushort)(BaseAddress + i), out buffer[i]))
+            if (!_ecioPort.Read((ushort)(offset + i), out buffer[i]))
                 return false;
         }
 

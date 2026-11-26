@@ -24,7 +24,6 @@ internal class IsaBridgeGigabyteController : IGigabyteController
     private bool? _restoreEnabled;
     private const int ControllerEnableRegister = 0x47;
     private const uint ControllerFanControlArea = 0x900;
-    private const uint ControllerFanDutyRegister = 0x0E;
 
     private IsaBridgeGigabyteController(IsaBridgeEc isaBridgeEc, MMIOMapping mmio)
     {
@@ -156,17 +155,6 @@ internal class IsaBridgeGigabyteController : IGigabyteController
                 ExitMmio(_isaBridgeEc);
             }
         }
-    }
-
-    public bool SetControl(int index, byte? value)
-    {
-        if (index is < 0 or > 2)
-            return false;
-
-        if (!Enable(true))
-            return false;
-
-        return Write((ushort)(ControllerFanControlArea + ControllerFanDutyRegister + index), value ?? 0);
     }
 
     public bool Read(ushort offset, byte[] buffer)

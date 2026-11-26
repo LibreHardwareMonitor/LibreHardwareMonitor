@@ -15,11 +15,6 @@ internal interface IGigabyteController: IDisposable
     void Restore();
 
     /// <summary>
-    /// Sets an IT879x fan control through the EC, leaving the controller enabled. Null or 0 hands it back to the BIOS curve.
-    /// </summary>
-    bool SetControl(int index, byte? value);
-
-    /// <summary>
     /// Reads consecutive bytes of EC memory, starting at <paramref name="offset" />.
     /// </summary>
     bool Read(ushort offset, byte[] buffer);
