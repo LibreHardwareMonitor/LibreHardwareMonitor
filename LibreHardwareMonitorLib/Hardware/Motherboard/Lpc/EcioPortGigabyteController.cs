@@ -91,6 +91,22 @@ internal class EcioPortGigabyteController : IGigabyteController
         Restore();
     }
 
+    public bool Read(ushort offset, byte[] buffer)
+    {
+        for (int i = 0; i < buffer.Length; i++)
+        {
+            if (!_port.Read((ushort)(offset + i), out buffer[i]))
+                return false;
+        }
+
+        return true;
+    }
+
+    public bool Write(ushort offset, byte value)
+    {
+        return _port.Write(offset, value);
+    }
+
     /// <summary>
     /// Writes a debug message to the output window and appends it to the debug log file when
     /// ECIO_GIGABYTE_CONTROLLER_DEBUG is defined.

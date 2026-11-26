@@ -157,6 +157,52 @@ internal class IsaBridgeGigabyteController : IGigabyteController
         }
     }
 
+    public bool Read(ushort offset, byte[] buffer)
+    {
+        if (!EnterMmio(_isaBridgeEc))
+            return false;
+
+        try
+        {
+            for (int i = 0; i < buffer.Length; i++)
+            {
+                if (!_isaBridgeEc.ReadMmio(
+                        superIoIndex: _mmio.Index,
+                        offset: offset + i,
+                        size: 1,
+                        value: out buffer[i]))
+                {
+                    return false;
+                }
+            }
+
+            return true;
+        }
+        finally
+        {
+            ExitMmio(_isaBridgeEc);
+        }
+    }
+
+    public bool Write(ushort offset, byte value)
+    {
+        if (!EnterMmio(_isaBridgeEc))
+            return false;
+
+        try
+        {
+            return _isaBridgeEc.WriteMmio(
+                superIoIndex: _mmio.Index,
+                offset: offset,
+                size: 1,
+                value: value);
+        }
+        finally
+        {
+            ExitMmio(_isaBridgeEc);
+        }
+    }
+
     /// <summary>
     /// Restore settings back to initial values
     /// </summary>

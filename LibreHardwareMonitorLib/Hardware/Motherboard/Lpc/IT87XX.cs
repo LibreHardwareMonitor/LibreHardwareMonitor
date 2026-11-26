@@ -26,6 +26,7 @@ internal class IT87XX : ISuperIO
     private readonly bool _has16BitFanCounter;
     private readonly bool _hasExtReg;
     private readonly bool _hasAlt6thFanReg;
+    private readonly byte[][] _initialFanCurves = new byte[MaxFanHeaders][];
     private readonly bool[] _initialFanOutputModeEnabled = new bool[3]; // Initial Fan Controller Main Control Register value. 
     private readonly byte[] _initialFanPwmControl = new byte[MaxFanHeaders]; // This will also store the 2nd control register value.
     private readonly byte[] _initialFanPwmControlExt = new byte[MaxFanHeaders];
@@ -33,12 +34,13 @@ internal class IT87XX : ISuperIO
     private readonly byte _version;
     private readonly float _voltageGain;
     private IGigabyteController _gigabyteController;
+    private readonly bool _keepGigabyteControllerEnabled;
     private readonly LpcPort _port;
     private readonly bool _requiresBankSelect;  // Fix #780 Set to true for those chips that need a SelectBank(0) to fix dodgy temps and fan speeds
 
     private bool SupportsMultipleBanks => _bankCount > 1;
 
-    public IT87XX(LpcPort port, Chip chip, ushort address, ushort gpioAddress, byte version, Motherboard motherboard, IGigabyteController gigabyteController)
+    public IT87XX(LpcPort port, Chip chip, ushort address, ushort gpioAddress, byte version, Motherboard motherboard, IGigabyteController gigabyteController, bool keepGigabyteControllerEnabled)
     {
         _port = port;
         _address = address;
@@ -47,6 +49,7 @@ internal class IT87XX : ISuperIO
         _dataReg = (ushort)(address + DATA_REGISTER_OFFSET);
         _gpioAddress = gpioAddress;
         _gigabyteController = gigabyteController;
+        _keepGigabyteControllerEnabled = keepGigabyteControllerEnabled;
         _requiresBankSelect = false;
 
         Chip = chip;
@@ -307,6 +310,30 @@ internal class IT87XX : ISuperIO
 
         if (!Mutexes.WaitIsaBus(10))
             return;
+
+        // An IT5701 on the same EC only works while the controller is enabled, so drive the fan through its EC curve instead.
+        if (_gigabyteController != null && _keepGigabyteControllerEnabled)
+        {
+            if (value.HasValue)
+            {
+                // The first time, save the fan's curve and flatten it, so the EC holds the duty at any temperature.
+                if (!_restoreDefaultFanPwmControlRequired[index] && SaveDefaultFanCurve(index))
+                {
+                    _gigabyteController.Enable(true);
+                    GigabyteFanCurve.Flatten(GetFanCurve(index), WriteEc);
+                }
+
+                if (_restoreDefaultFanPwmControlRequired[index])
+                    GigabyteFanCurve.SetDuty(GetFanCurve(index), value.Value, WriteEc);
+            }
+            else
+            {
+                RestoreDefaultFanCurve(index);
+            }
+
+            Mutexes.ReleaseIsaBus();
+            return;
+        }
 
         if (value.HasValue)
         {
@@ -613,6 +640,37 @@ internal class IT87XX : ISuperIO
             if (_gigabyteController != null && _restoreDefaultFanPwmControlRequired.All(e => e == false))
                 _gigabyteController.Restore();
         }
+    }
+
+    private static ushort GetFanCurve(int index)
+    {
+        return (ushort)(GigabyteFanCurve.IT879xAddress + GigabyteFanCurve.Stride * index);
+    }
+
+    private bool SaveDefaultFanCurve(int index)
+    {
+        byte[] curve = new byte[GigabyteFanCurve.Length];
+        if (!_gigabyteController.Read(GetFanCurve(index), curve))
+            return false;
+
+        _initialFanCurves[index] = curve;
+        _restoreDefaultFanPwmControlRequired[index] = true;
+        return true;
+    }
+
+    private void RestoreDefaultFanCurve(int index)
+    {
+        // Like RestoreDefaultFanPwmControl, only hand back fans this instance has taken.
+        if (_restoreDefaultFanPwmControlRequired[index])
+        {
+            GigabyteFanCurve.Restore(GetFanCurve(index), _initialFanCurves[index], WriteEc);
+            _restoreDefaultFanPwmControlRequired[index] = false;
+        }
+    }
+
+    private void WriteEc(ushort address, byte value)
+    {
+        _gigabyteController.Write(address, value);
     }
 
     // ReSharper disable InconsistentNaming
