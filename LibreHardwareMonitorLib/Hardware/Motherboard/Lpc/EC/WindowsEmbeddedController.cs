@@ -9,11 +9,15 @@ namespace LibreHardwareMonitor.Hardware.Motherboard.Lpc.EC;
 
 public class WindowsEmbeddedController : EmbeddedController
 {
-    public WindowsEmbeddedController(IEnumerable<EmbeddedControllerSource> sources, ISettings settings) : base(sources, settings)
-    { }
+    private readonly bool _useBankSwitching;
+
+    public WindowsEmbeddedController(IEnumerable<EmbeddedControllerSource> sources, ISettings settings, bool useBankSwitching = true) : base(sources, settings)
+    {
+        _useBankSwitching = useBankSwitching;
+    }
 
     protected override IEmbeddedControllerIO AcquireIOInterface()
     {
-        return new WindowsEmbeddedControllerIO();
+        return new WindowsEmbeddedControllerIO(_useBankSwitching);
     }
 }

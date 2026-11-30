@@ -877,6 +877,8 @@ internal class Identification
                 return Model.FRANMGCP07;
             case var _ when name.Equals("FRANMGCP09", StringComparison.OrdinalIgnoreCase):
                 return Model.FRANMGCP09;
+            case var _ when name.Equals("EM_APX938_V2.0", StringComparison.OrdinalIgnoreCase):
+                return Model.EM_APX938_V2_0;
             case var _ when name.Equals("Base Board Product Name", StringComparison.OrdinalIgnoreCase):
             case var _ when name.Equals("To be filled by O.E.M.", StringComparison.OrdinalIgnoreCase):
                 return Model.Unknown;
