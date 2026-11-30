@@ -389,6 +389,9 @@ public enum Model
     FRANMGCP07, // FW13 AMD Ryzen AI 7 350
     FRANMGCP09, // FW13 AMD Ryzen AI 9 HX 370
 
+    // Nbook
+    EM_APX938_V2_0, // Nbook HX laptop, AMD Ryzen 9 6900HX
+
     // Unknown
     Unknown
 }
