@@ -68,11 +68,17 @@ internal class LpcIO
         {
             var port = new LpcPort(REGISTER_PORTS[i], VALUE_PORTS[i]);
 
-            if (DetectWinbondFintek(port, motherboard))
+            if (DetectWinbondFintek(port, motherboard, out int unknownWinbondChipId))
                 continue;
 
+            // An ITE chip that the BIOS left in configuration mode (such as the second chip on 0x4E on
+            // Gigabyte AM5 boards) answers the Winbond/Nuvoton/Fintek probe too. Only report that probe's
+            // chip ID as unknown if DetectIT87 doesn't identify the chip either.
             if (DetectIT87(port, motherboard))
                 continue;
+
+            if (unknownWinbondChipId != 0)
+                ReportUnknownChip(port, "Winbond / Nuvoton / Fintek", unknownWinbondChipId);
 
             if (DetectSmsc(port))
                 continue;
@@ -97,8 +103,9 @@ internal class LpcIO
             superIO.Close();
     }
 
-    private bool DetectWinbondFintek(LpcPort port, Motherboard motherboard)
+    private bool DetectWinbondFintek(LpcPort port, Motherboard motherboard, out int unknownChipId)
     {
+        unknownChipId = 0;
         port.WinbondNuvotonFintekEnter();
 
         byte logicalDeviceNumber = 0;
@@ -460,7 +467,7 @@ internal class LpcIO
             if (id is not 0 and not 0xff)
             {
                 port.WinbondNuvotonFintekExit();
-                ReportUnknownChip(port, "Winbond / Nuvoton / Fintek", (id << 8) | revision);
+                unknownChipId = (id << 8) | revision;
             }
         }
         else
