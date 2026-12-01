@@ -602,12 +602,27 @@ internal class LpcIO
             return false;
 
         // Read the chip ID before entering.
-        // If already entered (not 0xFFFF) and the register port is 0x4E, it is most likely bugged and should be left alone.
-        // Entering IT8792 in this state will result in IT8792 reporting with chip ID of 0x8883.
+        // The BIOS leaves a second chip on 0x4E in configuration mode, so only enter when nothing answers.
         if (port.RegisterPort != 0x4E || !port.TryReadWord(CHIP_ID_REGISTER, out ushort chipId))
         {
             port.IT87Enter();
             chipId = port.ReadWord(CHIP_ID_REGISTER);
+        }
+
+        // Gigabyte AM5 boards connect the second chip through an ITE IT8883 eSPI-to-LPC bridge, which also reacts
+        // to the enter key on 0x4E: it then answers with its own chip ID 0x8883 and hides the chip behind it.
+        // Writing 0x80 to its register 0x22, as the board's BIOS does during early boot, makes the bridge
+        // transparent again while the chip behind it stays in configuration mode. Exiting configuration mode
+        // instead would also close the chip behind the bridge until the next reboot.
+        if (port.RegisterPort == 0x4E && chipId == IT8883_BRIDGE_CHIP_ID)
+        {
+            port.WriteByte(IT8883_BRIDGE_CONTROL_REGISTER, IT8883_BRIDGE_TRANSPARENT);
+            Thread.Sleep(1);
+            chipId = port.ReadWord(CHIP_ID_REGISTER);
+
+            _report.Append("IT8883 eSPI-to-LPC bridge at 0x4E made transparent, chip ID now 0x");
+            _report.AppendLine(chipId.ToString("X", CultureInfo.InvariantCulture));
+            _report.AppendLine();
         }
 
         Chip chip = chipId switch
@@ -797,6 +812,10 @@ internal class LpcIO
 
     private const byte FINTEK_VENDOR_ID_REGISTER = 0x23;
     private const byte IT87_CHIP_VERSION_REGISTER = 0x22;
+
+    private const ushort IT8883_BRIDGE_CHIP_ID = 0x8883;
+    private const byte IT8883_BRIDGE_CONTROL_REGISTER = 0x22;
+    private const byte IT8883_BRIDGE_TRANSPARENT = 0x80;
 
     private readonly ushort[] REGISTER_PORTS = { 0x2E, 0x4E };
 
