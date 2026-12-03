@@ -278,6 +278,7 @@ public class SensorNotifyIcon : IDisposable
             case SensorType.Voltage: format = "\n{0}: {1:F2} V"; break;
             case SensorType.Current: format = "\n{0}: {1:F2} A"; break;
             case SensorType.Clock: format = "\n{0}: {1:F0} MHz"; break;
+            case SensorType.Frequency: format = "\n{0}: {1:F1} Hz"; break;
             case SensorType.Load: format = "\n{0}: {1:F1} %"; break;
             case SensorType.Temperature: format = "\n{0}: {1:F1} °C"; break;
             case SensorType.Fan: format = "\n{0}: {1:F0} RPM"; break;
