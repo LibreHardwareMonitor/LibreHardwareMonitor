@@ -172,7 +172,10 @@ public class SensorNotifyIcon : IDisposable
             case SensorType.Flow:
                 return $"{1e-3f * Sensor.Value:F1}";
             case SensorType.Data:
-                return $"{UnitManager.BytesToGigaBytes(Sensor.Value):F0}";
+                {
+                    float? gigaBytes = UnitManager.BytesToGigaBytes(Sensor.Value);
+                    return gigaBytes < 9.95f ? $"{gigaBytes:F1}" : $"{gigaBytes:F0}";
+                }
             case SensorType.Voltage:
             case SensorType.Current:
             case SensorType.Factor:
