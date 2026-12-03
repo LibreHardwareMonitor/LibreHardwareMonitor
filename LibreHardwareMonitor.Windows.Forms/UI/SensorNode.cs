@@ -196,49 +196,7 @@ public class SensorNode : Node
                     }
                 case SensorType.Throughput:
                     {
-                        string result;
-                        switch (Sensor.Name)
-                        {
-                            case "Connection Speed":
-                                {
-                                    switch (value)
-                                    {
-                                        case 100000000:
-                                            {
-                                                result = "100Mbps";
-                                                break;
-                                            }
-                                        case 1000000000:
-                                            {
-                                                result = "1Gbps";
-                                                break;
-                                            }
-                                        default:
-                                            {
-                                                if (value < 1024)
-                                                    result = $"{value:F0} bps";
-                                                else if (value < 1048576)
-                                                    result = $"{value / 1024:F1} Kbps";
-                                                else if (value < 1073741824)
-                                                    result = $"{value / 1048576:F1} Mbps";
-                                                else
-                                                    result = $"{value / 1073741824:F1} Gbps";
-                                            }
-
-                                            break;
-                                    }
-
-                                    break;
-                                }
-                            default:
-                                {
-                                    result = UnitManager.BytesPerSecondToString(value);
-
-                                    break;
-                                }
-                        }
-
-                        return result;
+                        return UnitManager.ThroughputToString(Sensor.Name, value);
                     }
                 case SensorType.TimeSpan:
                     {
