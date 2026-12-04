@@ -11,6 +11,7 @@ using System.Globalization;
 using System.Linq;
 using System.Text;
 using LibreHardwareMonitor.Interop;
+using LibreHardwareMonitor.KernelDriver;
 using Microsoft.Win32;
 
 namespace LibreHardwareMonitor.Hardware.Gpu;
@@ -43,7 +44,7 @@ internal sealed class NvidiaGpu : GenericGpu
     private readonly Sensor _memoryUsed;
     private readonly Sensor _memoryLoad;
     private readonly string _nvmlPciBusId;
-    private readonly PawnIo.Nvidia _pawnNvidia;
+    private readonly INvidiaTemperatureAccess _nvidia;
     private readonly Sensor[] _hotSpotTemperatures;
     private readonly float?[] _hotSpotTemperatureValues;
     private readonly uint _pciBusId;
@@ -60,7 +61,7 @@ internal sealed class NvidiaGpu : GenericGpu
     private readonly Sensor[] _12VHPwrPinPowerSensors;
     private readonly Sensor _12VHPwrConnectorPowerSensor;
     private readonly Sensor _12VHPwrConnectorCurrentSensor;
-    private bool _pawnHotSpotMaximumActive;
+    private bool _driverHotSpotMaximumActive;
 
     // ASUS Astral subsystem IDs for 12VHPwr pin monitoring
     private static readonly uint[] AstralSubSystemIds =
@@ -173,20 +174,20 @@ internal sealed class NvidiaGpu : GenericGpu
             NvApi.NvAPI_GPU_GetBusSlotId != null &&
             NvApi.NvAPI_GPU_GetBusSlotId(handle, out uint busSlotId) == NvApi.NvStatus.OK)
         {
-            PawnIo.Nvidia pawnNvidia = null;
+            INvidiaTemperatureAccess nvidia = null;
 
             try
             {
-                pawnNvidia = new PawnIo.Nvidia();
+                nvidia = HardwareDriver.Instance.CreateNvidia();
 
-                if (pawnNvidia.IsLoaded)
+                if (nvidia?.IsAvailable == true)
                 {
                     _pciBusId = busId;
                     _pciDeviceId = busSlotId;
-                    _hotSpotTemperatureValues = new float?[PawnIo.Nvidia.ThermalChannelCount];
-                    _hotSpotTemperatures = new Sensor[PawnIo.Nvidia.ThermalChannelCount];
-                    _memoryTemperatureValues = new float?[PawnIo.Nvidia.MemoryTemperatureSensorCount];
-                    _memoryTemperatures = new Sensor[PawnIo.Nvidia.MemoryTemperatureSensorCount];
+                    _hotSpotTemperatureValues = new float?[nvidia.ThermalChannelCount];
+                    _hotSpotTemperatures = new Sensor[nvidia.ThermalChannelCount];
+                    _memoryTemperatureValues = new float?[nvidia.MemoryTemperatureSensorCount];
+                    _memoryTemperatures = new Sensor[nvidia.MemoryTemperatureSensorCount];
 
                     int temperatureIndex = (int)thermalSettings.Count + 3;
 
@@ -202,17 +203,17 @@ internal sealed class NvidiaGpu : GenericGpu
                         _memoryTemperatures[i] = new Sensor($"GPU Memory #{i + 1}", temperatureIndex + i, SensorType.Temperature, this, settings);
                     }
 
-                    _pawnNvidia = pawnNvidia;
+                    _nvidia = nvidia;
                 }
             }
             catch (Exception e)
             {
-                Debug.WriteLine($"{nameof(NvidiaGpu)} PawnIO module initialization failed for '{Name}' ({Identifier}): {e}");
+                Debug.WriteLine($"{nameof(NvidiaGpu)} NVIDIA hardware access initialization failed for '{Name}' ({Identifier}): {e}");
             }
 
-            if (_pawnNvidia == null)
+            if (_nvidia == null)
             {
-                pawnNvidia?.Close();
+                nvidia?.Close();
             }
         }
 
@@ -655,25 +656,30 @@ internal sealed class NvidiaGpu : GenericGpu
 
                 if (status == NvApi.NvStatus.OK)
                 {
+                    float hotSpotTemperature;
+
                     // RTX 50xx series and RTX PRO Blackwell
                     if (Name.StartsWith("NVIDIA GeForce RTX 50", StringComparison.OrdinalIgnoreCase) ||
                         Name.IndexOf("Blackwell", StringComparison.OrdinalIgnoreCase) != -1)
                     {
-                        _hotSpotTemperature.Value = 0;
+                        hotSpotTemperature = 0;
                         _temperatures[0].Value = thermalSensors.Temperatures[1] / 256.0f;
                         _memoryJunctionTemperature.Value = thermalSensors.Temperatures[2] / 256.0f;
                     }
                     // RTX 40xx series
                     else if (Name.StartsWith("NVIDIA GeForce RTX 40", StringComparison.OrdinalIgnoreCase))
                     {
-                        _hotSpotTemperature.Value = thermalSensors.Temperatures[1] / 256.0f;
+                        hotSpotTemperature = thermalSensors.Temperatures[1] / 256.0f;
                         _memoryJunctionTemperature.Value = thermalSensors.Temperatures[7] / 256.0f;
                     }
                     else
                     {
-                        _hotSpotTemperature.Value = thermalSensors.Temperatures[1] / 256.0f;
+                        hotSpotTemperature = thermalSensors.Temperatures[1] / 256.0f;
                         _memoryJunctionTemperature.Value = thermalSensors.Temperatures[9] / 256.0f;
                     }
+
+                    if (!_driverHotSpotMaximumActive)
+                        _hotSpotTemperature.Value = hotSpotTemperature;
                 }
 
                 if (_hotSpotTemperature.Value != 0)
@@ -684,7 +690,9 @@ internal sealed class NvidiaGpu : GenericGpu
             }
             else
             {
-                _hotSpotTemperature.Value = null;
+                if (!_driverHotSpotMaximumActive)
+                    _hotSpotTemperature.Value = null;
+
                 _memoryJunctionTemperature.Value = null;
             }
 
@@ -902,28 +910,18 @@ internal sealed class NvidiaGpu : GenericGpu
 
     private void UpdateHotSpotTemperatures()
     {
-        if (_pawnNvidia == null || _hotSpotTemperatures == null)
+        if (_nvidia == null || _hotSpotTemperatures == null)
         {
             return;
         }
 
-        if (!Mutexes.WaitPciBus(10))
-        {
+        var status = _nvidia.ReadThermalChannels(_pciBusId, _pciDeviceId, 0, _hotSpotTemperatureValues);
+        if (status == NvidiaReadStatus.Busy)
             return;
-        }
 
-        bool hasValidTemperatures = false;
-
-        try
-        {
-            hasValidTemperatures = _pawnNvidia.TryReadThermalChannels(_pciBusId, _pciDeviceId, 0, _hotSpotTemperatureValues);
-        }
-        finally
-        {
-            Mutexes.ReleasePciBus();
-        }
-
+        bool hasValidTemperatures = status == NvidiaReadStatus.Success;
         float? maximum = null;
+
         for (int i = 0; i < _hotSpotTemperatures.Length; i++)
         {
             Sensor sensor = _hotSpotTemperatures[i];
@@ -947,40 +945,30 @@ internal sealed class NvidiaGpu : GenericGpu
 
             ActivateSensor(_hotSpotTemperature);
 
-            _pawnHotSpotMaximumActive = true;
+            _driverHotSpotMaximumActive = true;
         }
-        else if (_pawnHotSpotMaximumActive)
+        else if (_driverHotSpotMaximumActive)
         {
             _hotSpotTemperature.Value = null;
 
             DeactivateSensor(_hotSpotTemperature);
 
-            _pawnHotSpotMaximumActive = false;
+            _driverHotSpotMaximumActive = false;
         }
     }
 
     private void UpdateMemoryTemperatures()
     {
-        if (_pawnNvidia == null || _memoryTemperatures == null)
+        if (_nvidia == null || _memoryTemperatures == null)
         {
             return;
         }
 
-        if (!Mutexes.WaitPciBus(10))
-        {
+        NvidiaReadStatus status = _nvidia.ReadMemoryTemperatures(_pciBusId, _pciDeviceId, 0, _memoryTemperatureValues);
+        if (status == NvidiaReadStatus.Busy)
             return;
-        }
 
-        bool hasValidTemperatures = false;
-
-        try
-        {
-            hasValidTemperatures = _pawnNvidia.TryReadMemoryTemperatures(_pciBusId, _pciDeviceId, 0, _memoryTemperatureValues);
-        }
-        finally
-        {
-            Mutexes.ReleasePciBus();
-        }
+        bool hasValidTemperatures = status == NvidiaReadStatus.Success;
 
         for (int i = 0; i < _memoryTemperatures.Length; ++i)
         {
@@ -1650,7 +1638,7 @@ internal sealed class NvidiaGpu : GenericGpu
 
     public override void Close()
     {
-        _pawnNvidia?.Close();
+        _nvidia?.Close();
 
         if (_fanControls != null)
         {

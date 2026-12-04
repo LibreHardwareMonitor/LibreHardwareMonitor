@@ -6,7 +6,9 @@
 
 using System;
 using System.Globalization;
+using System.IO;
 using System.Text;
+using LibreHardwareMonitor.KernelDriver;
 
 // ReSharper disable once InconsistentNaming
 
@@ -15,6 +17,7 @@ namespace LibreHardwareMonitor.Hardware.Motherboard.Lpc;
 internal class W836XX : ISuperIO
 {
     private readonly LpcPort _port;
+    private readonly ISuperIoRegister _register;
     private readonly ushort _address;
     private readonly byte _revision;
     private readonly bool[] _peciTemperature = Array.Empty<bool>();
@@ -22,7 +25,7 @@ internal class W836XX : ISuperIO
     private readonly float _voltageGain = 0.008f;
     private readonly byte[] _voltageRegister = Array.Empty<byte>();
 
-    // Added to control fans. 
+    // Added to control fans.
     private readonly byte[] _fanPwmRegister = Array.Empty<byte>();
     private readonly byte[] _fanPrimaryControlModeRegister = Array.Empty<byte>();
     private readonly byte[] _fanPrimaryControlValue = Array.Empty<byte>();
@@ -36,9 +39,10 @@ internal class W836XX : ISuperIO
     private readonly byte[] _initialFanTertiaryControlValue = Array.Empty<byte>();
     private readonly bool[] _restoreDefaultFanPwmControlRequired = Array.Empty<bool>();
 
-    public W836XX(LpcPort port, Chip chip, byte revision, ushort address)
+    public W836XX(LpcPort port, Chip chip, byte revision, ushort address, ISuperIoRegister register)
     {
         _port = port;
+        _register = register;
         _address = address;
         _revision = revision;
         Chip = chip;
@@ -53,7 +57,7 @@ internal class W836XX : ISuperIO
             case Chip.W83667HG:
             case Chip.W83667HGB:
                 // note temperature sensor registers that read PECI
-                byte flag = ReadByte(0, TEMPERATURE_SOURCE_SELECT_REG);
+                byte flag = _register.ReadRegister(0, TEMPERATURE_SOURCE_SELECT_REG);
                 _peciTemperature[0] = (flag & 0x04) != 0;
                 _peciTemperature[1] = (flag & 0x40) != 0;
                 _peciTemperature[2] = false;
@@ -62,7 +66,7 @@ internal class W836XX : ISuperIO
             case Chip.W83627DHG:
             case Chip.W83627DHGP:
                 // note temperature sensor registers that read PECI
-                byte sel = ReadByte(0, TEMPERATURE_SOURCE_SELECT_REG);
+                byte sel = _register.ReadRegister(0, TEMPERATURE_SOURCE_SELECT_REG);
                 _peciTemperature[0] = (sel & 0x07) != 0;
                 _peciTemperature[1] = (sel & 0x70) != 0;
                 _peciTemperature[2] = false;
@@ -199,102 +203,76 @@ internal class W836XX : ISuperIO
         if (!Mutexes.WaitIsaBus(10))
             return;
 
-        if (value.HasValue)
+        try
         {
-            SaveDefaultFanPwmControl(index);
-            if (_fanPrimaryControlModeRegister.Length > 0)
+            UpdateFanControlMode(index, restore: !value.HasValue);
+            if (value.HasValue)
             {
-                WriteByte(0, _fanPrimaryControlModeRegister[index], (byte)(_fanPrimaryControlValue[index] & ReadByte(0, _fanPrimaryControlModeRegister[index])));
-                if (_fanSecondaryControlModeRegister.Length > 0)
-                {
-                    if (_fanSecondaryControlModeRegister[index] != _fanPrimaryControlModeRegister[index])
-                    {
-                        WriteByte(0, _fanSecondaryControlModeRegister[index], (byte)(_fanSecondaryControlValue[index] & ReadByte(0, _fanSecondaryControlModeRegister[index])));
-                    }
-
-                    if (_fanTertiaryControlModeRegister.Length > 0 && _fanTertiaryControlModeRegister[index] != _fanSecondaryControlModeRegister[index])
-                    {
-                        WriteByte(0, _fanTertiaryControlModeRegister[index], (byte)(_fanTertiaryControlValue[index] & ReadByte(0, _fanTertiaryControlModeRegister[index])));
-                    }
-                }
+                WriteByte(0, _fanPwmRegister[index], value.Value);
             }
-
-            // set output value
-            WriteByte(0, _fanPwmRegister[index], value.Value);
         }
-        else
+        catch (IOException)
         {
-            RestoreDefaultFanPwmControl(index);
+            // A failed register read leaves the fan control unchanged.
         }
-
-        Mutexes.ReleaseIsaBus();
+        finally
+        {
+            Mutexes.ReleaseIsaBus();
+        }
     }
 
-    private void SaveDefaultFanPwmControl(int index) //added to save initial control values
+    private void UpdateFanControlMode(int index, bool restore)
     {
-        if (_fanPrimaryControlModeRegister.Length > 0 &&
-            _initialFanControlValue.Length > 0 &&
-            _fanPrimaryControlValue.Length > 0 &&
-            _restoreDefaultFanPwmControlRequired.Length > 0 &&
-            !_restoreDefaultFanPwmControlRequired[index])
-        {
-            _initialFanControlValue[index] = ReadByte(0, _fanPrimaryControlModeRegister[index]);
-            if (_fanSecondaryControlModeRegister.Length > 0 && _initialFanSecondaryControlValue.Length > 0 && _fanSecondaryControlValue.Length > 0)
-            {
-                if (_fanSecondaryControlModeRegister[index] != _fanPrimaryControlModeRegister[index])
-                {
-                    _initialFanSecondaryControlValue[index] = ReadByte(0, _fanSecondaryControlModeRegister[index]);
-                }
+        if (_fanPrimaryControlModeRegister.Length == 0 || (restore && !_restoreDefaultFanPwmControlRequired[index]))
+            return;
 
-                if (_fanTertiaryControlModeRegister.Length > 0 &&
-                    _initialFanTertiaryControlValue.Length > 0 &&
-                    _fanTertiaryControlValue.Length > 0 &&
-                    _fanTertiaryControlModeRegister[index] != _fanSecondaryControlModeRegister[index])
-                {
-                    _initialFanTertiaryControlValue[index] = ReadByte(0, _fanTertiaryControlModeRegister[index]);
-                }
-            }
+        byte primaryRegister = _fanPrimaryControlModeRegister[index];
+
+        bool hasSecondaryRegister = _fanSecondaryControlModeRegister.Length > 0 &&
+                                    _fanSecondaryControlModeRegister[index] != primaryRegister;
+
+        bool hasTertiaryRegister = _fanSecondaryControlModeRegister.Length > 0 &&
+                                   _fanTertiaryControlModeRegister.Length > 0 &&
+                                   _fanTertiaryControlModeRegister[index] != _fanSecondaryControlModeRegister[index];
+
+        // Read the current fan mode from each applicable register.
+        byte primaryMode = ReadByte(0, primaryRegister);
+        byte secondaryMode = hasSecondaryRegister ? ReadByte(0, _fanSecondaryControlModeRegister[index]) : (byte)0;
+        byte tertiaryMode = hasTertiaryRegister ? ReadByte(0, _fanTertiaryControlModeRegister[index]) : (byte)0;
+
+        if (!restore && !_restoreDefaultFanPwmControlRequired[index])
+        {
+            _initialFanControlValue[index] = primaryMode;
+
+            if (hasSecondaryRegister)
+                _initialFanSecondaryControlValue[index] = secondaryMode;
+
+            if (hasTertiaryRegister)
+                _initialFanTertiaryControlValue[index] = tertiaryMode;
 
             _restoreDefaultFanPwmControlRequired[index] = true;
         }
+
+        WriteByte(0, primaryRegister, ApplyFanControlMask(primaryMode, _fanPrimaryControlValue[index], _initialFanControlValue[index], restore));
+        if (hasSecondaryRegister)
+        {
+            WriteByte(0, _fanSecondaryControlModeRegister[index],
+                      ApplyFanControlMask(secondaryMode, _fanSecondaryControlValue[index], _initialFanSecondaryControlValue[index], restore));
+        }
+
+        if (hasTertiaryRegister)
+        {
+            WriteByte(0, _fanTertiaryControlModeRegister[index],
+                      ApplyFanControlMask(tertiaryMode, _fanTertiaryControlValue[index], _initialFanTertiaryControlValue[index], restore));
+        }
+
+        if (restore)
+            _restoreDefaultFanPwmControlRequired[index] = false;
     }
 
-    private void RestoreDefaultFanPwmControl(int index) //added to restore initial control values
+    private static byte ApplyFanControlMask(byte current, byte mask, byte initial, bool restore)
     {
-        if (_fanPrimaryControlModeRegister.Length > 0 &&
-            _initialFanControlValue.Length > 0 &&
-            _fanPrimaryControlValue.Length > 0 &&
-            _restoreDefaultFanPwmControlRequired.Length > 0 &&
-            _restoreDefaultFanPwmControlRequired[index])
-        {
-            WriteByte(0,
-                      _fanPrimaryControlModeRegister[index],
-                      (byte)((_initialFanControlValue[index] & ~_fanPrimaryControlValue[index]) |
-                             ReadByte(0, _fanPrimaryControlModeRegister[index]))); //bitwise operands to change only desired bits
-
-            if (_fanSecondaryControlModeRegister.Length > 0 && _initialFanSecondaryControlValue.Length > 0 && _fanSecondaryControlValue.Length > 0)
-            {
-                if (_fanSecondaryControlModeRegister[index] != _fanPrimaryControlModeRegister[index])
-                {
-                    WriteByte(0,
-                              _fanSecondaryControlModeRegister[index],
-                              (byte)((_initialFanSecondaryControlValue[index] & ~_fanSecondaryControlValue[index]) |
-                                     ReadByte(0, _fanSecondaryControlModeRegister[index]))); //bitwise operands to change only desired bits
-                }
-
-                if (_fanTertiaryControlModeRegister.Length > 0 &&
-                    _initialFanTertiaryControlValue.Length > 0 &&
-                    _fanTertiaryControlValue.Length > 0 &&
-                    _fanTertiaryControlModeRegister[index] != _fanSecondaryControlModeRegister[index])
-                {
-                    WriteByte(0,
-                              _fanTertiaryControlModeRegister[index],
-                              (byte)((_initialFanTertiaryControlValue[index] & ~_fanTertiaryControlValue[index]) | ReadByte(0, _fanTertiaryControlModeRegister[index]))); //bitwise operands to change only desired bits
-                }
-            }
-
-            _restoreDefaultFanPwmControlRequired[index] = false;
-        }
+        return restore ? (byte)(current | (initial & ~mask)) : (byte)(current & mask);
     }
 
     public void Update()
@@ -302,6 +280,22 @@ internal class W836XX : ISuperIO
         if (!Mutexes.WaitIsaBus(10))
             return;
 
+        try
+        {
+            UpdateSensors();
+        }
+        catch (IOException)
+        {
+            // Leave unread sensors at their last values.
+        }
+        finally
+        {
+            Mutexes.ReleaseIsaBus();
+        }
+    }
+
+    private void UpdateSensors()
+    {
         for (int i = 0; i < Voltages.Length; i++)
         {
             if (_voltageRegister[i] != VOLTAGE_VBAT_REG)
@@ -400,13 +394,12 @@ internal class W836XX : ISuperIO
             byte value = ReadByte(0, _fanPwmRegister[i]);
             Controls[i] = (float)Math.Round(value * 100.0f / 0xFF);
         }
-
-        Mutexes.ReleaseIsaBus();
     }
 
     /// <inheritdoc />
     public void Close()
     {
+        _register.Close();
         _port.Close();
     }
 
@@ -439,7 +432,7 @@ internal class W836XX : ISuperIO
             for (int j = 0; j <= 0xF; j++)
             {
                 r.Append(" ");
-                r.Append(ReadByte(0, (byte)((i << 4) | j)).ToString("X2", CultureInfo.InvariantCulture));
+                r.Append(_register.ReadRegister(0, (byte)((i << 4) | j)).ToString("X2", CultureInfo.InvariantCulture));
             }
 
             r.AppendLine();
@@ -456,7 +449,7 @@ internal class W836XX : ISuperIO
                 for (int j = 0; j <= 0xF; j++)
                 {
                     r.Append(" ");
-                    r.Append(ReadByte((byte)k, (byte)((i << 4) | j)).ToString("X2", CultureInfo.InvariantCulture));
+                    r.Append(_register.ReadRegister((byte)k, (byte)((i << 4) | j)).ToString("X2", CultureInfo.InvariantCulture));
                 }
 
                 r.AppendLine();
@@ -470,23 +463,20 @@ internal class W836XX : ISuperIO
 
     private byte ReadByte(byte bank, byte register)
     {
-        _port.WriteIoPort((ushort)(_address + ADDRESS_REGISTER_OFFSET), BANK_SELECT_REGISTER);
-        _port.WriteIoPort((ushort)(_address + DATA_REGISTER_OFFSET), bank);
-        _port.WriteIoPort((ushort)(_address + ADDRESS_REGISTER_OFFSET), register);
-        return _port.ReadIoPort((ushort)(_address + DATA_REGISTER_OFFSET));
+        if (!_register.TryReadRegister(bank, register, out byte value))
+            throw new IOException($"Could not read Winbond register 0x{bank:X2}{register:X2}.");
+
+        return value;
     }
 
     private void WriteByte(byte bank, byte register, byte value)
     {
-        _port.WriteIoPort((ushort)(_address + ADDRESS_REGISTER_OFFSET), BANK_SELECT_REGISTER);
-        _port.WriteIoPort((ushort)(_address + DATA_REGISTER_OFFSET), bank);
-        _port.WriteIoPort((ushort)(_address + ADDRESS_REGISTER_OFFSET), register);
-        _port.WriteIoPort((ushort)(_address + DATA_REGISTER_OFFSET), value);
+        _register.WriteRegister(bank, register, value);
     }
 
     private bool IsWinbondVendor()
     {
-        ushort vendorId = (ushort)((ReadByte(HIGH_BYTE, VENDOR_ID_REGISTER) << 8) | ReadByte(0, VENDOR_ID_REGISTER));
+        ushort vendorId = (ushort)((_register.ReadRegister(HIGH_BYTE, VENDOR_ID_REGISTER) << 8) | _register.ReadRegister(0, VENDOR_ID_REGISTER));
         return vendorId == WINBOND_VENDOR_ID;
     }
 
@@ -503,9 +493,6 @@ internal class W836XX : ISuperIO
     }
     // ReSharper disable InconsistentNaming
 
-    private const byte ADDRESS_REGISTER_OFFSET = 0x05;
-    private const byte BANK_SELECT_REGISTER = 0x4E;
-    private const byte DATA_REGISTER_OFFSET = 0x06;
     private const byte HIGH_BYTE = 0x80;
     private const byte TEMPERATURE_SOURCE_SELECT_REG = 0x49;
     private const byte VENDOR_ID_REGISTER = 0x4F;

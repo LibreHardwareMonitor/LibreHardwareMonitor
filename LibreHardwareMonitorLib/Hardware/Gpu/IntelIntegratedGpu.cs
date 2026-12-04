@@ -3,7 +3,7 @@ using System.Globalization;
 using System.Linq;
 using System.Runtime.InteropServices;
 using LibreHardwareMonitor.Interop;
-using LibreHardwareMonitor.PawnIo;
+using LibreHardwareMonitor.KernelDriver;
 using Microsoft.Win32;
 
 namespace LibreHardwareMonitor.Hardware.Gpu;
@@ -21,6 +21,7 @@ internal class IntelIntegratedGpu : GenericGpu
     private readonly DateTime[] _nodeUsagePrevTick;
     private readonly long[] _nodeUsagePrevValue;
     private readonly Sensor _powerSensor;
+    private readonly GroupAffinity _powerAffinity;
     private readonly Sensor _sharedMemoryUsage;
     private readonly Sensor _gtCoresTemperature;
     private readonly Sensor _gpuClockFrequency;
@@ -29,16 +30,15 @@ internal class IntelIntegratedGpu : GenericGpu
     private uint _lastEnergyConsumed;
     private DateTime _lastEnergyTime;
 
-    private readonly IntelMsr _pawnModule;
+    private readonly IIntelMsr _intelMsr;
 
     private readonly IntelGcl.ctl_device_adapter_handle_t? _igclHandle;
 
-    public IntelIntegratedGpu(Cpu.IntelCpu intelCpu, string deviceId, D3DDisplayDevice.D3DDeviceInfo deviceInfo, ISettings settings)
+    public IntelIntegratedGpu(Cpu.IntelCpu packageCpu, string deviceId, D3DDisplayDevice.D3DDeviceInfo deviceInfo, ISettings settings)
         : base(GetName(deviceId),
                new Identifier("gpu-intel-integrated", deviceId.ToString(CultureInfo.InvariantCulture)),
                settings)
     {
-        _pawnModule = new IntelMsr();
         _deviceId = deviceId;
 
         _igclHandle = FindIgclHandle();
@@ -79,10 +79,14 @@ internal class IntelIntegratedGpu : GenericGpu
             _sharedMemoryLimit = new Sensor("D3D Shared Memory Total", memorySensorIndex++, SensorType.Data, this, settings);
         }
 
-        if (_pawnModule.ReadMsr(MSR_PP1_ENERGY_STATUS, out uint eax, out uint _))
+        _energyUnitMultiplier = packageCpu?.EnergyUnitsMultiplier ?? 0;
+        _powerAffinity = packageCpu?.PackageAffinity ?? GroupAffinity.Undefined;
+
+        if (_energyUnitMultiplier != 0)
         {
-            _energyUnitMultiplier = intelCpu.EnergyUnitsMultiplier;
-            if (_energyUnitMultiplier != 0)
+            _intelMsr = HardwareDriver.Instance.CreateIntelMsr();
+
+            if (_intelMsr.ReadMsr(MSR_PP1_ENERGY_STATUS, out uint eax, out _, _powerAffinity))
             {
                 _lastEnergyTime = DateTime.UtcNow;
                 _lastEnergyConsumed = eax;
@@ -150,7 +154,7 @@ internal class IntelIntegratedGpu : GenericGpu
             _sharedMemoryUsage.Value = 1f * deviceInfo.GpuSharedUsed;
             ActivateSensor(_sharedMemoryUsage);
 
-            if (_powerSensor != null && _pawnModule.ReadMsr(MSR_PP1_ENERGY_STATUS, out uint eax, out uint _))
+            if (_powerSensor != null && _intelMsr.ReadMsr(MSR_PP1_ENERGY_STATUS, out uint eax, out _, _powerAffinity))
             {
                 DateTime time = DateTime.UtcNow;
                 float deltaTime = (float)(time - _lastEnergyTime).TotalSeconds;
@@ -182,7 +186,7 @@ internal class IntelIntegratedGpu : GenericGpu
     public override void Close()
     {
         base.Close();
-        _pawnModule.Close();
+        _intelMsr?.Close();
     }
 
     private static bool TryReadTelemetry(IntelGcl.ctl_device_adapter_handle_t handle, out IntelGcl.ctl_power_telemetry_t telemetry)

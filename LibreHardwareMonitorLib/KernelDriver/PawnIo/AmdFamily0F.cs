@@ -1,8 +1,8 @@
 ﻿using LibreHardwareMonitor.Hardware;
 
-namespace LibreHardwareMonitor.PawnIo;
+namespace LibreHardwareMonitor.KernelDriver.PawnIo;
 
-public class AmdFamily0F
+public class AmdFamily0F : IAmdFamily0F
 {
     private readonly PawnIo _pawnIO = PawnIo.LoadModuleFromResource(typeof(AmdFamily0F).Assembly, $"{nameof(LibreHardwareMonitor)}.Resources.PawnIo.AMDFamily0F.bin");
 
@@ -12,6 +12,7 @@ public class AmdFamily0F
         inArray[0] = index;
         eax = 0;
         edx = 0;
+
         try
         {
             long[] outArray = _pawnIO.Execute("ioctl_read_msr", inArray, 1);
@@ -34,14 +35,28 @@ public class AmdFamily0F
         return result;
     }
 
-    public uint GetThermtrip(int cpuIndex, uint coreIndex)
+    public bool TryGetThermtrip(int cpuIndex, uint coreIndex, out uint value)
     {
+        value = 0;
+
         long[] inArray = new long[2];
         inArray[0] = cpuIndex;
         inArray[1] = coreIndex;
-        long[] outArray = _pawnIO.Execute("ioctl_get_thermtrip", inArray, 1);
-        return (uint)outArray[0];
+
+        try
+        {
+            long[] outArray = _pawnIO.Execute("ioctl_get_thermtrip", inArray, 1);
+            value = (uint)outArray[0];
+
+            return true;
+        }
+        catch
+        {
+            return false;
+        }
     }
 
     public void Close() => _pawnIO.Close();
+
+    public void Dispose() => Close();
 }
