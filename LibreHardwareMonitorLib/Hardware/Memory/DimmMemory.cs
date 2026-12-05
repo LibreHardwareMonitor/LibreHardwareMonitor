@@ -1,4 +1,4 @@
-// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+﻿// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
 // If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
 // Copyright (C) LibreHardwareMonitor and Contributors.
 // Partial Copyright (C) Michael Möller <mmoeller@openhardwaremonitor.org> and Contributors.
@@ -81,7 +81,18 @@ internal sealed class DimmMemory : Hardware
                     continue;
                 }
 
-                sensor = new Sensor(sourceSensor.Name, index, sensorType, this, _settings);
+                string name = sourceSensor.Name;
+                string id = sourceSensor.ID;
+
+                bool isPmicVoltageOutSensorID = (id.EndsWith("/31/08", StringComparison.Ordinal) || id.EndsWith("/31/09", StringComparison.Ordinal));
+
+                if (sensorType == SensorType.Voltage && id.IndexOf("/PMIC/", StringComparison.Ordinal) >= 0 && isPmicVoltageOutSensorID)
+                {
+                    name = name.Replace("VOUT", "VOut");
+                }
+
+                sensor = new Sensor(name, index, sensorType, this, _settings);
+
                 _dynamicSensors.Add(sourceSensor.ID, sensor);
             }
 
