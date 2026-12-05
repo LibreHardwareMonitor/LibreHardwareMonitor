@@ -2624,18 +2624,18 @@ internal sealed class SuperIOHardware : Hardware
 
                     case Model.B660M_DS3H_AX_DDR4:
                         v.Add(new Voltage("Vcore", 0));
-                        v.Add(new Voltage("VAXG", 1));
-                        v.Add(new Voltage("CPU Input Auxiliary", 2));
-                        v.Add(new Voltage("DIMM A/B", 3));
-                        v.Add(new Voltage("+12V", 4));
-                        v.Add(new Voltage("+3.3V", 5));
-                        v.Add(new Voltage("+5V", 6));
-                        t.Add(new Temperature("CPU", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("VAXG", 4));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5));
+                        v.Add(new Voltage("DIMM A/B", 6));
+                        t.Add(new Temperature("System #1", 0));
                         t.Add(new Temperature("PCH", 1));
-                        t.Add(new Temperature("PCIe x16", 2));
-                        t.Add(new Temperature("System #1", 3));
-                        t.Add(new Temperature("System #2", 4));
-                        t.Add(new Temperature("VRAM MOS", 5));
+                        t.Add(new Temperature("CPU", 2));
+                        t.Add(new Temperature("PCIe x16", 3));
+                        t.Add(new Temperature("VRM MOS", 4));
+                        t.Add(new Temperature("System #2", 5));
                         f.Add(new Fan("CPU Fan", 0));
                         f.Add(new Fan("System Fan #1", 1));
                         f.Add(new Fan("System Fan #2", 2));
