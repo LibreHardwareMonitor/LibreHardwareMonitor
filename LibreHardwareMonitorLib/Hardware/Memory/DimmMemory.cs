@@ -82,13 +82,9 @@ internal sealed class DimmMemory : Hardware
                 }
 
                 string name = sourceSensor.Name;
-                string id = sourceSensor.ID;
-
-                bool isPmicVoltageOutSensorID = (id.EndsWith("/31/08", StringComparison.Ordinal) || id.EndsWith("/31/09", StringComparison.Ordinal));
-
-                if (sensorType == SensorType.Voltage && id.IndexOf("/PMIC/", StringComparison.Ordinal) >= 0 && isPmicVoltageOutSensorID)
+                if (sensorType == SensorType.Voltage)
                 {
-                    name = name.Replace("VOUT", "VOut");
+                    name = name.Replace(" VOUT ", " VOut ");
                 }
 
                 sensor = new Sensor(name, index, sensorType, this, _settings);
