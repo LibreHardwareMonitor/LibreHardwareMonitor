@@ -1,4 +1,4 @@
-﻿// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
 // If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
 // Copyright (C) LibreHardwareMonitor and Contributors.
 // Partial Copyright (C) Michael Möller <mmoeller@openhardwaremonitor.org> and Contributors.
@@ -60,6 +60,12 @@ internal sealed class NvidiaGpu : GenericGpu
     private readonly Sensor[] _12VHPwrPinPowerSensors;
     private readonly Sensor _12VHPwrConnectorPowerSensor;
     private readonly Sensor _12VHPwrConnectorCurrentSensor;
+    private readonly EvgaIcx3 _evgaIcx3;
+    private readonly Sensor[] _icx3Temperatures;
+    private readonly float[] _icx3TemperatureValues;
+    private readonly Sensor[] _icx3Fans;
+    private readonly Sensor[] _icx3Controls;
+    private readonly Control[] _icx3FanControls;
     private bool _pawnHotSpotMaximumActive;
 
     // ASUS Astral subsystem IDs for 12VHPwr pin monitoring
@@ -596,6 +602,47 @@ internal sealed class NvidiaGpu : GenericGpu
             }
         }
 
+        // EVGA iCX3 sensors and fan controls
+        _evgaIcx3 = EvgaIcx3.TryCreate(_handle);
+        if (_evgaIcx3 != null)
+        {
+            int icxTempStartIndex = (int)thermalSettings.Count + 3 + PawnIo.Nvidia.ThermalChannelCount + PawnIo.Nvidia.MemoryTemperatureSensorCount;
+            _icx3Temperatures = new Sensor[EvgaIcx3.NumTempSensors];
+            _icx3TemperatureValues = new float[EvgaIcx3.NumTempSensors];
+
+            for (int i = 0; i < EvgaIcx3.NumTempSensors; i++)
+            {
+                _icx3Temperatures[i] = new Sensor(EvgaIcx3.TempSensorNames[i], icxTempStartIndex + i, SensorType.Temperature, this, settings);
+                ActivateSensor(_icx3Temperatures[i]);
+            }
+
+            int icxFanStartIndex = _fans is { Length: > 0 } ? _fans.Max(f => f.Index) + 1 : 0;
+            int icxControlStartIndex = _controls is { Length: > 0 } ? _controls.Max(c => c.Index) + 1 : 0;
+
+            _icx3Fans = new Sensor[EvgaIcx3.MaxFans];
+            _icx3Controls = new Sensor[EvgaIcx3.MaxFans];
+            _icx3FanControls = new Control[EvgaIcx3.MaxFans];
+
+            for (int i = 0; i < EvgaIcx3.MaxFans; i++)
+            {
+                if (!_evgaIcx3.AvailableFans[i])
+                    continue;
+
+                _icx3Fans[i] = new Sensor(EvgaIcx3.FanNames[i], icxFanStartIndex + i, SensorType.Fan, this, settings);
+                ActivateSensor(_icx3Fans[i]);
+
+                _icx3Controls[i] = new Sensor(EvgaIcx3.FanNames[i], icxControlStartIndex + i, SensorType.Control, this, settings);
+                ActivateSensor(_icx3Controls[i]);
+
+                _icx3FanControls[i] = new Control(_icx3Controls[i], settings, 0, 100);
+                _icx3FanControls[i].ControlModeChanged += Icx3ControlModeChanged;
+                _icx3FanControls[i].SoftwareControlValueChanged += Icx3SoftwareControlValueChanged;
+                _icx3Controls[i].Control = _icx3FanControls[i];
+
+                Icx3ControlModeChanged(_icx3FanControls[i]);
+            }
+        }
+
         Update();
     }
 
@@ -893,6 +940,27 @@ internal sealed class NvidiaGpu : GenericGpu
                 _12VHPwrConnectorCurrentSensor.Value = connectorCurrent;
                 _12VHPwrConnectorPowerSensor.Value = connectorPower;
             }
+
+            // EVGA iCX3 specific
+            if (_evgaIcx3 != null)
+            {
+                if (_evgaIcx3.TryReadTemperatures(_icx3TemperatureValues))
+                {
+                    for (int i = 0; i < EvgaIcx3.NumTempSensors; i++)
+                    {
+                        _icx3Temperatures[i].Value = _icx3TemperatureValues[i];
+                    }
+                }
+
+                for (int i = 0; i < EvgaIcx3.MaxFans; i++)
+                {
+                    if (_icx3Fans[i] != null && _evgaIcx3.TryReadFanStatus(i, out ushort rpm, out byte dutyStatus))
+                    {
+                        _icx3Fans[i].Value = rpm;
+                        _icx3Controls[i].Value = dutyStatus;
+                    }
+                }
+            }
         }
         catch (Exception e)
         {
@@ -1087,6 +1155,15 @@ internal sealed class NvidiaGpu : GenericGpu
                 r.AppendLine(extDeviceId.ToString("X", CultureInfo.InvariantCulture));
                 r.AppendLine();
             }
+        }
+
+        if (_evgaIcx3 != null)
+        {
+            r.AppendLine("EVGA iCX3");
+            r.AppendLine();
+            r.AppendFormat(" ProductID: {0}{1}", _evgaIcx3.ProductId, Environment.NewLine);
+            r.AppendFormat(" Firmware: {0}.{1}{2}", _evgaIcx3.MajorVersion, _evgaIcx3.MinorVersion, Environment.NewLine);
+            r.AppendLine();
         }
 
         if (NvApi.NvAPI_GPU_GetThermalSettings != null)
@@ -1648,6 +1725,38 @@ internal sealed class NvidiaGpu : GenericGpu
         NvApi.NvAPI_GPU_ClientFanCoolersSetControl(_handle, ref fanCoolersControllers);
     }
 
+    private void Icx3ControlModeChanged(IControl control)
+    {
+        if (_icx3FanControls == null)
+            return;
+
+        int fanIndex = Array.IndexOf(_icx3FanControls, control);
+        if (fanIndex < 0)
+            return;
+
+        switch (control.ControlMode)
+        {
+            case ControlMode.Default:
+                _evgaIcx3?.RestoreFanAuto(fanIndex);
+                break;
+            case ControlMode.Software:
+                Icx3SoftwareControlValueChanged(control);
+                break;
+        }
+    }
+
+    private void Icx3SoftwareControlValueChanged(IControl control)
+    {
+        if (_icx3FanControls == null)
+            return;
+
+        int fanIndex = Array.IndexOf(_icx3FanControls, control);
+        if (fanIndex < 0)
+            return;
+
+        _evgaIcx3?.SetFanDuty(fanIndex, (byte)Math.Max(0, Math.Min(100, (int)Math.Round(control.SoftwareValue))));
+    }
+
     public override void Close()
     {
         _pawnNvidia?.Close();
@@ -1662,6 +1771,28 @@ internal sealed class NvidiaGpu : GenericGpu
                 if (_fanControls[i].ControlMode != ControlMode.Undefined)
                     RestoreDefaultFanBehavior(i);
             }
+        }
+
+        if (_icx3FanControls != null)
+        {
+            bool restoredAny = false;
+            for (int i = 0; i < _icx3FanControls.Length; i++)
+            {
+                if (_icx3FanControls[i] == null)
+                    continue;
+
+                _icx3FanControls[i].ControlModeChanged -= Icx3ControlModeChanged;
+                _icx3FanControls[i].SoftwareControlValueChanged -= Icx3SoftwareControlValueChanged;
+
+                if (_icx3FanControls[i].ControlMode != ControlMode.Undefined)
+                {
+                    _evgaIcx3?.RestoreFanAuto(i);
+                    restoredAny = true;
+                }
+            }
+
+            if (restoredAny)
+                _evgaIcx3?.EnableWrite(false);
         }
 
         base.Close();
