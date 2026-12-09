@@ -5,8 +5,10 @@
 // All Rights Reserved.
 
 using System;
+using System.Globalization;
 using System.IO;
 using System.Windows.Forms;
+using BlackSharp.Hardware.Localization;
 using LibreHardwareMonitor.Windows.Forms.UI;
 
 namespace LibreHardwareMonitor.Windows.Forms;
@@ -18,6 +20,8 @@ public static class Program
     {
         if (!AllRequiredFilesAvailable())
             Environment.Exit(0);
+
+        HardwareLocalization.Culture = CultureInfo.GetCultureInfo("en-US");
 
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);

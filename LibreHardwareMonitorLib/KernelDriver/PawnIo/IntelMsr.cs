@@ -1,8 +1,8 @@
 ﻿using LibreHardwareMonitor.Hardware;
 
-namespace LibreHardwareMonitor.PawnIo;
+namespace LibreHardwareMonitor.KernelDriver.PawnIo;
 
-public class IntelMsr
+public class IntelMsr : IIntelMsr
 {
     private readonly long[] _inArray = new long[1];
     private readonly PawnIo _pawnIO = PawnIo.LoadModuleFromResource(typeof(IntelMsr).Assembly, $"{nameof(LibreHardwareMonitor)}.Resources.PawnIo.IntelMSR.bin");
@@ -52,4 +52,6 @@ public class IntelMsr
     }
 
     public void Close() => _pawnIO.Close();
+
+    public void Dispose() => Close();
 }

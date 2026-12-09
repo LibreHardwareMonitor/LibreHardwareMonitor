@@ -43,9 +43,8 @@ You can check if it works properly on your motherboard. For many manufacturers, 
 | .NET Framework 4.7.2 | ✅ | ✅ | ❌ |
 | .NET Framework 4.8.1 | ✅ | ✅ | ❌ |
 | .NET Standard 2.0 | ✅ | ✅ | ❌ |
-| .NET 8 | ✅ | ✅ | ❌ |
-| .NET 9 | ✅ | ✅ | ❌ |
 | .NET 10 | ✅ | ✅ | ✅ |
+| .NET 11 | ✅ | ❌ | ❌ |
 
 ## Developer information
 **Integrate the library in own application**
@@ -106,12 +105,31 @@ public class UpdateVisitor : IVisitor
 
 **Administrator rights**
 
-Some sensors require administrator privileges to access the data. Restart your IDE with admin privileges, or add an [app.manifest](https://learn.microsoft.com/en-us/windows/win32/sbscs/application-manifests) file to your project with requestedExecutionLevel on requireAdministrator.
+Some sensors require administrator privileges to access the data. Restart your IDE with admin privileges,
+or add an [app.manifest](https://learn.microsoft.com/en-us/windows/win32/sbscs/application-manifests) file
+to your project with requestedExecutionLevel on requireAdministrator.
+
+### Used kernel drivers
+
+- **HAWK** comes with the fully portable [BlackSharp.Driver](https://github.com/Blacktempel/BlackSharp.Driver)
+  on Windows and Linux, with optional DKMS modules on Linux.
+- **PawnIO** provides hardware access on Windows through the [PawnIO driver](https://github.com/namazso/PawnIO)
+  and its [modules.](https://github.com/namazso/PawnIO.Modules)
+  The Windows.Forms app includes a PawnIO driver installer.
+
+In WinForms, select the driver under **Options → Hardware Driver**.
+
+Applications using the library can set
+`HardwareDriver.Kind` to `HardwareDriverKind.Hawk` or `HardwareDriverKind.PawnIo` before calling `Computer.Open()`.
+Both types are in the `LibreHardwareMonitor.KernelDriver` namespace.
+
+Close all open computer sessions before changing the selected driver or calling `HardwareDriver.Close()`.
 
 ## Warning
 
-We're **not affiliated** with `librehardwaremonitor.com`.<br>
-For your safety, please avoid using that site.
+> [!WARNING]
+> We're **not affiliated** with `librehardwaremonitor.com`.<br>
+> For your safety, please avoid using that site.
 
 ## Acknowledgements
 
@@ -122,4 +140,6 @@ Many thanks to all contributors listed below, and to JetBrains for providing too
 </a>
 
 ## License
-LibreHardwareMonitor is free and open source software licensed under MPL 2.0. Some parts of LibreHardwareMonitor are licensed under different terms, see [THIRD-PARTY-LICENSES](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/blob/master/THIRD-PARTY-NOTICES.txt).
+LibreHardwareMonitor is free and open source software licensed under MPL 2.0.
+Some parts of LibreHardwareMonitor are licensed under different terms, see
+[THIRD-PARTY-LICENSES](https://github.com/LibreHardwareMonitor/LibreHardwareMonitor/blob/master/THIRD-PARTY-NOTICES.txt).

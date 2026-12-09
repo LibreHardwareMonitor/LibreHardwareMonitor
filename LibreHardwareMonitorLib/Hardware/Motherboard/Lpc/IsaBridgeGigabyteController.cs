@@ -6,7 +6,7 @@
 
 using System;
 using System.Threading;
-using LibreHardwareMonitor.PawnIo;
+using LibreHardwareMonitor.KernelDriver;
 
 namespace LibreHardwareMonitor.Hardware.Motherboard.Lpc;
 
@@ -18,14 +18,14 @@ namespace LibreHardwareMonitor.Hardware.Motherboard.Lpc;
 /// </summary>
 internal class IsaBridgeGigabyteController : IGigabyteController
 {
-    private readonly IsaBridgeEc _isaBridgeEc;
-    private readonly MMIOMapping _mmio;
+    private readonly IIsaBridgeEc _isaBridgeEc;
+    private readonly IsaBridgeMmioMapping _mmio;
     private bool? _enabled;
     private bool? _restoreEnabled;
     private const int ControllerEnableRegister = 0x47;
     private const uint ControllerFanControlArea = 0x900;
 
-    private IsaBridgeGigabyteController(IsaBridgeEc isaBridgeEc, MMIOMapping mmio)
+    private IsaBridgeGigabyteController(IIsaBridgeEc isaBridgeEc, IsaBridgeMmioMapping mmio)
     {
         _isaBridgeEc = isaBridgeEc;
         _mmio = mmio;
@@ -34,16 +34,21 @@ internal class IsaBridgeGigabyteController : IGigabyteController
     public static bool TryCreate(out IsaBridgeGigabyteController isaBridgeGigabyteController)
     {
         isaBridgeGigabyteController = null;
-        IsaBridgeEc _isaBridgeEc = new IsaBridgeEc();
+        IIsaBridgeEc _isaBridgeEc = HardwareDriver.Instance.CreateIsaBridgeEc();
+
+        if (_isaBridgeEc == null)
+        {
+            return false;
+        }
 
         // find
-        if (!_isaBridgeEc.FindSuperIoMMIO(out _, out MMIOMapping secondMmio))
+        if (!_isaBridgeEc.FindSuperIoMMIO(out _, out IsaBridgeMmioMapping secondMmio))
         {
             _isaBridgeEc.Close();
             return false;
         }
 
-        if (!_isaBridgeEc.GetOriginalState(out MMIOState originalState))
+        if (!_isaBridgeEc.GetOriginalState(out IsaBridgeMmioState originalState))
         {
             _isaBridgeEc.Close();
             return false;
@@ -176,16 +181,16 @@ internal class IsaBridgeGigabyteController : IGigabyteController
         _isaBridgeEc.Close();
     }
 
-    private static bool EnterMmio(IsaBridgeEc isaBridgeEc, MMIOState? currentState = null)
+    private static bool EnterMmio(IIsaBridgeEc isaBridgeEc, IsaBridgeMmioState? currentState = null)
     {
         if (!isaBridgeEc.Map())
         {
             return false;
         }
 
-        if (currentState is null || (currentState != MMIOState.MMIO_Enabled4E && currentState != MMIOState.MMIO_EnabledBoth))
+        if (currentState is null || (currentState != IsaBridgeMmioState.Enabled4E && currentState != IsaBridgeMmioState.EnabledBoth))
         {
-            if (!isaBridgeEc.TrySetState(MMIOState.MMIO_Enabled4E))
+            if (!isaBridgeEc.TrySetState(IsaBridgeMmioState.Enabled4E))
             {
                 isaBridgeEc.Unmap();
                 return false;
@@ -195,9 +200,9 @@ internal class IsaBridgeGigabyteController : IGigabyteController
         return true;
     }
 
-    private static bool ExitMmio(IsaBridgeEc isaBridgeEc)
+    private static bool ExitMmio(IIsaBridgeEc isaBridgeEc)
     {
-        if (!isaBridgeEc.TrySetState(MMIOState.MMIO_Original))
+        if (!isaBridgeEc.TrySetState(IsaBridgeMmioState.Original))
         {
             return false;
         }
