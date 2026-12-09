@@ -12,21 +12,28 @@ using System.Drawing;
 using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
+using System.Threading;
+using System.Threading.Tasks;
 using System.Windows.Forms;
 using Aga.Controls.Tree;
 using Aga.Controls.Tree.NodeControls;
 using LibreHardwareMonitor.Hardware;
 using LibreHardwareMonitor.Hardware.Storage;
+using LibreHardwareMonitor.KernelDriver;
 using LibreHardwareMonitor.Windows.Forms.UI.Themes;
 using LibreHardwareMonitor.Windows.Forms.Utilities;
+using PawnIoDriver = LibreHardwareMonitor.KernelDriver.PawnIo.PawnIo;
 
 namespace LibreHardwareMonitor.Windows.Forms.UI;
 
 public sealed partial class MainForm : Form
 {
+    private const string HardwareDriverSettingName = "hardwareDriver";
+
     private ToolStripMenuItem _autoThemeMenuItem;
     private readonly UserOption _autoStart;
     private readonly Computer _computer;
+    private readonly object _driveWakeupLock = new();
     private readonly SensorGadget _gadget;
     private readonly Logger _logger;
     private readonly UserRadioGroup _loggingInterval;
@@ -57,9 +64,14 @@ public sealed partial class MainForm : Form
     private readonly StartupManager _startupManager = new();
     private readonly SystemTray _systemTray;
     private readonly UnitManager _unitManager;
+    private readonly SynchronizationContext _uiContext;
     private readonly UpdateVisitor _updateVisitor = new();
 
     private int _delayCount;
+    private bool _driveWakeupEnabled;
+    private bool _switchingHardwareDriver;
+    private bool _closeAfterDriverSwitch;
+    private bool _closing;
     private Form _plotForm;
     private UserRadioGroup _plotLocation;
     private UserRadioGroup _splitPanelScalingSetting;
@@ -72,9 +84,12 @@ public sealed partial class MainForm : Form
     public MainForm()
     {
         InitializeComponent();
+        _uiContext = SynchronizationContext.Current ?? new WindowsFormsSynchronizationContext();
 
         _settings = new PersistentSettings();
         _settings.Load(Path.ChangeExtension(Application.ExecutablePath, ".config"));
+
+        HardwareDriver.Kind = GetConfiguredHardwareDriver(_settings);
 
         _unitManager = new UnitManager(_settings);
 
@@ -166,57 +181,33 @@ public sealed partial class MainForm : Form
         perSessionFileRotationMenuItem.Checked = _logger.FileRotationMethod == LoggerFileRotation.PerSession;
         dailyFileRotationMenuItem.Checked = _logger.FileRotationMethod == LoggerFileRotation.Daily;
 
+        _forceDriveWakeup = new UserOption("forceDriveWakeupItem", false, forceDriveWakeupItem, _settings);
+        _forceDriveWakeup.Changed += delegate
+        {
+            lock (_driveWakeupLock)
+                _driveWakeupEnabled = _forceDriveWakeup.Value;
+
+            foreach (StorageDevice device in _computer.Hardware.OfType<StorageDevice>())
+                ApplyDriveWakeup(device);
+        };
+
         _computer.HardwareAdded += HardwareAdded;
         _computer.HardwareRemoved += HardwareRemoved;
 
-        if (PawnIo.PawnIo.IsInstalled)
+        if (HardwareDriver.Kind == HardwareDriverKind.PawnIo)
         {
-            if (PawnIo.PawnIo.Version < new Version(2, 0, 0, 0))
+            try
             {
-                DialogResult result = MessageBox.Show("PawnIO is outdated, do you want to update it?", nameof(LibreHardwareMonitor), MessageBoxButtons.OKCancel);
-                if (result == DialogResult.OK)
-                    InstallPawnIO();
+                if (ConfirmPawnIoSetup(out bool install) && install)
+                    InstallPawnIo();
             }
-        }
-        else
-        {
-            DialogResult result = MessageBox.Show("PawnIO is not installed, do you want to install it?", nameof(LibreHardwareMonitor), MessageBoxButtons.OKCancel);
-            if (result == DialogResult.OK)
-                InstallPawnIO();
+            catch (Exception exception)
+            {
+                MessageBox.Show(exception.Message, "PawnIO", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            }
         }
 
         _computer.Open();
-
-        static void InstallPawnIO()
-        {
-            string path = ExtractPawnIO();
-            if (!string.IsNullOrEmpty(path))
-            {
-                var process = Process.Start(new ProcessStartInfo(path, "-install"));
-                process?.WaitForExit();
-
-                File.Delete(path);
-            }
-        }
-
-        static string ExtractPawnIO()
-        {
-            string destination = Path.Combine(Directory.GetCurrentDirectory(), "PawnIO_setup.exe");
-
-            try
-            {
-
-                using Stream resourceStream = typeof(MainForm).Assembly.GetManifestResourceStream("LibreHardwareMonitor.Windows.Forms.Resources.PawnIO_setup.exe");
-                using FileStream fileStream = new(destination, FileMode.Create, FileAccess.Write);
-                resourceStream.CopyTo(fileStream);
-
-                return destination;
-            }
-            catch
-            {
-                return null;
-            }
-        }
 
         backgroundUpdater.DoWork += BackgroundUpdater_DoWork;
         timer.Enabled = true;
@@ -257,6 +248,8 @@ public sealed partial class MainForm : Form
             }
         };
 
+        InitializeHardwareDriverMenu();
+
         _readMainboardSensors = new UserOption("mainboardMenuItem", true, mainboardMenuItem, _settings);
         _readMainboardSensors.Changed += delegate { _computer.IsMotherboardEnabled = _readMainboardSensors.Value; };
 
@@ -296,18 +289,6 @@ public sealed partial class MainForm : Form
         _readBatterySensors.Changed += delegate { _computer.IsBatteryEnabled = _readBatterySensors.Value; };
 
         _showGadget = new UserOption("gadgetMenuItem", false, gadgetMenuItem, _settings);
-
-        _forceDriveWakeup = new UserOption("forceDriveWakeupItem", false, forceDriveWakeupItem, _settings);
-        _forceDriveWakeup.Changed += delegate
-        {
-            _computer.Hardware
-                .OfType<StorageDevice>()
-                .ToList()
-                .ForEach(sd =>
-            {
-                sd.ForceWakeup = _forceDriveWakeup.Value;
-            });
-        };
 
         // Prevent Menu From Closing When UnClicking Hardware Items
         menuItemFileHardware.DropDown.Closing += StopFileHardwareMenuFromClosing;
@@ -497,48 +478,7 @@ public sealed partial class MainForm : Form
         perSessionFileRotationMenuItem.Checked = _logger.FileRotationMethod == LoggerFileRotation.PerSession;
         dailyFileRotationMenuItem.Checked = _logger.FileRotationMethod == LoggerFileRotation.Daily;
 
-        _sensorValuesTimeWindow.Changed += (sender, e) =>
-        {
-            TimeSpan timeWindow = TimeSpan.Zero;
-            switch (_sensorValuesTimeWindow.Value)
-            {
-                case 0:
-                    timeWindow = new TimeSpan(0, 0, 30);
-                    break;
-                case 1:
-                    timeWindow = new TimeSpan(0, 1, 0);
-                    break;
-                case 2:
-                    timeWindow = new TimeSpan(0, 2, 0);
-                    break;
-                case 3:
-                    timeWindow = new TimeSpan(0, 5, 0);
-                    break;
-                case 4:
-                    timeWindow = new TimeSpan(0, 10, 0);
-                    break;
-                case 5:
-                    timeWindow = new TimeSpan(0, 30, 0);
-                    break;
-                case 6:
-                    timeWindow = new TimeSpan(1, 0, 0);
-                    break;
-                case 7:
-                    timeWindow = new TimeSpan(2, 0, 0);
-                    break;
-                case 8:
-                    timeWindow = new TimeSpan(6, 0, 0);
-                    break;
-                case 9:
-                    timeWindow = new TimeSpan(12, 0, 0);
-                    break;
-                case 10:
-                    timeWindow = new TimeSpan(24, 0, 0);
-                    break;
-            }
-
-            _computer.Accept(new SensorVisitor(delegate(ISensor sensor) { sensor.ValuesTimeWindow = timeWindow; }));
-        };
+        _sensorValuesTimeWindow.Changed += (_, _) => ApplySensorValuesTimeWindow();
 
         InitializeTheme();
         InitializePlotForm();
@@ -559,17 +499,8 @@ public sealed partial class MainForm : Form
             Show();
         }
 
-        // Create a handle, otherwise calling Close() does not fire FormClosed
-
         // Make sure the settings are saved when the user logs off
-        Microsoft.Win32.SystemEvents.SessionEnded += delegate
-        {
-            _computer.Close();
-            SaveConfiguration();
-            if (_runWebServer.Value)
-                Server.Quit();
-        };
-
+        Microsoft.Win32.SystemEvents.SessionEnded += SessionEnded;
         Microsoft.Win32.SystemEvents.PowerModeChanged += PowerModeChanged;
     }
 
@@ -602,12 +533,64 @@ public sealed partial class MainForm : Form
         _plotPanel.InvalidatePlot();
     }
 
+    private void ApplySensorValuesTimeWindow()
+    {
+        TimeSpan timeWindow = TimeSpan.Zero;
+        switch (_sensorValuesTimeWindow.Value)
+        {
+            case 0:
+                timeWindow = new TimeSpan(0, 0, 30);
+                break;
+            case 1:
+                timeWindow = new TimeSpan(0, 1, 0);
+                break;
+            case 2:
+                timeWindow = new TimeSpan(0, 2, 0);
+                break;
+            case 3:
+                timeWindow = new TimeSpan(0, 5, 0);
+                break;
+            case 4:
+                timeWindow = new TimeSpan(0, 10, 0);
+                break;
+            case 5:
+                timeWindow = new TimeSpan(0, 30, 0);
+                break;
+            case 6:
+                timeWindow = new TimeSpan(1, 0, 0);
+                break;
+            case 7:
+                timeWindow = new TimeSpan(2, 0, 0);
+                break;
+            case 8:
+                timeWindow = new TimeSpan(6, 0, 0);
+                break;
+            case 9:
+                timeWindow = new TimeSpan(12, 0, 0);
+                break;
+            case 10:
+                timeWindow = new TimeSpan(24, 0, 0);
+                break;
+        }
+
+        _computer.Accept(new SensorVisitor(delegate(ISensor sensor) { sensor.ValuesTimeWindow = timeWindow; }));
+    }
+
     private void PowerModeChanged(object sender, Microsoft.Win32.PowerModeChangedEventArgs eventArgs)
     {
         if (eventArgs.Mode == Microsoft.Win32.PowerModes.Resume)
-        {
+            _uiContext.Post(_ => ResetHardware(), null);
+    }
+
+    private void SessionEnded(object sender, Microsoft.Win32.SessionEndedEventArgs eventArgs)
+    {
+        _uiContext.Send(_ => CloseApplication(), null);
+    }
+
+    private void ResetHardware()
+    {
+        if (!_switchingHardwareDriver && !_closing)
             _computer.Reset();
-        }
     }
 
     private void InitializeTheme()
@@ -841,8 +824,17 @@ public sealed partial class MainForm : Form
             SubHardwareAdded(subHardware, hardwareNode);
     }
 
+    private void ApplyDriveWakeup(StorageDevice device)
+    {
+        lock (_driveWakeupLock)
+            device.ForceWakeup = _driveWakeupEnabled;
+    }
+
     private void HardwareAdded(IHardware hardware)
     {
+        if (hardware is StorageDevice device)
+            ApplyDriveWakeup(device);
+
         SubHardwareAdded(hardware, _root);
         PlotSelectionChanged(this, null);
     }
@@ -954,6 +946,234 @@ public sealed partial class MainForm : Form
         e.Value = e.Node.Tag is SensorNode && plotMenuItem.Checked;
     }
 
+    private static HardwareDriverKind GetConfiguredHardwareDriver(PersistentSettings settings)
+    {
+        string value = settings.GetValue(HardwareDriverSettingName, HardwareDriverKind.Hawk.ToString());
+
+        return Enum.TryParse(value, true, out HardwareDriverKind driverKind)
+            ? driverKind
+            : HardwareDriverKind.Hawk;
+    }
+
+    private void InitializeHardwareDriverMenu()
+    {
+        ToolStripMenuItem hardwareDriverMenuItem = new()
+        {
+            Text = "Hardware Driver"
+        };
+
+        ToolStripRadioButtonMenuItem hawkDriverMenuItem = new("HAWK")
+        {
+            CheckOnClick = false,
+            Checked = HardwareDriver.Kind == HardwareDriverKind.Hawk
+        };
+
+        ToolStripRadioButtonMenuItem pawnIoMenuItem = new("PawnIO")
+        {
+            CheckOnClick = false,
+            Checked = HardwareDriver.Kind == HardwareDriverKind.PawnIo
+        };
+
+        hawkDriverMenuItem.Click += async (_, _) => await SelectDriverAsync(HardwareDriverKind.Hawk);
+        pawnIoMenuItem.Click += async (_, _) => await SelectDriverAsync(HardwareDriverKind.PawnIo);
+
+        hardwareDriverMenuItem.DropDownItems.AddRange(new ToolStripItem[]
+        {
+            hawkDriverMenuItem,
+            pawnIoMenuItem
+        });
+
+        int insertIndex = optionsMenuItem.DropDownItems.IndexOf(separatorMenuItem);
+
+        if (insertIndex >= 0)
+        {
+            optionsMenuItem.DropDownItems.Insert(insertIndex + 1, hardwareDriverMenuItem);
+        }
+        else
+        {
+            optionsMenuItem.DropDownItems.Insert(optionsMenuItem.DropDownItems.Count, hardwareDriverMenuItem);
+        }
+
+        async Task SelectDriverAsync(HardwareDriverKind driverKind)
+        {
+            hardwareDriverMenuItem.Enabled = false;
+
+            try
+            {
+                await SelectHardwareDriverAsync(driverKind);
+            }
+            finally
+            {
+                if (!IsDisposed && !_closing)
+                {
+                    hawkDriverMenuItem.Checked = HardwareDriver.Kind == HardwareDriverKind.Hawk;
+                    pawnIoMenuItem.Checked = HardwareDriver.Kind == HardwareDriverKind.PawnIo;
+                    hardwareDriverMenuItem.Enabled = true;
+                }
+            }
+        }
+    }
+
+    private bool ConfirmPawnIoSetup(out bool install)
+    {
+        Version version = PawnIoDriver.Version;
+        install = false;
+
+        string message;
+
+        if (version == null)
+        {
+            if (PawnIoDriver.CanOpenDevice())
+                return true;
+
+            message = "PawnIO is not installed, do you want to install it?";
+        }
+        else
+        {
+            if (version >= new Version(2, 0, 0, 0))
+                return true;
+
+            message = "PawnIO is outdated, do you want to update it?";
+        }
+
+        IWin32Window owner = IsHandleCreated ? this : null;
+
+        install = MessageBox.Show(owner, message, nameof(LibreHardwareMonitor), MessageBoxButtons.OKCancel) == DialogResult.OK;
+
+        return install || version != null;
+    }
+
+    private static void InstallPawnIo()
+    {
+        using Stream resource = typeof(MainForm).Assembly
+            .GetManifestResourceStream("LibreHardwareMonitor.Windows.Forms.Resources.PawnIO_setup.exe");
+
+        if (resource == null)
+            throw new InvalidOperationException("The bundled PawnIO installer is missing.");
+
+        string path = Path.Combine(Path.GetTempPath(), $"PawnIO_setup_{Guid.NewGuid():N}.exe");
+        bool installerCreated = false;
+
+        try
+        {
+            using (FileStream installer = new(path, FileMode.CreateNew, FileAccess.Write))
+            {
+                installerCreated = true;
+                resource.CopyTo(installer);
+            }
+
+            using Process process = Process.Start(new ProcessStartInfo(path, "-install"));
+            process?.WaitForExit();
+        }
+        finally
+        {
+            if (installerCreated)
+            {
+                try
+                {
+                    File.Delete(path);
+                }
+                catch (Exception exception) when (exception is IOException or UnauthorizedAccessException)
+                {
+                    Debug.WriteLine(exception.Message);
+                }
+            }
+        }
+    }
+
+    private async Task SelectHardwareDriverAsync(HardwareDriverKind driverKind)
+    {
+        if (_switchingHardwareDriver || _closing || HardwareDriver.Kind == driverKind)
+            return;
+
+        try
+        {
+            if (driverKind == HardwareDriverKind.PawnIo)
+            {
+                if (!ConfirmPawnIoSetup(out bool install))
+                    return;
+
+                if (install)
+                    await Task.Run(InstallPawnIo);
+            }
+
+            if (!_closing && !IsDisposed)
+                await ApplyHardwareDriverAsync(driverKind);
+        }
+        catch (Exception exception)
+        {
+            if (!_closing && !IsDisposed)
+                MessageBox.Show(this, exception.Message, "Hardware Driver", MessageBoxButtons.OK, MessageBoxIcon.Error);
+        }
+    }
+
+    private async Task ApplyHardwareDriverAsync(HardwareDriverKind driverKind)
+    {
+        _switchingHardwareDriver = true;
+
+        bool timerWasEnabled = timer.Enabled;
+        timer.Stop();
+
+        try
+        {
+            await Task.WhenAll(WaitForBackgroundUpdateAsync(), Server.PauseRequestsAsync());
+
+            if (_closeAfterDriverSwitch)
+                return;
+
+            _delayCount = 0;
+
+            try
+            {
+                _computer.SwitchHardwareDriver(driverKind);
+                _logger.StartNewSession();
+                _settings.SetValue(HardwareDriverSettingName, driverKind.ToString());
+            }
+            finally
+            {
+                if (_computer.IsOpen)
+                {
+                    ApplySensorValuesTimeWindow();
+                    RestoreCollapsedNodeState(treeView);
+                }
+            }
+        }
+        finally
+        {
+            _switchingHardwareDriver = false;
+
+            if (_closeAfterDriverSwitch)
+            {
+                CloseApplication();
+            }
+            else
+            {
+                Server.ResumeRequests();
+                timer.Enabled = timerWasEnabled && _computer.IsOpen;
+            }
+        }
+
+        if (!_closing)
+            SaveConfiguration();
+    }
+
+    private Task WaitForBackgroundUpdateAsync()
+    {
+        if (!backgroundUpdater.IsBusy)
+            return Task.CompletedTask;
+
+        TaskCompletionSource<bool> completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        backgroundUpdater.RunWorkerCompleted += OnCompleted;
+        return completion.Task;
+
+        void OnCompleted(object sender, RunWorkerCompletedEventArgs e)
+        {
+            backgroundUpdater.RunWorkerCompleted -= OnCompleted;
+            completion.SetResult(true);
+        }
+    }
+
     private void ExitClick(object sender, EventArgs e)
     {
         CloseApplication();
@@ -961,6 +1181,9 @@ public sealed partial class MainForm : Form
 
     private void Timer_Tick(object sender, EventArgs e)
     {
+        if (_switchingHardwareDriver || _closing)
+            return;
+
         treeView.Invalidate();
         _systemTray.Redraw();
         _gadget?.Redraw();
@@ -1057,7 +1280,21 @@ public sealed partial class MainForm : Form
 
     private void CloseApplication()
     {
+        if (_switchingHardwareDriver)
+        {
+            _closeAfterDriverSwitch = true;
+            return;
+        }
+
+        if (_closing)
+            return;
+
+        _closing = true;
+
         FormClosed -= MainForm_FormClosed;
+
+        Microsoft.Win32.SystemEvents.SessionEnded -= SessionEnded;
+        Microsoft.Win32.SystemEvents.PowerModeChanged -= PowerModeChanged;
 
         Visible = false;
         _systemTray.IsMainIconEnabled = false;
@@ -1072,6 +1309,23 @@ public sealed partial class MainForm : Form
         backgroundUpdater.Dispose();
 
         Application.Exit();
+    }
+
+    protected override void OnFormClosing(FormClosingEventArgs e)
+    {
+        base.OnFormClosing(e);
+
+        if (e.Cancel || !_switchingHardwareDriver)
+            return;
+
+        if (e.CloseReason == CloseReason.WindowsShutDown)
+        {
+            SaveConfiguration();
+            return;
+        }
+
+        _closeAfterDriverSwitch = true;
+        e.Cancel = true;
     }
 
     private void MainForm_FormClosed(object sender, FormClosedEventArgs e)
@@ -1368,6 +1622,9 @@ public sealed partial class MainForm : Form
 
     private void ResetClick(object sender, EventArgs e)
     {
+        if (_switchingHardwareDriver || _closing)
+            return;
+
         // disable the fallback MainIcon during reset, otherwise icon visibility
         // might be lost
         _systemTray.IsMainIconEnabled = false;

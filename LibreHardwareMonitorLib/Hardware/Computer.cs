@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using System.Globalization;
 using System.IO;
 using System.Linq;
+using System.Runtime.ExceptionServices;
 using LibreHardwareMonitor.Hardware.Battery;
 using LibreHardwareMonitor.Hardware.Controller.AeroCool;
 using LibreHardwareMonitor.Hardware.Controller.AquaComputer;
@@ -28,6 +29,7 @@ using LibreHardwareMonitor.Hardware.PresentMon;
 using LibreHardwareMonitor.Hardware.Psu.Corsair;
 using LibreHardwareMonitor.Hardware.Psu.Msi;
 using LibreHardwareMonitor.Hardware.Storage;
+using LibreHardwareMonitor.KernelDriver;
 
 namespace LibreHardwareMonitor.Hardware;
 
@@ -39,29 +41,31 @@ public class Computer : IComputer
     private readonly List<IGroup> _groups = new();
     private readonly object _lock = new();
     private readonly ISettings _settings;
+    private readonly HardwareCategory[] _categories;
+    private readonly HardwareCategory _battery = new(HardwareCategoryKind.Battery);
+    private readonly HardwareCategory _controller = new(HardwareCategoryKind.Controller);
+    private readonly HardwareCategory _cpu = new(HardwareCategoryKind.Cpu);
+    private readonly HardwareCategory _gpu = new(HardwareCategoryKind.Gpu);
+    private readonly HardwareCategory _memory = new(HardwareCategoryKind.Memory);
+    private readonly HardwareCategory _motherboard = new(HardwareCategoryKind.Motherboard);
+    private readonly HardwareCategory _network = new(HardwareCategoryKind.Network);
+    private readonly HardwareCategory _powerMonitor = new(HardwareCategoryKind.PowerMonitor);
+    private readonly HardwareCategory _psu = new(HardwareCategoryKind.Psu);
+    private readonly HardwareCategory _storage = new(HardwareCategoryKind.Storage);
 
-    private bool _batteryEnabled;
-    private bool _presentMonEnabled;
+    private readonly HardwareCategory _presentMon = new(HardwareCategoryKind.PresentMon);
     private uint _presentMonProcessId;
-    private bool _controllerEnabled;
-    private bool _cpuEnabled;
-    private bool _gpuEnabled;
-    private bool _powerMonitorEnabled;
-    private bool _memoryEnabled;
-    private bool _motherboardEnabled;
-    private bool _networkEnabled;
+
+    private bool _groupOperationInProgress;
     private bool _open;
-    private bool _psuEnabled;
     private SMBios _smbios;
-    private bool _storageEnabled;
 
     /// <summary>
     /// Creates a new <see cref="IComputer" /> instance with basic initial <see cref="Settings" />.
     /// </summary>
     public Computer()
-    {
-        _settings = new Settings();
-    }
+        : this(null)
+    { }
 
     /// <summary>
     /// Creates a new <see cref="IComputer" /> instance with additional <see cref="ISettings" />.
@@ -70,6 +74,7 @@ public class Computer : IComputer
     public Computer(ISettings settings)
     {
         _settings = settings ?? new Settings();
+        _categories = [_motherboard, _cpu, _memory, _gpu, _powerMonitor, _controller, _storage, _network, _psu, _battery, _presentMon];
     }
 
     /// <inheritdoc />
@@ -108,237 +113,78 @@ public class Computer : IComputer
     /// <inheritdoc />
     public bool IsPresentMonEnabled
     {
-        get => _presentMonEnabled;
-        set
-        {
-            if (_open && value != _presentMonEnabled)
-            {
-                if (value)
-                    Add(new PresentMonGroup(_settings, () => PresentMonProcessId));
-                else
-                    RemoveType<PresentMonGroup>();
-            }
-
-            _presentMonEnabled = value;
-        }
+        get => _presentMon.Enabled;
+        set => SetGroupEnabled(_presentMon, value);
     }
 
     /// <inheritdoc />
     public bool IsBatteryEnabled
     {
-        get { return _batteryEnabled; }
-        set
-        {
-            if (_open && value != _batteryEnabled)
-            {
-                if (value)
-                {
-                    Add(new BatteryGroup(_settings));
-                }
-                else
-                {
-                    RemoveType<BatteryGroup>();
-                }
-            }
-
-            _batteryEnabled = value;
-        }
+        get => _battery.Enabled;
+        set => SetGroupEnabled(_battery, value);
     }
 
     /// <inheritdoc />
     public bool IsControllerEnabled
     {
-        get { return _controllerEnabled; }
-        set
-        {
-            if (_open && value != _controllerEnabled)
-            {
-                if (value)
-                {
-                    Add(new TBalancerGroup(_settings));
-                    Add(new HeatmasterGroup(_settings));
-                    Add(new AquaComputerGroup(_settings));
-                    Add(new AeroCoolGroup(_settings));
-                    Add(new NzxtGroup(_settings));
-                    Add(new RazerGroup(_settings));
-                    Add(new ArcticGroup(_settings));
-                    Add(new MsiGroup(_settings));
-                }
-                else
-                {
-                    RemoveType<TBalancerGroup>();
-                    RemoveType<HeatmasterGroup>();
-                    RemoveType<AquaComputerGroup>();
-                    RemoveType<AeroCoolGroup>();
-                    RemoveType<NzxtGroup>();
-                    RemoveType<RazerGroup>();
-                    RemoveType<ArcticGroup>();
-                    RemoveType<MsiGroup>();
-                }
-            }
-
-            _controllerEnabled = value;
-        }
+        get => _controller.Enabled;
+        set => SetGroupEnabled(_controller, value);
     }
 
     /// <inheritdoc />
     public bool IsCpuEnabled
     {
-        get { return _cpuEnabled; }
-        set
-        {
-            if (_open && value != _cpuEnabled)
-            {
-                if (value)
-                    Add(new CpuGroup(_settings));
-                else
-                    RemoveType<CpuGroup>();
-            }
-
-            _cpuEnabled = value;
-        }
+        get => _cpu.Enabled;
+        set => SetGroupEnabled(_cpu, value);
     }
 
     /// <inheritdoc />
     public bool IsGpuEnabled
     {
-        get { return _gpuEnabled; }
-        set
-        {
-            if (_open && value != _gpuEnabled)
-            {
-                if (value)
-                {
-                    Add(new AmdGpuGroup(_settings));
-                    Add(new NvidiaGroup(_settings));
-
-                    if (_cpuEnabled)
-                        Add(new IntelGpuGroup(GetIntelCpus(), _settings));
-                }
-                else
-                {
-                    RemoveType<AmdGpuGroup>();
-                    RemoveType<NvidiaGroup>();
-                    RemoveType<IntelGpuGroup>();
-                }
-            }
-
-            _gpuEnabled = value;
-        }
+        get => _gpu.Enabled;
+        set => SetGroupEnabled(_gpu, value);
     }
 
     /// <inheritdoc />
     public bool IsPowerMonitorEnabled
     {
-        get { return _powerMonitorEnabled; }
-        set
-        {
-            if (_open && value != _powerMonitorEnabled)
-            {
-                if (value)
-                    Add(new PowerMonitorGroup(_settings));
-                else
-                    RemoveType<PowerMonitorGroup>();
-            }
-
-            _powerMonitorEnabled = value;
-        }
+        get => _powerMonitor.Enabled;
+        set => SetGroupEnabled(_powerMonitor, value);
     }
 
     /// <inheritdoc />
     public bool IsMemoryEnabled
     {
-        get { return _memoryEnabled; }
-        set
-        {
-            if (_open && value != _memoryEnabled)
-            {
-                if (value)
-                    Add(new MemoryGroup(_settings));
-                else
-                    RemoveType<MemoryGroup>();
-            }
-
-            _memoryEnabled = value;
-        }
+        get => _memory.Enabled;
+        set => SetGroupEnabled(_memory, value);
     }
 
     /// <inheritdoc />
     public bool IsMotherboardEnabled
     {
-        get { return _motherboardEnabled; }
-        set
-        {
-            if (_open && value != _motherboardEnabled)
-            {
-                if (value)
-                    Add(new MotherboardGroup(_smbios, _settings));
-                else
-                    RemoveType<MotherboardGroup>();
-            }
-
-            _motherboardEnabled = value;
-        }
+        get => _motherboard.Enabled;
+        set => SetGroupEnabled(_motherboard, value);
     }
 
     /// <inheritdoc />
     public bool IsNetworkEnabled
     {
-        get { return _networkEnabled; }
-        set
-        {
-            if (_open && value != _networkEnabled)
-            {
-                if (value)
-                    Add(new NetworkGroup(_settings));
-                else
-                    RemoveType<NetworkGroup>();
-            }
-
-            _networkEnabled = value;
-        }
+        get => _network.Enabled;
+        set => SetGroupEnabled(_network, value);
     }
 
     /// <inheritdoc />
     public bool IsPsuEnabled
     {
-        get { return _psuEnabled; }
-        set
-        {
-            if (_open && value != _psuEnabled)
-            {
-                if (value)
-                {
-                    Add(new CorsairPsuGroup(_settings));
-                    Add(new MsiPsuGroup(_settings));
-                }
-                else
-                {
-                    RemoveType<CorsairPsuGroup>();
-                    RemoveType<MsiPsuGroup>();
-                }
-            }
-
-            _psuEnabled = value;
-        }
+        get => _psu.Enabled;
+        set => SetGroupEnabled(_psu, value);
     }
 
     /// <inheritdoc />
     public bool IsStorageEnabled
     {
-        get { return _storageEnabled; }
-        set
-        {
-            if (_open && value != _storageEnabled)
-            {
-                if (value)
-                    Add(new StorageGroup(_settings));
-                else
-                    RemoveType<StorageGroup>();
-            }
-
-            _storageEnabled = value;
-        }
+        get => _storage.Enabled;
+        set => SetGroupEnabled(_storage, value);
     }
 
     /// <summary>
@@ -348,10 +194,13 @@ public class Computer : IComputer
     {
         get
         {
-            if (!_open)
-                throw new InvalidOperationException("SMBIOS cannot be accessed before opening.");
+            lock (_lock)
+            {
+                if (!_open)
+                    throw new InvalidOperationException("SMBIOS cannot be accessed before opening.");
 
-            return _smbios;
+                return _smbios;
+            }
         }
     }
 
@@ -443,13 +292,25 @@ public class Computer : IComputer
     {
         lock (_lock)
         {
-            // Use a for-loop instead of foreach to avoid a collection modified exception after sleep, even though everything is under a lock.
-            for (int i = 0; i < _groups.Count; i++)
-            {
-                IGroup group = _groups[i];
+            bool operationInProgress = _groupOperationInProgress;
+            _groupOperationInProgress = true;
 
-                for (int j = 0; j < group.Hardware.Count; j++)
-                    group.Hardware[j].Accept(visitor);
+            try
+            {
+                for (int i = 0; i < _groups.Count; i++)
+                {
+                    IReadOnlyList<IHardware> hardware = _groups[i].Hardware;
+
+                    for (int j = 0; j < hardware.Count; j++)
+                        hardware[j].Accept(visitor);
+                }
+
+                if (!operationInProgress && _open)
+                    SynchronizeGroups();
+            }
+            finally
+            {
+                _groupOperationInProgress = operationInProgress;
             }
         }
     }
@@ -506,105 +367,226 @@ public class Computer : IComputer
             }
         }
 
-        if (HardwareRemoved != null)
+        try
         {
-            foreach (IHardware hardware in group.Hardware)
-                HardwareRemoved(hardware);
-        }
-
-        group.Close();
-    }
-
-    private void RemoveType<T>() where T : IGroup
-    {
-        List<T> list = [];
-
-        lock (_lock)
-        {
-            foreach (IGroup group in _groups)
+            if (HardwareRemoved != null)
             {
-                if (group is T t)
-                    list.Add(t);
+                foreach (IHardware hardware in group.Hardware)
+                    HardwareRemoved(hardware);
             }
         }
+        finally
+        {
+            group.Close();
+        }
+    }
 
-        foreach (T group in list)
-            Remove(group);
+    private void SetGroupEnabled(HardwareCategory category, bool enabled)
+    {
+        lock (_lock)
+        {
+            category.Enabled = enabled;
+            if (!_open || _groupOperationInProgress)
+                return;
+
+            _groupOperationInProgress = true;
+
+            try
+            {
+                SynchronizeGroups();
+            }
+            finally
+            {
+                _groupOperationInProgress = false;
+            }
+        }
     }
 
     /// <summary>
-    /// If hasn't been opened before, opens <see cref="SMBios" />, <see cref="OpCode" /> and triggers the private <see cref="AddGroups" /> method depending on which categories are
-    /// enabled.
+    /// Opens a computer session and initializes its enabled hardware groups.
     /// </summary>
-    public void Open()
+    public void Open() => Open(false);
+
+    /// <summary>
+    /// Gets whether this computer has an open hardware session.
+    /// </summary>
+    public bool IsOpen
     {
-        if (_open)
-            return;
-
-        _smbios = new SMBios();
-
-        if (Software.OperatingSystem.IsWindows8OrGreater)
-            Mutexes.Open();
-
-        OpCode.Open();
-
-        AddGroups();
-
-        _open = true;
+        get
+        {
+            lock (_lock)
+                return _open;
+        }
     }
 
-    private void AddGroups()
+    private void Open(bool requireDriver)
     {
-        if (_presentMonEnabled)
-            Add(new PresentMonGroup(_settings, () => PresentMonProcessId));
-
-        if (_motherboardEnabled)
-            Add(new MotherboardGroup(_smbios, _settings));
-
-        if (_cpuEnabled)
-            Add(new CpuGroup(_settings));
-
-        if (_memoryEnabled)
-            Add(new MemoryGroup(_settings));
-
-        if (_gpuEnabled)
+        lock (_lock)
         {
-            Add(new AmdGpuGroup(_settings));
-            Add(new NvidiaGroup(_settings));
+            if (_open || _groupOperationInProgress)
+                return;
 
-            if (_cpuEnabled)
-                Add(new IntelGpuGroup(GetIntelCpus(), _settings));
+            _groupOperationInProgress = true;
+
+            try
+            {
+                HardwareDriver.OpenComputerSession(this);
+
+                try
+                {
+                    if (requireDriver)
+                    {
+                        IHardwareDriver driver = HardwareDriver.Instance;
+
+                        if (!driver.TryOpen())
+                            throw new InvalidOperationException($"Could not open the {driver.Name} driver.");
+                    }
+
+                    _smbios = new SMBios();
+                    SynchronizeGroups();
+
+                    _open = true;
+                }
+                catch (Exception openError)
+                {
+                    try
+                    {
+                        CloseSession();
+                    }
+                    catch (Exception closeError)
+                    {
+                        throw new AggregateException(openError, closeError);
+                    }
+
+                    throw;
+                }
+            }
+            finally
+            {
+                _groupOperationInProgress = false;
+            }
+        }
+    }
+
+    private void SynchronizeGroups()
+    {
+        const int maxPasses = 32;
+
+        for (int pass = 0; pass < maxPasses; ++pass)
+        {
+            bool changed = false;
+
+            foreach (HardwareCategory category in _categories)
+            {
+                if (category.Enabled == (category.Groups.Count > 0))
+                    continue;
+
+                if (category.Enabled)
+                    AddCategoryGroups(category);
+                else
+                    RemoveCategoryGroups(category);
+
+                changed = true;
+            }
+
+            if (!changed)
+                return;
         }
 
-        if (_powerMonitorEnabled)
-            Add(new PowerMonitorGroup(_settings));
+        if (_categories.Any(category => category.Enabled != (category.Groups.Count > 0)))
+            throw new InvalidOperationException("Hardware category changes requested by event handlers did not settle.");
+    }
 
-        if (_controllerEnabled)
+    private void AddCategoryGroups(HardwareCategory category)
+    {
+        try
         {
-            Add(new TBalancerGroup(_settings));
-            Add(new HeatmasterGroup(_settings));
-            Add(new AquaComputerGroup(_settings));
-            Add(new AeroCoolGroup(_settings));
-            Add(new NzxtGroup(_settings));
-            Add(new RazerGroup(_settings));
-            Add(new ArcticGroup(_settings));
-            Add(new MsiGroup(_settings));
+            foreach (IGroup group in CreateGroups(category.Kind))
+            {
+                category.Groups.Add(group);
+                Add(group);
+            }
         }
-
-        if (_storageEnabled)
-            Add(new StorageGroup(_settings));
-
-        if (_networkEnabled)
-            Add(new NetworkGroup(_settings));
-
-        if (_psuEnabled)
+        catch (Exception openError)
         {
-            Add(new CorsairPsuGroup(_settings));
-            Add(new MsiPsuGroup(_settings));
-        }
+            try
+            {
+                RemoveCategoryGroups(category);
+            }
+            catch (Exception closeError)
+            {
+                throw new AggregateException(openError, closeError);
+            }
 
-        if (_batteryEnabled)
-            Add(new BatteryGroup(_settings));
+            throw;
+        }
+    }
+
+    private IEnumerable<IGroup> CreateGroups(HardwareCategoryKind kind)
+    {
+        switch (kind)
+        {
+            case HardwareCategoryKind.Motherboard:
+                yield return new MotherboardGroup(_smbios, _settings);
+                break;
+            case HardwareCategoryKind.Cpu:
+                yield return new CpuGroup(_settings);
+                break;
+            case HardwareCategoryKind.Memory:
+                yield return new MemoryGroup(_settings);
+                break;
+            case HardwareCategoryKind.Gpu:
+                yield return new AmdGpuGroup(_settings);
+                yield return new NvidiaGroup(_settings);
+
+                if (_cpu.Enabled)
+                    yield return CreateIntelGpuGroup();
+
+                break;
+            case HardwareCategoryKind.PowerMonitor:
+                yield return new PowerMonitorGroup(_settings);
+                break;
+            case HardwareCategoryKind.Controller:
+                yield return new TBalancerGroup(_settings);
+                yield return new HeatmasterGroup(_settings);
+                yield return new AquaComputerGroup(_settings);
+                yield return new AeroCoolGroup(_settings);
+                yield return new NzxtGroup(_settings);
+                yield return new RazerGroup(_settings);
+                yield return new ArcticGroup(_settings);
+                yield return new MsiGroup(_settings);
+                break;
+            case HardwareCategoryKind.Storage:
+                yield return new StorageGroup(_settings);
+                break;
+            case HardwareCategoryKind.Network:
+                yield return new NetworkGroup(_settings);
+                break;
+            case HardwareCategoryKind.Psu:
+                yield return new CorsairPsuGroup(_settings);
+                yield return new MsiPsuGroup(_settings);
+                break;
+            case HardwareCategoryKind.PresentMon:
+                yield return new PresentMonGroup(_settings, () => PresentMonProcessId);
+                break;
+            case HardwareCategoryKind.Battery:
+                yield return new BatteryGroup(_settings);
+                break;
+            default:
+                throw new ArgumentOutOfRangeException(nameof(kind));
+        }
+    }
+
+    private void RemoveCategoryGroups(HardwareCategory category)
+    {
+        try
+        {
+            RemoveGroups(category.Groups);
+        }
+        finally
+        {
+            category.Groups.Clear();
+        }
     }
 
     private static void NewSection(TextWriter writer)
@@ -682,61 +664,202 @@ public class Computer : IComputer
     }
 
     /// <summary>
-    /// If opened before, removes all <see cref="IGroup" /> and triggers <see cref="OpCode.Close" />.
+    /// Closes the hardware groups and releases this computer session.
     /// </summary>
     public void Close()
     {
-        if (!_open)
-            return;
-
         lock (_lock)
         {
-            while (_groups.Count > 0)
+            if (!_open || _groupOperationInProgress)
+                return;
+
+            _groupOperationInProgress = true;
+
+            try
             {
-                IGroup group = _groups[_groups.Count - 1];
-                Remove(group);
+                CloseSession();
+            }
+            finally
+            {
+                _groupOperationInProgress = false;
             }
         }
-
-        OpCode.Close();
-        Mutexes.Close();
-
-        _smbios = null;
-        _open = false;
     }
 
     /// <summary>
-    /// If opened before, removes all <see cref="IGroup" /> and recreates it.
+    /// Reopens the current computer session using the selected hardware driver.
+    /// </summary>
+    /// <param name="driverKind">The driver to open.</param>
+    /// <exception cref="InvalidOperationException">The session cannot switch drivers or the requested driver cannot be opened.</exception>
+    public void SwitchHardwareDriver(HardwareDriverKind driverKind)
+    {
+        if (driverKind is not HardwareDriverKind.Hawk and not HardwareDriverKind.PawnIo)
+            throw new ArgumentOutOfRangeException(nameof(driverKind));
+
+        if (driverKind == HardwareDriverKind.PawnIo && Software.OperatingSystem.IsUnix)
+            throw new PlatformNotSupportedException("PawnIO requires Windows.");
+
+        lock (_lock)
+        {
+            if (!_open || _groupOperationInProgress)
+                throw new InvalidOperationException("The computer must have an open session to switch drivers.");
+
+            HardwareDriverKind previousKind = HardwareDriver.Kind;
+
+            // If the requested driver is already in use, no action is needed.
+            if (previousKind == driverKind)
+                return;
+
+            HardwareDriver.BeginComputerDriverSwitch(this);
+
+            try
+            {
+                bool previousDriverAvailable = HardwareDriver.IsCurrentDriverAvailable();
+
+                try
+                {
+                    Close();
+
+                    // Set the new driver kind and reopen the session.
+                    HardwareDriver.SetComputerDriverKind(this, driverKind);
+                    Open(true);
+                }
+                catch (Exception switchError)
+                {
+                    try
+                    {
+                        // If the driver switch fails, attempt to restore the previous driver and reopen the session.
+                        HardwareDriver.SetComputerDriverKind(this, previousKind);
+                        Open(previousDriverAvailable);
+                    }
+                    catch (Exception restoreError)
+                    {
+                        throw new AggregateException("The driver switch and reopening the previous session failed.", switchError, restoreError);
+                    }
+
+                    throw;
+                }
+            }
+            finally
+            {
+                HardwareDriver.EndComputerDriverSwitch();
+            }
+        }
+    }
+
+    /// <summary>
+    /// Recreates the hardware groups within the current computer session.
     /// </summary>
     public void Reset()
     {
-        if (!_open)
-            return;
+        lock (_lock)
+        {
+            if (!_open || _groupOperationInProgress)
+                return;
 
-        RemoveGroups();
-        AddGroups();
+            _groupOperationInProgress = true;
+            try
+            {
+                RemoveGroups();
+                HardwareDriver.ResetFailedOpen();
+                SynchronizeGroups();
+            }
+            finally
+            {
+                _groupOperationInProgress = false;
+            }
+        }
+    }
+
+    private void CloseSession()
+    {
+        try
+        {
+            RemoveGroups();
+        }
+        finally
+        {
+            _smbios = null;
+            _open = false;
+
+            HardwareDriver.CloseComputerSession();
+        }
     }
 
     private void RemoveGroups()
     {
-        lock (_lock)
+        try
         {
-            while (_groups.Count > 0)
-            {
-                IGroup group = _groups[_groups.Count - 1];
-                Remove(group);
-            }
+            IGroup[] groups = _groups.ToArray();
+            Array.Reverse(groups);
+            RemoveGroups(groups);
+        }
+        finally
+        {
+            foreach (HardwareCategory category in _categories)
+                category.Groups.Clear();
         }
     }
 
-    private List<IntelCpu> GetIntelCpus()
+    private void RemoveGroups(IEnumerable<IGroup> groups)
     {
-        // Create a temporary cpu group if one has not been added.
-        lock (_lock)
+        List<Exception> failures = null;
+
+        foreach (IGroup group in groups)
         {
-            IGroup cpuGroup = _groups.Find(x => x is CpuGroup) ?? new CpuGroup(_settings);
-            return cpuGroup.Hardware.Select(x => x as IntelCpu).ToList();
+            try
+            {
+                Remove(group);
+            }
+            catch (Exception exception)
+            {
+                // Continue closing the remaining groups and report failures after cleanup.
+                (failures ??= []).Add(exception);
+            }
         }
+
+        if (failures is { Count: 1 })
+            ExceptionDispatchInfo.Capture(failures[0]).Throw();
+
+        if (failures != null)
+            throw new AggregateException(failures);
+    }
+
+    private IGroup CreateIntelGpuGroup()
+    {
+        IGroup existingCpuGroup = _cpu.Groups.FirstOrDefault();
+        IGroup cpuGroup = existingCpuGroup ?? new CpuGroup(_settings);
+        try
+        {
+            return new IntelGpuGroup(cpuGroup.Hardware.Select(hardware => hardware as IntelCpu).ToList(), _settings);
+        }
+        finally
+        {
+            if (existingCpuGroup == null)
+                cpuGroup.Close();
+        }
+    }
+
+    private enum HardwareCategoryKind
+    {
+        PresentMon,
+        Motherboard,
+        Cpu,
+        Memory,
+        Gpu,
+        PowerMonitor,
+        Controller,
+        Storage,
+        Network,
+        Psu,
+        Battery
+    }
+
+    private sealed class HardwareCategory(HardwareCategoryKind kind)
+    {
+        public readonly HardwareCategoryKind Kind = kind;
+        public readonly List<IGroup> Groups = new();
+        public bool Enabled;
     }
 
     /// <summary>

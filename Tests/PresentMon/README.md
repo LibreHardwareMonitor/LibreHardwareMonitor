@@ -1,6 +1,6 @@
 # PresentMon native API regression tests
 
-Requires Windows x64, .NET 10 SDK, and the Visual Studio C++ tools. No PresentMon
+Requires Windows x64, .NET 11 SDK, and the Visual Studio C++ tools. No PresentMon
 installation, administrator rights, or game is required. The stub implements the
 public C ABI, deliberately returns non-contiguous field offsets, and tracks native
 resource ownership. These tests do not replace a live test with the official SDK.

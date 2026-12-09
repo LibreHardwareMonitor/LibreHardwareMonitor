@@ -1,25 +1,32 @@
-// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+﻿// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
 // If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
 // Copyright (C) LibreHardwareMonitor and Contributors.
 // All Rights Reserved.
 
 using System;
+using LibreHardwareMonitor.Hardware;
 
-namespace LibreHardwareMonitor.PawnIo;
+namespace LibreHardwareMonitor.KernelDriver.PawnIo;
 
-internal sealed class Nvidia
+internal sealed class Nvidia : INvidiaTemperatureAccess
 {
-    public const int ThermalChannelCount = 6;
-    public const int MemoryTemperatureSensorCount = 48;
-
+    private const int ThermalChannelCountValue = 6;
+    private const int MemoryTemperatureSensorCountValue = 48;
     private const uint ThermalChannelValid = 1u << 30;
     private const uint ThermalChannelValueMask = 0xFFFF;
 
     private readonly PawnIo _pawnIo = PawnIo.LoadModuleFromResource(typeof(Nvidia).Assembly, $"{nameof(LibreHardwareMonitor)}.Resources.PawnIo.Nvidia.bin");
 
-    public bool IsLoaded => _pawnIo.IsLoaded;
+    public int ThermalChannelCount => ThermalChannelCountValue;
 
-    public bool TryReadThermalChannels(uint bus, uint device, uint function, float?[] temperatures)
+    public int MemoryTemperatureSensorCount => MemoryTemperatureSensorCountValue;
+
+    public bool IsAvailable => _pawnIo.IsLoaded;
+
+    public bool TryReadThermalChannels(uint bus, uint device, uint function, float?[] temperatures) =>
+        ReadThermalChannels(bus, device, function, temperatures) == NvidiaReadStatus.Success;
+
+    public NvidiaReadStatus ReadThermalChannels(uint bus, uint device, uint function, float?[] temperatures)
     {
         if (temperatures == null)
         {
@@ -35,7 +42,12 @@ internal sealed class Nvidia
 
         if (!_pawnIo.IsLoaded)
         {
-            return false;
+            return NvidiaReadStatus.Unavailable;
+        }
+
+        if (!Mutexes.WaitPciBus(10))
+        {
+            return NvidiaReadStatus.Busy;
         }
 
         try
@@ -56,15 +68,22 @@ internal sealed class Nvidia
                 hasValidTemperature = true;
             }
 
-            return hasValidTemperature;
+            return hasValidTemperature ? NvidiaReadStatus.Success : NvidiaReadStatus.Unavailable;
         }
         catch
         {
-            return false;
+            return NvidiaReadStatus.Unavailable;
+        }
+        finally
+        {
+            Mutexes.ReleasePciBus();
         }
     }
 
-    public bool TryReadMemoryTemperatures(uint bus, uint device, uint function, float?[] temperatures)
+    public bool TryReadMemoryTemperatures(uint bus, uint device, uint function, float?[] temperatures) =>
+        ReadMemoryTemperatures(bus, device, function, temperatures) == NvidiaReadStatus.Success;
+
+    public NvidiaReadStatus ReadMemoryTemperatures(uint bus, uint device, uint function, float?[] temperatures)
     {
         if (temperatures == null)
         {
@@ -80,7 +99,12 @@ internal sealed class Nvidia
 
         if (!_pawnIo.IsLoaded)
         {
-            return false;
+            return NvidiaReadStatus.Unavailable;
+        }
+
+        if (!Mutexes.WaitPciBus(10))
+        {
+            return NvidiaReadStatus.Busy;
         }
 
         try
@@ -88,7 +112,7 @@ internal sealed class Nvidia
             var rawTemperatures = _pawnIo.Execute("ioctl_read_memory_temperatures", [bus, device, function], MemoryTemperatureSensorCount + 2);
             if (rawTemperatures.Length != MemoryTemperatureSensorCount + 2 || rawTemperatures[1] != MemoryTemperatureSensorCount)
             {
-                return false;
+                return NvidiaReadStatus.Unavailable;
             }
 
             bool hasValidTemperature = false;
@@ -105,13 +129,19 @@ internal sealed class Nvidia
                 hasValidTemperature = true;
             }
 
-            return hasValidTemperature;
+            return hasValidTemperature ? NvidiaReadStatus.Success : NvidiaReadStatus.Unavailable;
         }
         catch
         {
-            return false;
+            return NvidiaReadStatus.Unavailable;
+        }
+        finally
+        {
+            Mutexes.ReleasePciBus();
         }
     }
 
     public void Close() => _pawnIo.Close();
+
+    public void Dispose() => Close();
 }

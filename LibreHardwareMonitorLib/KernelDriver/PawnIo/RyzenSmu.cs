@@ -1,9 +1,9 @@
 ﻿using System;
 using LibreHardwareMonitor.Hardware;
 
-namespace LibreHardwareMonitor.PawnIo;
+namespace LibreHardwareMonitor.KernelDriver.PawnIo;
 
-public class RyzenSmu
+public class RyzenSmu : IRyzenSmu
 {
     private readonly PawnIo _pawnIO = PawnIo.LoadModuleFromResource(typeof(IntelMsr).Assembly, $"{nameof(LibreHardwareMonitor)}.Resources.PawnIo.RyzenSMU.bin");
 
@@ -82,4 +82,6 @@ public class RyzenSmu
     }
 
     public void Close() => _pawnIO.Close();
+
+    public void Dispose() => Close();
 }
