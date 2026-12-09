@@ -111,6 +111,8 @@ internal class IntelGpuGroup : IGroup
                 _report.AppendLine("Intel GPU (D3D - Integrated)");
                 _report.AppendLine();
 
+                // D3D does not identify the CPU package of an integrated adapter.
+                IntelCpu packageCpu = intelCpus.Count == 1 ? intelCpus[0] : null;
                 string[] ids = D3DDisplayDevice.GetDeviceIdentifiers();
 
                 _report.Append("Number of D3D adapters: ");
@@ -148,9 +150,7 @@ internal class IntelGpuGroup : IGroup
 
                         if (deviceInfo.Integrated)
                         {
-                            // It may seem strange to only use the first cpu here, but in-case we have a multi cpu system with integrated graphics (does that exist?),
-                            // we would pick up the multiple device identifiers above and would add one instance for each CPU.
-                            _hardware.Add(new IntelIntegratedGpu(intelCpus[0], deviceId, deviceInfo, settings));
+                            _hardware.Add(new IntelIntegratedGpu(packageCpu, deviceId, deviceInfo, settings));
                         }
                     }
 

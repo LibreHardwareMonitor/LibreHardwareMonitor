@@ -1,8 +1,8 @@
-﻿namespace LibreHardwareMonitor.PawnIo;
+﻿namespace LibreHardwareMonitor.KernelDriver.PawnIo;
 
-public class LpcAcpiEc
+public class LpcAcpiEc : ILpcAcpiEc
 {
-    private readonly PawnIo _pawnIO = PawnIo. LoadModuleFromResource(typeof(AmdFamily0F).Assembly, $"{nameof(LibreHardwareMonitor)}.Resources.PawnIo.LpcACPIEC.bin");
+    private readonly PawnIo _pawnIO = PawnIo.LoadModuleFromResource(typeof(AmdFamily0F).Assembly, $"{nameof(LibreHardwareMonitor)}.Resources.PawnIo.LpcACPIEC.bin");
 
     public byte ReadPort(byte port)
     {
@@ -21,4 +21,6 @@ public class LpcAcpiEc
     }
 
     public void Close() => _pawnIO.Close();
+
+    public void Dispose() => Close();
 }

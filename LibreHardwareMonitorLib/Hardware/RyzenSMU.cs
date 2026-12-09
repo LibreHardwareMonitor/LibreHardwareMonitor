@@ -4,7 +4,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
-using LibreHardwareMonitor.PawnIo;
+using LibreHardwareMonitor.KernelDriver;
 
 // ReSharper disable InconsistentNaming
 
@@ -14,7 +14,7 @@ internal class RyzenSMU
 {
     private readonly CpuCodeName _cpuCodeName;
     private readonly bool _supportedCPU;
-    private readonly Exception _unsupportedCPUException;
+    private readonly string _pmTableInitializationError;
 
     private readonly Dictionary<uint, Dictionary<uint, SmuSensorType>> _supportedPmTableVersions = new()
     {
@@ -182,32 +182,46 @@ internal class RyzenSMU
     private uint _pmTableVersion;
     private uint _dramBaseAddr;
 
-    private readonly RyzenSmu _ryzenSmu;
+    private readonly IRyzenSmu _ryzenSmu;
 
     public RyzenSMU()
     {
         try
         {
-            _ryzenSmu = new RyzenSmu();
+            _ryzenSmu = HardwareDriver.Instance.CreateRyzenSmu();
 
             _cpuCodeName = (CpuCodeName)_ryzenSmu.GetCodeName();
+            if (_cpuCodeName == CpuCodeName.Undefined || !Enum.IsDefined(typeof(CpuCodeName), _cpuCodeName))
+            {
+                _pmTableInitializationError = "Unknown CPU code name.";
+                return;
+            }
 
             _ryzenSmu.ResolvePmTable(out _pmTableVersion, out _dramBaseAddr);
+            if (_pmTableVersion == 0 && _dramBaseAddr == 0)
+            {
+                _pmTableInitializationError = "PM table unavailable.";
+                return;
+            }
 
             SetupPmTableSize();
+            if (_pmTableSize == 0)
+            {
+                _pmTableInitializationError = "Unknown PM table size.";
+                return;
+            }
 
             _supportedCPU = true;
         }
         catch (Exception e)
         {
-            _supportedCPU = false;
-            _unsupportedCPUException = e;
+            _pmTableInitializationError = e.Message;
         }
     }
 
     public uint PmTableVersion => _pmTableVersion;
 
-    public void Close() => _ryzenSmu.Close();
+    public void Close() => _ryzenSmu?.Close();
 
     public string GetReport()
     {
@@ -229,6 +243,12 @@ internal class RyzenSMU
             try
             {
                 float[] pm_values = UpdateAndReadDram();
+                if (pm_values.Length == 0)
+                {
+                    r.AppendLine("  PM table data unavailable.");
+                    return r.ToString();
+                }
+
                 r.AppendLine("  Idx    Offset   Value");
                 r.AppendLine(" ------------------------");
                 for (int i = 0; i < pm_values.Length; i++)
@@ -243,7 +263,7 @@ internal class RyzenSMU
         }
         else
         {
-            r.AppendLine($" Initialization exception: {_unsupportedCPUException.Message}");
+            r.AppendLine($" Initialization error: {_pmTableInitializationError}");
         }
 
         return r.ToString();
@@ -259,42 +279,46 @@ internal class RyzenSMU
 
     public bool IsPmTableLayoutDefined()
     {
-        return _supportedPmTableVersions.ContainsKey(_pmTableVersion);
+        return _supportedCPU && _supportedPmTableVersions.ContainsKey(_pmTableVersion);
     }
 
     public float[] GetPmTable()
     {
         if (!_supportedCPU)
-            return [0];
+            return [];
 
-        float[] table = null;
+        float[] table = [];
         for (int tries_left = 2; tries_left != 0; --tries_left)
         {
-            table = null;
             try
             {
                 table = UpdateAndReadDram();
             }
             catch
             {
-                // ignored
+                table = [];
             }
 
-            if (table is { Length: > 0 } && table[0] != 0)
+            if (table.Length > 0 && table[0] != 0)
             {
                 return table;
             }
         }
 
-        return table is { Length: > 0 } ? table : [0];
+        return table;
     }
 
     private float[] UpdateAndReadDram()
     {
-        float[] table = new float[_pmTableSize / 4];
-
+        int wordCount = (int)((_pmTableSize + 7) / 8);
         _ryzenSmu.UpdatePmTable();
-        long[] read = _ryzenSmu.ReadPmTable((int)((_pmTableSize + 7) / 8));
+
+        long[] read = _ryzenSmu.ReadPmTable(wordCount);
+
+        if (read.Length < wordCount)
+            return [];
+
+        float[] table = new float[_pmTableSize / 4];
         Buffer.BlockCopy(read, 0, table, 0, (int)_pmTableSize);
 
         return table;
@@ -439,7 +463,7 @@ internal class RyzenSMU
         public float Scale;
     }
 
-    private enum CpuCodeName
+    private enum CpuCodeName : long
     {
         Undefined = -1,
         Colfax,

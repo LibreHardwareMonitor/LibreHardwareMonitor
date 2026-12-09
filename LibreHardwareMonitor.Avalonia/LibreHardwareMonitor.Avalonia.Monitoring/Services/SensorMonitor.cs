@@ -1,7 +1,9 @@
 ﻿// SPDX-License-Identifier: MPL-2.0
 
+using System.Threading.Channels;
 using LibreHardwareMonitor.Avalonia.Monitoring.Models;
 using LibreHardwareMonitor.Hardware;
+using LibreHardwareMonitor.KernelDriver;
 
 namespace LibreHardwareMonitor.Avalonia.Monitoring.Services;
 
@@ -14,6 +16,11 @@ public sealed class SensorMonitor : IDisposable
     /// Cancels the background polling loop during shutdown.
     /// </summary>
     private readonly CancellationTokenSource _cancellation = new();
+
+    /// <summary>
+    /// Synchronizes polling startup and shutdown with callers queuing driver switches.
+    /// </summary>
+    private readonly object _lifecycleLock = new();
 
     /// <summary>
     /// Owns the hardware devices queried by this monitor.
@@ -31,6 +38,15 @@ public sealed class SensorMonitor : IDisposable
         IsPsuEnabled = true,
         IsStorageEnabled = true
     };
+
+    /// <summary>
+    /// Queues driver switches for the polling task to process between hardware updates.
+    /// </summary>
+    private readonly Channel<DriverSwitchRequest> _driverSwitchRequests =
+        Channel.CreateUnbounded<DriverSwitchRequest>(new UnboundedChannelOptions
+    {
+        SingleReader = true
+    });
 
     /// <summary>
     /// Tracks the running polling task so monitoring starts only once.
@@ -52,12 +68,40 @@ public sealed class SensorMonitor : IDisposable
     /// </summary>
     public void Start()
     {
-        if (_worker != null)
+        lock (_lifecycleLock)
         {
-            return;
-        }
+            if (_worker != null || _cancellation.IsCancellationRequested)
+            {
+                return;
+            }
 
-        _worker = Task.Run(() => RunAsync(_cancellation.Token));
+            _worker = Task.Run(() => RunAsync(_cancellation.Token));
+        }
+    }
+
+    /// <summary>
+    /// Switches the hardware driver between polling cycles.
+    /// </summary>
+    /// <param name="driverKind">The driver to use for subsequent hardware polling.</param>
+    /// <returns>A task that completes when the switch is applied, or faults if it fails.</returns>
+    public Task SwitchHardwareDriverAsync(HardwareDriverKind driverKind)
+    {
+        lock (_lifecycleLock)
+        {
+            if (_cancellation.IsCancellationRequested)
+            {
+                return Task.FromException(new ObjectDisposedException(nameof(SensorMonitor)));
+            }
+
+            TaskCompletionSource completion = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+            if (_worker == null || !_driverSwitchRequests.Writer.TryWrite(new DriverSwitchRequest(driverKind, completion)))
+            {
+                return Task.FromException(new InvalidOperationException("Hardware monitoring is not running."));
+            }
+
+            return completion.Task;
+        }
     }
 
     /// <summary>
@@ -65,7 +109,11 @@ public sealed class SensorMonitor : IDisposable
     /// </summary>
     public void Dispose()
     {
-        _cancellation.Cancel();
+        lock (_lifecycleLock)
+        {
+            _cancellation.Cancel();
+            _driverSwitchRequests.Writer.TryComplete();
+        }
     }
 
     /// <summary>
@@ -75,12 +123,39 @@ public sealed class SensorMonitor : IDisposable
     /// <returns>A task that completes when polling stops.</returns>
     private async Task RunAsync(CancellationToken cancellationToken)
     {
+        Exception pollingError = null;
+
         try
         {
+            cancellationToken.ThrowIfCancellationRequested();
             _computer.Open();
 
             while (!cancellationToken.IsCancellationRequested)
             {
+                while (_driverSwitchRequests.Reader.TryRead(out DriverSwitchRequest request))
+                {
+                    if (cancellationToken.IsCancellationRequested)
+                    {
+                        request.Completion.SetCanceled(cancellationToken);
+                        break;
+                    }
+
+                    try
+                    {
+                        _computer.SwitchHardwareDriver(request.DriverKind);
+                        request.Completion.SetResult();
+                    }
+                    catch (Exception exception)
+                    {
+                        request.Completion.SetException(exception);
+
+                        if (!_computer.IsOpen)
+                            throw;
+                    }
+                }
+
+                cancellationToken.ThrowIfCancellationRequested();
+
                 foreach (IHardware hardware in _computer.Hardware)
                 {
                     UpdateHardware(hardware);
@@ -96,13 +171,33 @@ public sealed class SensorMonitor : IDisposable
         }
         catch (Exception exception)
         {
+            pollingError = exception;
             ErrorOccurred?.Invoke(exception.Message);
         }
         finally
         {
+            _driverSwitchRequests.Writer.TryComplete();
+
+            while (_driverSwitchRequests.Reader.TryRead(out DriverSwitchRequest request))
+            {
+                if (pollingError != null)
+                {
+                    request.Completion.SetException(pollingError);
+                }
+                else
+                {
+                    request.Completion.SetCanceled(cancellationToken);
+                }
+            }
+
             _computer.Close();
         }
     }
+
+    /// <summary>
+    /// Carries a requested driver and the task used to report the outcome.
+    /// </summary>
+    private sealed record DriverSwitchRequest(HardwareDriverKind DriverKind, TaskCompletionSource Completion);
 
     /// <summary>
     /// Refreshes a hardware device and all its child devices.
