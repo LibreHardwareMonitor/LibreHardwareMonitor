@@ -142,7 +142,6 @@ public sealed partial class MainForm : Form
 
         treeModel.Nodes.Add(_root);
         treeView.Model = treeModel;
-        treeModel.StructureChanged += TreeModel_StructureChanged;
 
         _computer = new Computer(_settings);
 
@@ -1255,26 +1254,22 @@ public sealed partial class MainForm : Form
 
         Bounds = newBounds;
 
-        RestoreCollapsedNodeState(treeView.Root);
+        RestoreCollapsedNodeState(treeView);
 
         FormClosed += MainForm_FormClosed;
     }
 
-    private void TreeModel_StructureChanged(object sender, TreePathEventArgs e)
+    private void RestoreCollapsedNodeState(TreeViewAdv treeViewAdv)
     {
-        // The tree view expands every node it rebuilds, so collapse the ones that were collapsed.
-        TreeNodeAdv node = treeView.FindNode(e.Path);
-        if (node != null)
-            RestoreCollapsedNodeState(node);
-    }
+        var collapsedHwNodes = treeViewAdv.AllNodes
+                                          .Where(n => n.IsExpanded && n.Tag is IExpandPersistNode expandPersistNode && !expandPersistNode.Expanded)
+                                          .OrderByDescending(n => n.Level)
+                                          .ToList();
 
-    private static void RestoreCollapsedNodeState(TreeNodeAdv node)
-    {
-        foreach (TreeNodeAdv child in node.Children)
-            RestoreCollapsedNodeState(child);
-
-        if (node.IsExpanded && node.Tag is IExpandPersistNode { Expanded: false })
+        foreach (TreeNodeAdv node in collapsedHwNodes)
+        {
             node.IsExpanded = false;
+        }
     }
 
     private void CloseApplication()
