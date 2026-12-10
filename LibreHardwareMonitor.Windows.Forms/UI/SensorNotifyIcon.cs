@@ -311,6 +311,10 @@ public class SensorNotifyIcon : IDisposable
         {
             formattedValue = string.Format(format, Sensor.Name, UnitManager.BytesToGigaBytes(Sensor.Value));
         }
+        else if (Sensor.SensorType == SensorType.Throughput)
+        {
+            formattedValue = $"\n{Sensor.Name}: {UnitManager.ThroughputToString(Sensor.Name, Sensor.Value)}";
+        }
 
         string hardwareName = Sensor.Hardware.Name;
         hardwareName = hardwareName.Substring(0, Math.Min(63 - formattedValue.Length, hardwareName.Length));
