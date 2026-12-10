@@ -509,7 +509,7 @@ internal sealed class Amd17Cpu : AmdCpu
         {
             return pmTableVersion switch
             {
-                0x00621202 => new PerCoreBaseIndices { Frequency = 349, Voltage = 317, Temperature = 333, Power = 301 },
+                0x00620205 or 0x00621202 => new PerCoreBaseIndices { Frequency = 349, Voltage = 317, Temperature = 333, Power = 301 },
                 _ => null,
             };
         }
