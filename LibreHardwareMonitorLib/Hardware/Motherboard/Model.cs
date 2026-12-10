@@ -111,6 +111,7 @@ public enum Model
     P8Z77_V,
     P9X79,
     PRIME_B650_PLUS,
+    TUF_GAMING_A620M_PLUS,
     PRIME_X370_PRO,
     PRIME_X470_PRO,
     PRIME_X570_PRO,
