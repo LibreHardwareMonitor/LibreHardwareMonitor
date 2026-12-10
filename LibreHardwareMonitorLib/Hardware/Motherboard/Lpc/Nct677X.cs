@@ -907,6 +907,7 @@ internal class Nct677X : ISuperIO
 
                     break;
 
+                case Chip.NCT6792D:
                 case Chip.NCT6796D:
                 case Chip.NCT6796DR:
                 case Chip.NCT6796DS:
