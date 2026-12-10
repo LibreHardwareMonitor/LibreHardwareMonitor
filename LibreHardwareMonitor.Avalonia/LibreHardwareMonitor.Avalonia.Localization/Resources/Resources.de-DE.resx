@@ -274,4 +274,271 @@
   <data name="MockCpuFan" xml:space="preserve">
     <value>CPU-Lüfter</value>
   </data>
+  <data name="OptionsMenuHeader" xml:space="preserve">
+    <value>Optionen</value>
+  </data>
+  <data name="SettingsMenuHeader" xml:space="preserve">
+    <value>Einstellungen…</value>
+  </data>
+  <data name="ExitMenuHeader" xml:space="preserve">
+    <value>Beenden</value>
+  </data>
+  <data name="SettingsWindowTitle" xml:space="preserve">
+    <value>Einstellungen</value>
+  </data>
+  <data name="SettingsCategoryToggle" xml:space="preserve">
+    <value>Einstellungskategorien ein- oder ausblenden</value>
+  </data>
+  <data name="SettingsGeneral" xml:space="preserve">
+    <value>Allgemein</value>
+  </data>
+  <data name="SettingsDisplay" xml:space="preserve">
+    <value>Anzeige</value>
+  </data>
+  <data name="SettingsMonitoring" xml:space="preserve">
+    <value>Monitoring</value>
+  </data>
+  <data name="SettingsHardware" xml:space="preserve">
+    <value>Hardware</value>
+  </data>
+  <data name="SettingsSave" xml:space="preserve">
+    <value>Speichern</value>
+  </data>
+  <data name="SettingsApply" xml:space="preserve">
+    <value>Übernehmen</value>
+  </data>
+  <data name="SettingsCancel" xml:space="preserve">
+    <value>Abbrechen</value>
+  </data>
+  <data name="SettingsStartup" xml:space="preserve">
+    <value>Start</value>
+  </data>
+  <data name="SettingsDesktop" xml:space="preserve">
+    <value>Desktop</value>
+  </data>
+  <data name="SettingsStartAtLogin" xml:space="preserve">
+    <value>Beim Anmelden starten</value>
+  </data>
+  <data name="SettingsStartAtLoginToolTip" xml:space="preserve">
+    <value>Startet die Anwendung bei der Anmeldung automatisch.</value>
+  </data>
+  <data name="SettingsStartAtLoginUnavailableToolTip" xml:space="preserve">
+    <value>Der Autostart ist auf diesem System nicht verfügbar.</value>
+  </data>
+  <data name="SettingsStartupPriority" xml:space="preserve">
+    <value>Autostart-Priorität</value>
+  </data>
+  <data name="SettingsStartupPriorityToolTip" xml:space="preserve">
+    <value>Legt die Prozesspriorität für den nächsten automatischen Start bei der Anmeldung fest. Unter Linux setzt Hoch die Berechtigung zum Erhöhen der Priorität voraus.</value>
+  </data>
+  <data name="SettingsStartupPriorityLow" xml:space="preserve">
+    <value>Niedrig</value>
+  </data>
+  <data name="SettingsStartupPriorityNormal" xml:space="preserve">
+    <value>Normal</value>
+  </data>
+  <data name="SettingsStartupPriorityHigh" xml:space="preserve">
+    <value>Hoch</value>
+  </data>
+  <data name="SettingsStartMinimized" xml:space="preserve">
+    <value>Minimiert starten</value>
+  </data>
+  <data name="SettingsStartMinimizedToolTip" xml:space="preserve">
+    <value>Öffnet das Hauptfenster im minimierten Zustand.</value>
+  </data>
+  <data name="SettingsMinimizeOnClose" xml:space="preserve">
+    <value>Beim Schließen minimieren</value>
+  </data>
+  <data name="SettingsMinimizeOnCloseToolTip" xml:space="preserve">
+    <value>Minimiert das Hauptfenster beim Schließen und lässt die Überwachung weiterlaufen.</value>
+  </data>
+  <data name="SettingsAppearanceAndUnits" xml:space="preserve">
+    <value>Darstellung und Einheiten</value>
+  </data>
+  <data name="SettingsLanguage" xml:space="preserve">
+    <value>Sprache</value>
+  </data>
+  <data name="SettingsLanguageToolTip" xml:space="preserve">
+    <value>Legt die Sprache für Menüs, Beschriftungen und Meldungen fest.</value>
+  </data>
+  <data name="SettingsTheme" xml:space="preserve">
+    <value>Farbschema</value>
+  </data>
+  <data name="SettingsThemeToolTip" xml:space="preserve">
+    <value>Wählt ein Farbschema aus den verfügbaren Optionen.</value>
+  </data>
+  <data name="SettingsSystem" xml:space="preserve">
+    <value>System</value>
+  </data>
+  <data name="SettingsLight" xml:space="preserve">
+    <value>Hell</value>
+  </data>
+  <data name="SettingsDark" xml:space="preserve">
+    <value>Dunkel</value>
+  </data>
+  <data name="SettingsFontFamily" xml:space="preserve">
+    <value>Schriftart</value>
+  </data>
+  <data name="SettingsFontFamilyToolTip" xml:space="preserve">
+    <value>Ändert die Schriftart in der gesamten Anwendung.</value>
+  </data>
+  <data name="SettingsFontSize" xml:space="preserve">
+    <value>Schriftgröße</value>
+  </data>
+  <data name="SettingsFontSizeToolTip" xml:space="preserve">
+    <value>Ändert die Textgröße in der gesamten Anwendung.</value>
+  </data>
+  <data name="SettingsTemperatureUnit" xml:space="preserve">
+    <value>Temperatur</value>
+  </data>
+  <data name="SettingsTemperatureUnitToolTip" xml:space="preserve">
+    <value>Legt die Einheit für die Temperaturanzeige fest.</value>
+  </data>
+  <data name="SettingsCelsius" xml:space="preserve">
+    <value>Celsius (°C)</value>
+  </data>
+  <data name="SettingsFahrenheit" xml:space="preserve">
+    <value>Fahrenheit (°F)</value>
+  </data>
+  <data name="SettingsSensorList" xml:space="preserve">
+    <value>Sensorliste</value>
+  </data>
+  <data name="SettingsShowHiddenSensors" xml:space="preserve">
+    <value>Versteckte Sensoren anzeigen</value>
+  </data>
+  <data name="SettingsShowHiddenSensorsToolTip" xml:space="preserve">
+    <value>Blendet die standardmäßig ausgeblendeten Sensoren in der Sensorliste ein.</value>
+  </data>
+  <data name="SettingsShowValueColumn" xml:space="preserve">
+    <value>Spalte Wert anzeigen</value>
+  </data>
+  <data name="SettingsShowValueColumnToolTip" xml:space="preserve">
+    <value>Blendet den zuletzt erfassten Wert jedes Sensors ein.</value>
+  </data>
+  <data name="SettingsShowMinColumn" xml:space="preserve">
+    <value>Spalte Min anzeigen</value>
+  </data>
+  <data name="SettingsShowMinColumnToolTip" xml:space="preserve">
+    <value>Blendet den niedrigsten erfassten Wert jedes Sensors ein.</value>
+  </data>
+  <data name="SettingsShowMaxColumn" xml:space="preserve">
+    <value>Spalte Max anzeigen</value>
+  </data>
+  <data name="SettingsShowMaxColumnToolTip" xml:space="preserve">
+    <value>Blendet den höchsten erfassten Wert jedes Sensors ein.</value>
+  </data>
+  <data name="SettingsMeasurements" xml:space="preserve">
+    <value>Messwerte</value>
+  </data>
+  <data name="SettingsUpdateInterval" xml:space="preserve">
+    <value>Messintervall</value>
+  </data>
+  <data name="SettingsUpdateIntervalToolTip" xml:space="preserve">
+    <value>Legt den zeitlichen Abstand zwischen den Sensormessungen fest.</value>
+  </data>
+  <data name="SettingsHistory" xml:space="preserve">
+    <value>Messwertverlauf</value>
+  </data>
+  <data name="SettingsHistoryToolTip" xml:space="preserve">
+    <value>Legt fest, wie lange Messwerte im Sensorverlauf vorgehalten werden.</value>
+  </data>
+  <data name="SettingsDrives" xml:space="preserve">
+    <value>Laufwerke</value>
+  </data>
+  <data name="SettingsDrivesToolTip" xml:space="preserve">
+    <value>Überwacht die Laufwerksaktivität und verfügbare Messwerte einschließlich S.M.A.R.T.-Daten.</value>
+  </data>
+  <data name="SettingsSmartUpdateCycle" xml:space="preserve">
+    <value>S.M.A.R.T. auslesen</value>
+  </data>
+  <data name="SettingsSmartUpdateCycleToolTip" xml:space="preserve">
+    <value>Legt fest, nach wie vielen Messzyklen die S.M.A.R.T.-Daten der Laufwerke aktualisiert werden.</value>
+  </data>
+  <data name="SettingsSmartEveryCycle" xml:space="preserve">
+    <value>Bei jedem Messzyklus</value>
+  </data>
+  <data name="SettingsSmartEveryCycles" xml:space="preserve">
+    <value>Alle {0} Zyklen</value>
+  </data>
+  <data name="SettingsWindowsDriver" xml:space="preserve">
+    <value>Treiber unter Windows</value>
+  </data>
+  <data name="SettingsHardwareDriver" xml:space="preserve">
+    <value>Hardwaretreiber</value>
+  </data>
+  <data name="SettingsHardwareDriverToolTip" xml:space="preserve">
+    <value>Wählt den Windows-Treiber für den Zugriff auf Hardwaresensoren.</value>
+  </data>
+  <data name="SettingsMonitoredHardware" xml:space="preserve">
+    <value>Überwachte Hardware</value>
+  </data>
+  <data name="SettingsMotherboard" xml:space="preserve">
+    <value>Mainboard</value>
+  </data>
+  <data name="SettingsMotherboardToolTip" xml:space="preserve">
+    <value>Liest Temperaturen, Spannungen, Lüfterdrehzahlen und weitere Messwerte unterstützter Mainboards aus.</value>
+  </data>
+  <data name="SettingsPowerMonitor" xml:space="preserve">
+    <value>Strommessgeräte</value>
+  </data>
+  <data name="SettingsPowerMonitorToolTip" xml:space="preserve">
+    <value>Erfasst Messwerte unterstützter Strommessgeräte, etwa Spannung und Leistung.</value>
+  </data>
+  <data name="SettingsFanControllers" xml:space="preserve">
+    <value>Lüftersteuerungen</value>
+  </data>
+  <data name="SettingsFanControllersToolTip" xml:space="preserve">
+    <value>Liest Lüfterdrehzahlen und weitere Sensorwerte unterstützter Lüftersteuerungen aus.</value>
+  </data>
+  <data name="SettingsNetwork" xml:space="preserve">
+    <value>Netzwerk</value>
+  </data>
+  <data name="SettingsNetworkToolTip" xml:space="preserve">
+    <value>Überwacht die übertragenen Datenmengen und Übertragungsraten der Netzwerkschnittstellen.</value>
+  </data>
+  <data name="SettingsPowerSupplies" xml:space="preserve">
+    <value>Netzteile</value>
+  </data>
+  <data name="SettingsPowerSuppliesToolTip" xml:space="preserve">
+    <value>Liest verfügbare Spannungs-, Leistungs- und weitere Messwerte unterstützter Netzteile aus.</value>
+  </data>
+  <data name="SettingsBatteries" xml:space="preserve">
+    <value>Akkus</value>
+  </data>
+  <data name="SettingsBatteriesToolTip" xml:space="preserve">
+    <value>Überwacht Ladezustand, Kapazität und weitere verfügbare Akku-Messwerte.</value>
+  </data>
+  <data name="SettingsDeviceAccess" xml:space="preserve">
+    <value>Gerätezugriff</value>
+  </data>
+  <data name="SettingsExcludeUsb" xml:space="preserve">
+    <value>USB-Geräte ausschließen</value>
+  </data>
+  <data name="SettingsExcludeUsbToolTip" xml:space="preserve">
+    <value>Schließt USB-Speichergeräte von der Laufwerksüberwachung aus.</value>
+  </data>
+  <data name="SettingsForceDriveWakeup" xml:space="preserve">
+    <value>Schlafende Laufwerke aufwecken</value>
+  </data>
+  <data name="SettingsForceDriveWakeupToolTip" xml:space="preserve">
+    <value>Versucht, ruhende Laufwerke aufzuwecken, um ihre Messwerte zu aktualisieren.</value>
+  </data>
+  <data name="SettingsValidationFontSize" xml:space="preserve">
+    <value>Gib eine gültige Schriftgröße ein.</value>
+  </data>
+  <data name="SettingsSaveErrorFormat" xml:space="preserve">
+    <value>Die Einstellungen konnten nicht gespeichert werden. {0}</value>
+  </data>
+  <data name="ValueTemperatureFahrenheitFormat" xml:space="preserve">
+    <value>{0:F1} °F</value>
+  </data>
+  <data name="SettingsCpuToolTip" xml:space="preserve">
+    <value>Überwacht die Prozessorauslastung, Taktraten und verfügbare CPU-Sensoren.</value>
+  </data>
+  <data name="SettingsMemoryToolTip" xml:space="preserve">
+    <value>Überwacht die Speicherauslastung und verfügbare Sensoren unterstützter RAM-Module.</value>
+  </data>
+  <data name="SettingsGpuToolTip" xml:space="preserve">
+    <value>Überwacht Auslastung, Temperaturen und weitere Messwerte unterstützter Grafikadapter.</value>
+  </data>
 </root>

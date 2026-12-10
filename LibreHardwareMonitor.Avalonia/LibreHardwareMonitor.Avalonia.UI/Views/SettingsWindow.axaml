@@ -1,0 +1,437 @@
+﻿<!-- SPDX-License-Identifier: MPL-2.0 -->
+
+<ui:DecoratedWindow x:Class="LibreHardwareMonitor.Avalonia.UI.Views.SettingsWindow"
+                    xmlns="https://github.com/avaloniaui"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:data="using:BlackSharp.UI.Avalonia.Data"
+                    xmlns:global="using:LibreHardwareMonitor.Avalonia.UI.Application"
+                    xmlns:mockData="using:LibreHardwareMonitor.Avalonia.UI.MockData"
+                    xmlns:models="using:LibreHardwareMonitor.Avalonia.Mvvm.Models"
+                    xmlns:ui="using:BlackSharp.UI.Avalonia.Controls"
+                    xmlns:vm="using:LibreHardwareMonitor.Avalonia.Mvvm.ViewModels"
+                    x:DataType="vm:SettingsWindowViewModel"
+                    Design.DataContext="{x:Static mockData:SettingsWindowDesignData.SettingsWindow}"
+                    Title="{DynamicResource SettingsWindowTitle}"
+                    Icon="{StaticResource LibreHardwareMonitorWindowIcon}"
+                    TitleBarIcon="{StaticResource LibreHardwareMonitorTitleBarIcon}"
+                    Width="780" Height="600"
+                    MinWidth="580" MinHeight="420"
+                    CanResize="True"
+                    WindowStartupLocation="CenterOwner"
+                    FontFamily="{Binding GlobalFontFamily, Converter={StaticResource FontFamilyConverter}, Source={x:Static global:Global.FontManager}}"
+                    FontSize="{Binding GlobalFontSize, Source={x:Static global:Global.FontManager}}">
+
+    <ui:DecoratedWindow.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.ThemeDictionaries>
+                <ResourceDictionary x:Key="Light">
+                    <SolidColorBrush x:Key="SettingsErrorForeground" Color="#A52023"/>
+                </ResourceDictionary>
+                <ResourceDictionary x:Key="Dark">
+                    <SolidColorBrush x:Key="SettingsErrorForeground" Color="#FFB4AB"/>
+                </ResourceDictionary>
+            </ResourceDictionary.ThemeDictionaries>
+
+            <DataTemplate x:Key="SettingsChoiceText" x:DataType="models:SettingsChoice">
+                <TextBlock Text="{Binding Label}" TextWrapping="Wrap"/>
+            </DataTemplate>
+
+            <DataTemplate x:Key="SettingsFontFamilyPreview" x:DataType="models:SettingsChoice">
+                <ui:GridEx>
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition SharedSizeGroup="FontFamilyName"/>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition SharedSizeGroup="FontFamilyPreview"/>
+                    </Grid.ColumnDefinitions>
+
+                    <TextBlock Grid.Column="0" Text="{Binding Label}"/>
+                    <TextBlock Grid.Column="1" Text=" - "/>
+                    <TextBlock Grid.Column="2"
+                               FontFamily="{Binding Value, Converter={StaticResource FontFamilyConverter}}"
+                               Text="{Binding Label}"/>
+                </ui:GridEx>
+            </DataTemplate>
+
+            <DataTemplate x:Key="SettingsCheckText">
+                <TextBlock Text="{ReflectionBinding}" TextWrapping="Wrap"/>
+            </DataTemplate>
+
+            <ControlTheme x:Key="SettingsPageScrollViewerTheme"
+                          TargetType="ScrollViewer"
+                          BasedOn="{StaticResource {x:Type ScrollViewer}}">
+                <Setter Property="HorizontalScrollBarVisibility" Value="Disabled"/>
+                <Setter Property="VerticalScrollBarVisibility" Value="Auto"/>
+                <Setter Property="Padding" Value="18,12,16,14"/>
+            </ControlTheme>
+
+            <!-- Use a local binding to override the application-wide font size. -->
+            <data:ScaleFontBinding x:Key="SettingsSectionTitleFontSize"
+                                   Path="GlobalFontSize"
+                                   Factor="1.25"
+                                   Source="{x:Static global:Global.FontManager}"/>
+
+            <ControlTheme x:Key="SettingsSectionTitleTheme" TargetType="TextBlock">
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="Margin" Value="0,8,0,0"/>
+            </ControlTheme>
+
+            <ControlTheme x:Key="SettingsFieldLabelTheme" TargetType="TextBlock">
+                <Setter Property="VerticalAlignment" Value="Center"/>
+                <Setter Property="TextWrapping" Value="Wrap"/>
+            </ControlTheme>
+
+            <ControlTheme x:Key="SettingsFieldGridTheme" TargetType="Grid">
+                <Setter Property="ColumnSpacing" Value="12"/>
+            </ControlTheme>
+        </ResourceDictionary>
+    </ui:DecoratedWindow.Resources>
+
+    <Grid RowDefinitions="*,Auto" Margin="12,4,12,0">
+        <ui:SettingsCategoryPanel Categories="{Binding Categories}"
+                                  SelectedCategory="{Binding SelectedCategory, Mode=TwoWay}"
+                                  CategoryPaneWidth="180"
+                                  CategoryTemplate="{StaticResource SettingsChoiceText}"
+                                  CategoryToggleToolTip="{DynamicResource SettingsCategoryToggle}"
+                                  IsEnabled="{Binding !IsBusy}">
+            <Grid>
+                <!-- General category -->
+                <ScrollViewer Theme="{StaticResource SettingsPageScrollViewerTheme}" IsVisible="{Binding IsGeneralSelected, FallbackValue=False}">
+                    <StackPanel Spacing="8">
+                        <TextBlock Theme="{StaticResource SettingsSectionTitleTheme}" FontSize="{StaticResource SettingsSectionTitleFontSize}"
+                                   Text="{DynamicResource SettingsStartup}"/>
+
+                        <!-- Start at login -->
+                        <CheckBox Content="{DynamicResource SettingsStartAtLogin}"
+                                  ContentTemplate="{StaticResource SettingsCheckText}"
+                                  IsEnabled="{Binding IsStartupSupported}"
+                                  ToolTip.ShowOnDisabled="True"
+                                  ToolTip.Tip="{Binding StartAtLoginToolTip}"
+                                  IsChecked="{Binding StartAtLogin}"/>
+
+                        <!-- Startup priority -->
+                        <Grid Theme="{StaticResource SettingsFieldGridTheme}" ColumnDefinitions="3*,2*">
+                            <TextBlock Theme="{StaticResource SettingsFieldLabelTheme}"
+                                       Text="{DynamicResource SettingsStartupPriority}"
+                                       ToolTip.Tip="{DynamicResource SettingsStartupPriorityToolTip}"/>
+                            <ComboBox Grid.Column="1" x:Name="StartupPriorityChoice"
+                                      HorizontalAlignment="Stretch"
+                                      MaxDropDownHeight="280"
+                                      ItemTemplate="{StaticResource SettingsChoiceText}"
+                                      ItemsSource="{Binding StartupPriorityOptions}"
+                                      AutomationProperties.Name="{DynamicResource SettingsStartupPriority}"
+                                      IsEnabled="{Binding IsStartupPriorityEnabled}"
+                                      ToolTip.ShowOnDisabled="True"
+                                      ToolTip.Tip="{DynamicResource SettingsStartupPriorityToolTip}"
+                                      SelectedItem="{Binding SelectedStartupPriorityChoice, Mode=TwoWay}"/>
+                        </Grid>
+
+                        <!-- Start minimized -->
+                        <CheckBox Content="{DynamicResource SettingsStartMinimized}"
+                                  ContentTemplate="{StaticResource SettingsCheckText}"
+                                  ToolTip.Tip="{DynamicResource SettingsStartMinimizedToolTip}"
+                                  IsChecked="{Binding StartMinimized}"/>
+
+                        <TextBlock Theme="{StaticResource SettingsSectionTitleTheme}" FontSize="{StaticResource SettingsSectionTitleFontSize}"
+                                   Text="{DynamicResource SettingsDesktop}"/>
+
+                        <!-- Minimize on close -->
+                        <CheckBox Content="{DynamicResource SettingsMinimizeOnClose}"
+                                  ContentTemplate="{StaticResource SettingsCheckText}"
+                                  ToolTip.Tip="{DynamicResource SettingsMinimizeOnCloseToolTip}"
+                                  IsChecked="{Binding MinimizeOnClose}"/>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Display category -->
+                <ScrollViewer Theme="{StaticResource SettingsPageScrollViewerTheme}" IsVisible="{Binding IsDisplaySelected, FallbackValue=False}">
+                    <StackPanel Spacing="8">
+                        <TextBlock Theme="{StaticResource SettingsSectionTitleTheme}" FontSize="{StaticResource SettingsSectionTitleFontSize}"
+                                   Text="{DynamicResource SettingsAppearanceAndUnits}"/>
+
+                        <!-- Language -->
+                        <Grid Theme="{StaticResource SettingsFieldGridTheme}" ColumnDefinitions="3*,2*">
+                            <TextBlock Theme="{StaticResource SettingsFieldLabelTheme}"
+                                       Text="{DynamicResource SettingsLanguage}"
+                                       ToolTip.Tip="{DynamicResource SettingsLanguageToolTip}"/>
+                            <ComboBox Grid.Column="1" x:Name="LanguageChoice"
+                                      HorizontalAlignment="Stretch"
+                                      MaxDropDownHeight="280"
+                                      ItemTemplate="{StaticResource SettingsChoiceText}"
+                                      ItemsSource="{Binding Languages}"
+                                      AutomationProperties.Name="{DynamicResource SettingsLanguage}"
+                                      ToolTip.Tip="{DynamicResource SettingsLanguageToolTip}"
+                                      SelectedItem="{Binding SelectedLanguageChoice, Mode=TwoWay}"/>
+                        </Grid>
+
+                        <!-- Theme -->
+                        <Grid Theme="{StaticResource SettingsFieldGridTheme}" ColumnDefinitions="3*,2*">
+                            <TextBlock Theme="{StaticResource SettingsFieldLabelTheme}"
+                                       Text="{DynamicResource SettingsTheme}"
+                                       ToolTip.Tip="{DynamicResource SettingsThemeToolTip}"/>
+                            <ComboBox Grid.Column="1" x:Name="ThemeChoice"
+                                      HorizontalAlignment="Stretch"
+                                      MaxDropDownHeight="280"
+                                      ItemTemplate="{StaticResource SettingsChoiceText}"
+                                      ItemsSource="{Binding ThemeOptions}"
+                                      AutomationProperties.Name="{DynamicResource SettingsTheme}"
+                                      ToolTip.Tip="{DynamicResource SettingsThemeToolTip}"
+                                      SelectedItem="{Binding SelectedThemeChoice, Mode=TwoWay}"/>
+                        </Grid>
+
+                        <!-- Font family -->
+                        <Grid Theme="{StaticResource SettingsFieldGridTheme}" ColumnDefinitions="2*,3*">
+                            <TextBlock Theme="{StaticResource SettingsFieldLabelTheme}"
+                                       Text="{DynamicResource SettingsFontFamily}"
+                                       ToolTip.Tip="{DynamicResource SettingsFontFamilyToolTip}"/>
+                            <ComboBox Grid.Column="1" x:Name="FontFamilyChoice"
+                                      HorizontalAlignment="Stretch"
+                                      MaxDropDownHeight="280"
+                                      Grid.IsSharedSizeScope="True"
+                                      ItemsSource="{Binding FontFamilies}"
+                                      ItemTemplate="{StaticResource SettingsFontFamilyPreview}"
+                                      SelectionBoxItemTemplate="{StaticResource SettingsFontFamilyPreview}"
+                                      AutomationProperties.Name="{DynamicResource SettingsFontFamily}"
+                                      ToolTip.Tip="{DynamicResource SettingsFontFamilyToolTip}"
+                                      SelectedItem="{Binding SelectedFontFamilyChoice, Mode=TwoWay}"/>
+                        </Grid>
+
+                        <!-- Font size -->
+                        <Grid Theme="{StaticResource SettingsFieldGridTheme}" ColumnDefinitions="2*,3*">
+                            <TextBlock Theme="{StaticResource SettingsFieldLabelTheme}"
+                                       Text="{DynamicResource SettingsFontSize}"
+                                       ToolTip.Tip="{DynamicResource SettingsFontSizeToolTip}"/>
+                            <ui:GridEx Grid.Column="1" ColumnDefinitions="*,Auto" ColumnSpacing="8">
+                                <Slider x:Name="FontSizeSlider" VerticalAlignment="Center"
+                                        AutomationProperties.Name="{DynamicResource SettingsFontSize}"
+                                        Minimum="8" Maximum="28" TickFrequency="1" IsSnapToTickEnabled="True"
+                                        ToolTip.Tip="{DynamicResource SettingsFontSizeToolTip}"
+                                        Value="{Binding FontSize, Mode=TwoWay}"/>
+                                <NumericUpDown Grid.Column="1" x:Name="FontSizeInput"
+                                               AutomationProperties.Name="{DynamicResource SettingsFontSize}"
+                                               MinWidth="100"
+                                               Minimum="8" Maximum="28" Increment="1"
+                                               ToolTip.Tip="{DynamicResource SettingsFontSizeToolTip}"
+                                               Value="{Binding FontSize, Mode=TwoWay}"/>
+                            </ui:GridEx>
+                        </Grid>
+
+                        <!-- Temperature unit -->
+                        <Grid Theme="{StaticResource SettingsFieldGridTheme}" ColumnDefinitions="3*,2*">
+                            <TextBlock Theme="{StaticResource SettingsFieldLabelTheme}"
+                                       Text="{DynamicResource SettingsTemperatureUnit}"
+                                       ToolTip.Tip="{DynamicResource SettingsTemperatureUnitToolTip}"/>
+                            <ComboBox Grid.Column="1" x:Name="TemperatureChoice"
+                                      HorizontalAlignment="Stretch"
+                                      MaxDropDownHeight="280"
+                                      ItemTemplate="{StaticResource SettingsChoiceText}"
+                                      ItemsSource="{Binding TemperatureOptions}"
+                                      AutomationProperties.Name="{DynamicResource SettingsTemperatureUnit}"
+                                      ToolTip.Tip="{DynamicResource SettingsTemperatureUnitToolTip}"
+                                      SelectedItem="{Binding SelectedTemperatureChoice, Mode=TwoWay}"/>
+                        </Grid>
+
+                        <TextBlock Theme="{StaticResource SettingsSectionTitleTheme}" FontSize="{StaticResource SettingsSectionTitleFontSize}"
+                                   Text="{DynamicResource SettingsSensorList}"/>
+
+                        <!-- Show hidden sensors -->
+                        <CheckBox Content="{DynamicResource SettingsShowHiddenSensors}"
+                                  ContentTemplate="{StaticResource SettingsCheckText}"
+                                  ToolTip.Tip="{DynamicResource SettingsShowHiddenSensorsToolTip}"
+                                  IsChecked="{Binding ShowHiddenSensors}"/>
+
+                        <!-- Show value column -->
+                        <CheckBox Content="{DynamicResource SettingsShowValueColumn}"
+                                  ContentTemplate="{StaticResource SettingsCheckText}"
+                                  ToolTip.Tip="{DynamicResource SettingsShowValueColumnToolTip}"
+                                  IsChecked="{Binding ShowValueColumn}"/>
+
+                        <!-- Show min column -->
+                        <CheckBox Content="{DynamicResource SettingsShowMinColumn}"
+                                  ContentTemplate="{StaticResource SettingsCheckText}"
+                                  ToolTip.Tip="{DynamicResource SettingsShowMinColumnToolTip}"
+                                  IsChecked="{Binding ShowMinColumn}"/>
+
+                        <!-- Show max column -->
+                        <CheckBox Content="{DynamicResource SettingsShowMaxColumn}"
+                                  ContentTemplate="{StaticResource SettingsCheckText}"
+                                  ToolTip.Tip="{DynamicResource SettingsShowMaxColumnToolTip}"
+                                  IsChecked="{Binding ShowMaxColumn}"/>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Monitoring category -->
+                <ScrollViewer Theme="{StaticResource SettingsPageScrollViewerTheme}" IsVisible="{Binding IsMonitoringSelected, FallbackValue=False}">
+                    <StackPanel Spacing="8">
+                        <TextBlock Theme="{StaticResource SettingsSectionTitleTheme}" FontSize="{StaticResource SettingsSectionTitleFontSize}"
+                                   Text="{DynamicResource SettingsMeasurements}"/>
+
+                        <!-- Update interval -->
+                        <Grid Theme="{StaticResource SettingsFieldGridTheme}" ColumnDefinitions="3*,2*">
+                            <TextBlock Theme="{StaticResource SettingsFieldLabelTheme}"
+                                       Text="{DynamicResource SettingsUpdateInterval}"
+                                       ToolTip.Tip="{DynamicResource SettingsUpdateIntervalToolTip}"/>
+                            <ComboBox Grid.Column="1" x:Name="UpdateIntervalChoice"
+                                      HorizontalAlignment="Stretch"
+                                      MaxDropDownHeight="280"
+                                      ItemTemplate="{StaticResource SettingsChoiceText}"
+                                      ItemsSource="{Binding UpdateIntervals}"
+                                      VerticalAlignment="Center"
+                                      AutomationProperties.Name="{DynamicResource SettingsUpdateInterval}"
+                                      ToolTip.Tip="{DynamicResource SettingsUpdateIntervalToolTip}"
+                                      SelectedItem="{Binding SelectedUpdateIntervalChoice, Mode=TwoWay}"/>
+                        </Grid>
+
+                        <!-- Sensor history -->
+                        <Grid Theme="{StaticResource SettingsFieldGridTheme}" ColumnDefinitions="3*,2*">
+                            <TextBlock Theme="{StaticResource SettingsFieldLabelTheme}"
+                                       Text="{DynamicResource SettingsHistory}"
+                                       ToolTip.Tip="{DynamicResource SettingsHistoryToolTip}"/>
+                            <ComboBox Grid.Column="1" x:Name="HistoryChoice"
+                                      HorizontalAlignment="Stretch"
+                                      MaxDropDownHeight="280"
+                                      ItemTemplate="{StaticResource SettingsChoiceText}"
+                                      ItemsSource="{Binding HistoryLengths}"
+                                      VerticalAlignment="Center"
+                                      AutomationProperties.Name="{DynamicResource SettingsHistory}"
+                                      ToolTip.Tip="{DynamicResource SettingsHistoryToolTip}"
+                                      SelectedItem="{Binding SelectedHistoryChoice, Mode=TwoWay}"/>
+                        </Grid>
+
+                        <TextBlock Theme="{StaticResource SettingsSectionTitleTheme}" FontSize="{StaticResource SettingsSectionTitleFontSize}"
+                                   Text="{DynamicResource SettingsDrives}"/>
+
+                        <!-- Smart update cycle -->
+                        <Grid Theme="{StaticResource SettingsFieldGridTheme}" ColumnDefinitions="3*,2*">
+                            <TextBlock Theme="{StaticResource SettingsFieldLabelTheme}"
+                                       Text="{DynamicResource SettingsSmartUpdateCycle}"
+                                       ToolTip.Tip="{DynamicResource SettingsSmartUpdateCycleToolTip}"/>
+                            <ComboBox Grid.Column="1" x:Name="SmartUpdateCycleChoice"
+                                      HorizontalAlignment="Stretch"
+                                      MaxDropDownHeight="280"
+                                      ItemTemplate="{StaticResource SettingsChoiceText}"
+                                      ItemsSource="{Binding SmartUpdateCycles}"
+                                      AutomationProperties.Name="{DynamicResource SettingsSmartUpdateCycle}"
+                                      ToolTip.Tip="{DynamicResource SettingsSmartUpdateCycleToolTip}"
+                                      SelectedItem="{Binding SelectedSmartUpdateCycleChoice, Mode=TwoWay}"/>
+                        </Grid>
+                    </StackPanel>
+                </ScrollViewer>
+
+                <!-- Hardware category -->
+                <ScrollViewer Theme="{StaticResource SettingsPageScrollViewerTheme}" IsVisible="{Binding IsHardwareSelected, FallbackValue=False}">
+                    <StackPanel Spacing="8">
+                        <TextBlock Theme="{StaticResource SettingsSectionTitleTheme}"
+                                   FontSize="{StaticResource SettingsSectionTitleFontSize}"
+                                   Text="{DynamicResource SettingsWindowsDriver}"
+                                   IsVisible="{Binding ShowWindowsDriverSettings}"/>
+
+                        <!-- Hardware driver -->
+                        <Grid Theme="{StaticResource SettingsFieldGridTheme}" ColumnDefinitions="3*,2*"
+                              IsVisible="{Binding ShowWindowsDriverSettings}">
+                            <TextBlock Theme="{StaticResource SettingsFieldLabelTheme}"
+                                       Text="{DynamicResource SettingsHardwareDriver}"
+                                       ToolTip.Tip="{DynamicResource SettingsHardwareDriverToolTip}"/>
+                            <ComboBox Grid.Column="1" x:Name="HardwareDriverChoice"
+                                      HorizontalAlignment="Stretch"
+                                      MaxDropDownHeight="280"
+                                      ItemTemplate="{StaticResource SettingsChoiceText}"
+                                      ItemsSource="{Binding HardwareDriverOptions}"
+                                      AutomationProperties.Name="{DynamicResource SettingsHardwareDriver}"
+                                      ToolTip.Tip="{DynamicResource SettingsHardwareDriverToolTip}"
+                                      SelectedItem="{Binding SelectedHardwareDriverChoice, Mode=TwoWay}"/>
+                        </Grid>
+
+                        <TextBlock Theme="{StaticResource SettingsSectionTitleTheme}" FontSize="{StaticResource SettingsSectionTitleFontSize}"
+                                   Text="{DynamicResource SettingsMonitoredHardware}"/>
+
+                        <!-- Monitored hardware options -->
+                        <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                            <StackPanel>
+                                <CheckBox Content="{DynamicResource SettingsMotherboard}"
+                                          ContentTemplate="{StaticResource SettingsCheckText}"
+                                          ToolTip.Tip="{DynamicResource SettingsMotherboardToolTip}"
+                                          IsChecked="{Binding EnableMotherboard}"/>
+                                <CheckBox Content="CPU"
+                                          ContentTemplate="{StaticResource SettingsCheckText}"
+                                          ToolTip.Tip="{DynamicResource SettingsCpuToolTip}"
+                                          IsChecked="{Binding EnableCpu}"/>
+                                <CheckBox Content="RAM"
+                                          ContentTemplate="{StaticResource SettingsCheckText}"
+                                          ToolTip.Tip="{DynamicResource SettingsMemoryToolTip}"
+                                          IsChecked="{Binding EnableMemory}"/>
+                                <CheckBox Content="GPU"
+                                          ContentTemplate="{StaticResource SettingsCheckText}"
+                                          ToolTip.Tip="{DynamicResource SettingsGpuToolTip}"
+                                          IsChecked="{Binding EnableGpu}"/>
+                                <CheckBox Content="{DynamicResource SettingsPowerMonitor}"
+                                          ContentTemplate="{StaticResource SettingsCheckText}"
+                                          ToolTip.Tip="{DynamicResource SettingsPowerMonitorToolTip}"
+                                          IsChecked="{Binding EnablePowerMonitor}"/>
+                            </StackPanel>
+
+                            <StackPanel Grid.Column="1">
+                                <CheckBox Content="{DynamicResource SettingsFanControllers}"
+                                          ContentTemplate="{StaticResource SettingsCheckText}"
+                                          ToolTip.Tip="{DynamicResource SettingsFanControllersToolTip}"
+                                          IsChecked="{Binding EnableController}"/>
+                                <CheckBox Content="{DynamicResource SettingsDrives}"
+                                          ContentTemplate="{StaticResource SettingsCheckText}"
+                                          ToolTip.Tip="{DynamicResource SettingsDrivesToolTip}"
+                                          IsChecked="{Binding EnableStorage}"/>
+                                <CheckBox Content="{DynamicResource SettingsNetwork}"
+                                          ContentTemplate="{StaticResource SettingsCheckText}"
+                                          ToolTip.Tip="{DynamicResource SettingsNetworkToolTip}"
+                                          IsChecked="{Binding EnableNetwork}"/>
+                                <CheckBox Content="{DynamicResource SettingsPowerSupplies}"
+                                          ContentTemplate="{StaticResource SettingsCheckText}"
+                                          ToolTip.Tip="{DynamicResource SettingsPowerSuppliesToolTip}"
+                                          IsChecked="{Binding EnablePsu}"/>
+                                <CheckBox Content="{DynamicResource SettingsBatteries}"
+                                          ContentTemplate="{StaticResource SettingsCheckText}"
+                                          ToolTip.Tip="{DynamicResource SettingsBatteriesToolTip}"
+                                          IsChecked="{Binding EnableBattery}"/>
+                            </StackPanel>
+                        </Grid>
+
+                        <TextBlock Theme="{StaticResource SettingsSectionTitleTheme}" FontSize="{StaticResource SettingsSectionTitleFontSize}"
+                                   Text="{DynamicResource SettingsDeviceAccess}"/>
+
+                        <!-- Exclude USB devices -->
+                        <CheckBox Content="{DynamicResource SettingsExcludeUsb}"
+                                  ContentTemplate="{StaticResource SettingsCheckText}"
+                                  ToolTip.Tip="{DynamicResource SettingsExcludeUsbToolTip}"
+                                  IsChecked="{Binding ExcludeUsbDevices}"/>
+
+                        <!-- Wake sleeping drives -->
+                        <CheckBox Content="{DynamicResource SettingsForceDriveWakeup}"
+                                  ContentTemplate="{StaticResource SettingsCheckText}"
+                                  ToolTip.Tip="{DynamicResource SettingsForceDriveWakeupToolTip}"
+                                  IsChecked="{Binding ForceDriveWakeup}"/>
+                    </StackPanel>
+                </ScrollViewer>
+            </Grid>
+        </ui:SettingsCategoryPanel>
+
+        <!-- Footer -->
+        <Border Grid.Row="1" Padding="0,10,0,12"
+                BorderBrush="{DynamicResource SystemControlForegroundBaseLowBrush}" BorderThickness="0,1,0,0">
+            <Grid RowDefinitions="Auto,Auto" RowSpacing="8">
+                <!-- Error message -->
+                <TextBlock Text="{Binding ErrorMessage}"
+                           IsVisible="{Binding !!ErrorMessage}"
+                           Foreground="{DynamicResource SettingsErrorForeground}"
+                           AutomationProperties.LiveSetting="Assertive"
+                           TextWrapping="Wrap"/>
+
+                <!-- Action buttons -->
+                <StackPanel Grid.Row="1" Orientation="Horizontal" HorizontalAlignment="Right" Spacing="8">
+                    <Button Classes="accent" IsDefault="True"
+                            Content="{DynamicResource SettingsSave}" Command="{Binding SaveCommand}"/>
+                    <Button Content="{DynamicResource SettingsApply}" Command="{Binding ApplyCommand}"/>
+                    <Button IsCancel="True"
+                            Content="{DynamicResource SettingsCancel}" Command="{Binding CancelCommand}"/>
+                </StackPanel>
+            </Grid>
+        </Border>
+    </Grid>
+</ui:DecoratedWindow>
