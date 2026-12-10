@@ -6,17 +6,20 @@
                     xmlns:converters="using:LibreHardwareMonitor.Avalonia.UI.Converters"
                     xmlns:data="using:BlackSharp.UI.Avalonia.Data"
                     xmlns:global="using:LibreHardwareMonitor.Avalonia.UI.Application"
-                    xmlns:language="using:LibreHardwareMonitor.Avalonia.Localization.Resources"
                     xmlns:mockData="using:LibreHardwareMonitor.Avalonia.UI.MockData"
                     xmlns:primitives="using:BlackSharp.UI.Avalonia.TreeDataGrid.Primitives"
                     xmlns:tree="using:BlackSharp.UI.Avalonia.TreeDataGrid"
                     xmlns:ui="using:BlackSharp.UI.Avalonia.Controls"
                     xmlns:vm="using:LibreHardwareMonitor.Avalonia.Mvvm.ViewModels"
+                    x:Name="WindowRoot"
                     x:DataType="vm:MainWindowViewModel"
                     Design.DataContext="{x:Static mockData:MainWindowDesignData.MainWindow}"
-                    Title="{x:Static language:Resources.ApplicationTitle}"
+                    Title="{DynamicResource ApplicationTitle}"
                     Icon="{StaticResource LibreHardwareMonitorWindowIcon}"
                     TitleBarIcon="{StaticResource LibreHardwareMonitorTitleBarIcon}"
+                    MinimizeOnClose="{Binding MinimizeOnClose}"
+                    FontFamily="{Binding GlobalFontFamily, Converter={StaticResource FontFamilyConverter}, Source={x:Static global:Global.FontManager}}"
+                    FontSize="{Binding GlobalFontSize, Source={x:Static global:Global.FontManager}}"
                     Width="900" Height="680"
                     MinWidth="600" MinHeight="400"
                     WindowStartupLocation="CenterScreen">
@@ -24,6 +27,19 @@
     <ui:DecoratedWindow.Resources>
         <converters:SensorIconConverter x:Key="SensorIconConverter"/>
     </ui:DecoratedWindow.Resources>
+
+    <ui:DecoratedWindow.TitleBarMenu>
+        <Menu>
+            <MenuItem Header="{DynamicResource OptionsMenuHeader}">
+                <MenuItem Header="{DynamicResource SettingsMenuHeader}"
+                          Command="{Binding OpenSettingsCommand}"/>
+                <Separator/>
+
+                <MenuItem Header="{DynamicResource ExitMenuHeader}"
+                          Command="{Binding ExitCommand}"/>
+            </MenuItem>
+        </Menu>
+    </ui:DecoratedWindow.TitleBarMenu>
 
     <Grid RowDefinitions="*,Auto">
         <tree:TreeDataGrid Grid.Row="0"
@@ -40,16 +56,18 @@
                            GridLinesVisibility="Horizontal"
                            SelectionMode="Row"
                            ScrollViewer.AllowAutoHide="False">
-            <tree:TreeDataGrid.Styles>
-                <Style Selector="primitives|TreeDataGridTextCell">
+            <tree:TreeDataGrid.Resources>
+                <ControlTheme x:Key="{x:Type primitives:TreeDataGridTextCell}"
+                              TargetType="primitives:TreeDataGridTextCell"
+                              BasedOn="{StaticResource {x:Type primitives:TreeDataGridTextCell}}">
                     <Setter Property="Padding" Value="6,2,10,2"/>
-                </Style>
-            </tree:TreeDataGrid.Styles>
+                </ControlTheme>
+            </tree:TreeDataGrid.Resources>
 
             <tree:TreeDataGrid.Columns>
                 <!-- Hardware/Sensor Name -->
                 <tree:TreeDataGridHierarchicalExpanderColumn x:DataType="vm:SensorTreeNodeViewModel"
-                                                             Header="{x:Static language:Resources.ColumnSensor}"
+                                                             Header="{Binding #WindowRoot.((vm:MainWindowViewModel)DataContext).SensorColumnHeader}"
                                                              Width="4*"
                                                              MinWidth="240"
                                                              ChildrenBinding="{CompiledBinding Children}"
@@ -78,7 +96,8 @@
 
                 <!-- Sensor Value -->
                 <tree:TreeDataGridTextColumn x:DataType="vm:SensorTreeNodeViewModel"
-                                             Header="{x:Static language:Resources.ColumnValue}"
+                                             Header="{Binding #WindowRoot.((vm:MainWindowViewModel)DataContext).ValueColumnHeader}"
+                                             IsVisible="{Binding #WindowRoot.((vm:MainWindowViewModel)DataContext).ShowValueColumn}"
                                              Width="*"
                                              MinWidth="110"
                                              Binding="{CompiledBinding Value}"
@@ -88,7 +107,8 @@
 
                 <!-- Sensor Minimum -->
                 <tree:TreeDataGridTextColumn x:DataType="vm:SensorTreeNodeViewModel"
-                                             Header="{x:Static language:Resources.ColumnMinimum}"
+                                             Header="{Binding #WindowRoot.((vm:MainWindowViewModel)DataContext).MinColumnHeader}"
+                                             IsVisible="{Binding #WindowRoot.((vm:MainWindowViewModel)DataContext).ShowMinColumn}"
                                              Width="*"
                                              MinWidth="110"
                                              Binding="{CompiledBinding Min}"
@@ -98,7 +118,8 @@
 
                 <!-- Sensor Maximum -->
                 <tree:TreeDataGridTextColumn x:DataType="vm:SensorTreeNodeViewModel"
-                                             Header="{x:Static language:Resources.ColumnMaximum}"
+                                             Header="{Binding #WindowRoot.((vm:MainWindowViewModel)DataContext).MaxColumnHeader}"
+                                             IsVisible="{Binding #WindowRoot.((vm:MainWindowViewModel)DataContext).ShowMaxColumn}"
                                              Width="*"
                                              MinWidth="110"
                                              Binding="{CompiledBinding Max}"

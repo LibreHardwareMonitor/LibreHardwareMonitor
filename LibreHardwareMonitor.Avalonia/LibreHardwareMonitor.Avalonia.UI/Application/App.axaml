@@ -4,22 +4,26 @@
              xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              xmlns:controls="using:Avalonia.Controls"
+             xmlns:converters="using:BlackSharp.UI.Avalonia.Converters"
              xmlns:imaging="clr-namespace:Avalonia.Media.Imaging;assembly=Avalonia.Base"
              RequestedThemeVariant="Default">
 
     <Application.Resources>
         <ResourceDictionary>
+            <converters:FontFamilyConverter x:Key="FontFamilyConverter"/>
             <controls:WindowIcon x:Key="LibreHardwareMonitorWindowIcon">avares://LibreHardwareMonitor.Avalonia.UI/Assets/Brand/icon.ico</controls:WindowIcon>
             <imaging:Bitmap x:Key="LibreHardwareMonitorTitleBarIcon">avares://LibreHardwareMonitor.Avalonia.UI/Assets/Brand/packageicon.png</imaging:Bitmap>
 
             <ResourceDictionary.MergedDictionaries>
                 <ResourceInclude Source="avares://BlackSharp.UI.Avalonia/Themes/Themes.axaml"/>
+                <ResourceInclude Source="avares://BlackSharp.UI.Avalonia/Themes/ScalableControlThemes.axaml"/>
             </ResourceDictionary.MergedDictionaries>
         </ResourceDictionary>
     </Application.Resources>
 
     <Application.Styles>
         <FluentTheme/>
+
         <StyleInclude Source="avares://BlackSharp.UI.Avalonia.TreeDataGrid/Themes/Fluent.axaml"/>
         <StyleInclude Source="avares://BlackSharp.UI.Avalonia/Styles/Styles.axaml"/>
     </Application.Styles>
