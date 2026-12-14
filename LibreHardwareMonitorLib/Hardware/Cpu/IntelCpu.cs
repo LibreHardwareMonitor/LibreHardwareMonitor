@@ -582,6 +582,7 @@ internal sealed class IntelCpu : GenericCpu
 
         float coreMax = float.MinValue;
         float coreAvg = 0;
+        int validCoreCount = 0;
         uint eax;
 
         for (int i = 0; i < _coreTemperatures?.Length; i++)
@@ -596,6 +597,7 @@ internal sealed class IntelCpu : GenericCpu
                 _coreTemperatures[i].Value = tjMax - (tSlope * deltaT);
 
                 coreAvg += (float)_coreTemperatures[i].Value;
+                validCoreCount++;
                 if (coreMax < _coreTemperatures[i].Value)
                     coreMax = (float)_coreTemperatures[i].Value;
 
@@ -612,7 +614,7 @@ internal sealed class IntelCpu : GenericCpu
         if (_coreMax != null && coreMax != float.MinValue)
         {
             _coreMax.Value = coreMax;
-            coreAvg /= _coreTemperatures.Length;
+            coreAvg /= validCoreCount;
             _coreAvg.Value = coreAvg;
         }
 
