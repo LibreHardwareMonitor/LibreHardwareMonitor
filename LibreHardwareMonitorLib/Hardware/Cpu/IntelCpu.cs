@@ -597,11 +597,11 @@ internal sealed class IntelCpu : GenericCpu
                 _coreTemperatures[i].Value = tjMax - (tSlope * deltaT);
 
                 coreAvg += (float)_coreTemperatures[i].Value;
-                validCoreCount++;
                 if (coreMax < _coreTemperatures[i].Value)
                     coreMax = (float)_coreTemperatures[i].Value;
 
                 _distToTjMaxTemperatures[i].Value = deltaT;
+                validCoreCount++;
             }
             else
             {
