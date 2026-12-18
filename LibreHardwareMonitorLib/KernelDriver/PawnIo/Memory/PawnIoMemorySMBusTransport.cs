@@ -12,10 +12,11 @@ namespace LibreHardwareMonitor.KernelDriver.PawnIo;
 /// <summary>
 /// Adapts caller-owned PawnIO SMBus modules to the driver-neutral Memory transport contract.
 /// </summary>
-internal sealed class PawnIoMemorySMBusTransport : IMemorySMBusTransport
+internal sealed class PawnIoMemorySMBusTransport : IMemorySMBusTransport, IMemorySMBusReceiveByteTransport
 {
     private const int ReadDirection = 1;
     private const int WriteDirection = 0;
+    private const int ByteProtocol = 1;
     private const int ByteDataProtocol = 2;
     private const int WordDataProtocol = 3;
     private const int ProcessCallProtocol = 4;
@@ -79,6 +80,37 @@ internal sealed class PawnIoMemorySMBusTransport : IMemorySMBusTransport
         controllers = _controllerDescriptions;
         failure = null;
 
+        return true;
+    }
+
+    public bool TryReceiveByte(uint controllerIndex, ushort address, out byte value, out MemoryAccessError error)
+    {
+        value = 0;
+
+        if (!TryGetController(controllerIndex, out PawnIoController controller) || address > 0x7F)
+        {
+            error = new MemoryAccessError(MemoryAccessErrorKind.InvalidRequest);
+            return false;
+        }
+
+        if (!PrepareController(controller, out error))
+        {
+            return false;
+        }
+
+        // EE1004 page detection needs a commandless SMBus receive byte. A byte-data read sends a register address first.
+        var input = new long[9];
+        input[0] = address;
+        input[1] = ReadDirection;
+        input[3] = ByteProtocol;
+
+        var output = new long[5];
+        if (!Execute(controller.Module.Device, "ioctl_smbus_xfer", input, output, out error))
+        {
+            return false;
+        }
+
+        value = (byte)output[0];
         return true;
     }
 
