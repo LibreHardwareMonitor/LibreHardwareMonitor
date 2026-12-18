@@ -6,6 +6,7 @@
 using System;
 using System.Collections.Generic;
 using System.Globalization;
+using System.Linq;
 
 namespace LibreHardwareMonitor.Windows.Forms;
 
@@ -14,7 +15,7 @@ internal sealed class StartupOptions
     internal static readonly int[] UpdateIntervals = [250, 500, 1000, 2000, 5000, 10000];
 
     // Computer's hardware category names and their Windows Forms preference keys.
-    private static readonly Dictionary<string, string> _categorySettings = new(StringComparer.OrdinalIgnoreCase)
+    internal static IReadOnlyDictionary<string, string> CategorySettings { get; } = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase)
     {
         ["motherboard"] = "mainboardMenuItem",
         ["cpu"] = "cpuMenuItem",
@@ -33,7 +34,7 @@ internal sealed class StartupOptions
     internal bool WebServer { get; private set; }
     internal int? WebPort { get; private set; }
     internal bool WebNoAuth { get; private set; }
-    internal bool AllowWebInterval { get; private set; }
+    internal bool AllowWebConfig { get; private set; }
     internal int? UpdateInterval { get; private set; }
     internal bool StartHidden { get; private set; }
 
@@ -41,22 +42,28 @@ internal sealed class StartupOptions
 
     internal bool EnablesCategory(string settingName) => _enabledCategorySettings.Contains(settingName);
 
-    private void EnableCategories(string value)
+    internal static bool TryParseCategories(string value, out string[] names)
     {
-        value = value?.Trim();
-        if (string.Equals(value, "all", StringComparison.OrdinalIgnoreCase))
+        if (string.Equals(value?.Trim(), "all", StringComparison.OrdinalIgnoreCase))
         {
-            _enabledCategorySettings.UnionWith(_categorySettings.Values);
-            return;
+            names = CategorySettings.Keys.ToArray();
+            return true;
         }
 
+        var selected = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
         foreach (string token in (value ?? "").Split(','))
         {
-            if (!_categorySettings.TryGetValue(token.Trim(), out string settingName))
-                throw new ArgumentException("--enable-categories requires ALL or a comma-separated list of: " + string.Join(", ", _categorySettings.Keys) + ".");
-
-            _enabledCategorySettings.Add(settingName);
+            string name = token.Trim();
+            if (!CategorySettings.ContainsKey(name))
+            {
+                names = null;
+                return false;
+            }
+            selected.Add(name);
         }
+
+        names = CategorySettings.Keys.Where(selected.Contains).ToArray();
+        return true;
     }
 
     internal static StartupOptions Parse(string[] args)
@@ -80,8 +87,8 @@ internal sealed class StartupOptions
                 case "--web-no-auth" when value == null:
                     options.WebNoAuth = true;
                     break;
-                case "--allow-web-interval" when value == null:
-                    options.AllowWebInterval = true;
+                case "--allow-web-config" when value == null:
+                    options.AllowWebConfig = true;
                     break;
                 case "--update-interval":
                     if (!int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out int interval) || !IsSupportedUpdateInterval(interval))
@@ -90,7 +97,11 @@ internal sealed class StartupOptions
                     options.UpdateInterval = interval;
                     break;
                 case "--enable-categories":
-                    options.EnableCategories(value);
+                    if (!TryParseCategories(value, out string[] names))
+                        throw new ArgumentException("--enable-categories requires ALL or a comma-separated list of: " + string.Join(", ", CategorySettings.Keys) + ".");
+
+                    foreach (string name in names)
+                        options._enabledCategorySettings.Add(CategorySettings[name]);
                     break;
                 case "--start-hidden" when value == null:
                     options.StartHidden = true;
@@ -100,8 +111,8 @@ internal sealed class StartupOptions
             }
         }
 
-        if (!options.WebServer && (options.WebPort.HasValue || options.WebNoAuth || options.AllowWebInterval))
-            throw new ArgumentException("--web-port, --web-no-auth and --allow-web-interval require --web-server.");
+        if (!options.WebServer && (options.WebPort.HasValue || options.WebNoAuth || options.AllowWebConfig))
+            throw new ArgumentException("--web-port, --web-no-auth and --allow-web-config require --web-server.");
 
         return options;
     }

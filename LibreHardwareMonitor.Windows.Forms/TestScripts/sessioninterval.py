@@ -1,4 +1,4 @@
-"""Test a running Windows Forms instance started with --web-server --allow-web-interval --web-no-auth."""
+"""Test a running Windows Forms instance started with --web-server --allow-web-config --web-no-auth."""
 
 import argparse
 import json

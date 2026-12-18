@@ -27,6 +27,9 @@ namespace LibreHardwareMonitor.Windows.Forms.Utilities;
 
 public class HttpServer
 {
+    private const string SessionIntervalPath = "/api/session/update-interval";
+    private const string SessionCategoriesPath = "/api/session/categories";
+
     private readonly HttpListener _listener;
     private readonly object _requestLock = new();
     private readonly Node _root;
@@ -78,6 +81,8 @@ public class HttpServer
     public int ListenerPort { get; set; }
 
     internal Func<int?, Task<int?>> SessionUpdateInterval { get; set; }
+
+    internal Func<string[], bool?, Task<Dictionary<string, bool>>> SessionCategories { get; set; }
 
     public void SetPassword(string plainPassword)
     {
@@ -388,17 +393,16 @@ public class HttpServer
         }
     }
 
-    private async Task HandleSessionUpdateIntervalAsync(HttpListenerContext context)
+    private bool CanHandleSessionRequest(HttpListenerContext context, bool enabled)
     {
         HttpListenerRequest request = context.Request;
         HttpListenerResponse response = context.Response;
         response.AddHeader("Cache-Control", "no-store");
 
-        var updateInterval = SessionUpdateInterval;
-        if (updateInterval == null || ListenerIp != IPAddress.Loopback.ToString())
+        if (!enabled || ListenerIp != IPAddress.Loopback.ToString())
         {
             response.StatusCode = (int)HttpStatusCode.NotFound;
-            return;
+            return false;
         }
 
         string host = request.Headers["Host"];
@@ -407,37 +411,82 @@ public class HttpServer
             IsForeignBrowserRequest(request))
         {
             response.StatusCode = (int)HttpStatusCode.Forbidden;
+            return false;
+        }
+
+        if (request.HttpMethod is not ("GET" or "PUT"))
+        {
+            response.StatusCode = (int)HttpStatusCode.MethodNotAllowed;
+            response.AddHeader("Allow", "GET, PUT");
+            return false;
+        }
+
+        if (request.HasEntityBody || (request.HttpMethod == "GET" && request.QueryString.Count != 0))
+        {
+            response.StatusCode = (int)HttpStatusCode.BadRequest;
+            return false;
+        }
+
+        return true;
+    }
+
+    private async Task HandleSessionRequestAsync(HttpListenerContext context)
+    {
+        HttpListenerRequest request = context.Request;
+        HttpListenerResponse response = context.Response;
+        var updateInterval = SessionUpdateInterval;
+        var categories = SessionCategories;
+        bool categoryRequest = request.Url.AbsolutePath == SessionCategoriesPath;
+        if (!CanHandleSessionRequest(context, categoryRequest ? categories != null : updateInterval != null))
+            return;
+
+        bool put = request.HttpMethod == "PUT";
+        NameValueCollection query = request.QueryString;
+        object result;
+        try
+        {
+            if (categoryRequest)
+            {
+                string[] names = null;
+                bool enabled = false;
+                if (put && (query.Count != 2 || query.GetValues("names")?.Length != 1 ||
+                            query.GetValues("enabled")?.Length != 1 || !bool.TryParse(query["enabled"], out enabled) ||
+                            !StartupOptions.TryParseCategories(query["names"], out names)))
+                {
+                    response.StatusCode = (int)HttpStatusCode.BadRequest;
+                    return;
+                }
+
+                result = await categories(names, put ? enabled : null);
+            }
+            else
+            {
+                int milliseconds = 0;
+                if (put && (query.Count != 1 || !int.TryParse(query["milliseconds"], NumberStyles.None, CultureInfo.InvariantCulture, out milliseconds) ||
+                            !StartupOptions.IsSupportedUpdateInterval(milliseconds)))
+                {
+                    response.StatusCode = (int)HttpStatusCode.BadRequest;
+                    return;
+                }
+
+                int? current = await updateInterval(put ? milliseconds : null);
+                result = current.HasValue ? new { milliseconds = current.Value } : null;
+            }
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Session request failed: {ex}");
+            response.StatusCode = (int)HttpStatusCode.InternalServerError;
             return;
         }
 
-        int? requested = null;
-        switch (request.HttpMethod)
-        {
-            case "GET" when !request.HasEntityBody && request.QueryString.Count == 0:
-                break;
-            case "PUT" when !request.HasEntityBody && request.QueryString.Count == 1 &&
-                            int.TryParse(request.QueryString["milliseconds"], NumberStyles.None, CultureInfo.InvariantCulture, out int milliseconds) &&
-                            StartupOptions.IsSupportedUpdateInterval(milliseconds):
-                requested = milliseconds;
-                break;
-            case "GET":
-            case "PUT":
-                response.StatusCode = (int)HttpStatusCode.BadRequest;
-                return;
-            default:
-                response.StatusCode = (int)HttpStatusCode.MethodNotAllowed;
-                response.AddHeader("Allow", "GET, PUT");
-                return;
-        }
-
-        int? current = await updateInterval(requested);
-        if (!current.HasValue)
+        if (result == null)
         {
             response.StatusCode = (int)HttpStatusCode.ServiceUnavailable;
             return;
         }
 
-        await SendResponseAsync(response, System.Text.Json.JsonSerializer.Serialize(new { milliseconds = current.Value }), "application/json");
+        await SendResponseAsync(response, System.Text.Json.JsonSerializer.Serialize(result), "application/json");
     }
 
     // Handles http POST requests in a REST like manner.
@@ -531,7 +580,11 @@ public class HttpServer
             }
         }
 
-        if (authenticated && IsForbidden(request))
+        if (authenticated && request.Url.AbsolutePath is SessionCategoriesPath or SessionIntervalPath)
+        {
+            await HandleSessionRequestAsync(context);
+        }
+        else if (authenticated && IsForbidden(request))
         {
             context.Response.StatusCode = 403;
             await SendResponseAsync(context.Response, System.Text.Json.JsonSerializer.Serialize(new Dictionary<string, object>
@@ -539,10 +592,6 @@ public class HttpServer
                 ["result"] = "fail",
                 ["message"] = "Changes are forbidden from a page of another site and under a different host name"
             }), "application/json");
-        }
-        else if (authenticated && request.Url.AbsolutePath == "/api/session/update-interval")
-        {
-            await HandleSessionUpdateIntervalAsync(context);
         }
         else if (authenticated)
         {
