@@ -33,10 +33,10 @@ def test_categories(port, category):
     if key is None:
         raise ValueError(f"Choose one category from {', '.join(original)}")
     changed = not original[key]
-    request("PUT", key + ",unknown-category", changed, 400)
-    if request("GET") != original:
-        raise RuntimeError("A rejected category list changed the settings")
     try:
+        request("PUT", key + ",unknown-category", changed, 400)
+        if request("GET") != original:
+            raise RuntimeError("A rejected category list changed the settings")
         expected = {**original, key: changed}
         for _ in range(2):
             if request("PUT", key, changed) != expected or request("GET") != expected:
