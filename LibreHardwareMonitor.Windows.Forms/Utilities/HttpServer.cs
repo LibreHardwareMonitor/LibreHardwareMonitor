@@ -77,6 +77,8 @@ public class HttpServer
 
     public int ListenerPort { get; set; }
 
+    internal Func<int?, Task<int?>> SessionUpdateInterval { get; set; }
+
     public void SetPassword(string plainPassword)
     {
         PasswordSHA256 = ComputeSHA256(plainPassword);
@@ -345,15 +347,17 @@ public class HttpServer
             return false;
         }
 
+        return IsForeignBrowserRequest(request) || !IsLocalMachine(request.Url.Host);
+    }
+
+    private bool IsForeignBrowserRequest(HttpListenerRequest request)
+    {
         string site = request.Headers["Sec-Fetch-Site"];
         if (site != null && !string.Equals(site, "same-origin", StringComparison.OrdinalIgnoreCase) && !string.Equals(site, "none", StringComparison.OrdinalIgnoreCase))
             return true;
 
         string origin = request.Headers["Origin"];
-        if (origin != null && !IsSameOrigin(origin, request.Url))
-            return true;
-
-        return !IsLocalMachine(request.Url.Host);
+        return origin != null && !IsSameOrigin(origin, request.Url);
     }
 
     private bool IsSameOrigin(string origin, Uri target)
@@ -382,6 +386,58 @@ public class HttpServer
         {
             return false;
         }
+    }
+
+    private async Task HandleSessionUpdateIntervalAsync(HttpListenerContext context)
+    {
+        HttpListenerRequest request = context.Request;
+        HttpListenerResponse response = context.Response;
+        response.AddHeader("Cache-Control", "no-store");
+
+        var updateInterval = SessionUpdateInterval;
+        if (updateInterval == null || ListenerIp != IPAddress.Loopback.ToString())
+        {
+            response.StatusCode = (int)HttpStatusCode.NotFound;
+            return;
+        }
+
+        string host = request.Headers["Host"];
+        if (!(host == $"{ListenerIp}:{ListenerPort}" || (ListenerPort == 80 && host == ListenerIp)) ||
+            !IPAddress.IsLoopback(request.LocalEndPoint.Address) || !IPAddress.IsLoopback(request.RemoteEndPoint.Address) ||
+            IsForeignBrowserRequest(request))
+        {
+            response.StatusCode = (int)HttpStatusCode.Forbidden;
+            return;
+        }
+
+        int? requested = null;
+        switch (request.HttpMethod)
+        {
+            case "GET" when !request.HasEntityBody && request.QueryString.Count == 0:
+                break;
+            case "PUT" when !request.HasEntityBody && request.QueryString.Count == 1 &&
+                            int.TryParse(request.QueryString["milliseconds"], NumberStyles.None, CultureInfo.InvariantCulture, out int milliseconds) &&
+                            StartupOptions.IsSupportedUpdateInterval(milliseconds):
+                requested = milliseconds;
+                break;
+            case "GET":
+            case "PUT":
+                response.StatusCode = (int)HttpStatusCode.BadRequest;
+                return;
+            default:
+                response.StatusCode = (int)HttpStatusCode.MethodNotAllowed;
+                response.AddHeader("Allow", "GET, PUT");
+                return;
+        }
+
+        int? current = await updateInterval(requested);
+        if (!current.HasValue)
+        {
+            response.StatusCode = (int)HttpStatusCode.ServiceUnavailable;
+            return;
+        }
+
+        await SendResponseAsync(response, System.Text.Json.JsonSerializer.Serialize(new { milliseconds = current.Value }), "application/json");
     }
 
     // Handles http POST requests in a REST like manner.
@@ -483,6 +539,10 @@ public class HttpServer
                 ["result"] = "fail",
                 ["message"] = "Changes are forbidden from a page of another site and under a different host name"
             }), "application/json");
+        }
+        else if (authenticated && request.Url.AbsolutePath == "/api/session/update-interval")
+        {
+            await HandleSessionUpdateIntervalAsync(context);
         }
         else if (authenticated)
         {

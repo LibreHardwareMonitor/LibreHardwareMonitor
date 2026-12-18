@@ -11,6 +11,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Net;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
@@ -59,6 +60,8 @@ public sealed partial class MainForm : Form
     private readonly UserOption _runWebServer;
     private readonly UserRadioGroup _sensorValuesTimeWindow;
     private readonly PersistentSettings _settings;
+    private readonly TaskCompletionSource<int?> _sessionWebStopped;
+    private readonly StartupOptions _startupOptions;
     private readonly UserOption _showGadget;
     private readonly StartupManager _startupManager = new();
     private readonly SystemTray _systemTray;
@@ -80,8 +83,12 @@ public sealed partial class MainForm : Form
     private UserRadioGroup _strokeThickness;
     private double _plotStrokeThickness = 2;
 
-    public MainForm()
+    public MainForm() : this(new StartupOptions())
+    { }
+
+    internal MainForm(StartupOptions options)
     {
+        _startupOptions = options;
         InitializeComponent();
         _uiContext = SynchronizationContext.Current ?? new WindowsFormsSynchronizationContext();
 
@@ -224,8 +231,8 @@ public sealed partial class MainForm : Form
         UserOption showMax = new("maxMenuItem", true, maxMenuItem, _settings);
         showMax.Changed += delegate { treeView.Columns[3].IsVisible = showMax.Value; };
 
-        _ = new UserOption("startMinMenuItem", false, startMinMenuItem, _settings);
-        _minimizeToTray = new UserOption("minTrayMenuItem", true, minTrayMenuItem, _settings);
+        _ = new UserOption(options.StartHidden ? null : "startMinMenuItem", options.StartHidden, startMinMenuItem, _settings);
+        _minimizeToTray = new UserOption(options.StartHidden ? null : "minTrayMenuItem", true, minTrayMenuItem, _settings);
         _minimizeToTray.Changed += delegate { _systemTray.IsMainIconEnabled = _minimizeToTray.Value; };
 
         _minimizeOnClose = new UserOption("minCloseMenuItem", false, minCloseMenuItem, _settings);
@@ -253,10 +260,10 @@ public sealed partial class MainForm : Form
         _readMainboardSensors = new UserOption("mainboardMenuItem", true, mainboardMenuItem, _settings);
         _readMainboardSensors.Changed += delegate { _computer.IsMotherboardEnabled = _readMainboardSensors.Value; };
 
-        _readCpuSensors = new UserOption("cpuMenuItem", true, cpuMenuItem, _settings);
+        _readCpuSensors = new UserOption(options.EnableCpu ? null : "cpuMenuItem", true, cpuMenuItem, _settings);
         _readCpuSensors.Changed += delegate { _computer.IsCpuEnabled = _readCpuSensors.Value; };
 
-        _readRamSensors = new UserOption("ramMenuItem", true, ramMenuItem, _settings);
+        _readRamSensors = new UserOption(options.EnableMemory ? null : "ramMenuItem", true, ramMenuItem, _settings);
         _readRamSensors.Changed += delegate { _computer.IsMemoryEnabled = _readRamSensors.Value; };
 
         _readGpuSensors = new UserOption("gpuMenuItem", true, gpuMenuItem, _settings);
@@ -283,7 +290,7 @@ public sealed partial class MainForm : Form
         _readBatterySensors = new UserOption("batteryMenuItem", true, batteryMenuItem, _settings);
         _readBatterySensors.Changed += delegate { _computer.IsBatteryEnabled = _readBatterySensors.Value; };
 
-        _showGadget = new UserOption("gadgetMenuItem", false, gadgetMenuItem, _settings);
+        _showGadget = new UserOption(options.StartHidden ? null : "gadgetMenuItem", false, gadgetMenuItem, _settings);
 
         // Prevent Menu From Closing When UnClicking Hardware Items
         menuItemFileHardware.DropDown.Closing += StopFileHardwareMenuFromClosing;
@@ -299,9 +306,9 @@ public sealed partial class MainForm : Form
 
         Server = new HttpServer(_root,
                                 _computer,
-                                _settings.GetValue("listenerIp", "?"),
-                                _settings.GetValue("listenerPort", 8085),
-                                _settings.GetValue("authenticationEnabled", false),
+                                options.WebServer ? IPAddress.Loopback.ToString() : _settings.GetValue("listenerIp", "?"),
+                                options.WebServer ? options.WebPort ?? 8085 : _settings.GetValue("listenerPort", 8085),
+                                !options.WebNoAuth && _settings.GetValue("authenticationEnabled", false),
                                 _settings.GetValue("authenticationUserName", ""),
                                 _settings.GetValue("authenticationPassword", ""));
 
@@ -311,16 +318,10 @@ public sealed partial class MainForm : Form
             webMenuItem.Visible = false;
         }
 
-        _runWebServer = new UserOption("runWebServerMenuItem", false, runWebServerMenuItem, _settings);
-        _runWebServer.Changed += delegate
-        {
-            if (_runWebServer.Value)
-                Server.StartHttpListener();
-            else
-                Server.StopHttpListener();
-        };
-
-        authWebServerMenuItem.Checked = _settings.GetValue("authenticationEnabled", false);
+        serverInterfacePortMenuItem.Enabled = !options.WebServer;
+        authWebServerMenuItem.Enabled = !options.WebNoAuth;
+        authWebServerMenuItem.Checked = Server.AuthEnabled;
+        _runWebServer = new UserOption(options.WebServer ? null : "runWebServerMenuItem", options.WebServer, runWebServerMenuItem, _settings);
 
         _logSensors = new UserOption("logSensorsMenuItem", false, logSensorsMenuItem, _settings);
 
@@ -390,8 +391,12 @@ public sealed partial class MainForm : Form
             }
         };
 
-        _updateInterval = new UserRadioGroup("updateIntervalMenuItem",
-                                             2,
+        const string updateIntervalSetting = "updateIntervalMenuItem";
+        int intervalIndex = options.UpdateInterval.HasValue
+            ? Array.IndexOf(StartupOptions.UpdateIntervals, options.UpdateInterval.Value)
+            : _settings.GetValue(updateIntervalSetting, 2);
+        _updateInterval = new UserRadioGroup(options.UpdateInterval.HasValue || options.AllowWebInterval ? null : updateIntervalSetting,
+                                             intervalIndex,
                                              new[]
                                              {
                                                  updateInterval250msMenuItem,
@@ -403,30 +408,7 @@ public sealed partial class MainForm : Form
                                              },
                                              _settings);
 
-        _updateInterval.Changed += (sender, e) =>
-        {
-            switch (_updateInterval.Value)
-            {
-                case 0:
-                    timer.Interval = 250;
-                    break;
-                case 1:
-                    timer.Interval = 500;
-                    break;
-                case 2:
-                    timer.Interval = 1000;
-                    break;
-                case 3:
-                    timer.Interval = 2000;
-                    break;
-                case 4:
-                    timer.Interval = 5000;
-                    break;
-                case 5:
-                    timer.Interval = 10000;
-                    break;
-            }
-        };
+        _updateInterval.Changed += (sender, e) => timer.Interval = StartupOptions.UpdateIntervals[_updateInterval.Value];
 
         _smartUpdateCycle = new UserRadioGroup("smartUpdateCycle",
                                                0,
@@ -481,6 +463,27 @@ public sealed partial class MainForm : Form
 
         startupMenuItem.Visible = _startupManager.IsAvailable;
 
+        if (options.AllowWebInterval)
+        {
+            _sessionWebStopped = new TaskCompletionSource<int?>(TaskCreationOptions.RunContinuationsAsynchronously);
+            Server.SessionUpdateInterval = GetOrSetUpdateIntervalAsync;
+        }
+
+        _runWebServer.Changed += delegate
+        {
+            if (_runWebServer.Value)
+                SessionWebServerStartFailed = !Server.StartHttpListener() && options.WebServer;
+            else
+                Server.StopHttpListener();
+        };
+
+        if (SessionWebServerStartFailed)
+        {
+            CloseApplication(saveConfiguration: false);
+            return;
+        }
+
+        FormClosed += MainForm_FormClosed;
         if (startMinMenuItem.Checked)
         {
             if (!minTrayMenuItem.Checked)
@@ -514,6 +517,40 @@ public sealed partial class MainForm : Form
     }
 
     public HttpServer Server { get; }
+
+    internal bool SessionWebServerStartFailed { get; private set; }
+
+    private async Task<int?> GetOrSetUpdateIntervalAsync(int? milliseconds)
+    {
+        if (_sessionWebStopped.Task.IsCompleted)
+            return null;
+
+        TaskCompletionSource<int?> result = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        try
+        {
+            _uiContext.Post(_ =>
+            {
+                if (_closing)
+                {
+                    result.TrySetResult(null);
+                    return;
+                }
+
+                if (milliseconds.HasValue)
+                    _updateInterval.Value = Array.IndexOf(StartupOptions.UpdateIntervals, milliseconds.Value);
+
+                result.TrySetResult(timer.Interval);
+            }, null);
+        }
+        catch (Exception ex) when (ex is InvalidAsynchronousStateException or InvalidOperationException)
+        {
+            // The message loop can exit between checking for shutdown and posting the request.
+            return null;
+        }
+
+        Task<int?> completed = await Task.WhenAny(result.Task, _sessionWebStopped.Task).ConfigureAwait(false);
+        return await completed.ConfigureAwait(false);
+    }
 
     private void BackgroundUpdater_DoWork(object sender, DoWorkEventArgs e)
     {
@@ -1197,11 +1234,18 @@ public sealed partial class MainForm : Form
         foreach (TreeColumn column in treeView.Columns)
             _settings.SetValue("treeView.Columns." + column.Header + ".Width", column.Width);
 
-        _settings.SetValue("listenerIp", Server.ListenerIp);
-        _settings.SetValue("listenerPort", Server.ListenerPort);
-        _settings.SetValue("authenticationEnabled", Server.AuthEnabled);
-        _settings.SetValue("authenticationUserName", Server.UserName);
-        _settings.SetValue("authenticationPassword", Server.PasswordSHA256);
+        if (!_startupOptions.WebServer)
+        {
+            _settings.SetValue("listenerIp", Server.ListenerIp);
+            _settings.SetValue("listenerPort", Server.ListenerPort);
+        }
+
+        if (!_startupOptions.WebNoAuth)
+        {
+            _settings.SetValue("authenticationEnabled", Server.AuthEnabled);
+            _settings.SetValue("authenticationUserName", Server.UserName);
+            _settings.SetValue("authenticationPassword", Server.PasswordSHA256);
+        }
 
         string fileName = Path.ChangeExtension(Application.ExecutablePath, ".config");
 
@@ -1256,8 +1300,6 @@ public sealed partial class MainForm : Form
         Bounds = newBounds;
 
         RestoreCollapsedNodeState(treeView.Root);
-
-        FormClosed += MainForm_FormClosed;
     }
 
     private void TreeModel_StructureChanged(object sender, TreePathEventArgs e)
@@ -1277,7 +1319,7 @@ public sealed partial class MainForm : Form
             node.IsExpanded = false;
     }
 
-    private void CloseApplication()
+    private void CloseApplication(bool saveConfiguration = true)
     {
         if (_switchingHardwareDriver)
         {
@@ -1289,6 +1331,7 @@ public sealed partial class MainForm : Form
             return;
 
         _closing = true;
+        _sessionWebStopped?.TrySetResult(null);
 
         FormClosed -= MainForm_FormClosed;
 
@@ -1299,7 +1342,8 @@ public sealed partial class MainForm : Form
         _systemTray.IsMainIconEnabled = false;
         timer.Enabled = false;
         _computer.Close();
-        SaveConfiguration();
+        if (saveConfiguration)
+            SaveConfiguration();
         if (_runWebServer.Value)
             Server.Quit();
 
