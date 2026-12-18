@@ -37,6 +37,11 @@ public class HttpServer
     private CancellationTokenSource _cts;
     private int _activeRequests;
     private TaskCompletionSource<bool> _requestDrain;
+    private readonly Guid _instanceId = Guid.NewGuid();
+    private long _refreshSequence;
+    private long _treeRevision;
+    private int _treeMutations;
+    private RefreshStamp _refresh;
 
     public HttpServer(Node node, IElement rootElement, string ip, int port, bool authEnabled = false, string userName = "", string passwordSHA256 = "")
     {
@@ -72,6 +77,42 @@ public class HttpServer
     }
 
     public bool AuthEnabled { get; set; }
+
+    internal long BeginRefresh()
+    {
+        lock (_requestLock)
+        {
+            _refresh = null;
+            return _treeRevision;
+        }
+    }
+
+    internal void CompleteRefresh(long treeRevision)
+    {
+        lock (_requestLock)
+        {
+            ++_refreshSequence;
+            if (_treeMutations == 0 && treeRevision == _treeRevision)
+                _refresh = new RefreshStamp(_instanceId, _refreshSequence, DateTimeOffset.UtcNow.ToUnixTimeMilliseconds());
+        }
+    }
+
+    internal void NodesChanging(bool changing)
+    {
+        lock (_requestLock)
+        {
+            ++_treeRevision;
+            _treeMutations += changing ? 1 : -1;
+            _refresh = null;
+        }
+    }
+
+    private sealed class RefreshStamp(Guid instanceId, long sequence, long completedAtUnixMs)
+    {
+        public Guid InstanceId { get; } = instanceId;
+        public long Sequence { get; } = sequence;
+        public long CompletedAtUnixMs { get; } = completedAtUnixMs;
+    }
 
     public string ListenerIp { get; set; }
 
@@ -668,7 +709,15 @@ public class HttpServer
         json["Max"] = "Max";
         json["ImageURL"] = string.Empty;
 
+        RefreshStamp before;
+        lock (_requestLock)
+            before = _refresh;
+
         json["Children"] = new List<object> { GenerateJsonForNode(_root, ref nodeIndex) };
+
+        // A hardware update or tree change may overlap the read. Only label values collected within one completed update.
+        lock (_requestLock)
+            json["Refresh"] = ReferenceEquals(before, _refresh) ? before : null;
 
         return Encoding.UTF8.GetBytes(System.Text.Json.JsonSerializer.Serialize(
             json,
