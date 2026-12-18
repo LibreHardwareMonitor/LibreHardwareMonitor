@@ -34,15 +34,17 @@ or [here (Avalonia)](https://nightly.link/LibreHardwareMonitor/LibreHardwareMoni
 
 ## Starting a Windows Forms monitoring session
 
-A launcher can start the web server, enable CPU and memory monitoring, and set the hardware update interval for one run. This PowerShell example starts a session with a one-second interval.
+A launcher can start the web server, enable hardware categories and set the hardware update interval for one run. This PowerShell example enables CPU, memory and motherboard monitoring at a one-second interval.
 
 ```powershell
-.\LibreHardwareMonitor.Windows.Forms.exe --web-server --enable-cpu --enable-memory --update-interval=1000 --allow-web-interval
+.\LibreHardwareMonitor.Windows.Forms.exe --web-server --enable-categories=cpu,memory,motherboard --update-interval=1000 --allow-web-interval
 ```
 
 `--web-server` listens on `127.0.0.1:8085`. Use `--web-port=<port>` to choose another port. The server uses the saved authentication settings unless you pass `--web-no-auth`. With authentication off, other processes on the same computer can also access the server.
 
-The CPU and memory switches enable those groups alongside any others already selected. Add `--start-hidden` to start in the notification area. Unattended launchers need the usual administrator privileges and driver setup. If an instance is already serving data, a launcher can reuse its feed. Use separate application directories for simultaneous instances so each has its own settings file.
+Pass `--enable-categories` a comma-separated list of hardware categories. Names are case-insensitive. The supported keys are `motherboard`, `cpu`, `memory`, `gpu`, `powerMonitor`, `controller`, `storage`, `network`, `psu` and `battery`. Listed categories are enabled for this launch, and other categories use their saved preferences. Use `--enable-categories=ALL` to enable every category.
+
+Add `--start-hidden` to start in the notification area. Unattended launchers need the usual administrator privileges and driver setup. If an instance is already serving data, a launcher can reuse its feed. Use separate application directories for simultaneous instances so each has its own settings file.
 
 `--update-interval=<milliseconds>` selects the same hardware sampling interval as **Options → Update Interval**. Supported values are `250`, `500`, `1000`, `2000`, `5000` and `10000`. To change it while the app is running, start the server with `--allow-web-interval` and use the same credentials as for `/data.json` if authentication is enabled.
 

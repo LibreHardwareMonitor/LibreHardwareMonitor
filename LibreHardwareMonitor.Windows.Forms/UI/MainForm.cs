@@ -257,37 +257,37 @@ public sealed partial class MainForm : Form
 
         InitializeHardwareDriverMenu();
 
-        _readMainboardSensors = new UserOption("mainboardMenuItem", true, mainboardMenuItem, _settings);
+        _readMainboardSensors = CreateHardwareOption(mainboardMenuItem);
         _readMainboardSensors.Changed += delegate { _computer.IsMotherboardEnabled = _readMainboardSensors.Value; };
 
-        _readCpuSensors = new UserOption(options.EnableCpu ? null : "cpuMenuItem", true, cpuMenuItem, _settings);
+        _readCpuSensors = CreateHardwareOption(cpuMenuItem);
         _readCpuSensors.Changed += delegate { _computer.IsCpuEnabled = _readCpuSensors.Value; };
 
-        _readRamSensors = new UserOption(options.EnableMemory ? null : "ramMenuItem", true, ramMenuItem, _settings);
+        _readRamSensors = CreateHardwareOption(ramMenuItem);
         _readRamSensors.Changed += delegate { _computer.IsMemoryEnabled = _readRamSensors.Value; };
 
-        _readGpuSensors = new UserOption("gpuMenuItem", true, gpuMenuItem, _settings);
+        _readGpuSensors = CreateHardwareOption(gpuMenuItem);
         _readGpuSensors.Changed += delegate { _computer.IsGpuEnabled = _readGpuSensors.Value; };
 
-        _readPowerMonitorSensors = new UserOption("powerMonitorMenuItem", true, powerMonitorMenuItem, _settings);
+        _readPowerMonitorSensors = CreateHardwareOption(powerMonitorMenuItem);
         _readPowerMonitorSensors.Changed += delegate { _computer.IsPowerMonitorEnabled = _readPowerMonitorSensors.Value; };
 
-        _readFanControllersSensors = new UserOption("fanControllerMenuItem", true, fanControllerMenuItem, _settings);
+        _readFanControllersSensors = CreateHardwareOption(fanControllerMenuItem);
         _readFanControllersSensors.Changed += delegate { _computer.IsControllerEnabled = _readFanControllersSensors.Value; };
 
         _excludeUsbDevices = new UserOption("excludeUsbDevicesItem", false, excludeUsbDevicesItem, _settings);
         _excludeUsbDevices.Changed += delegate { StorageDevice.ExcludeUsbDevices = _excludeUsbDevices.Value; };
 
-        _readHddSensors = new UserOption("hddMenuItem", true, hddMenuItem, _settings);
+        _readHddSensors = CreateHardwareOption(hddMenuItem);
         _readHddSensors.Changed += delegate { _computer.IsStorageEnabled = _readHddSensors.Value; };
 
-        _readNicSensors = new UserOption("nicMenuItem", true, nicMenuItem, _settings);
+        _readNicSensors = CreateHardwareOption(nicMenuItem);
         _readNicSensors.Changed += delegate { _computer.IsNetworkEnabled = _readNicSensors.Value; };
 
-        _readPsuSensors = new UserOption("psuMenuItem", true, psuMenuItem, _settings);
+        _readPsuSensors = CreateHardwareOption(psuMenuItem);
         _readPsuSensors.Changed += delegate { _computer.IsPsuEnabled = _readPsuSensors.Value; };
 
-        _readBatterySensors = new UserOption("batteryMenuItem", true, batteryMenuItem, _settings);
+        _readBatterySensors = CreateHardwareOption(batteryMenuItem);
         _readBatterySensors.Changed += delegate { _computer.IsBatteryEnabled = _readBatterySensors.Value; };
 
         _showGadget = new UserOption(options.StartHidden ? null : "gadgetMenuItem", false, gadgetMenuItem, _settings);
@@ -500,6 +500,12 @@ public sealed partial class MainForm : Form
         // Make sure the settings are saved when the user logs off
         Microsoft.Win32.SystemEvents.SessionEnded += SessionEnded;
         Microsoft.Win32.SystemEvents.PowerModeChanged += PowerModeChanged;
+    }
+
+    private UserOption CreateHardwareOption(ToolStripMenuItem menuItem)
+    {
+        string settingName = _startupOptions.EnablesCategory(menuItem.Name) ? null : menuItem.Name;
+        return new UserOption(settingName, true, menuItem, _settings);
     }
 
     private void StopFileHardwareMenuFromClosing(object sender, ToolStripDropDownClosingEventArgs e)

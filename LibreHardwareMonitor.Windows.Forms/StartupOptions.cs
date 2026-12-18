@@ -4,6 +4,7 @@
 // All Rights Reserved.
 
 using System;
+using System.Collections.Generic;
 using System.Globalization;
 
 namespace LibreHardwareMonitor.Windows.Forms;
@@ -12,16 +13,51 @@ internal sealed class StartupOptions
 {
     internal static readonly int[] UpdateIntervals = [250, 500, 1000, 2000, 5000, 10000];
 
+    // Computer's hardware category names and their Windows Forms preference keys.
+    private static readonly Dictionary<string, string> _categorySettings = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["motherboard"] = "mainboardMenuItem",
+        ["cpu"] = "cpuMenuItem",
+        ["memory"] = "ramMenuItem",
+        ["gpu"] = "gpuMenuItem",
+        ["powerMonitor"] = "powerMonitorMenuItem",
+        ["controller"] = "fanControllerMenuItem",
+        ["storage"] = "hddMenuItem",
+        ["network"] = "nicMenuItem",
+        ["psu"] = "psuMenuItem",
+        ["battery"] = "batteryMenuItem"
+    };
+
+    private readonly HashSet<string> _enabledCategorySettings = new();
+
     internal bool WebServer { get; private set; }
     internal int? WebPort { get; private set; }
     internal bool WebNoAuth { get; private set; }
     internal bool AllowWebInterval { get; private set; }
     internal int? UpdateInterval { get; private set; }
-    internal bool EnableCpu { get; private set; }
-    internal bool EnableMemory { get; private set; }
     internal bool StartHidden { get; private set; }
 
     internal static bool IsSupportedUpdateInterval(int milliseconds) => Array.IndexOf(UpdateIntervals, milliseconds) >= 0;
+
+    internal bool EnablesCategory(string settingName) => _enabledCategorySettings.Contains(settingName);
+
+    private void EnableCategories(string value)
+    {
+        value = value?.Trim();
+        if (string.Equals(value, "all", StringComparison.OrdinalIgnoreCase))
+        {
+            _enabledCategorySettings.UnionWith(_categorySettings.Values);
+            return;
+        }
+
+        foreach (string token in (value ?? "").Split(','))
+        {
+            if (!_categorySettings.TryGetValue(token.Trim(), out string settingName))
+                throw new ArgumentException("--enable-categories requires ALL or a comma-separated list of: " + string.Join(", ", _categorySettings.Keys) + ".");
+
+            _enabledCategorySettings.Add(settingName);
+        }
+    }
 
     internal static StartupOptions Parse(string[] args)
     {
@@ -53,11 +89,8 @@ internal sealed class StartupOptions
 
                     options.UpdateInterval = interval;
                     break;
-                case "--enable-cpu" when value == null:
-                    options.EnableCpu = true;
-                    break;
-                case "--enable-memory" when value == null:
-                    options.EnableMemory = true;
+                case "--enable-categories":
+                    options.EnableCategories(value);
                     break;
                 case "--start-hidden" when value == null:
                     options.StartHidden = true;
