@@ -69,6 +69,37 @@ public class UnitManager
         return FormatScaledBytes(valueInBytesPerSecond, "B/s");
     }
 
+    /// <summary>
+    /// Formats a throughput sensor value. Connection Speed is reported in bits per second, all other throughput sensors in bytes per second.
+    /// </summary>
+    public static string ThroughputToString(string sensorName, float? value)
+    {
+        if (sensorName != "Connection Speed")
+            return BytesPerSecondToString(value);
+
+        if (!value.HasValue)
+            return "-";
+
+        switch (value)
+        {
+            case 100000000:
+                return "100Mbps";
+            case 1000000000:
+                return "1Gbps";
+        }
+
+        if (value < 1024)
+            return $"{value:F0} bps";
+
+        if (value < 1048576)
+            return $"{value / 1024:F1} Kbps";
+
+        if (value < 1073741824)
+            return $"{value / 1048576:F1} Mbps";
+
+        return $"{value / 1073741824:F1} Gbps";
+    }
+
     private static string FormatScaledBytes(float? value, string unit)
     {
         if (!value.HasValue)
