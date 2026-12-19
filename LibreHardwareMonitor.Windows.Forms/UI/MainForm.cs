@@ -11,6 +11,7 @@ using System.Diagnostics;
 using System.Drawing;
 using System.IO;
 using System.Linq;
+using System.Net;
 using System.Runtime.InteropServices;
 using System.Threading;
 using System.Threading.Tasks;
@@ -56,9 +57,12 @@ public sealed partial class MainForm : Form
     private readonly UserOption _readPsuSensors;
     private readonly UserOption _readRamSensors;
     private readonly Node _root;
+    private readonly Dictionary<string, UserOption> _categoryOptions = new();
     private readonly UserOption _runWebServer;
     private readonly UserRadioGroup _sensorValuesTimeWindow;
     private readonly PersistentSettings _settings;
+    private readonly TaskCompletionSource<bool> _sessionWebStopped;
+    private readonly StartupOptions _startupOptions;
     private readonly UserOption _showGadget;
     private readonly StartupManager _startupManager = new();
     private readonly SystemTray _systemTray;
@@ -68,8 +72,8 @@ public sealed partial class MainForm : Form
 
     private int _delayCount;
     private bool _driveWakeupEnabled;
-    private bool _switchingHardwareDriver;
-    private bool _closeAfterDriverSwitch;
+    private bool _changingHardware;
+    private bool _closeAfterHardwareChange;
     private bool _closing;
     private Form _plotForm;
     private UserRadioGroup _plotLocation;
@@ -80,8 +84,12 @@ public sealed partial class MainForm : Form
     private UserRadioGroup _strokeThickness;
     private double _plotStrokeThickness = 2;
 
-    public MainForm()
+    public MainForm() : this(new StartupOptions())
+    { }
+
+    internal MainForm(StartupOptions options)
     {
+        _startupOptions = options;
         InitializeComponent();
         _uiContext = SynchronizationContext.Current ?? new WindowsFormsSynchronizationContext();
 
@@ -224,8 +232,8 @@ public sealed partial class MainForm : Form
         UserOption showMax = new("maxMenuItem", true, maxMenuItem, _settings);
         showMax.Changed += delegate { treeView.Columns[3].IsVisible = showMax.Value; };
 
-        _ = new UserOption("startMinMenuItem", false, startMinMenuItem, _settings);
-        _minimizeToTray = new UserOption("minTrayMenuItem", true, minTrayMenuItem, _settings);
+        _ = new UserOption(options.StartHidden ? null : "startMinMenuItem", options.StartHidden, startMinMenuItem, _settings);
+        _minimizeToTray = new UserOption(options.StartHidden ? null : "minTrayMenuItem", true, minTrayMenuItem, _settings);
         _minimizeToTray.Changed += delegate { _systemTray.IsMainIconEnabled = _minimizeToTray.Value; };
 
         _minimizeOnClose = new UserOption("minCloseMenuItem", false, minCloseMenuItem, _settings);
@@ -250,40 +258,40 @@ public sealed partial class MainForm : Form
 
         InitializeHardwareDriverMenu();
 
-        _readMainboardSensors = new UserOption("mainboardMenuItem", true, mainboardMenuItem, _settings);
+        _readMainboardSensors = CreateHardwareOption(mainboardMenuItem);
         _readMainboardSensors.Changed += delegate { _computer.IsMotherboardEnabled = _readMainboardSensors.Value; };
 
-        _readCpuSensors = new UserOption("cpuMenuItem", true, cpuMenuItem, _settings);
+        _readCpuSensors = CreateHardwareOption(cpuMenuItem);
         _readCpuSensors.Changed += delegate { _computer.IsCpuEnabled = _readCpuSensors.Value; };
 
-        _readRamSensors = new UserOption("ramMenuItem", true, ramMenuItem, _settings);
+        _readRamSensors = CreateHardwareOption(ramMenuItem);
         _readRamSensors.Changed += delegate { _computer.IsMemoryEnabled = _readRamSensors.Value; };
 
-        _readGpuSensors = new UserOption("gpuMenuItem", true, gpuMenuItem, _settings);
+        _readGpuSensors = CreateHardwareOption(gpuMenuItem);
         _readGpuSensors.Changed += delegate { _computer.IsGpuEnabled = _readGpuSensors.Value; };
 
-        _readPowerMonitorSensors = new UserOption("powerMonitorMenuItem", true, powerMonitorMenuItem, _settings);
+        _readPowerMonitorSensors = CreateHardwareOption(powerMonitorMenuItem);
         _readPowerMonitorSensors.Changed += delegate { _computer.IsPowerMonitorEnabled = _readPowerMonitorSensors.Value; };
 
-        _readFanControllersSensors = new UserOption("fanControllerMenuItem", true, fanControllerMenuItem, _settings);
+        _readFanControllersSensors = CreateHardwareOption(fanControllerMenuItem);
         _readFanControllersSensors.Changed += delegate { _computer.IsControllerEnabled = _readFanControllersSensors.Value; };
 
         _excludeUsbDevices = new UserOption("excludeUsbDevicesItem", false, excludeUsbDevicesItem, _settings);
         _excludeUsbDevices.Changed += delegate { StorageDevice.ExcludeUsbDevices = _excludeUsbDevices.Value; };
 
-        _readHddSensors = new UserOption("hddMenuItem", true, hddMenuItem, _settings);
+        _readHddSensors = CreateHardwareOption(hddMenuItem);
         _readHddSensors.Changed += delegate { _computer.IsStorageEnabled = _readHddSensors.Value; };
 
-        _readNicSensors = new UserOption("nicMenuItem", true, nicMenuItem, _settings);
+        _readNicSensors = CreateHardwareOption(nicMenuItem);
         _readNicSensors.Changed += delegate { _computer.IsNetworkEnabled = _readNicSensors.Value; };
 
-        _readPsuSensors = new UserOption("psuMenuItem", true, psuMenuItem, _settings);
+        _readPsuSensors = CreateHardwareOption(psuMenuItem);
         _readPsuSensors.Changed += delegate { _computer.IsPsuEnabled = _readPsuSensors.Value; };
 
-        _readBatterySensors = new UserOption("batteryMenuItem", true, batteryMenuItem, _settings);
+        _readBatterySensors = CreateHardwareOption(batteryMenuItem);
         _readBatterySensors.Changed += delegate { _computer.IsBatteryEnabled = _readBatterySensors.Value; };
 
-        _showGadget = new UserOption("gadgetMenuItem", false, gadgetMenuItem, _settings);
+        _showGadget = new UserOption(options.StartHidden ? null : "gadgetMenuItem", false, gadgetMenuItem, _settings);
 
         // Prevent Menu From Closing When UnClicking Hardware Items
         menuItemFileHardware.DropDown.Closing += StopFileHardwareMenuFromClosing;
@@ -299,9 +307,9 @@ public sealed partial class MainForm : Form
 
         Server = new HttpServer(_root,
                                 _computer,
-                                _settings.GetValue("listenerIp", "?"),
-                                _settings.GetValue("listenerPort", 8085),
-                                _settings.GetValue("authenticationEnabled", false),
+                                options.WebServer == true ? IPAddress.Loopback.ToString() : _settings.GetValue("listenerIp", "?"),
+                                options.WebServer == true ? options.WebPort ?? 8085 : _settings.GetValue("listenerPort", 8085),
+                                !options.WebNoAuth && _settings.GetValue("authenticationEnabled", false),
                                 _settings.GetValue("authenticationUserName", ""),
                                 _settings.GetValue("authenticationPassword", ""));
 
@@ -311,16 +319,10 @@ public sealed partial class MainForm : Form
             webMenuItem.Visible = false;
         }
 
-        _runWebServer = new UserOption("runWebServerMenuItem", false, runWebServerMenuItem, _settings);
-        _runWebServer.Changed += delegate
-        {
-            if (_runWebServer.Value)
-                Server.StartHttpListener();
-            else
-                Server.StopHttpListener();
-        };
-
-        authWebServerMenuItem.Checked = _settings.GetValue("authenticationEnabled", false);
+        serverInterfacePortMenuItem.Enabled = options.WebServer != true;
+        authWebServerMenuItem.Enabled = !options.WebNoAuth;
+        authWebServerMenuItem.Checked = Server.AuthEnabled;
+        _runWebServer = new UserOption(options.WebServer.HasValue ? null : "runWebServerMenuItem", options.WebServer ?? false, runWebServerMenuItem, _settings);
 
         _logSensors = new UserOption("logSensorsMenuItem", false, logSensorsMenuItem, _settings);
 
@@ -390,8 +392,12 @@ public sealed partial class MainForm : Form
             }
         };
 
-        _updateInterval = new UserRadioGroup("updateIntervalMenuItem",
-                                             2,
+        const string updateIntervalSetting = "updateIntervalMenuItem";
+        int intervalIndex = options.UpdateInterval.HasValue
+            ? Array.IndexOf(StartupOptions.UpdateIntervals, options.UpdateInterval.Value)
+            : _settings.GetValue(updateIntervalSetting, 2);
+        _updateInterval = new UserRadioGroup(options.UpdateInterval.HasValue || options.AllowWebConfig ? null : updateIntervalSetting,
+                                             intervalIndex,
                                              new[]
                                              {
                                                  updateInterval250msMenuItem,
@@ -403,30 +409,7 @@ public sealed partial class MainForm : Form
                                              },
                                              _settings);
 
-        _updateInterval.Changed += (sender, e) =>
-        {
-            switch (_updateInterval.Value)
-            {
-                case 0:
-                    timer.Interval = 250;
-                    break;
-                case 1:
-                    timer.Interval = 500;
-                    break;
-                case 2:
-                    timer.Interval = 1000;
-                    break;
-                case 3:
-                    timer.Interval = 2000;
-                    break;
-                case 4:
-                    timer.Interval = 5000;
-                    break;
-                case 5:
-                    timer.Interval = 10000;
-                    break;
-            }
-        };
+        _updateInterval.Changed += (sender, e) => timer.Interval = StartupOptions.UpdateIntervals[_updateInterval.Value];
 
         _smartUpdateCycle = new UserRadioGroup("smartUpdateCycle",
                                                0,
@@ -481,6 +464,28 @@ public sealed partial class MainForm : Form
 
         startupMenuItem.Visible = _startupManager.IsAvailable;
 
+        if (options.AllowWebConfig)
+        {
+            _sessionWebStopped = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            Server.SessionUpdateInterval = GetOrSetUpdateIntervalAsync;
+            Server.SessionCategories = (categories, enabled) => RunSessionRequestAsync(() => GetOrSetCategoriesAsync(categories, enabled));
+        }
+
+        _runWebServer.Changed += delegate
+        {
+            if (_runWebServer.Value)
+                SessionWebServerStartFailed = !Server.StartHttpListener() && options.WebServer == true;
+            else
+                Server.StopHttpListener();
+        };
+
+        if (SessionWebServerStartFailed)
+        {
+            CloseApplication(saveConfiguration: false);
+            return;
+        }
+
+        FormClosed += MainForm_FormClosed;
         if (startMinMenuItem.Checked)
         {
             if (!minTrayMenuItem.Checked)
@@ -499,6 +504,14 @@ public sealed partial class MainForm : Form
         Microsoft.Win32.SystemEvents.PowerModeChanged += PowerModeChanged;
     }
 
+    private UserOption CreateHardwareOption(ToolStripMenuItem menuItem)
+    {
+        string settingName = _startupOptions.EnablesCategory(menuItem.Name) ? null : menuItem.Name;
+        var option = new UserOption(settingName, true, menuItem, _settings);
+        _categoryOptions.Add(menuItem.Name, option);
+        return option;
+    }
+
     private void StopFileHardwareMenuFromClosing(object sender, ToolStripDropDownClosingEventArgs e)
     {
         if (e.CloseReason == ToolStripDropDownCloseReason.ItemClicked)
@@ -514,6 +527,96 @@ public sealed partial class MainForm : Form
     }
 
     public HttpServer Server { get; }
+
+    internal bool SessionWebServerStartFailed { get; private set; }
+
+    private Task<int?> GetOrSetUpdateIntervalAsync(int? milliseconds)
+    {
+        return RunSessionRequestAsync(() =>
+        {
+            if (milliseconds.HasValue)
+                _updateInterval.Value = Array.IndexOf(StartupOptions.UpdateIntervals, milliseconds.Value);
+
+            return Task.FromResult<int?>(timer.Interval);
+        });
+    }
+
+    private async Task<T> RunSessionRequestAsync<T>(Func<Task<T>> request)
+    {
+        if (_sessionWebStopped.Task.IsCompleted)
+            return default;
+
+        TaskCompletionSource<T> result = new(TaskCreationOptions.RunContinuationsAsynchronously);
+        try
+        {
+            _uiContext.Post(async _ =>
+            {
+                try
+                {
+                    result.TrySetResult(_closing || _closeAfterHardwareChange ? default : await request());
+                }
+                catch (Exception ex)
+                {
+                    result.TrySetException(ex);
+                }
+            }, null);
+        }
+        catch (Exception ex) when (ex is InvalidAsynchronousStateException or InvalidOperationException)
+        {
+            // The message loop can exit between checking for shutdown and posting the request.
+            return default;
+        }
+
+        Task completed = await Task.WhenAny(result.Task, _sessionWebStopped.Task).ConfigureAwait(false);
+        return completed == result.Task ? await result.Task.ConfigureAwait(false) : default;
+    }
+
+    private async Task<Dictionary<string, bool>> GetOrSetCategoriesAsync(string[] categories, bool? enabled)
+    {
+        if (_changingHardware)
+            return null;
+
+        if (enabled.HasValue)
+        {
+            // Apply categories in the same order as startup (e.g. CPU before Intel GPU discovery).
+            UserOption[] changes = StartupOptions.CategorySettings
+                .Where(entry => categories.Contains(entry.Key))
+                .Select(entry => _categoryOptions[entry.Value])
+                .Where(option => option.Value != enabled.Value)
+                .ToArray();
+            if (changes.Length != 0 && !await ChangeHardwareAsync(() => SetCategoryValues(changes, enabled.Value)))
+                return null;
+        }
+
+        return StartupOptions.CategorySettings.ToDictionary(entry => entry.Key, entry => _categoryOptions[entry.Value].Value);
+    }
+
+    private static void SetCategoryValues(UserOption[] changes, bool enabled)
+    {
+        int index = 0;
+        try
+        {
+            for (; index < changes.Length; index++)
+                changes[index].SetValue(enabled, persist: false);
+        }
+        catch
+        {
+            // A setter can fail after updating its enable flag. Restore that entry as well as earlier ones.
+            for (; index >= 0; index--)
+            {
+                try
+                {
+                    changes[index].SetValue(!enabled, persist: false);
+                }
+                catch (Exception ex)
+                {
+                    Debug.WriteLine(ex);
+                }
+            }
+
+            throw;
+        }
+    }
 
     private void BackgroundUpdater_DoWork(object sender, DoWorkEventArgs e)
     {
@@ -584,7 +687,7 @@ public sealed partial class MainForm : Form
 
     private void ResetHardware()
     {
-        if (!_switchingHardwareDriver && !_closing)
+        if (!_changingHardware && !_closing)
             _computer.Reset();
     }
 
@@ -1078,7 +1181,7 @@ public sealed partial class MainForm : Form
 
     private async Task SelectHardwareDriverAsync(HardwareDriverKind driverKind)
     {
-        if (_switchingHardwareDriver || _closing || HardwareDriver.Kind == driverKind)
+        if (_changingHardware || _closing || HardwareDriver.Kind == driverKind)
             return;
 
         try
@@ -1092,8 +1195,8 @@ public sealed partial class MainForm : Form
                     await Task.Run(InstallPawnIo);
             }
 
-            if (!_closing && !IsDisposed)
-                await ApplyHardwareDriverAsync(driverKind);
+            if (!_closing && !IsDisposed && await ChangeHardwareAsync(() => ApplyHardwareDriver(driverKind)))
+                SaveConfiguration();
         }
         catch (Exception exception)
         {
@@ -1102,10 +1205,21 @@ public sealed partial class MainForm : Form
         }
     }
 
-    private async Task ApplyHardwareDriverAsync(HardwareDriverKind driverKind)
+    private void ApplyHardwareDriver(HardwareDriverKind driverKind)
     {
-        _switchingHardwareDriver = true;
+        _delayCount = 0;
+        _computer.SwitchHardwareDriver(driverKind);
+        _logger.StartNewSession();
+        _settings.SetValue(HardwareDriverSettingName, driverKind.ToString());
+    }
 
+    private async Task<bool> ChangeHardwareAsync(Action change)
+    {
+        if (_changingHardware || _closing)
+            return false;
+
+        _changingHardware = true;
+        menuItemFileHardware.Enabled = false;
         bool timerWasEnabled = timer.Enabled;
         timer.Stop();
 
@@ -1113,16 +1227,12 @@ public sealed partial class MainForm : Form
         {
             await Task.WhenAll(WaitForBackgroundUpdateAsync(), Server.PauseRequestsAsync());
 
-            if (_closeAfterDriverSwitch)
-                return;
-
-            _delayCount = 0;
+            if (_closeAfterHardwareChange)
+                return false;
 
             try
             {
-                _computer.SwitchHardwareDriver(driverKind);
-                _logger.StartNewSession();
-                _settings.SetValue(HardwareDriverSettingName, driverKind.ToString());
+                change();
             }
             finally
             {
@@ -1132,24 +1242,24 @@ public sealed partial class MainForm : Form
                     RestoreCollapsedNodeState(treeView.Root);
                 }
             }
+
+            return true;
         }
         finally
         {
-            _switchingHardwareDriver = false;
+            _changingHardware = false;
 
-            if (_closeAfterDriverSwitch)
+            if (_closeAfterHardwareChange)
             {
                 CloseApplication();
             }
             else
             {
                 Server.ResumeRequests();
+                menuItemFileHardware.Enabled = true;
                 timer.Enabled = timerWasEnabled && _computer.IsOpen;
             }
         }
-
-        if (!_closing)
-            SaveConfiguration();
     }
 
     private Task WaitForBackgroundUpdateAsync()
@@ -1176,7 +1286,7 @@ public sealed partial class MainForm : Form
 
     private void Timer_Tick(object sender, EventArgs e)
     {
-        if (_switchingHardwareDriver || _closing)
+        if (_changingHardware || _closing)
             return;
 
         treeView.Invalidate();
@@ -1197,11 +1307,18 @@ public sealed partial class MainForm : Form
         foreach (TreeColumn column in treeView.Columns)
             _settings.SetValue("treeView.Columns." + column.Header + ".Width", column.Width);
 
-        _settings.SetValue("listenerIp", Server.ListenerIp);
-        _settings.SetValue("listenerPort", Server.ListenerPort);
-        _settings.SetValue("authenticationEnabled", Server.AuthEnabled);
-        _settings.SetValue("authenticationUserName", Server.UserName);
-        _settings.SetValue("authenticationPassword", Server.PasswordSHA256);
+        if (_startupOptions.WebServer != true)
+        {
+            _settings.SetValue("listenerIp", Server.ListenerIp);
+            _settings.SetValue("listenerPort", Server.ListenerPort);
+        }
+
+        if (!_startupOptions.WebNoAuth)
+        {
+            _settings.SetValue("authenticationEnabled", Server.AuthEnabled);
+            _settings.SetValue("authenticationUserName", Server.UserName);
+            _settings.SetValue("authenticationPassword", Server.PasswordSHA256);
+        }
 
         string fileName = Path.ChangeExtension(Application.ExecutablePath, ".config");
 
@@ -1256,8 +1373,6 @@ public sealed partial class MainForm : Form
         Bounds = newBounds;
 
         RestoreCollapsedNodeState(treeView.Root);
-
-        FormClosed += MainForm_FormClosed;
     }
 
     private void TreeModel_StructureChanged(object sender, TreePathEventArgs e)
@@ -1277,11 +1392,11 @@ public sealed partial class MainForm : Form
             node.IsExpanded = false;
     }
 
-    private void CloseApplication()
+    private void CloseApplication(bool saveConfiguration = true)
     {
-        if (_switchingHardwareDriver)
+        if (_changingHardware)
         {
-            _closeAfterDriverSwitch = true;
+            _closeAfterHardwareChange = true;
             return;
         }
 
@@ -1289,6 +1404,7 @@ public sealed partial class MainForm : Form
             return;
 
         _closing = true;
+        _sessionWebStopped?.TrySetResult(true);
 
         FormClosed -= MainForm_FormClosed;
 
@@ -1299,7 +1415,8 @@ public sealed partial class MainForm : Form
         _systemTray.IsMainIconEnabled = false;
         timer.Enabled = false;
         _computer.Close();
-        SaveConfiguration();
+        if (saveConfiguration)
+            SaveConfiguration();
         if (_runWebServer.Value)
             Server.Quit();
 
@@ -1314,16 +1431,17 @@ public sealed partial class MainForm : Form
     {
         base.OnFormClosing(e);
 
-        if (e.Cancel || !_switchingHardwareDriver)
+        if (e.Cancel || !_changingHardware)
             return;
 
         if (e.CloseReason == CloseReason.WindowsShutDown)
         {
+            _closeAfterHardwareChange = true;
             SaveConfiguration();
             return;
         }
 
-        _closeAfterDriverSwitch = true;
+        _closeAfterHardwareChange = true;
         e.Cancel = true;
     }
 
@@ -1621,7 +1739,7 @@ public sealed partial class MainForm : Form
 
     private void ResetClick(object sender, EventArgs e)
     {
-        if (_switchingHardwareDriver || _closing)
+        if (_changingHardware || _closing)
             return;
 
         // disable the fallback MainIcon during reset, otherwise icon visibility
