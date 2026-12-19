@@ -31,7 +31,7 @@ internal sealed class StartupOptions
 
     private readonly HashSet<string> _enabledCategorySettings = new();
 
-    internal bool WebServer { get; private set; }
+    internal bool? WebServer { get; private set; }
     internal int? WebPort { get; private set; }
     internal bool WebNoAuth { get; private set; }
     internal bool AllowWebConfig { get; private set; }
@@ -75,8 +75,13 @@ internal sealed class StartupOptions
             string value = parts.Length == 2 ? parts[1] : null;
             switch (parts[0])
             {
-                case "--web-server" when value == null:
-                    options.WebServer = true;
+                case "--web-server":
+                    if (value == null || string.Equals(value, "on", StringComparison.OrdinalIgnoreCase))
+                        options.WebServer = true;
+                    else if (string.Equals(value, "off", StringComparison.OrdinalIgnoreCase))
+                        options.WebServer = false;
+                    else
+                        throw new ArgumentException("--web-server accepts on or off.");
                     break;
                 case "--web-port":
                     if (!int.TryParse(value, NumberStyles.None, CultureInfo.InvariantCulture, out int port) || port < 1 || port > 65535)
@@ -111,8 +116,8 @@ internal sealed class StartupOptions
             }
         }
 
-        if (!options.WebServer && (options.WebPort.HasValue || options.WebNoAuth || options.AllowWebConfig))
-            throw new ArgumentException("--web-port, --web-no-auth and --allow-web-config require --web-server.");
+        if (options.WebServer != true && (options.WebPort.HasValue || options.WebNoAuth || options.AllowWebConfig))
+            throw new ArgumentException("--web-port, --web-no-auth and --allow-web-config require --web-server or --web-server=on.");
 
         return options;
     }

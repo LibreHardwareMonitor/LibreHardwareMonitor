@@ -42,6 +42,8 @@ A launcher can start the web server, enable hardware categories and set the hard
 
 `--web-server` listens on `127.0.0.1:8085`. Use `--web-port=<port>` to choose another port. The server uses the saved authentication settings unless you pass `--web-no-auth`. With authentication off, other processes on the same computer can also access the server.
 
+`--web-server=on` is equivalent to `--web-server`. Use `--web-server=off` to start without an HTTP listener even when **Run** is enabled in the saved web server settings. Omitting the switch uses the saved preference. An explicit override and changes to **Run** made during that session apply only to that process. The port, no-auth and web-configuration switches require an explicitly enabled server.
+
 Pass `--enable-categories` a comma-separated list of hardware categories. Names are case-insensitive. The supported keys are `motherboard`, `cpu`, `memory`, `gpu`, `powerMonitor`, `controller`, `storage`, `network`, `psu` and `battery`. Listed categories are enabled for this launch, and other categories use their saved preferences. Use `--enable-categories=ALL` to enable every category.
 
 Add `--start-hidden` to start in the notification area. Unattended launchers need the usual administrator privileges and driver setup. If an instance is already serving data, a launcher can reuse its feed. Use separate application directories for simultaneous instances so each has its own settings file.

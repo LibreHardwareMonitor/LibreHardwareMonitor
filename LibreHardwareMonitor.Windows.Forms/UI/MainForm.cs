@@ -307,8 +307,8 @@ public sealed partial class MainForm : Form
 
         Server = new HttpServer(_root,
                                 _computer,
-                                options.WebServer ? IPAddress.Loopback.ToString() : _settings.GetValue("listenerIp", "?"),
-                                options.WebServer ? options.WebPort ?? 8085 : _settings.GetValue("listenerPort", 8085),
+                                options.WebServer == true ? IPAddress.Loopback.ToString() : _settings.GetValue("listenerIp", "?"),
+                                options.WebServer == true ? options.WebPort ?? 8085 : _settings.GetValue("listenerPort", 8085),
                                 !options.WebNoAuth && _settings.GetValue("authenticationEnabled", false),
                                 _settings.GetValue("authenticationUserName", ""),
                                 _settings.GetValue("authenticationPassword", ""));
@@ -319,10 +319,10 @@ public sealed partial class MainForm : Form
             webMenuItem.Visible = false;
         }
 
-        serverInterfacePortMenuItem.Enabled = !options.WebServer;
+        serverInterfacePortMenuItem.Enabled = options.WebServer != true;
         authWebServerMenuItem.Enabled = !options.WebNoAuth;
         authWebServerMenuItem.Checked = Server.AuthEnabled;
-        _runWebServer = new UserOption(options.WebServer ? null : "runWebServerMenuItem", options.WebServer, runWebServerMenuItem, _settings);
+        _runWebServer = new UserOption(options.WebServer.HasValue ? null : "runWebServerMenuItem", options.WebServer ?? false, runWebServerMenuItem, _settings);
 
         _logSensors = new UserOption("logSensorsMenuItem", false, logSensorsMenuItem, _settings);
 
@@ -474,7 +474,7 @@ public sealed partial class MainForm : Form
         _runWebServer.Changed += delegate
         {
             if (_runWebServer.Value)
-                SessionWebServerStartFailed = !Server.StartHttpListener() && options.WebServer;
+                SessionWebServerStartFailed = !Server.StartHttpListener() && options.WebServer == true;
             else
                 Server.StopHttpListener();
         };
@@ -1307,7 +1307,7 @@ public sealed partial class MainForm : Form
         foreach (TreeColumn column in treeView.Columns)
             _settings.SetValue("treeView.Columns." + column.Header + ".Width", column.Width);
 
-        if (!_startupOptions.WebServer)
+        if (_startupOptions.WebServer != true)
         {
             _settings.SetValue("listenerIp", Server.ListenerIp);
             _settings.SetValue("listenerPort", Server.ListenerPort);
