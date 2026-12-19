@@ -80,7 +80,7 @@ public sealed class StorageDevice : Hardware, ISmart
     /// <summary>
     /// Gets or sets the number of regular update cycles between S.M.A.R.T. data refreshes.
     /// </summary>
-    public static uint SmartUpdateCycleCount { get; set; } = 1;
+    public static uint SmartUpdateCycleCount { get; set; } = 10;
 
     /// <inheritdoc cref="StorageBackend.ExcludeUsbDevices"/>
     public static bool ExcludeUsbDevices

@@ -3,6 +3,7 @@
 using System.Collections.ObjectModel;
 using CommunityToolkit.Mvvm.ComponentModel;
 using LibreHardwareMonitor.Avalonia.Monitoring.Models;
+using LibreHardwareMonitor.Avalonia.Monitoring.Services;
 using LibreHardwareMonitor.Avalonia.Mvvm.Formatting;
 using LibreHardwareMonitor.Avalonia.Mvvm.Services;
 
@@ -13,23 +14,33 @@ namespace LibreHardwareMonitor.Avalonia.Mvvm.ViewModels;
 /// </summary>
 public sealed class SensorTreeNodeViewModel : ObservableObject
 {
+    /// <summary>
+    /// Holds the shared expansion and formatting state used to reconcile the tree.
+    /// </summary>
+    private readonly SensorTreeReconciler _tree;
+
     private string _name;
     private string _iconName;
+
     private string _value;
     private string _min;
     private string _max;
+
     private bool _isExpanded;
 
     /// <summary>
     /// Initializes the node from a captured sensor tree snapshot.
     /// </summary>
     /// <param name="snapshot">The initial node state.</param>
-    public SensorTreeNodeViewModel(SensorTreeNodeSnapshot snapshot)
+    /// <param name="tree">The reconciler for this node and its children.</param>
+    internal SensorTreeNodeViewModel(SensorTreeNodeSnapshot snapshot, SensorTreeReconciler tree)
     {
+        _tree = tree;
+
         Identifier = snapshot.Identifier;
         Kind = snapshot.Kind;
 
-        _isExpanded = Kind == SensorTreeNodeKind.Computer;
+        _isExpanded = _tree.GetExpansion(snapshot);
 
         Update(snapshot);
     }
@@ -52,10 +63,20 @@ public sealed class SensorTreeNodeViewModel : ObservableObject
     /// <summary>
     /// Gets or sets whether the node is expanded in the grid.
     /// </summary>
+    /// <remarks>Empty nodes keep their stored expansion preference.
+    /// Changes to other non-sensor nodes update the stored flag.</remarks>
     public bool IsExpanded
     {
-        get { return _isExpanded; }
-        set { SetProperty(ref _isExpanded, value); }
+        get { return Children.Count > 0 && _isExpanded; }
+
+        set
+        {
+            if (Children.Count == 0)
+                return;
+
+            if (SetProperty(ref _isExpanded, value) && Kind != SensorTreeNodeKind.Sensor)
+                _tree.SetExpansion(Identifier, value);
+        }
     }
 
     /// <summary>
@@ -107,16 +128,20 @@ public sealed class SensorTreeNodeViewModel : ObservableObject
     /// Updates the node and reconciles its children from a new snapshot.
     /// </summary>
     /// <param name="snapshot">The latest node state.</param>
-    public void Update(SensorTreeNodeSnapshot snapshot)
+    internal void Update(SensorTreeNodeSnapshot snapshot)
     {
-        Name = snapshot.Name;
+        Name = Kind == SensorTreeNodeKind.Category && snapshot.SensorType is { } sensorType
+            ? SensorCategoryName.GetName(sensorType)
+            : snapshot.Name;
+
         IconName = SensorIconName.GetName(snapshot);
 
+        // Format readings for sensor nodes.
         if (Kind == SensorTreeNodeKind.Sensor)
         {
-            Value = SensorValueFormatter.Format(snapshot.SensorType, snapshot.Value);
-            Min = SensorValueFormatter.Format(snapshot.SensorType, snapshot.Min);
-            Max = SensorValueFormatter.Format(snapshot.SensorType, snapshot.Max);
+            Value = SensorValueFormatter.Format(snapshot.SensorType, snapshot.Value, _tree.TemperatureUnit);
+            Min = SensorValueFormatter.Format(snapshot.SensorType, snapshot.Min, _tree.TemperatureUnit);
+            Max = SensorValueFormatter.Format(snapshot.SensorType, snapshot.Max, _tree.TemperatureUnit);
         }
         else
         {
@@ -125,6 +150,11 @@ public sealed class SensorTreeNodeViewModel : ObservableObject
             Max = string.Empty;
         }
 
-        SensorTreeReconciler.Reconcile(Children, snapshot.Children);
+        // Refresh the expansion binding when the child collection becomes empty or gains its first child.
+        bool wasExpanded = IsExpanded;
+        _tree.Reconcile(Children, snapshot.Children);
+
+        if (IsExpanded != wasExpanded)
+            OnPropertyChanged(nameof(IsExpanded));
     }
 }
