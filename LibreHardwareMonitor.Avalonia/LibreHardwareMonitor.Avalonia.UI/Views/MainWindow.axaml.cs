@@ -14,25 +14,23 @@ namespace LibreHardwareMonitor.Avalonia.UI.Views;
 public sealed partial class MainWindow : DecoratedWindow
 {
     /// <summary>
-    /// Loads the window XAML. Assigns sample data in design mode.
+    /// Creates a window with sample data in design mode or default settings at runtime.
     /// </summary>
     public MainWindow()
+        : this(Design.IsDesignMode ? MainWindowDesignData.MainWindow : new MainWindowViewModel())
     {
-        AvaloniaXamlLoader.Load(this);
-
-        if (Design.IsDesignMode)
-        {
-            DataContext = MainWindowDesignData.MainWindow;
-        }
     }
 
     /// <summary>
-    /// Initializes the window.
+    /// Assigns the data context. Loads the window XAML.
     /// </summary>
-    /// <param name="viewModel">The view model assigned to the data context.</param>
+    /// <param name="viewModel">The main window view model.</param>
+    /// <exception cref="ArgumentNullException"><paramref name="viewModel"/> is null.</exception>
     public MainWindow(MainWindowViewModel viewModel)
-        : this()
     {
+        ArgumentNullException.ThrowIfNull(viewModel);
+
         DataContext = viewModel;
+        AvaloniaXamlLoader.Load(this);
     }
 }
