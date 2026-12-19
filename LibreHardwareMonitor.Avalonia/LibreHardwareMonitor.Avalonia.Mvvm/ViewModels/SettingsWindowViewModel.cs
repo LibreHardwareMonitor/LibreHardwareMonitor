@@ -598,15 +598,6 @@ public sealed partial class SettingsWindowViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Gets or sets the preference for minimizing the main window on a user-initiated close request.
-    /// </summary>
-    public bool MinimizeOnClose
-    {
-        get => _draft.MinimizeOnClose;
-        set => UpdateDraft(_draft with { MinimizeOnClose = value });
-    }
-
-    /// <summary>
     /// Gets or sets the draft sign-in preference on supported desktops. Returns false when startup registration is unavailable.
     /// </summary>
     public bool StartAtLogin

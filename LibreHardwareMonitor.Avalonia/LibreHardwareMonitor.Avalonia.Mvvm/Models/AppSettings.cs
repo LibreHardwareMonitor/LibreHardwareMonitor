@@ -141,11 +141,6 @@ public sealed record AppSettings
     public bool StartMinimized { get; init; }
 
     /// <summary>
-    /// Gets the preference for minimizing the main window on a user-initiated close request.
-    /// </summary>
-    public bool MinimizeOnClose { get; init; }
-
-    /// <summary>
     /// Gets the preference for launching the application at sign-in.
     /// </summary>
     public bool StartAtLogin { get; init; }

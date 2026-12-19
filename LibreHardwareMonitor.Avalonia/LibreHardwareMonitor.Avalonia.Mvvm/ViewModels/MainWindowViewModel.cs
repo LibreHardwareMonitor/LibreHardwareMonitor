@@ -43,22 +43,18 @@ public sealed class MainWindowViewModel : ObservableObject
     private bool _showMinColumn;
     private bool _showMaxColumn;
 
-    private bool _minimizeOnClose;
-
     /// <summary>
-    /// Initializes the sensor tree and window preferences. Creates the settings and exit commands.
+    /// Initializes the sensor tree and window preferences.
     /// </summary>
     /// <param name="settings">The initial preferences. A null value selects the defaults.</param>
     /// <param name="settingsDialogService">The service that opens the settings dialog. A null value disables the settings command.</param>
-    /// <param name="appExitService">The service that requests application exit. A null value disables the exit command.</param>
-    public MainWindowViewModel(AppSettings settings = null, ISettingsDialogService settingsDialogService = null, IAppExitService appExitService = null)
+    public MainWindowViewModel(AppSettings settings = null, ISettingsDialogService settingsDialogService = null)
     {
         settings ??= new AppSettings();
 
         _settingsDialogService = settingsDialogService;
 
         OpenSettingsCommand = new AsyncRelayCommand(OpenSettingsAsync, CanOpenSettings);
-        ExitCommand = new RelayCommand(() => appExitService?.Exit(), () => appExitService != null);
 
         _tree = new SensorTreeReconciler(settings.ExpandedNodes);
         _tree.ExpansionChanged += (identifier, isExpanded) => ExpansionChanged?.Invoke(identifier, isExpanded);
@@ -80,20 +76,6 @@ public sealed class MainWindowViewModel : ObservableObject
     /// Gets the command that opens the settings dialog.
     /// </summary>
     public IAsyncRelayCommand OpenSettingsCommand { get; }
-
-    /// <summary>
-    /// Gets the command that requests application exit.
-    /// </summary>
-    public IRelayCommand ExitCommand { get; }
-
-    /// <summary>
-    /// Gets whether the close action minimizes the main window.
-    /// </summary>
-    public bool MinimizeOnClose
-    {
-        get { return _minimizeOnClose; }
-        private set { SetProperty(ref _minimizeOnClose, value); }
-    }
 
     /// <summary>
     /// Gets the localized sensor name column header.
@@ -143,13 +125,11 @@ public sealed class MainWindowViewModel : ObservableObject
     }
 
     /// <summary>
-    /// Sets the close preference, column visibility and the temperature unit. Reconciles the cached snapshot if the unit changes.
+    /// Sets column visibility and the temperature unit. Reconciles the cached snapshot if the unit changes.
     /// </summary>
-    /// <param name="settings">The close action, column visibility and temperature preferences.</param>
+    /// <param name="settings">The column visibility and temperature preferences.</param>
     public void ApplySettings(AppSettings settings)
     {
-        MinimizeOnClose = settings.MinimizeOnClose;
-
         ShowValueColumn = settings.ShowValueColumn;
         ShowMinColumn = settings.ShowMinColumn;
         ShowMaxColumn = settings.ShowMaxColumn;

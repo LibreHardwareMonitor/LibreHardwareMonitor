@@ -277,12 +277,6 @@
   <data name="OptionsMenuHeader" xml:space="preserve">
     <value>Optionen</value>
   </data>
-  <data name="SettingsMenuHeader" xml:space="preserve">
-    <value>Einstellungen…</value>
-  </data>
-  <data name="ExitMenuHeader" xml:space="preserve">
-    <value>Beenden</value>
-  </data>
   <data name="SettingsWindowTitle" xml:space="preserve">
     <value>Einstellungen</value>
   </data>
@@ -313,9 +307,6 @@
   <data name="SettingsStartup" xml:space="preserve">
     <value>Start</value>
   </data>
-  <data name="SettingsDesktop" xml:space="preserve">
-    <value>Desktop</value>
-  </data>
   <data name="SettingsStartAtLogin" xml:space="preserve">
     <value>Beim Anmelden starten</value>
   </data>
@@ -345,12 +336,6 @@
   </data>
   <data name="SettingsStartMinimizedToolTip" xml:space="preserve">
     <value>Öffnet das Hauptfenster im minimierten Zustand.</value>
-  </data>
-  <data name="SettingsMinimizeOnClose" xml:space="preserve">
-    <value>Beim Schließen minimieren</value>
-  </data>
-  <data name="SettingsMinimizeOnCloseToolTip" xml:space="preserve">
-    <value>Minimiert das Hauptfenster beim Schließen und lässt die Überwachung weiterlaufen.</value>
   </data>
   <data name="SettingsAppearanceAndUnits" xml:space="preserve">
     <value>Darstellung und Einheiten</value>

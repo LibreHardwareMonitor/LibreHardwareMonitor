@@ -17,7 +17,6 @@
                     Title="{DynamicResource ApplicationTitle}"
                     Icon="{StaticResource LibreHardwareMonitorWindowIcon}"
                     TitleBarIcon="{StaticResource LibreHardwareMonitorTitleBarIcon}"
-                    MinimizeOnClose="{Binding MinimizeOnClose}"
                     FontFamily="{Binding GlobalFontFamily, Converter={StaticResource FontFamilyConverter}, Source={x:Static global:Global.FontManager}}"
                     FontSize="{Binding GlobalFontSize, Source={x:Static global:Global.FontManager}}"
                     Width="900" Height="680"
@@ -30,14 +29,8 @@
 
     <ui:DecoratedWindow.TitleBarMenu>
         <Menu>
-            <MenuItem Header="{DynamicResource OptionsMenuHeader}">
-                <MenuItem Header="{DynamicResource SettingsMenuHeader}"
-                          Command="{Binding OpenSettingsCommand}"/>
-                <Separator/>
-
-                <MenuItem Header="{DynamicResource ExitMenuHeader}"
-                          Command="{Binding ExitCommand}"/>
-            </MenuItem>
+            <MenuItem Header="{DynamicResource OptionsMenuHeader}"
+                      Command="{Binding OpenSettingsCommand}"/>
         </Menu>
     </ui:DecoratedWindow.TitleBarMenu>
 

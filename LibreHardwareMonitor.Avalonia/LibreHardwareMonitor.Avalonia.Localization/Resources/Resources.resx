@@ -277,12 +277,6 @@
   <data name="OptionsMenuHeader" xml:space="preserve">
     <value>Options</value>
   </data>
-  <data name="SettingsMenuHeader" xml:space="preserve">
-    <value>Settings…</value>
-  </data>
-  <data name="ExitMenuHeader" xml:space="preserve">
-    <value>Exit</value>
-  </data>
   <data name="SettingsWindowTitle" xml:space="preserve">
     <value>Settings</value>
   </data>
@@ -313,9 +307,6 @@
   <data name="SettingsStartup" xml:space="preserve">
     <value>Startup</value>
   </data>
-  <data name="SettingsDesktop" xml:space="preserve">
-    <value>Desktop</value>
-  </data>
   <data name="SettingsStartAtLogin" xml:space="preserve">
     <value>Start at sign-in</value>
   </data>
@@ -345,12 +336,6 @@
   </data>
   <data name="SettingsStartMinimizedToolTip" xml:space="preserve">
     <value>Opens the main window in a minimized state.</value>
-  </data>
-  <data name="SettingsMinimizeOnClose" xml:space="preserve">
-    <value>Minimize on close</value>
-  </data>
-  <data name="SettingsMinimizeOnCloseToolTip" xml:space="preserve">
-    <value>Minimizes the main window on close and keeps monitoring active.</value>
   </data>
   <data name="SettingsAppearanceAndUnits" xml:space="preserve">
     <value>Appearance and units</value>

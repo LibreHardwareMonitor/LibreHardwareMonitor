@@ -24,7 +24,7 @@ namespace LibreHardwareMonitor.Avalonia.UI.Application;
 /// <summary>
 /// Creates the main window and starts sensor monitoring for the desktop application.
 /// </summary>
-public sealed partial class App : AvaloniaApplication, ISettingsDialogService, IAppSettingsService, IAppExitService
+public sealed partial class App : AvaloniaApplication, ISettingsDialogService, IAppSettingsService
 {
     /// <summary>
     /// The JSON store for application settings.
@@ -115,7 +115,7 @@ public sealed partial class App : AvaloniaApplication, ISettingsDialogService, I
         {
             LinuxStartupProcessPriority.Apply(desktop.Args);
 
-            _viewModel = new MainWindowViewModel(_settings, this, this);
+            _viewModel = new MainWindowViewModel(_settings, this);
 
             bool minimizeAfterOpening = _settings.StartMinimized && OperatingSystem.IsLinux();
 
@@ -176,13 +176,6 @@ public sealed partial class App : AvaloniaApplication, ISettingsDialogService, I
         }
 
         SaveExpansionState();
-    }
-
-    /// <inheritdoc/>
-    void IAppExitService.Exit()
-    {
-        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
-            desktop.TryShutdown();
     }
 
     /// <inheritdoc/>
