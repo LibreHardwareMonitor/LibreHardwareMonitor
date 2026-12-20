@@ -416,30 +416,32 @@ public class HttpServer
 
     private bool TryRunHardwareRequest<T>(HttpListenerResponse response, Func<T> run, out T result)
     {
-        bool admitted;
+        if (TryRunHardwareRequest(run, out result))
+            return true;
 
+        try
+        {
+            response.StatusCode = (int)HttpStatusCode.ServiceUnavailable;
+            response.Close();
+        }
+        catch (HttpListenerException)
+        { }
+        catch (ObjectDisposedException)
+        { }
+        return false;
+    }
+
+    private bool TryRunHardwareRequest<T>(Func<T> run, out T result)
+    {
         lock (_requestLock)
         {
-            admitted = _requestDrain == null;
-
-            if (admitted)
-                ++_activeRequests;
-        }
-
-        if (!admitted)
-        {
-            try
+            if (_requestDrain != null)
             {
-                response.StatusCode = (int)HttpStatusCode.ServiceUnavailable;
-                response.Close();
+                result = default;
+                return false;
             }
-            catch (HttpListenerException)
-            { }
-            catch (ObjectDisposedException)
-            { }
 
-            result = default;
-            return false;
+            ++_activeRequests;
         }
 
         try
@@ -677,6 +679,11 @@ public class HttpServer
                 NumberHandling = System.Text.Json.Serialization.JsonNumberHandling.AllowNamedFloatingPointLiterals, // Allow "NaN"
             }
         ));
+    }
+
+    internal byte[] ReadSnapshot()
+    {
+        return TryRunHardwareRequest(() => BuildJsonResponse(false), out byte[] bytes) ? bytes : null;
     }
 
     private async Task SendJsonAsync(HttpListenerResponse response, HttpListenerRequest request, bool resetMinMax = false)

@@ -16,50 +16,71 @@ namespace LibreHardwareMonitor.Windows.Forms;
 public static class Program
 {
     [STAThread]
-    public static void Main()
+    public static int Main(string[] args)
     {
-        if (!AllRequiredFilesAvailable())
-            Environment.Exit(0);
+        NamedPipeOptions pipeOptions;
+        try
+        {
+            pipeOptions = NamedPipeOptions.Parse(args);
+        }
+        catch (ArgumentException ex)
+        {
+            Console.Error.WriteLine(ex.Message);
+            return 2;
+        }
+
+        if (!AllRequiredFilesAvailable(showDialog: !pipeOptions.Enabled.HasValue))
+            return pipeOptions.Enabled.HasValue ? 1 : 0;
 
         HardwareLocalization.Culture = CultureInfo.GetCultureInfo("en-US");
 
         Application.EnableVisualStyles();
         Application.SetCompatibleTextRenderingDefault(false);
-        using (MainForm form = new MainForm())
+        using (MainForm form = new MainForm(pipeOptions))
         {
+            if (form.SessionPipeStartError != null)
+            {
+                Console.Error.WriteLine($"Could not start the local named pipe: {form.SessionPipeStartError}");
+                return 1;
+            }
+
             form.FormClosed += delegate
             {
                 Application.Exit();
             };
             Application.Run();
         }
+
+        return 0;
     }
 
-    private static bool IsFileAvailable(string fileName)
+    private static bool IsFileAvailable(string fileName, bool showDialog)
     {
         string path = Path.GetDirectoryName(Application.ExecutablePath) + Path.DirectorySeparatorChar;
         if (!File.Exists(path + fileName))
         {
-            MessageBox.Show("The following file could not be found: " + fileName +
-                            "\nPlease extract all files from the archive.", "Error",
-                            MessageBoxButtons.OK, MessageBoxIcon.Error);
+            string message = "The following file could not be found: " + fileName + "\nPlease extract all files from the archive.";
+            if (showDialog)
+                MessageBox.Show(message, "Error", MessageBoxButtons.OK, MessageBoxIcon.Error);
+            else
+                Console.Error.WriteLine(message);
             return false;
         }
         return true;
     }
 
-    private static bool AllRequiredFilesAvailable()
+    private static bool AllRequiredFilesAvailable(bool showDialog)
     {
-        if (!IsFileAvailable("Aga.Controls.dll"))
+        if (!IsFileAvailable("Aga.Controls.dll", showDialog))
             return false;
 
-        if (!IsFileAvailable("LibreHardwareMonitorLib.dll"))
+        if (!IsFileAvailable("LibreHardwareMonitorLib.dll", showDialog))
             return false;
 
-        if (!IsFileAvailable("OxyPlot.dll"))
+        if (!IsFileAvailable("OxyPlot.dll", showDialog))
             return false;
 
-        if (!IsFileAvailable("OxyPlot.WindowsForms.dll"))
+        if (!IsFileAvailable("OxyPlot.WindowsForms.dll", showDialog))
             return false;
 
         return true;

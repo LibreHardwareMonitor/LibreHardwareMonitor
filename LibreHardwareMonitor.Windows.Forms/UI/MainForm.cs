@@ -57,6 +57,7 @@ public sealed partial class MainForm : Form
     private readonly UserOption _readRamSensors;
     private readonly Node _root;
     private readonly UserOption _runWebServer;
+    private LocalSensorPipe _localPipe;
     private readonly UserRadioGroup _sensorValuesTimeWindow;
     private readonly PersistentSettings _settings;
     private readonly UserOption _showGadget;
@@ -80,7 +81,9 @@ public sealed partial class MainForm : Form
     private UserRadioGroup _strokeThickness;
     private double _plotStrokeThickness = 2;
 
-    public MainForm()
+    public MainForm() : this(new NamedPipeOptions()) { }
+
+    internal MainForm(NamedPipeOptions pipeOptions)
     {
         InitializeComponent();
         _uiContext = SynchronizationContext.Current ?? new WindowsFormsSynchronizationContext();
@@ -481,6 +484,42 @@ public sealed partial class MainForm : Form
 
         startupMenuItem.Visible = _startupManager.IsAvailable;
 
+        localPipeMenuItem.Visible = !Software.OperatingSystem.IsUnix;
+        if (!Software.OperatingSystem.IsUnix)
+        {
+            UserOption runLocalPipe = new(pipeOptions.Enabled.HasValue ? null : "localPipeMenuItem", pipeOptions.Enabled ?? false, localPipeMenuItem, _settings);
+            bool requiredAtStartup = pipeOptions.Enabled == true;
+            runLocalPipe.Changed += delegate
+            {
+                if (!runLocalPipe.Value)
+                {
+                    _localPipe?.Dispose();
+                    _localPipe = null;
+                    return;
+                }
+
+                try
+                {
+                    _localPipe = new LocalSensorPipe(Server.ReadSnapshot, pipeOptions.Reader);
+                }
+                catch (Exception ex) when (ex is IOException or UnauthorizedAccessException or Win32Exception)
+                {
+                    runLocalPipe.Value = false;
+                    if (requiredAtStartup)
+                        SessionPipeStartError = ex.Message;
+                    else
+                        MessageBox.Show(this, ex.Message, "Could not start the local named pipe", MessageBoxButtons.OK, MessageBoxIcon.Warning);
+                }
+            };
+            requiredAtStartup = false;
+        }
+
+        if (SessionPipeStartError != null)
+        {
+            CloseApplication(saveConfiguration: false);
+            return;
+        }
+
         if (startMinMenuItem.Checked)
         {
             if (!minTrayMenuItem.Checked)
@@ -514,6 +553,8 @@ public sealed partial class MainForm : Form
     }
 
     public HttpServer Server { get; }
+
+    internal string SessionPipeStartError { get; private set; }
 
     private void BackgroundUpdater_DoWork(object sender, DoWorkEventArgs e)
     {
@@ -1283,7 +1324,7 @@ public sealed partial class MainForm : Form
             node.IsExpanded = false;
     }
 
-    private void CloseApplication()
+    private void CloseApplication(bool saveConfiguration = true)
     {
         if (_switchingHardwareDriver)
         {
@@ -1304,8 +1345,11 @@ public sealed partial class MainForm : Form
         Visible = false;
         _systemTray.IsMainIconEnabled = false;
         timer.Enabled = false;
+        _localPipe?.Dispose();
+        Server.PauseRequestsAsync().GetAwaiter().GetResult();
         _computer.Close();
-        SaveConfiguration();
+        if (saveConfiguration)
+            SaveConfiguration();
         if (_runWebServer.Value)
             Server.Quit();
 

@@ -32,6 +32,23 @@ Otherwise, you can download the *latest* nightly build
 [here (Windows.Forms)](https://nightly.link/LibreHardwareMonitor/LibreHardwareMonitor/workflows/master/master/LibreHardwareMonitor.Windows.Forms.zip)
 or [here (Avalonia)](https://nightly.link/LibreHardwareMonitor/LibreHardwareMonitor/workflows/master/master/LibreHardwareMonitor.Avalonia%20%28win-x64%29.zip).
 
+### Local sensor pipe (Windows Forms)
+
+Enable **Options → Local named pipe** to let local applications read the same sensor tree as `/data.json`.
+The pipe defaults to off and can run independently of the HTTP server. For one launch, use `--named-pipe`
+or `--named-pipe=on` to enable it, or `--named-pipe=off` to disable it. When supplied, the override and
+later changes to that menu option apply only to this process. The next ordinary launch uses the saved preference.
+
+Connect to `\\.\pipe\LibreHardwareMonitor.Snapshot.<PID>` for the Windows Forms process you launched.
+Windows rejects remote clients. By default only the launching account has access. To grant a second account
+or group access for this launch, add `--named-pipe-reader=<SID>` when enabling the pipe. Clients can use
+`PipeAccessRights.ReadWrite` and identification-level impersonation, and verify the server PID before reading.
+
+Two clients can hold persistent connections. Send the ASCII command `LATEST`, prefixed with its four-byte
+little-endian length. The reply uses the same framing and contains a UTF-8 JSON sensor tree. Hardware
+updates continue at the chosen application interval. Commands are limited to 256 bytes and replies to 1 MiB.
+A JSON `error` describes a busy tree, an unsupported command or a response exceeding the limit.
+
 ## How can I help improve it?
 The LibreHardwareMonitor team welcomes feedback and contributions!<br/>
 You can check if it works properly on your motherboard. For many manufacturers, the way of reading data differs a bit, so if you notice any inaccuracies, please send us a pull request. If you have any suggestions or improvements, don't hesitate to create an issue.
