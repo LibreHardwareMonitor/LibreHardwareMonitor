@@ -7,22 +7,27 @@ using LanguageResources = LibreHardwareMonitor.Avalonia.Localization.Resources.R
 namespace LibreHardwareMonitor.Avalonia.Localization.Services;
 
 /// <summary>
-/// Selects an available user interface culture and applies it to resources and formatting.
+/// Selects a supported culture for localized resources and formatting.
 /// </summary>
 public static class AppCulture
 {
     /// <summary>
-    /// Gets the operating system's regional formatting culture before UI localization.
+    /// Holds the UI culture captured at type initialization.
+    /// </summary>
+    private static readonly CultureInfo _systemUICulture = CultureInfo.CurrentUICulture;
+
+    /// <summary>
+    /// Gets the regional formatting culture captured at type initialization.
     /// </summary>
     public static CultureInfo SystemFormattingCulture { get; } = CultureInfo.CurrentCulture;
 
     /// <summary>
-    /// Gets the culture used when the system language is not supported.
+    /// Identifies the fallback culture for unsupported language names.
     /// </summary>
     public const string DefaultName = "en-US";
 
     /// <summary>
-    /// Lists the cultures for which application resources are available.
+    /// Stores the culture names supported by the application resources.
     /// </summary>
     private static readonly IReadOnlyList<string> _supportedCultureNames = Array.AsReadOnly(new[]
     {
@@ -36,18 +41,20 @@ public static class AppCulture
     public static IReadOnlyList<string> SupportedCultureNames => _supportedCultureNames;
 
     /// <summary>
-    /// Selects the supported language matching the current system user interface culture.
+    /// Finds the supported culture that best matches the captured system UI culture.
     /// </summary>
-    /// <returns>The name of the selected culture.</returns>
+    /// <returns>The exact supported match, the first match by language, or <see cref="DefaultName"/>.</returns>
     public static string GetSystemDefaultName()
     {
-        CultureInfo systemCulture = CultureInfo.CurrentUICulture;
+        CultureInfo systemCulture = _systemUICulture;
 
+        // Prefer an exact culture match.
         if (TryGetSupportedName(systemCulture.Name, out string supportedName))
         {
             return supportedName;
         }
 
+        // Find the first supported culture with the same two-letter language code.
         foreach (string name in _supportedCultureNames)
         {
             CultureInfo supportedCulture = CultureInfo.GetCultureInfo(name);
@@ -66,8 +73,8 @@ public static class AppCulture
     /// <summary>
     /// Checks whether a culture has application resources.
     /// </summary>
-    /// <param name="cultureName">The culture name to check.</param>
-    /// <returns><see langword="true"/> when the culture is supported.</returns>
+    /// <param name="cultureName">The culture name to check. Matching is case-insensitive.</param>
+    /// <returns><see langword="true"/> for a supported name. Otherwise, <see langword="false"/>.</returns>
     public static bool IsSupported(string cultureName)
     {
         return TryGetSupportedName(cultureName, out _);
@@ -76,8 +83,8 @@ public static class AppCulture
     /// <summary>
     /// Resolves a supported culture name or falls back to the default language.
     /// </summary>
-    /// <param name="cultureName">The requested culture name.</param>
-    /// <returns>The supported culture name.</returns>
+    /// <param name="cultureName">The requested culture name. Matching is case-insensitive.</param>
+    /// <returns>The canonical supported name or <see cref="DefaultName"/> for an unsupported or null name.</returns>
     public static string Normalize(string cultureName)
     {
         return TryGetSupportedName(cultureName, out string supportedName)
@@ -86,9 +93,9 @@ public static class AppCulture
     }
 
     /// <summary>
-    /// Applies a supported culture to the current and future threads and to the resource class.
+    /// Sets the localized resource culture.
     /// </summary>
-    /// <param name="cultureName">The requested culture name.</param>
+    /// <param name="cultureName">The requested culture name. Unsupported or null names use <see cref="DefaultName"/>.</param>
     public static void SetCurrent(string cultureName)
     {
         CultureInfo culture = CultureInfo.GetCultureInfo(Normalize(cultureName));
@@ -102,10 +109,11 @@ public static class AppCulture
     /// Finds the canonical name of a supported culture.
     /// </summary>
     /// <param name="cultureName">The culture name to search for.</param>
-    /// <param name="supportedName">The matching supported culture name, when found.</param>
-    /// <returns><see langword="true"/> when an exact supported culture name exists.</returns>
+    /// <param name="supportedName">The canonical matching name or <see langword="null"/> when there is no match.</param>
+    /// <returns><see langword="true"/> for an exact match, ignoring case. Otherwise, <see langword="false"/>.</returns>
     private static bool TryGetSupportedName(string cultureName, out string supportedName)
     {
+        // Compare each supported name to the requested name and return its canonical spelling.
         foreach (string name in _supportedCultureNames)
         {
             if (string.Equals(name, cultureName, StringComparison.OrdinalIgnoreCase))
