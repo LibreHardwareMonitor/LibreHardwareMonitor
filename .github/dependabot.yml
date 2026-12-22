@@ -5,10 +5,7 @@ version: 2
 updates:
   - package-ecosystem: "nuget"
     directories: 
-     - "/LibreHardwareMonitor.Windows.Forms"
-     - "/LibreHardwareMonitor.Avalonia"
-     - "/LibreHardwareMonitorLib"
-     - "/Aga.Controls"
+     - "/"
     schedule:
       interval: "daily"
     open-pull-requests-limit: 10
