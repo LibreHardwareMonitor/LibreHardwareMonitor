@@ -373,7 +373,8 @@ public abstract class EmbeddedController : Hardware
             ECSensor.TempCPU,
             ECSensor.TempCPUPackage,
             ECSensor.TempMB,
-            ECSensor.TempVrm),
+            ECSensor.TempVrm,
+            ECSensor.TempTSensor2),
         new(Model.FRANBMCP06,
             BoardFamily.CrOS,
             null),
@@ -511,6 +512,7 @@ public abstract class EmbeddedController : Hardware
                 { ECSensor.PowerVrmCore, new EmbeddedControllerSource("VRM Vcore (Power Out)", SensorType.Power, 0x015C, 2, factor: 0.125f) },
                 { ECSensor.PowerVrmSoc, new EmbeddedControllerSource("VRM SOC (Power Out)", SensorType.Power, 0x041E, 2, isLittleEndian: true) },
                 { ECSensor.TempTSensor, new EmbeddedControllerSource("T Sensor", SensorType.Temperature, 0x0036, blank: -40) },
+                { ECSensor.TempTSensor2, new EmbeddedControllerSource("T Sensor", SensorType.Temperature, 0x0037, blank: -40) },
                 { ECSensor.TempTSensorAlt, new EmbeddedControllerSource("T Sensor", SensorType.Temperature, 0x0035, blank: -40) },
                 { ECSensor.FanCPUOpt, new EmbeddedControllerSource("CPU Optional Fan", SensorType.Fan, 0x00b0, 2) }
             }
