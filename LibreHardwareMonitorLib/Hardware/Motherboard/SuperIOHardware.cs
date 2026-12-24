@@ -1755,9 +1755,8 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("+3.3V", 1, 6.5F, 10));
                         v.Add(new Voltage("+12V", 2, 5, 1));
                         v.Add(new Voltage("+5V", 3, 1.5F, 1));
-                        // NO DIMM C/D channels on this motherboard; gives a very tiny voltage reading
-                        // v.Add(new Voltage("DIMM C/D", 4, 0, 1));
-                        v.Add(new Voltage("iGPU VAXG", 5, 0, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4, 0, 1));
+                        v.Add(new Voltage("CPU System Agent", 5, 0, 1));
                         v.Add(new Voltage("DIMM A/B", 6, 0, 1));
                         v.Add(new Voltage("+3V Standby", 7, 10, 10));
                         v.Add(new Voltage("CMOS Battery", 8, 10, 10));
