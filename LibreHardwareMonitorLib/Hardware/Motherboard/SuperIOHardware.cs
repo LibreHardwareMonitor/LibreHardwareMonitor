@@ -2001,30 +2001,22 @@ internal sealed class SuperIOHardware : Hardware
                         f.Add(new Fan("System Fan #1", 1));
                         f.Add(new Fan("System Fan #2", 2));
                         f.Add(new Fan("System Fan #3", 3));
+                        f.Add(new Fan("CPU Optional Fan", 4));
 
-                        if (model == Model.B650_EAGLE_AX)
+                        if (model is not (Model.B650_EAGLE_AX or Model.B650_GAMING_X_AX))
                         {
-                            f.Add(new Fan("CPU Optional Fan", 4));
-                        }
-                        else
-                        {
-                            f.Add(new Fan("System Fan #4 / Pump", 4));
-                            f.Add(new Fan("CPU Optional Fan", 5));
+                            f.Add(new Fan("System Fan #4 / Pump", 5));
                         }
 
                         c.Add(new Control("CPU Fan", 0));
                         c.Add(new Control("System Fan #1", 1));
                         c.Add(new Control("System Fan #2", 2));
                         c.Add(new Control("System Fan #3", 3));
+                        c.Add(new Control("CPU Optional Fan", 4));
 
-                        if (model == Model.B650_EAGLE_AX)
+                        if (model is not (Model.B650_EAGLE_AX or Model.B650_GAMING_X_AX))
                         {
-                            c.Add(new Control("CPU Optional Fan", 4));
-                        }
-                        else
-                        {
-                            c.Add(new Control("System Fan #4 / Pump", 4));
-                            c.Add(new Control("CPU Optional Fan", 5));
+                            c.Add(new Control("System Fan #4 / Pump", 5));
                         }
 
                         break;
