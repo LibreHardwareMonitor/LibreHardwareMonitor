@@ -25,6 +25,7 @@ using LibreHardwareMonitor.Hardware.Memory;
 using LibreHardwareMonitor.Hardware.Motherboard;
 using LibreHardwareMonitor.Hardware.Network;
 using LibreHardwareMonitor.Hardware.PowerMonitor;
+using LibreHardwareMonitor.Hardware.PresentMon;
 using LibreHardwareMonitor.Hardware.Psu.Corsair;
 using LibreHardwareMonitor.Hardware.Psu.Msi;
 using LibreHardwareMonitor.Hardware.Storage;
@@ -52,6 +53,9 @@ public class Computer : IComputer
     private readonly HardwareCategory _psu = new(HardwareCategoryKind.Psu);
     private readonly HardwareCategory _storage = new(HardwareCategoryKind.Storage);
 
+    private readonly HardwareCategory _presentMon = new(HardwareCategoryKind.PresentMon);
+    private uint _presentMonProcessId;
+
     private bool _groupOperationInProgress;
     private bool _open;
     private SMBios _smbios;
@@ -70,7 +74,7 @@ public class Computer : IComputer
     public Computer(ISettings settings)
     {
         _settings = settings ?? new Settings();
-        _categories = [_motherboard, _cpu, _memory, _gpu, _powerMonitor, _controller, _storage, _network, _psu, _battery];
+        _categories = [_motherboard, _cpu, _memory, _gpu, _powerMonitor, _controller, _storage, _network, _psu, _battery, _presentMon];
     }
 
     /// <inheritdoc />
@@ -94,6 +98,23 @@ public class Computer : IComputer
                 return list;
             }
         }
+    }
+
+    /// <summary>
+    /// Gets or sets the process to monitor with PresentMon. Zero follows the foreground window.
+    /// PresentMon monitoring must be enabled separately through <see cref="IsPresentMonEnabled"/>.
+    /// </summary>
+    public uint PresentMonProcessId
+    {
+        get => _presentMonProcessId;
+        set => _presentMonProcessId = value;
+    }
+
+    /// <inheritdoc />
+    public bool IsPresentMonEnabled
+    {
+        get => _presentMon.Enabled;
+        set => SetGroupEnabled(_presentMon, value);
     }
 
     /// <inheritdoc />
@@ -545,6 +566,9 @@ public class Computer : IComputer
                 yield return new CorsairPsuGroup(_settings);
                 yield return new MsiPsuGroup(_settings);
                 break;
+            case HardwareCategoryKind.PresentMon:
+                yield return new PresentMonGroup(_settings, () => PresentMonProcessId);
+                break;
             case HardwareCategoryKind.Battery:
                 yield return new BatteryGroup(_settings);
                 break;
@@ -818,6 +842,7 @@ public class Computer : IComputer
 
     private enum HardwareCategoryKind
     {
+        PresentMon,
         Motherboard,
         Cpu,
         Memory,
