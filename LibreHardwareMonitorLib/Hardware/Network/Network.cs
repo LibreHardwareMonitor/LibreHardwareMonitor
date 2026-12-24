@@ -4,12 +4,15 @@
 // All Rights Reserved.
 
 using System;
+using System.Collections.Generic;
 using System.Diagnostics;
+using System.Linq;
 using System.Net.NetworkInformation;
+using System.Net.Sockets;
 
 namespace LibreHardwareMonitor.Hardware.Network;
 
-internal sealed class Network : Hardware
+internal sealed class Network : Hardware, INetworkHardware
 {
     private readonly Sensor _dataDownloaded;
     private readonly Sensor _dataUploaded;
@@ -24,6 +27,7 @@ internal sealed class Network : Hardware
         : base(networkInterface.Name, new Identifier("nic", networkInterface.Id), settings)
     {
         NetworkInterface = networkInterface;
+        UpdateAddresses(networkInterface);
         _dataUploaded = new Sensor("Data Uploaded", 2, SensorType.Data, this, settings);
         ActivateSensor(_dataUploaded);
         _dataDownloaded = new Sensor("Data Downloaded", 3, SensorType.Data, this, settings);
@@ -45,6 +49,28 @@ internal sealed class Network : Hardware
     }
 
     internal NetworkInterface NetworkInterface { get; private set; }
+
+    public IReadOnlyList<string> IPv4Addresses { get; private set; } = [];
+
+    // A NetworkInterface holds the addresses as they were when it was enumerated,
+    // so a freshly enumerated instance is needed to see changes.
+    internal void UpdateAddresses(NetworkInterface networkInterface)
+    {
+        try
+        {
+            IPv4Addresses = networkInterface.OperationalStatus == OperationalStatus.Up
+                ? networkInterface.GetIPProperties()
+                                  .UnicastAddresses
+                                  .Where(static x => x.Address.AddressFamily == AddressFamily.InterNetwork)
+                                  .Select(static x => x.Address.ToString())
+                                  .ToArray()
+                : [];
+        }
+        catch (NetworkInformationException)
+        {
+            IPv4Addresses = [];
+        }
+    }
 
     public override void Update()
     {

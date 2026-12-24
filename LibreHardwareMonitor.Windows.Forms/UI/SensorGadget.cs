@@ -14,6 +14,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using LibreHardwareMonitor.Hardware;
+using LibreHardwareMonitor.Hardware.Network;
 using LibreHardwareMonitor.Windows.Forms.UI.Themes;
 using LibreHardwareMonitor.Windows.Forms.Utilities;
 
@@ -53,6 +54,9 @@ public class SensorGadget : Gadget
     private readonly IDictionary<IHardware, IList<ISensor>> _sensors = new SortedDictionary<IHardware, IList<ISensor>>(new HardwareComparer());
     private readonly PersistentSettings _settings;
     private readonly UserOption _hardwareNames;
+    private readonly UserOption _ipAddresses;
+    private readonly UserOption _externalIpAddresses;
+    private readonly ExternalIpResolver _externalIpResolver = new ExternalIpResolver();
 
     private Font _largeFont;
     private Font _smallFont;
@@ -146,6 +150,10 @@ public class SensorGadget : Gadget
         ContextMenuStrip contextMenuStrip = new ContextMenuStrip();
         ToolStripMenuItem hardwareNamesItem = new ToolStripMenuItem("Hardware Names");
         contextMenuStrip.Items.Add(hardwareNamesItem);
+        ToolStripMenuItem ipAddressesItem = new ToolStripMenuItem("Network IP Addresses");
+        contextMenuStrip.Items.Add(ipAddressesItem);
+        ToolStripMenuItem externalIpAddressesItem = new ToolStripMenuItem("Network External IP Addresses");
+        contextMenuStrip.Items.Add(externalIpAddressesItem);
         ToolStripMenuItem fontSizeMenu = new ToolStripMenuItem("Font Size");
         for (int i = 0; i < 5; i++)
         {
@@ -259,9 +267,21 @@ public class SensorGadget : Gadget
         ContextMenuStrip = contextMenuStrip;
 
         _hardwareNames = new UserOption("sensorGadget.Hardwarenames", true, hardwareNamesItem, settings);
+        _ipAddresses = new UserOption("sensorGadget.IpAddresses", false, ipAddressesItem, settings);
+        _externalIpAddresses = new UserOption("sensorGadget.ExternalIpAddresses", false, externalIpAddressesItem, settings);
         _hardwareNames.Changed += delegate
         {
             Resize();
+        };
+        _ipAddresses.Changed += delegate
+        {
+            Resize();
+            Redraw();
+        };
+        _externalIpAddresses.Changed += delegate
+        {
+            Resize();
+            Redraw();
         };
 
         UserOption alwaysOnTop = new UserOption("sensorGadget.AlwaysOnTop", false, alwaysOnTopItem, settings);
@@ -321,6 +341,7 @@ public class SensorGadget : Gadget
 
     public override void Dispose()
     {
+        _externalIpResolver.Dispose();
 
         _largeFont.Dispose();
         _largeFont = null;
@@ -1031,6 +1052,10 @@ public class SensorGadget : Gadget
                     y += _hardwareLineHeight - _sensorLineHeight;
                 y += _hardwareLineHeight;
             }
+            if (ShowsIpAddress(pair.Key))
+                y += _sensorLineHeight;
+            if (ShowsExternalIpAddress(pair.Key))
+                y += _sensorLineHeight;
             y += pair.Value.Count * _sensorLineHeight;
         }
 
@@ -1128,6 +1153,44 @@ public class SensorGadget : Gadget
                     new RectangleF(0, 0, progress * barFore.Width, barFore.Height), GraphicsUnit.Pixel);
     }
 
+    private bool ShowsIpAddress(IHardware hardware)
+    {
+        return _ipAddresses.Value && hardware is INetworkHardware;
+    }
+
+    private bool ShowsExternalIpAddress(IHardware hardware)
+    {
+        return _externalIpAddresses.Value && hardware is INetworkHardware;
+    }
+
+    private void DrawIpAddress(Graphics g, INetworkHardware network, int y)
+    {
+        IReadOnlyList<string> addresses = network.IPv4Addresses;
+        string formatted = addresses.Count > 0 ? string.Join(", ", addresses) : "-";
+
+        // Without hardware names, label the line with the adapter name to tell the cards apart.
+        DrawTextLine(g, _hardwareNames.Value ? "Local IP" : network.Name, formatted, y);
+    }
+
+    private void DrawExternalIpAddress(Graphics g, INetworkHardware network, int y)
+    {
+        IReadOnlyList<string> addresses = network.IPv4Addresses;
+        string formatted = addresses.Count > 0 ? _externalIpResolver.Get(addresses[0]) : "-";
+
+        DrawTextLine(g, _hardwareNames.Value || _ipAddresses.Value ? "External IP" : network.Name, formatted, y);
+    }
+
+    private void DrawTextLine(Graphics g, string label, string value, int y)
+    {
+        int w = Size.Width;
+
+        g.DrawString(value, _smallFont, _textBrush, new RectangleF(-1, y - 1, w - _rightMargin + 3, 0), _alignRightStringFormat);
+
+        int remainingWidth = w - (int)Math.Floor(g.MeasureString(value, _smallFont, w, StringFormat.GenericTypographic).Width) - _rightMargin - _leftMargin - 2;
+        if (remainingWidth > 0)
+            g.DrawString(label, _smallFont, _textBrush, new RectangleF(_leftMargin - 1, y - 1, remainingWidth, 0), _trimStringFormat);
+    }
+
     protected override void OnPaint(PaintEventArgs e)
     {
         try
@@ -1162,6 +1225,18 @@ public class SensorGadget : Gadget
                     x += _iconSize + 1;
                     g.DrawString(pair.Key.Name, _largeFont, _textBrush, new Rectangle(x, y - 1, w - RightBorder - x, 0), _stringFormat);
                     y += _hardwareLineHeight;
+                }
+
+                if (ShowsIpAddress(pair.Key))
+                {
+                    DrawIpAddress(g, (INetworkHardware)pair.Key, y);
+                    y += _sensorLineHeight;
+                }
+
+                if (ShowsExternalIpAddress(pair.Key))
+                {
+                    DrawExternalIpAddress(g, (INetworkHardware)pair.Key, y);
+                    y += _sensorLineHeight;
                 }
     
                 foreach (ISensor sensor in pair.Value)
