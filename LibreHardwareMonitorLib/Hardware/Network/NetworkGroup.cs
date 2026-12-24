@@ -87,6 +87,10 @@ internal class NetworkGroup : IGroup, IHardwareChanged
                 removables.Add(network);
             }
 
+            // Refresh the addresses of the remaining ones.
+            foreach (Network network in hardware)
+                network.UpdateAddresses(networkInterfaces.First(x => x.Id == network.NetworkInterface.Id));
+
             // Add new ones.
             foreach (NetworkInterface networkInterface in networkInterfaces)
             {
