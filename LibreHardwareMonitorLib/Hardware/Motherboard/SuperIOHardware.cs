@@ -6692,11 +6692,6 @@ internal sealed class SuperIOHardware : Hardware
                     case Model.X570_AORUS_MASTER: // IT879XE
                     case Model.X570_AORUS_PRO:
                     case Model.X570_AORUS_ULTRA:
-                    case Model.B550_AORUS_MASTER:
-                    case Model.B550_AORUS_PRO:
-                    case Model.B550_AORUS_PRO_AC:
-                    case Model.B550_AORUS_PRO_AX:
-                    case Model.B550_VISION_D:
                         v.Add(new Voltage("Voltage #0", 0));
                         v.Add(new Voltage("DDRVTT AB", 1));
                         v.Add(new Voltage("Chipset Core", 2));
@@ -6707,6 +6702,32 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("+3V Standby", 7, 1f, 1f));
                         v.Add(new Voltage("CMOS Battery", 8, 1f, 1f));
                         t.Add(new Temperature("PCIe x8", 0));
+                        t.Add(new Temperature("External #2", 1));
+                        t.Add(new Temperature("System #2", 2));
+                        f.Add(new Fan("System Fan #5 / Pump", 0));
+                        f.Add(new Fan("System Fan #6 / Pump", 1));
+                        f.Add(new Fan("System Fan #4", 2));
+                        c.Add(new Control("System Fan #5 / Pump", 0));
+                        c.Add(new Control("System Fan #6 / Pump", 1));
+                        c.Add(new Control("System Fan #4", 2));
+
+                        break;
+
+                    case Model.B550_AORUS_MASTER: // ITE IT8792E
+                    case Model.B550_AORUS_PRO:
+                    case Model.B550_AORUS_PRO_AC:
+                    case Model.B550_AORUS_PRO_AX:
+                    case Model.B550_VISION_D:
+                        v.Add(new Voltage("Voltage #0", 0));
+                        v.Add(new Voltage("DDRVTT AB", 1));
+                        v.Add(new Voltage("Chipset Core", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("CPU VDD 1.8V", 4));
+                        v.Add(new Voltage("PM 2.5V", 5, 6.5F, 10));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 1f, 1f));
+                        v.Add(new Voltage("CMOS Battery", 8, 1f, 1f));
+                        t.Add(new Temperature("PCIe x4", 0));
                         t.Add(new Temperature("External #2", 1));
                         t.Add(new Temperature("System #2", 2));
                         f.Add(new Fan("System Fan #5 / Pump", 0));
