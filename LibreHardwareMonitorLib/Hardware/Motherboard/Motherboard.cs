@@ -91,6 +91,12 @@ public class Motherboard : IHardware
         if (embeddedController != null)
             subHardwareList.Add(embeddedController);
 
+        AsusAcpi asusAcpi = AsusAcpi.Create(this, settings);
+        if (asusAcpi != null)
+        {
+            subHardwareList.Add(asusAcpi);
+        }
+
         SubHardware = subHardwareList.ToArray();
     }
 
