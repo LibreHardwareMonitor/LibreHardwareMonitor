@@ -47,6 +47,22 @@ You can check if it works properly on your motherboard. For many manufacturers, 
 | .NET 11 | ✅ | ❌ | ❌ |
 
 ## Developer information
+**Windows Forms web server**
+
+`GET /data.json` includes a root-level `Refresh` object identifying the most recent completed Windows Forms hardware update.
+For example, a response may include the following object:
+
+```json
+{"InstanceId":"d563f583-cbba-4cf4-8b41-80d8327ae77f","Sequence":42,"CompletedAtUnixMs":1797551720348}
+```
+
+`CompletedAtUnixMs` is UTC milliseconds since the Unix epoch when the application's hardware update visitor returned.
+`Sequence` advances once per completed pass, including passes where values stay the same. Repeated web requests reuse the
+same sequence. Compare sequences within one `InstanceId`, which changes when the application restarts. Individual devices
+may update less frequently than the application. Changes to display names, units and min/max counters can occur between
+updates. `Refresh` is null before the first completed pass, if the last pass failed, or if a pass overlaps the tree read.
+Adding or removing nodes also clears the stamp until a pass completes with stable tree membership.
+
 **Integrate the library in own application**
 1. Add the [LibreHardwareMonitorLib](https://www.nuget.org/packages/LibreHardwareMonitorLib/) NuGet package to your application.
 2. Use the sample code below.

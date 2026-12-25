@@ -304,6 +304,7 @@ public sealed partial class MainForm : Form
                                 _settings.GetValue("authenticationEnabled", false),
                                 _settings.GetValue("authenticationUserName", ""),
                                 _settings.GetValue("authenticationPassword", ""));
+        treeModel.NodesChanging += Server.NodesChanging;
 
         if (Server.PlatformNotSupported)
         {
@@ -517,7 +518,9 @@ public sealed partial class MainForm : Form
 
     private void BackgroundUpdater_DoWork(object sender, DoWorkEventArgs e)
     {
+        long treeRevision = Server.BeginRefresh();
         _computer.Accept(_updateVisitor);
+        Server.CompleteRefresh(treeRevision);
 
         if (_logSensors != null && _logSensors.Value && _delayCount >= 4)
             _logger.Log();
