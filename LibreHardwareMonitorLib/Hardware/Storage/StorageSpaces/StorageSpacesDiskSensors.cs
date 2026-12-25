@@ -5,8 +5,6 @@
 
 using System.Collections.Generic;
 using System.Text;
-using BlackSharp.Core.Converters;
-using BlackSharp.Core.Converters.Enums;
 using StorageDisk = BlackSharp.Hardware.Storage.Devices.StorageDevice;
 
 namespace LibreHardwareMonitor.Hardware.Storage.StorageSpaces;
@@ -83,11 +81,6 @@ internal abstract class StorageSpacesDiskSensors
             sensor.Value = null;
     }
 
-    protected static float? ToGigaByte(ulong? bytes)
-    {
-        return bytes.HasValue ? (float)DataUnitConverter.ToGigaByte(bytes.Value, DataUnit.Byte) : null;
-    }
-
     /// <summary>
     /// The state of a storage space, shown on the space's own disk. Size, used and free space
     /// already come from the disk itself.
@@ -125,8 +118,8 @@ internal abstract class StorageSpacesDiskSensors
             }
 
             _healthSensor.Value = StorageSpacesData.ToSensorValue(space.HealthStatus);
-            _allocatedSpaceSensor.Value = ToGigaByte(space.AllocatedSize);
-            _footprintSensor.Value = ToGigaByte(space.FootprintOnPool);
+            _allocatedSpaceSensor.Value = space.AllocatedSize;
+            _footprintSensor.Value = space.FootprintOnPool;
 
             // Reads 0 while a repair waits to start. A repair can take several passes, each with
             // its own total, so this can start again from a lower value.
@@ -179,7 +172,7 @@ internal abstract class StorageSpacesDiskSensors
             }
 
             _healthSensor.Value = StorageSpacesData.ToSensorValue(physicalDisk.HealthStatus);
-            _allocatedSpaceSensor.Value = ToGigaByte(physicalDisk.AllocatedSize);
+            _allocatedSpaceSensor.Value = physicalDisk.AllocatedSize;
         }
 
         public override void AppendReport(StringBuilder r)

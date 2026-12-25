@@ -7,8 +7,6 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using BlackSharp.Core.Converters;
-using BlackSharp.Core.Converters.Enums;
 
 namespace LibreHardwareMonitor.Hardware.Storage.StorageSpaces;
 
@@ -187,18 +185,13 @@ public sealed class StorageSpacesPool : Hardware
     {
         _healthSensor.Value = StorageSpacesData.ToSensorValue(pool.HealthStatus);
         _missingDisksSensor.Value = pool.PhysicalDisks.Count(physicalDisk => physicalDisk.IsMissing);
-        _totalSpaceSensor.Value = ToGigaByte(pool.Size);
-        _allocatedSpaceSensor.Value = ToGigaByte(pool.AllocatedSize);
-        _freeSpaceSensor.Value = ToGigaByte(pool.FreeSize);
+        _totalSpaceSensor.Value = pool.Size;
+        _allocatedSpaceSensor.Value = pool.AllocatedSize;
+        _freeSpaceSensor.Value = pool.FreeSize;
         _usedSpaceSensor.Value = pool.Size > 0 && pool.AllocatedSize.HasValue ? 100.0f * pool.AllocatedSize / pool.Size : null;
 
         // Reads 0 while a repair waits to start. A repair can take several passes, each with its
         // own total, so this can start again from a lower value.
         _repairProgressSensor.Value = pool.RepairProgress;
-    }
-
-    private static float? ToGigaByte(ulong? bytes)
-    {
-        return bytes.HasValue ? (float)DataUnitConverter.ToGigaByte(bytes.Value, DataUnit.Byte) : null;
     }
 }
