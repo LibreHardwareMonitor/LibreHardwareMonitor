@@ -2222,10 +2222,9 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CPU VCCGT", 4));
                         v.Add(new Voltage("CPU System Agent", 5));
                         v.Add(new Voltage("VDDQ", 6));
-                        v.Add(new Voltage("DDRVTT", 7));
-                        v.Add(new Voltage("PCHCore", 8));
-                        v.Add(new Voltage("CPU VCCIO", 9));
-                        v.Add(new Voltage("DDRVPP", 10));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
                         t.Add(new Temperature("System #1", 0));
                         t.Add(new Temperature("PCH", 1));
                         t.Add(new Temperature("CPU", 2));
