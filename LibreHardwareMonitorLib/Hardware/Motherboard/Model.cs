@@ -1227,6 +1227,9 @@ public enum Model
     X870I_AORUS_PRO_ICE,
     X870M_AORUS_ELITE_WIFI7,
     X870M_AORUS_ELITE_WIFI7_ICE,
+    TRX50_AERO_D,
+    TRX50_AI_TOP,
+    W790_AI_TOP,
 
     // Shuttle
     FH67,
