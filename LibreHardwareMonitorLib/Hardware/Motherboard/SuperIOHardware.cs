@@ -2244,7 +2244,6 @@ internal sealed class SuperIOHardware : Hardware
                         break;
 
                     case Model.Z390_M_GAMING: // IT8688E
-                    case Model.Z390_AORUS_ULTRA:
                     case Model.Z390_UD:
                         v.Add(new Voltage("Vcore", 0));
                         v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
@@ -3094,6 +3093,415 @@ internal sealed class SuperIOHardware : Hardware
 
                         break;
 
+                    case Model.B250_D3A: // ITE IT8686E
+                    case Model.B250_FINTECH: // ITE IT8686E
+                    case Model.B250_HD3P: // ITE IT8686E
+                    case Model.B250M_D3H: // ITE IT8686E
+                    case Model.B250M_GAMING5: // ITE IT8686E
+                    case Model.B250M_GAMING_3: // ITE IT8686E
+                    case Model.B360_M_AORUS_PRO: // ITE IT8686E
+                    case Model.B360HD3: // ITE IT8686E
+                    case Model.B360HD3P: // ITE IT8686E
+                    case Model.B360M_D3H_GSM: // ITE IT8686E
+                    case Model.B360M_D3H: // ITE IT8686E
+                    case Model.B360M_D3P_WG: // ITE IT8686E
+                    case Model.B365_HD3: // ITE IT8686E
+                    case Model.B365_M_AORUS_ELITE: // ITE IT8686E
+                    case Model.B365M_D3H: // ITE IT8686E
+                    case Model.H270_HD3: // ITE IT8686E
+                    case Model.H270_HD3P: // ITE IT8686E
+                    case Model.H270M_D3H: // ITE IT8686E
+                    case Model.H270M_DS3H: // ITE IT8686E
+                    case Model.H270M_GAMING3: // ITE IT8686E
+                    case Model.H310_D3: // ITE IT8686E
+                    case Model.H310_D3_2_0: // ITE IT8686E
+                    case Model.H370_HD3: // ITE IT8686E
+                    case Model.H370M_D3H_GSM: // ITE IT8686E
+                    case Model.H370M_D3H: // ITE IT8686E
+                    case Model.H370M_DS3H: // ITE IT8686E
+                    case Model.P310_D3: // ITE IT8686E
+                    case Model.Z270_HD3: // ITE IT8686E
+                    case Model.Z270_HD3P: // ITE IT8686E
+                    case Model.Z270M_D3H: // ITE IT8686E
+                    case Model.Z270M_D3P: // ITE IT8686E
+                    case Model.Z270P_D3: // ITE IT8686E
+                    case Model.Z270X_UD3: // ITE IT8686E
+                    case Model.Z370_HD3: // ITE IT8686E
+                    case Model.Z370_HD3_OP: // ITE IT8686E
+                    case Model.Z370_HD3P: // ITE IT8686E
+                    case Model.Z370M_AORUS_GAMING: // ITE IT8686E
+                    case Model.Z370M_D3H: // ITE IT8686E
+                    case Model.Z390_D: // ITE IT8688E
+                    case Model.Z390_GAMING_X: // ITE IT8688E
+                    case Model.Z390_M: // ITE IT8688E
+                    case Model.Z390_UD_V2: // ITE IT8688E
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System #1", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        t.Add(new Temperature("CPU", 2));
+                        t.Add(new Temperature("PCIe x16", 3));
+                        t.Add(new Temperature("VRM MOS", 4));
+                        t.Add(new Temperature("System #2", 5));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+                        f.Add(new Fan("System Fan #3", 3));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+                        c.Add(new Control("System Fan #2", 2));
+                        c.Add(new Control("System Fan #3", 3));
+
+                        break;
+
+                    case Model.B250M_D2V: // ITE IT8686E
+                    case Model.B250M_D3V: // ITE IT8686E
+                    case Model.B250M_DASH: // ITE IT8686E
+                    case Model.B250M_DS3H: // ITE IT8686E
+                    case Model.B250M_HD3: // ITE IT8686E
+                    case Model.B360M_D2V: // ITE IT8686E
+                    case Model.B360M_D3V: // ITE IT8686E
+                    case Model.B360M_GAMING_HD: // ITE IT8686E
+                    case Model.B360M_HD3: // ITE IT8686E
+                    case Model.B365M_D2V: // ITE IT8686E
+                    case Model.B365M_D3V: // ITE IT8686E
+                    case Model.B365M_GAMING_HD: // ITE IT8686E
+                    case Model.B365M_H: // ITE IT8686E
+                    case Model.B365M_HD3: // ITE IT8686E
+                    case Model.B365M_POWER: // ITE IT8686E
+                    case Model.GA_H310TN: // ITE IT8686E
+                    case Model.GA_H310TN_R2: // ITE IT8686E
+                    case Model.GA_IMB310N: // ITE IT8686E
+                    case Model.GA_IMB310TN: // ITE IT8686E
+                    case Model.GA_IMB310TN_M: // ITE IT8686E
+                    case Model.GA_IMB370TN: // ITE IT8686E
+                    case Model.H270N_WIFI: // ITE IT8686E
+                    case Model.H310M_A_2_0: // ITE IT8686E
+                    case Model.H310M_A: // ITE IT8686E
+                    case Model.H310M_D2VX_SI_2_0: // ITE IT8686E
+                    case Model.H310M_D3H: // ITE IT8686E
+                    case Model.H310M_D3H_2_0: // ITE IT8686E
+                    case Model.H310M_DS2: // ITE IT8686E
+                    case Model.H310M_DS2_2_0: // ITE IT8686E
+                    case Model.H310M_DS2V: // ITE IT8686E
+                    case Model.H310M_DS2V_2_0: // ITE IT8686E
+                    case Model.H310M_DS2V_DDR3: // ITE IT8686E
+                    case Model.H310M_H: // ITE IT8686E
+                    case Model.H310M_H_2_0: // ITE IT8686E
+                    case Model.H310M_HD2: // ITE IT8686E
+                    case Model.H310M_HD2_2_0: // ITE IT8686E
+                    case Model.H310M_HD3_2_0: // ITE IT8686E
+                    case Model.H310M_M_2_2_0: // ITE IT8686E
+                    case Model.H310M_S2: // ITE IT8686E
+                    case Model.H310M_S2_2_0: // ITE IT8686E
+                    case Model.H310M_S2H: // ITE IT8686E
+                    case Model.H310M_S2H_2_0: // ITE IT8686E
+                    case Model.H310M_S2H_GSM: // ITE IT8686E
+                    case Model.H310M_S2P: // ITE IT8686E
+                    case Model.H310M_S2V: // ITE IT8686E
+                    case Model.H310MSTX_HD3: // ITE IT8686E
+                    case Model.H310N: // ITE IT8686E
+                    case Model.H310N_2_0: // ITE IT8686E
+                    case Model.Q270M_D3H: // ITE IT8686E
+                    case Model.Q370M_D3H_GSM_PLUS: // ITE IT8686E
+                    case Model.Z270N_WIFI: // ITE IT8686E
+                    case Model.Z370M_DS3H: // ITE IT8686E
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        t.Add(new Temperature("CPU", 2));
+                        t.Add(new Temperature("VRM MOS", 4));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+
+                        break;
+
+                    case Model.B250N_PHOENIX_WIFI: // ITE IT8686E
+                    case Model.B360M_DS3H: // ITE IT8686E
+                    case Model.B360N_AORUS_GAMING_WIFI: // ITE IT8686E
+                    case Model.B360N_GSM: // ITE IT8686E
+                    case Model.B360N_WIFI: // ITE IT8686E
+                    case Model.H370N_WIFI: // ITE IT8686E
+                    case Model.Z270N_GAMING_5: // ITE IT8686E
+                    case Model.Z390_I_AORUS_PRO_WIFI: // ITE IT8688E
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System #1", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        t.Add(new Temperature("CPU", 2));
+                        t.Add(new Temperature("VRM MOS", 4));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+                        c.Add(new Control("System Fan #2", 2));
+
+                        break;
+
+                    case Model.B360_AORUS_GAMING_3: // ITE IT8686E
+                    case Model.GAMING_B8: // ITE IT8686E
+                    case Model.H270_GAMING_3: // ITE IT8686E
+                    case Model.H370_AORUS_GAMING_3_WIFI: // ITE IT8686E
+                    case Model.H370_AORUS_GAMING_3: // ITE IT8686E
+                    case Model.Z270_GAMING_3: // ITE IT8686E
+                    case Model.Z270_GAMING_K3: // ITE IT8686E
+                    case Model.Z270_PHOENIX_GAMING: // ITE IT8686E
+                    case Model.Z270MX_GAMING5: // ITE IT8686E
+                    case Model.Z270X_DESIGNARE: // ITE IT8686E
+                    case Model.Z270X_GAMING_5: // ITE IT8686E
+                    case Model.Z270X_GAMING_K5: // ITE IT8686E
+                    case Model.Z270X_GAMING_K7: // ITE IT8686E
+                    case Model.Z270X_GAMING_SOC: // ITE IT8686E
+                    case Model.Z270X_ULTRA_GAMING: // ITE IT8686E
+                    case Model.Z270XP_SLI: // ITE IT8686E
+                    case Model.Z370_AORUS_GAMING_3: // ITE IT8686E
+                    case Model.Z370_AORUS_GAMING_K3: // ITE IT8686E
+                    case Model.Z370_AORUS_GAMING_WIFI: // ITE IT8686E
+                    case Model.Z370_AORUS_ULTRA_GAMING_2_0: // ITE IT8686E
+                    case Model.Z370_AORUS_ULTRA_GAMING_2_0_OP: // ITE IT8686E
+                    case Model.Z370_AORUS_ULTRA_GAMING_WIFI: // ITE IT8686E
+                    case Model.Z370_AORUS_ULTRAGAMING_WIFI_OP: // ITE IT8686E
+                    case Model.Z370_AORUS_ULTRA_GAMING: // ITE IT8686E
+                    case Model.Z370_UD3H: // ITE IT8686E
+                    case Model.Z370XP_SLI: // ITE IT8686E
+                    case Model.Z390_AORUS_ELITE: // ITE IT8688E
+                    case Model.Z390_DESIGNARE: // ITE IT8688E
+                    case Model.Z390_GAMING_SLI: // ITE IT8688E
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System #1", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        t.Add(new Temperature("CPU", 2));
+                        t.Add(new Temperature("PCIe x16", 3));
+                        t.Add(new Temperature("VRM MOS", 4));
+                        t.Add(new Temperature("System #2", 5));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+                        f.Add(new Fan("System Fan #3 / Pump", 3));
+                        f.Add(new Fan("CPU Optional Fan", 4));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+                        c.Add(new Control("System Fan #2", 2));
+                        c.Add(new Control("System Fan #3 / Pump", 3));
+                        c.Add(new Control("CPU Optional Fan", 4));
+
+                        break;
+
+                    case Model.B365M_DS3H: // ITE IT8686E
+                    case Model.B365M_DS3H_WIFI: // ITE IT8686E
+                    case Model.Z370N_WIFI: // ITE IT8686E
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        t.Add(new Temperature("CPU", 2));
+                        t.Add(new Temperature("VRM MOS", 4));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+                        c.Add(new Control("System Fan #2", 2));
+
+                        break;
+
+                    case Model.C246_WU4: // ITE IT8688E
+                    case Model.Z270X_UD5: // ITE IT8686E
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System #1", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        t.Add(new Temperature("CPU", 2));
+                        t.Add(new Temperature("PCIe x16", 3));
+                        t.Add(new Temperature("VRM MOS", 4));
+                        t.Add(new Temperature("External #1", 5));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+                        f.Add(new Fan("CPU Optional Fan", 2));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+                        c.Add(new Control("CPU Optional Fan", 2));
+
+                        break;
+
+                    case Model.C246M_WU4: // ITE IT8688E
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        t.Add(new Temperature("CPU", 2));
+                        t.Add(new Temperature("PCIe x16", 3));
+                        t.Add(new Temperature("VRM MOS", 4));
+                        t.Add(new Temperature("System #2", 5));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+                        c.Add(new Control("System Fan #2", 2));
+
+                        break;
+
+                    case Model.Z270X_GAMING_7: // ITE IT8686E
+                    case Model.Z270X_GAMING_8: // ITE IT8686E
+                    case Model.Z370_AORUS_GAMING_5: // ITE IT8686E
+                    case Model.Z390_AORUS_MASTER: // ITE IT8688E
+                    case Model.Z390_AORUS_PRO_WIFI: // ITE IT8688E
+                    case Model.Z390_AORUS_ULTRA: // ITE IT8688E
+                    case Model.Z390_AORUS_XTREME_WATERFORCE5G: // ITE IT8688E
+                    case Model.Z390_AORUS_XTREME_WATERFORCE: // ITE IT8688E
+                    case Model.Z390_AORUS_XTREME: // ITE IT8688E
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System #1", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        t.Add(new Temperature("CPU", 2));
+                        t.Add(new Temperature("PCIe x16", 3));
+                        t.Add(new Temperature("VRM MOS", 4));
+                        t.Add(new Temperature("External #1", 5));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+                        f.Add(new Fan("System Fan #3", 3));
+                        f.Add(new Fan("CPU Optional Fan", 4));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+                        c.Add(new Control("System Fan #2", 2));
+                        c.Add(new Control("System Fan #3", 3));
+                        c.Add(new Control("CPU Optional Fan", 4));
+
+                        break;
+
+                    case Model.Z270X_GAMING_9: // ITE IT8686E
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System #1", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        t.Add(new Temperature("CPU", 2));
+                        t.Add(new Temperature("PCIe x16 #1", 3));
+                        t.Add(new Temperature("VRM MOS", 4));
+                        t.Add(new Temperature("External #1", 5));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+                        f.Add(new Fan("System Fan #3", 3));
+                        f.Add(new Fan("CPU Optional Fan", 4));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+                        c.Add(new Control("System Fan #2", 2));
+                        c.Add(new Control("System Fan #3", 3));
+                        c.Add(new Control("CPU Optional Fan", 4));
+
+                        break;
+
+                    case Model.Z370_AORUS_GAMING_7: // ITE IT8686E
+                    case Model.Z370_AORUS_GAMING_7_OP: // ITE IT8686E
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        t.Add(new Temperature("CPU", 2));
+                        t.Add(new Temperature("PCIe x16", 3));
+                        t.Add(new Temperature("VRM MOS", 4));
+                        t.Add(new Temperature("External #1", 5));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+                        f.Add(new Fan("System Fan #3", 3));
+                        f.Add(new Fan("CPU Optional Fan", 4));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+                        c.Add(new Control("System Fan #2", 2));
+                        c.Add(new Control("System Fan #3", 3));
+                        c.Add(new Control("CPU Optional Fan", 4));
+
+                        break;
+
                     default:
                         v.Add(new Voltage("Voltage #1", 0, true));
                         v.Add(new Voltage("Voltage #2", 1, true));
@@ -3445,6 +3853,203 @@ internal sealed class SuperIOHardware : Hardware
                         c.Add(new Control("CPU Fan", 0));
                         c.Add(new Control("CPU Optional Fan", 1));
                         c.Add(new Control("System Fan #1", 2));
+
+                        break;
+
+                    case Model.C246_WU4: // ITE IT8792E
+                        v.Add(new Voltage("Voltage #1", 0, true));
+                        v.Add(new Voltage("DDR VTT A/B", 1));
+                        v.Add(new Voltage("PCH Core", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("CPU VCCIO", 4));
+                        v.Add(new Voltage("DDR VPP A/B", 5, 6.49f, 10));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        t.Add(new Temperature("PCIe x8", 0));
+                        t.Add(new Temperature("External #2", 1));
+                        t.Add(new Temperature("System #2", 2));
+                        f.Add(new Fan("System Fan #3 / Pump", 0));
+                        f.Add(new Fan("System Fan #4 / Pump", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+                        c.Add(new Control("System Fan #3 / Pump", 0));
+                        c.Add(new Control("System Fan #4 / Pump", 1));
+                        c.Add(new Control("System Fan #2", 2));
+
+                        break;
+
+                    case Model.Z270X_GAMING_5: // ITE IT8792E
+                    case Model.Z270X_GAMING_K7: // ITE IT8792E
+                    case Model.Z270X_GAMING_SOC: // ITE IT8792E
+                        v.Add(new Voltage("Voltage #1", 0, true));
+                        v.Add(new Voltage("DDR VTT A/B", 1));
+                        v.Add(new Voltage("PCH Core", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("CPU VCCIO", 4));
+                        v.Add(new Voltage("DDR VPP A/B", 5, 6.49f, 10));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+
+                        break;
+
+                    case Model.Z270X_GAMING_7: // ITE IT8792E
+                    case Model.Z270X_GAMING_8: // ITE IT8792E
+                        v.Add(new Voltage("Voltage #1", 0, true));
+                        v.Add(new Voltage("DDR VTT A/B", 1));
+                        v.Add(new Voltage("PCH Core", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("CPU VCCIO", 4));
+                        v.Add(new Voltage("DDR VPP A/B", 5, 6.49f, 10));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        t.Add(new Temperature("PCIe x8", 0));
+                        t.Add(new Temperature("External #2", 1));
+                        t.Add(new Temperature("System #2", 2));
+                        f.Add(new Fan("System Fan #5 / Pump", 0));
+                        f.Add(new Fan("System Fan #6 / Pump", 1));
+                        f.Add(new Fan("System Fan #4", 2));
+                        c.Add(new Control("System Fan #5 / Pump", 0));
+                        c.Add(new Control("System Fan #6 / Pump", 1));
+                        c.Add(new Control("System Fan #4", 2));
+
+                        break;
+
+                    case Model.Z270X_GAMING_9: // ITE IT8792E
+                        v.Add(new Voltage("Voltage #1", 0, true));
+                        v.Add(new Voltage("DDR VTT A/B", 1));
+                        v.Add(new Voltage("PCH Core", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("CPU VCCIO", 4));
+                        v.Add(new Voltage("DDR VPP A/B", 5, 6.49f, 10));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        t.Add(new Temperature("PCIe x16 #2", 0));
+                        t.Add(new Temperature("External #2", 1));
+                        t.Add(new Temperature("System #2", 2));
+                        f.Add(new Fan("System Fan #5 / Pump", 0));
+                        f.Add(new Fan("System Fan #6 / Pump", 1));
+                        f.Add(new Fan("System Fan #4", 2));
+                        c.Add(new Control("System Fan #5 / Pump", 0));
+                        c.Add(new Control("System Fan #6 / Pump", 1));
+                        c.Add(new Control("System Fan #4", 2));
+
+                        break;
+
+                    case Model.Z270X_UD5: // ITE IT8792E
+                        v.Add(new Voltage("Voltage #1", 0, true));
+                        v.Add(new Voltage("DDR VTT A/B", 1));
+                        v.Add(new Voltage("PCH Core", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("CPU VCCIO", 4));
+                        v.Add(new Voltage("DDR VPP A/B", 5, 6.49f, 10));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        t.Add(new Temperature("PCIe x8", 0));
+                        t.Add(new Temperature("External #2", 1));
+                        t.Add(new Temperature("System #2", 2));
+                        f.Add(new Fan("System Fan #4 / Pump", 0));
+                        f.Add(new Fan("System Fan #2", 1));
+                        f.Add(new Fan("System Fan #3", 2));
+                        c.Add(new Control("System Fan #4 / Pump", 0));
+                        c.Add(new Control("System Fan #2", 1));
+                        c.Add(new Control("System Fan #3", 2));
+
+                        break;
+
+                    case Model.Z370_AORUS_GAMING_5: // ITE IT8792E
+                    case Model.Z370_AORUS_GAMING_7: // ITE IT8792E
+                        v.Add(new Voltage("Voltage #1", 0, true));
+                        v.Add(new Voltage("DDR VTT A/B", 1));
+                        v.Add(new Voltage("PCH Core", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("CPU VCCIO", 4));
+                        v.Add(new Voltage("DDR VPP A/B", 5, 6.49f, 10));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        t.Add(new Temperature("PCIe x8", 0));
+                        t.Add(new Temperature("External #2", 1));
+                        t.Add(new Temperature("System #2", 2));
+                        f.Add(new Fan("HPWR Fan / Pump", 0));
+                        f.Add(new Fan("System Fan #5 / Pump", 1));
+                        f.Add(new Fan("System Fan #4", 2));
+                        c.Add(new Control("HPWR Fan / Pump", 0));
+                        c.Add(new Control("System Fan #5 / Pump", 1));
+                        c.Add(new Control("System Fan #4", 2));
+
+                        break;
+
+                    case Model.Z370_AORUS_GAMING_7_OP: // ITE IT8792E
+                        v.Add(new Voltage("Voltage #1", 0, true));
+                        v.Add(new Voltage("DDR VTT A/B", 1));
+                        v.Add(new Voltage("PCH Core", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("CPU VCCIO", 4));
+                        v.Add(new Voltage("DDR VPP A/B", 5, 6.49f, 10));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        t.Add(new Temperature("PCIe x8", 0));
+                        t.Add(new Temperature("External #2", 1));
+                        t.Add(new Temperature("System #2", 2));
+                        f.Add(new Fan("System Fan #5", 0));
+                        f.Add(new Fan("System Fan #6", 1));
+                        f.Add(new Fan("System Fan #4", 2));
+                        c.Add(new Control("System Fan #5", 0));
+                        c.Add(new Control("System Fan #6", 1));
+                        c.Add(new Control("System Fan #4", 2));
+
+                        break;
+
+                    case Model.Z390_AORUS_MASTER: // ITE IT8792E
+                    case Model.Z390_AORUS_PRO_WIFI: // ITE IT8792E
+                    case Model.Z390_AORUS_ULTRA: // ITE IT8792E
+                    case Model.Z390_AORUS_XTREME: // ITE IT8792E
+                        v.Add(new Voltage("Voltage #1", 0, true));
+                        v.Add(new Voltage("DDR VTT A/B", 1));
+                        v.Add(new Voltage("PCH Core", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("CPU VCCIO", 4));
+                        v.Add(new Voltage("DDR VPP A/B", 5, 6.49f, 10));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        t.Add(new Temperature("PCIe x8", 0));
+                        t.Add(new Temperature("External #2", 1));
+                        t.Add(new Temperature("System #2", 2));
+                        f.Add(new Fan("System Fan #6 / Pump", 0));
+                        f.Add(new Fan("System Fan #5 / Pump", 1));
+                        f.Add(new Fan("System Fan #4", 2));
+                        c.Add(new Control("System Fan #6 / Pump", 0));
+                        c.Add(new Control("System Fan #5 / Pump", 1));
+                        c.Add(new Control("System Fan #4", 2));
+
+                        break;
+
+                    case Model.Z390_AORUS_XTREME_WATERFORCE5G: // ITE IT8792E
+                    case Model.Z390_AORUS_XTREME_WATERFORCE: // ITE IT8792E
+                        v.Add(new Voltage("Voltage #1", 0, true));
+                        v.Add(new Voltage("Voltage #2", 1, true));
+                        v.Add(new Voltage("PCH Core", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("CPU VCCIO", 4));
+                        v.Add(new Voltage("DDR VPP A/B", 5, 6.49f, 10));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        t.Add(new Temperature("PCIe x8", 0));
+                        t.Add(new Temperature("External #2", 1));
+                        t.Add(new Temperature("System #2", 2));
+                        f.Add(new Fan("System Fan #6 / Pump", 0));
+                        f.Add(new Fan("System Fan #5 / Pump", 1));
+                        f.Add(new Fan("System Fan #4", 2));
+                        c.Add(new Control("System Fan #6 / Pump", 0));
+                        c.Add(new Control("System Fan #5 / Pump", 1));
+                        c.Add(new Control("System Fan #4", 2));
 
                         break;
 

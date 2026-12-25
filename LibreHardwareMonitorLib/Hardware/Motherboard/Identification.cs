@@ -355,6 +355,7 @@ internal class Identification
             case var _ when name.Equals("Z390 M GAMING-CF", StringComparison.OrdinalIgnoreCase):
                 return Model.Z390_M_GAMING;
             case var _ when name.Equals("Z390 AORUS ULTRA", StringComparison.OrdinalIgnoreCase):
+            case var _ when name.Equals("Z390 AORUS ULTRA-CF", StringComparison.OrdinalIgnoreCase):
                 return Model.Z390_AORUS_ULTRA;
             case var _ when name.Equals("Z390 AORUS PRO-CF", StringComparison.OrdinalIgnoreCase):
                 return Model.Z390_AORUS_PRO;
@@ -1012,6 +1013,302 @@ internal class Identification
                 return Model.Z170X_ULTRA_GAMING;
             case var _ when name.Equals("Z170XP-SLI-CF", StringComparison.OrdinalIgnoreCase):
                 return Model.Z170XP_SLI;
+            case var _ when name.Equals("B250-D3A-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B250_D3A;
+            case var _ when name.Equals("B250-FinTech-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B250_FINTECH;
+            case var _ when name.Equals("B250-HD3P-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B250_HD3P;
+            case var _ when name.Equals("B250M-D2V-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B250M_D2V;
+            case var _ when name.Equals("B250M-D3H-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B250M_D3H;
+            case var _ when name.Equals("B250M-D3V-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B250M_D3V;
+            case var _ when name.Equals("B250M-DASH", StringComparison.OrdinalIgnoreCase):
+                return Model.B250M_DASH;
+            case var _ when name.Equals("B250M-DS3H-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B250M_DS3H;
+            case var _ when name.Equals("B250M-Gaming5-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B250M_GAMING5;
+            case var _ when name.Equals("B250M-Gaming 3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B250M_GAMING_3;
+            case var _ when name.Equals("B250M-HD3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B250M_HD3;
+            case var _ when name.Equals("B250N Phoenix WIFI-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B250N_PHOENIX_WIFI;
+            case var _ when name.Equals("B360 AORUS GAMING 3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B360_AORUS_GAMING_3;
+            case var _ when name.Equals("B360 M AORUS PRO-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B360_M_AORUS_PRO;
+            case var _ when name.Equals("B360HD3", StringComparison.OrdinalIgnoreCase):
+                return Model.B360HD3;
+            case var _ when name.Equals("B360HD3P-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B360HD3P;
+            case var _ when name.Equals("B360M D2V", StringComparison.OrdinalIgnoreCase):
+                return Model.B360M_D2V;
+            case var _ when name.Equals("B360M D3H GSM-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B360M_D3H_GSM;
+            case var _ when name.Equals("B360M D3H-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B360M_D3H;
+            case var _ when name.Equals("B360M D3V", StringComparison.OrdinalIgnoreCase):
+                return Model.B360M_D3V;
+            case var _ when name.Equals("B360M DS3H", StringComparison.OrdinalIgnoreCase):
+                return Model.B360M_DS3H;
+            case var _ when name.Equals("B360M GAMING HD", StringComparison.OrdinalIgnoreCase):
+                return Model.B360M_GAMING_HD;
+            case var _ when name.Equals("B360M HD3", StringComparison.OrdinalIgnoreCase):
+                return Model.B360M_HD3;
+            case var _ when name.Equals("B360M-D3P-WG-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B360M_D3P_WG;
+            case var _ when name.Equals("B360N AORUS GAMING WIFI-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B360N_AORUS_GAMING_WIFI;
+            case var _ when name.Equals("B360N GSM-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B360N_GSM;
+            case var _ when name.Equals("B360N WIFI-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B360N_WIFI;
+            case var _ when name.Equals("B365 HD3", StringComparison.OrdinalIgnoreCase):
+                return Model.B365_HD3;
+            case var _ when name.Equals("B365 M AORUS ELITE-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B365_M_AORUS_ELITE;
+            case var _ when name.Equals("B365M D2V", StringComparison.OrdinalIgnoreCase):
+                return Model.B365M_D2V;
+            case var _ when name.Equals("B365M D3H-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B365M_D3H;
+            case var _ when name.Equals("B365M D3V", StringComparison.OrdinalIgnoreCase):
+                return Model.B365M_D3V;
+            case var _ when name.Equals("B365M DS3H", StringComparison.OrdinalIgnoreCase):
+                return Model.B365M_DS3H;
+            case var _ when name.Equals("B365M DS3H WIFI", StringComparison.OrdinalIgnoreCase):
+                return Model.B365M_DS3H_WIFI;
+            case var _ when name.Equals("B365M GAMING HD", StringComparison.OrdinalIgnoreCase):
+                return Model.B365M_GAMING_HD;
+            case var _ when name.Equals("B365M H", StringComparison.OrdinalIgnoreCase):
+                return Model.B365M_H;
+            case var _ when name.Equals("B365M HD3", StringComparison.OrdinalIgnoreCase):
+                return Model.B365M_HD3;
+            case var _ when name.Equals("B365M POWER", StringComparison.OrdinalIgnoreCase):
+                return Model.B365M_POWER;
+            case var _ when name.Equals("C246-WU4-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.C246_WU4;
+            case var _ when name.Equals("C246M-WU4-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.C246M_WU4;
+            case var _ when name.Equals("GA-H310TN", StringComparison.OrdinalIgnoreCase):
+                return Model.GA_H310TN;
+            case var _ when name.Equals("GA-H310TN-R2", StringComparison.OrdinalIgnoreCase):
+                return Model.GA_H310TN_R2;
+            case var _ when name.Equals("GA-IMB310N", StringComparison.OrdinalIgnoreCase):
+                return Model.GA_IMB310N;
+            case var _ when name.Equals("GA-IMB310TN", StringComparison.OrdinalIgnoreCase):
+                return Model.GA_IMB310TN;
+            case var _ when name.Equals("GA-IMB310TN-M", StringComparison.OrdinalIgnoreCase):
+                return Model.GA_IMB310TN_M;
+            case var _ when name.Equals("GA-IMB370TN", StringComparison.OrdinalIgnoreCase):
+                return Model.GA_IMB370TN;
+            case var _ when name.Equals("Gaming B8-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.GAMING_B8;
+            case var _ when name.Equals("H270-Gaming 3", StringComparison.OrdinalIgnoreCase):
+                return Model.H270_GAMING_3;
+            case var _ when name.Equals("H270-HD3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H270_HD3;
+            case var _ when name.Equals("H270-HD3P-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H270_HD3P;
+            case var _ when name.Equals("H270M-D3H-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H270M_D3H;
+            case var _ when name.Equals("H270M-DS3H-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H270M_DS3H;
+            case var _ when name.Equals("H270M-Gaming3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H270M_GAMING3;
+            case var _ when name.Equals("H270N-WIFI-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H270N_WIFI;
+            case var _ when name.Equals("H310 D3", StringComparison.OrdinalIgnoreCase):
+                return Model.H310_D3;
+            case var _ when name.Equals("H310 D3 2.0", StringComparison.OrdinalIgnoreCase):
+                return Model.H310_D3_2_0;
+            case var _ when name.Equals("H310M A 2.0-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_A_2_0;
+            case var _ when name.Equals("H310M A-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_A;
+            case var _ when name.Equals("H310M D2VX SI 2.0", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_D2VX_SI_2_0;
+            case var _ when name.Equals("H310M D3H", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_D3H;
+            case var _ when name.Equals("H310M D3H 2.0", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_D3H_2_0;
+            case var _ when name.Equals("H310M DS2", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_DS2;
+            case var _ when name.Equals("H310M DS2 2.0", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_DS2_2_0;
+            case var _ when name.Equals("H310M DS2V", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_DS2V;
+            case var _ when name.Equals("H310M DS2V 2.0", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_DS2V_2_0;
+            case var _ when name.Equals("H310M DS2V DDR3", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_DS2V_DDR3;
+            case var _ when name.Equals("H310M H", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_H;
+            case var _ when name.Equals("H310M H 2.0", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_H_2_0;
+            case var _ when name.Equals("H310M HD2", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_HD2;
+            case var _ when name.Equals("H310M HD2 2.0", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_HD2_2_0;
+            case var _ when name.Equals("H310M HD3 2.0", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_HD3_2_0;
+            case var _ when name.Equals("H310M M.2 2.0", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_M_2_2_0;
+            case var _ when name.Equals("H310M S2", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_S2;
+            case var _ when name.Equals("H310M S2 2.0", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_S2_2_0;
+            case var _ when name.Equals("H310M S2H", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_S2H;
+            case var _ when name.Equals("H310M S2H 2.0", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_S2H_2_0;
+            case var _ when name.Equals("H310M S2H GSM", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_S2H_GSM;
+            case var _ when name.Equals("H310M S2P", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_S2P;
+            case var _ when name.Equals("H310M S2V", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_S2V;
+            case var _ when name.Equals("H310MSTX-HD3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H310MSTX_HD3;
+            case var _ when name.Equals("H310N", StringComparison.OrdinalIgnoreCase):
+                return Model.H310N;
+            case var _ when name.Equals("H310N 2.0", StringComparison.OrdinalIgnoreCase):
+                return Model.H310N_2_0;
+            case var _ when name.Equals("H370 AORUS GAMING 3 WIFI-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H370_AORUS_GAMING_3_WIFI;
+            case var _ when name.Equals("H370 AORUS GAMING 3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H370_AORUS_GAMING_3;
+            case var _ when name.Equals("H370 HD3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H370_HD3;
+            case var _ when name.Equals("H370M D3H GSM-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H370M_D3H_GSM;
+            case var _ when name.Equals("H370M D3H-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H370M_D3H;
+            case var _ when name.Equals("H370M DS3H-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H370M_DS3H;
+            case var _ when name.Equals("H370N WIFI-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H370N_WIFI;
+            case var _ when name.Equals("P310 D3", StringComparison.OrdinalIgnoreCase):
+                return Model.P310_D3;
+            case var _ when name.Equals("Q270M-D3H", StringComparison.OrdinalIgnoreCase):
+                return Model.Q270M_D3H;
+            case var _ when name.Equals("Q370M D3H GSM PLUS", StringComparison.OrdinalIgnoreCase):
+                return Model.Q370M_D3H_GSM_PLUS;
+            case var _ when name.Equals("Z270-Gaming 3", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270_GAMING_3;
+            case var _ when name.Equals("Z270-Gaming K3", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270_GAMING_K3;
+            case var _ when name.Equals("Z270-HD3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270_HD3;
+            case var _ when name.Equals("Z270-HD3P-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270_HD3P;
+            case var _ when name.Equals("Z270-Phoenix Gaming-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270_PHOENIX_GAMING;
+            case var _ when name.Equals("Z270M-D3H-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270M_D3H;
+            case var _ when name.Equals("Z270M-D3P-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270M_D3P;
+            case var _ when name.Equals("Z270MX-Gaming5", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270MX_GAMING5;
+            case var _ when name.Equals("Z270N-Gaming 5", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270N_GAMING_5;
+            case var _ when name.Equals("Z270N-WIFI-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270N_WIFI;
+            case var _ when name.Equals("Z270P-D3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270P_D3;
+            case var _ when name.Equals("Z270X-DESIGNARE-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270X_DESIGNARE;
+            case var _ when name.Equals("Z270X-Gaming 5", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270X_GAMING_5;
+            case var _ when name.Equals("Z270X-Gaming 7", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270X_GAMING_7;
+            case var _ when name.Equals("Z270X-Gaming 8", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270X_GAMING_8;
+            case var _ when name.Equals("Z270X-Gaming 9", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270X_GAMING_9;
+            case var _ when name.Equals("Z270X-Gaming K5", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270X_GAMING_K5;
+            case var _ when name.Equals("Z270X-Gaming K7", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270X_GAMING_K7;
+            case var _ when name.Equals("Z270X-Gaming SOC-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270X_GAMING_SOC;
+            case var _ when name.Equals("Z270X-UD3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270X_UD3;
+            case var _ when name.Equals("Z270X-UD5-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270X_UD5;
+            case var _ when name.Equals("Z270X-Ultra Gaming-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270X_ULTRA_GAMING;
+            case var _ when name.Equals("Z270XP-SLI-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270XP_SLI;
+            case var _ when name.Equals("Z370 AORUS Gaming 3", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370_AORUS_GAMING_3;
+            case var _ when name.Equals("Z370 AORUS Gaming 5-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370_AORUS_GAMING_5;
+            case var _ when name.Equals("Z370 AORUS Gaming 7", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370_AORUS_GAMING_7;
+            case var _ when name.Equals("Z370 AORUS Gaming 7-OP", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370_AORUS_GAMING_7_OP;
+            case var _ when name.Equals("Z370 AORUS Gaming K3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370_AORUS_GAMING_K3;
+            case var _ when name.Equals("Z370 AORUS Gaming WIFI-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370_AORUS_GAMING_WIFI;
+            case var _ when name.Equals("Z370 AORUS ULTRA GAMING 2.0-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370_AORUS_ULTRA_GAMING_2_0;
+            case var _ when name.Equals("Z370 AORUS ULTRA GAMING 2.0-OP-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370_AORUS_ULTRA_GAMING_2_0_OP;
+            case var _ when name.Equals("Z370 AORUS ULTRA GAMING WIFI-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370_AORUS_ULTRA_GAMING_WIFI;
+            case var _ when name.Equals("Z370 AORUS ULTRAGAMING WIFI-OP-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370_AORUS_ULTRAGAMING_WIFI_OP;
+            case var _ when name.Equals("Z370 AORUS Ultra Gaming-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370_AORUS_ULTRA_GAMING;
+            case var _ when name.Equals("Z370 HD3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370_HD3;
+            case var _ when name.Equals("Z370 HD3-OP-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370_HD3_OP;
+            case var _ when name.Equals("Z370 HD3P-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370_HD3P;
+            case var _ when name.Equals("Z370 UD3H-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370_UD3H;
+            case var _ when name.Equals("Z370M AORUS Gaming-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370M_AORUS_GAMING;
+            case var _ when name.Equals("Z370M D3H-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370M_D3H;
+            case var _ when name.Equals("Z370M DS3H-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370M_DS3H;
+            case var _ when name.Equals("Z370N WIFI-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370N_WIFI;
+            case var _ when name.Equals("Z370XP SLI-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370XP_SLI;
+            case var _ when name.Equals("Z390 AORUS ELITE-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z390_AORUS_ELITE;
+            case var _ when name.Equals("Z390 AORUS MASTER-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z390_AORUS_MASTER;
+            case var _ when name.Equals("Z390 AORUS PRO WIFI-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z390_AORUS_PRO_WIFI;
+            case var _ when name.Equals("Z390 AORUS XTREME WATERFORCE5G-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z390_AORUS_XTREME_WATERFORCE5G;
+            case var _ when name.Equals("Z390 AORUS XTREME WATERFORCE-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z390_AORUS_XTREME_WATERFORCE;
+            case var _ when name.Equals("Z390 AORUS XTREME-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z390_AORUS_XTREME;
+            case var _ when name.Equals("Z390 D", StringComparison.OrdinalIgnoreCase):
+                return Model.Z390_D;
+            case var _ when name.Equals("Z390 DESIGNARE-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z390_DESIGNARE;
+            case var _ when name.Equals("Z390 GAMING SLI-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z390_GAMING_SLI;
+            case var _ when name.Equals("Z390 GAMING X-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z390_GAMING_X;
+            case var _ when name.Equals("Z390 I AORUS PRO WIFI-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z390_I_AORUS_PRO_WIFI;
+            case var _ when name.Equals("Z390 M-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z390_M;
+            case var _ when name.Equals("Z390 UD V2", StringComparison.OrdinalIgnoreCase):
+                return Model.Z390_UD_V2;
             case var _ when name.Equals("PROART B760-CREATOR D4", StringComparison.OrdinalIgnoreCase):
                 return Model.PROART_B760_CREATOR_D4;
             case var _ when name.Equals("TUF GAMING B450-PLUS II", StringComparison.OrdinalIgnoreCase):
