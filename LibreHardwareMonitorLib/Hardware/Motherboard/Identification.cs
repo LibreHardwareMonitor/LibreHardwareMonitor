@@ -2572,6 +2572,12 @@ internal class Identification
                 return Model.X870M_AORUS_ELITE_WIFI7;
             case var _ when name.Equals("X870M AORUS ELITE WIFI7 ICE", StringComparison.OrdinalIgnoreCase):
                 return Model.X870M_AORUS_ELITE_WIFI7_ICE;
+            case var _ when name.Equals("TRX50 AERO D", StringComparison.OrdinalIgnoreCase):
+                return Model.TRX50_AERO_D;
+            case var _ when name.Equals("TRX50 AI TOP", StringComparison.OrdinalIgnoreCase):
+                return Model.TRX50_AI_TOP;
+            case var _ when name.Equals("W790 AI TOP", StringComparison.OrdinalIgnoreCase):
+                return Model.W790_AI_TOP;
             case var _ when name.Equals("PROART B760-CREATOR D4", StringComparison.OrdinalIgnoreCase):
                 return Model.PROART_B760_CREATOR_D4;
             case var _ when name.Equals("TUF GAMING B450-PLUS II", StringComparison.OrdinalIgnoreCase):
