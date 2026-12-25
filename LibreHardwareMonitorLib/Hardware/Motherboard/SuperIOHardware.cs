@@ -2750,6 +2750,350 @@ internal sealed class SuperIOHardware : Hardware
 
                         break;
 
+                    case Model.B150_HD3_DDR3:
+                    case Model.B150_HD3:
+                    case Model.B150_HD3P:
+                    case Model.B150N_PHOENIX:
+                    case Model.B150N_PHOENIX_WIFI:
+                    case Model.B150N_GSM:
+                    case Model.H110_D3:
+                    case Model.H110_D3A:
+                    case Model.H110M_DS2V_DDR3:
+                    case Model.H110M_DS2V:
+                    case Model.H170_DESIGNARE:
+                    case Model.H170_HD3_DDR3:
+                    case Model.H170_HD3:
+                    case Model.P110_D3:
+                    case Model.X150_PLUS_WS:
+                    case Model.Z170_HD3_DDR3:
+                    case Model.Z170_HD3: // ITE IT8628E
+                    case Model.Z170_HD3P:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System", 0));
+                        t.Add(new Temperature("CPU", 2));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+                        c.Add(new Control("System Fan #2", 2));
+
+                        break;
+
+                    case Model.B150M_D2V_DDR3:
+                    case Model.B150M_D2V:
+                    case Model.B150M_D2VX_SI:
+                    case Model.B150M_D3V_DDR3:
+                    case Model.B150M_D3V:
+                    case Model.B150M_DS3H_DDR3:
+                    case Model.B150M_DS3H:
+                    case Model.B150M_DS3P:
+                    case Model.B150M_GAMING:
+                    case Model.H110M_D3H_R2:
+                    case Model.H110M_D3H:
+                    case Model.H110M_GAMING3:
+                    case Model.H110M_HD2:
+                    case Model.H110M_HD3_DDR3:
+                    case Model.H110M_S2_DDR3:
+                    case Model.H170N_WIFI:
+                    case Model.Q170M_MK:
+                    case Model.X150M_PLUS_WS:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System", 0));
+                        t.Add(new Temperature("CPU", 2));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+
+                        break;
+
+                    case Model.B150M_D3H_DDR3:
+                    case Model.B150M_D3H:
+                    case Model.B150M_GAMING_3:
+                    case Model.H170M_D3H:
+                    case Model.H170M_D3H_GSM:
+                    case Model.H170M_HD3_DDR3:
+                    case Model.X150M_PRO_ECC:
+                    case Model.Z170M_D3H_DDR3:
+                    case Model.Z170M_D3H:
+                    case Model.Z170M_HERO:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System", 0));
+                        t.Add(new Temperature("CPU", 2));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+                        f.Add(new Fan("System Fan #3", 4));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+                        c.Add(new Control("System Fan #2", 2));
+                        c.Add(new Control("System Fan #3", 4));
+
+                        break;
+
+                    case Model.B150M_HD3_DDR3:
+                    case Model.B150M_HD3:
+                    case Model.GA_H110M_DS2:
+                    case Model.GA_H110M_H:
+                    case Model.H110M_A:
+                    case Model.H110M_DS2_DDR3:
+                    case Model.H110M_DS2:
+                    case Model.H110M_H_DDR3:
+                    case Model.H110M_H:
+                    case Model.H110M_M2:
+                    case Model.H110M_S2:
+                    case Model.H110M_S2H_DDR3: // ITE IT8628E
+                    case Model.H110M_S2H:
+                    case Model.H110M_S2HP:
+                    case Model.H110M_S2PH:
+                    case Model.H110M_S2PH_DDR3:
+                    case Model.H110M_S2PT:
+                    case Model.H110M_S2PV_DDR3:
+                    case Model.H110M_S2PV:
+                    case Model.H110M_S2V_DDR3:
+                    case Model.H110M_S2V:
+                    case Model.H110M_WW:
+                    case Model.H110MSTX_HD3:
+                    case Model.H110N:
+                    case Model.H110TN_E:
+                    case Model.H110TN_M:
+                    case Model.H170M_DS3H:
+                    case Model.Z170N_GAMING_5:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System", 0));
+                        t.Add(new Temperature("CPU", 2));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan", 1));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan", 1));
+
+                        break;
+
+                    case Model.G1_SNIPER_B7:
+                    case Model.G1_SNIPER_M7:
+                    case Model.X150_PRO_ECC:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System", 0));
+                        t.Add(new Temperature("CPU", 2));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+                        f.Add(new Fan("System Fan #1", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #2", 2));
+                        c.Add(new Control("System Fan #1", 3));
+                        c.Add(new Control("System Fan #3", 4));
+
+                        break;
+
+                    case Model.G1_SNIPER_Z170:
+                    case Model.H170_D3H:
+                    case Model.H170_D3HP:
+                    case Model.Z170_D3H:
+                    case Model.Z170_GAMING_K3:
+                    case Model.Z170MX_GAMING_5:
+                    case Model.Z170X_UD3:
+                    case Model.Z170XP_SLI:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System", 0));
+                        t.Add(new Temperature("CPU", 2));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("CPU Optional Fan", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+                        f.Add(new Fan("System Fan #1", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("CPU Optional Fan", 1));
+                        c.Add(new Control("System Fan #2", 2));
+                        c.Add(new Control("System Fan #1", 3));
+                        c.Add(new Control("System Fan #3", 4));
+
+                        break;
+
+                    case Model.H170_GAMING_3:
+                    case Model.X170_EXTREME_ECC:
+                    case Model.Z170X_GAMING_3:
+                    case Model.Z170X_GAMING_5:
+                    case Model.Z170X_GAMING_6:
+                    case Model.Z170X_GAMING_7:
+                    case Model.Z170X_UD5_TH:
+                    case Model.Z170X_UD5:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        t.Add(new Temperature("CPU", 2));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("CPU Optional Fan", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+                        f.Add(new Fan("System Fan #1", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("CPU Optional Fan", 1));
+                        c.Add(new Control("System Fan #2", 2));
+                        c.Add(new Control("System Fan #1", 3));
+                        c.Add(new Control("System Fan #3", 4));
+
+                        break;
+
+                    case Model.Z170X_DESIGNARE:
+                    case Model.Z170X_UD3_ULTRA:
+                    case Model.Z170X_ULTRA_GAMING:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        t.Add(new Temperature("CPU", 2));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("CPU Optional Fan", 1));
+                        f.Add(new Fan("System Fan #2 / Pump", 2));
+                        f.Add(new Fan("System Fan #1", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("CPU Optional Fan", 1));
+                        c.Add(new Control("System Fan #2 / Pump", 2));
+                        c.Add(new Control("System Fan #1", 3));
+                        c.Add(new Control("System Fan #3", 4));
+
+                        break;
+
+                    case Model.Z170X_GAMING_GT:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System #2", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        f.Add(new Fan("System Fan #2", 0));
+                        f.Add(new Fan("System Fan #3", 1));
+                        c.Add(new Control("System Fan #2", 0));
+                        c.Add(new Control("System Fan #3", 1));
+
+                        break;
+
+                    case Model.Z170X_GAMINGG1:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System #2", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        f.Add(new Fan("System Fan #2", 0));
+                        f.Add(new Fan("System Fan #3", 1));
+                        f.Add(new Fan("System Fan #4", 2));
+                        f.Add(new Fan("System Fan #5", 3));
+                        c.Add(new Control("System Fan #2", 0));
+                        c.Add(new Control("System Fan #3", 1));
+                        c.Add(new Control("System Fan #4", 2));
+                        c.Add(new Control("System Fan #5", 3));
+
+                        break;
+
+                    case Model.Z170X_SOC_FORCE:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System #2", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        f.Add(new Fan("System Fan #2", 0));
+                        f.Add(new Fan("System Fan #3", 1));
+                        f.Add(new Fan("System Fan #4", 2));
+                        c.Add(new Control("System Fan #2", 0));
+                        c.Add(new Control("System Fan #3", 1));
+                        c.Add(new Control("System Fan #4", 2));
+
+                        break;
+
                     default:
                         v.Add(new Voltage("Voltage #1", 0, true));
                         v.Add(new Voltage("Voltage #2", 1, true));
@@ -3066,6 +3410,42 @@ internal sealed class SuperIOHardware : Hardware
                         c.Add(new Control("System Fan #5 / Pump", 0));
                         c.Add(new Control("System Fan #6 / Pump", 1));
                         c.Add(new Control("System Fan #4", 2));
+                        break;
+
+                    case Model.Z170X_DESIGNARE:
+                        v.Add(new Voltage("Voltage #1", 0, true));
+                        v.Add(new Voltage("DDR VTT A/B", 1));
+                        v.Add(new Voltage("PCH Core", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("CPU VCCIO", 4));
+                        v.Add(new Voltage("DDR VPP A/B", 5));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+
+                        break;
+
+                    case Model.Z170X_GAMING_GT:
+                    case Model.Z170X_GAMINGG1:
+                    case Model.Z170X_SOC_FORCE:
+                        v.Add(new Voltage("Voltage #1", 0, true));
+                        v.Add(new Voltage("DDR VTT A/B", 1));
+                        v.Add(new Voltage("PCH Core", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("CPU VCCIO", 4));
+                        v.Add(new Voltage("DDR VPP A/B", 5));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System #2", 1));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("CPU Optional Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("CPU Optional Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+
                         break;
 
                     default:
