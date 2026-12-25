@@ -1553,6 +1553,464 @@ internal class Identification
                 return Model.X299_UD4;
             case var _ when name.Equals("X299X AORUS MASTER", StringComparison.OrdinalIgnoreCase):
                 return Model.X299X_AORUS_MASTER;
+            case var _ when name.Equals("B660 AORUS ELITE AX DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B660_AORUS_ELITE_AX_DDR4;
+            case var _ when name.Equals("B660 AORUS MASTER", StringComparison.OrdinalIgnoreCase):
+                return Model.B660_AORUS_MASTER;
+            case var _ when name.Equals("B660 AORUS MASTER DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B660_AORUS_MASTER_DDR4;
+            case var _ when name.Equals("B660 DS3H AX DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B660_DS3H_AX_DDR4;
+            case var _ when name.Equals("B660 GAMING X", StringComparison.OrdinalIgnoreCase):
+                return Model.B660_GAMING_X;
+            case var _ when name.Equals("B660 GAMING X AX DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B660_GAMING_X_AX_DDR4;
+            case var _ when name.Equals("B660 GAMING X DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B660_GAMING_X_DDR4;
+            case var _ when name.Equals("B660I AORUS PRO DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B660I_AORUS_PRO_DDR4;
+            case var _ when name.Equals("B660M AORUS ELITE AX DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B660M_AORUS_ELITE_AX_DDR4;
+            case var _ when name.Equals("B660M AORUS ELITE DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B660M_AORUS_ELITE_DDR4;
+            case var _ when name.Equals("B660M AORUS PRO", StringComparison.OrdinalIgnoreCase):
+                return Model.B660M_AORUS_PRO;
+            case var _ when name.Equals("B660M AORUS PRO AX", StringComparison.OrdinalIgnoreCase):
+                return Model.B660M_AORUS_PRO_AX;
+            case var _ when name.Equals("B660M AORUS PRO AX DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B660M_AORUS_PRO_AX_DDR4;
+            case var _ when name.Equals("B660M AORUS PRO DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B660M_AORUS_PRO_DDR4;
+            case var _ when name.Equals("B660M D2H DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B660M_D2H_DDR4;
+            case var _ when name.Equals("B660M D2HX SI DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B660M_D2HX_SI_DDR4;
+            case var _ when name.Equals("B660M D3H DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B660M_D3H_DDR4;
+            case var _ when name.Equals("B660M DS3H DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B660M_DS3H_DDR4;
+            case var _ when name.Equals("B660M GAMING AC", StringComparison.OrdinalIgnoreCase):
+                return Model.B660M_GAMING_AC;
+            case var _ when name.Equals("B660M GAMING AC DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B660M_GAMING_AC_DDR4;
+            case var _ when name.Equals("B660M GAMING DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B660M_GAMING_DDR4;
+            case var _ when name.Equals("B660M GAMING X", StringComparison.OrdinalIgnoreCase):
+                return Model.B660M_GAMING_X;
+            case var _ when name.Equals("B660M GAMING X AX", StringComparison.OrdinalIgnoreCase):
+                return Model.B660M_GAMING_X_AX;
+            case var _ when name.Equals("B660M GAMING X AX DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B660M_GAMING_X_AX_DDR4;
+            case var _ when name.Equals("B660M GAMING X DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B660M_GAMING_X_DDR4;
+            case var _ when name.Equals("B660M HD3", StringComparison.OrdinalIgnoreCase):
+                return Model.B660M_HD3;
+            case var _ when name.Equals("B660M HD3P", StringComparison.OrdinalIgnoreCase):
+                return Model.B660M_HD3P;
+            case var _ when name.Equals("B660M K DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B660M_K_DDR4;
+            case var _ when name.Equals("B660M POWER DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B660M_POWER_DDR4;
+            case var _ when name.Equals("B760 AORUS ELITE", StringComparison.OrdinalIgnoreCase):
+                return Model.B760_AORUS_ELITE;
+            case var _ when name.Equals("B760 AORUS ELITE AX", StringComparison.OrdinalIgnoreCase):
+                return Model.B760_AORUS_ELITE_AX;
+            case var _ when name.Equals("B760 AORUS ELITE AX DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B760_AORUS_ELITE_AX_DDR4;
+            case var _ when name.Equals("B760 AORUS ELITE DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B760_AORUS_ELITE_DDR4;
+            case var _ when name.Equals("B760 AORUS MASTER DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B760_AORUS_MASTER_DDR4;
+            case var _ when name.Equals("B760 DS3H", StringComparison.OrdinalIgnoreCase):
+                return Model.B760_DS3H;
+            case var _ when name.Equals("B760 DS3H AC", StringComparison.OrdinalIgnoreCase):
+                return Model.B760_DS3H_AC;
+            case var _ when name.Equals("B760 DS3H AC DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B760_DS3H_AC_DDR4;
+            case var _ when name.Equals("B760 DS3H AX", StringComparison.OrdinalIgnoreCase):
+                return Model.B760_DS3H_AX;
+            case var _ when name.Equals("B760 DS3H AX DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B760_DS3H_AX_DDR4;
+            case var _ when name.Equals("B760 DS3H AX V2", StringComparison.OrdinalIgnoreCase):
+                return Model.B760_DS3H_AX_V2;
+            case var _ when name.Equals("B760 DS3H DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B760_DS3H_DDR4;
+            case var _ when name.Equals("B760 DS3H GEN5", StringComparison.OrdinalIgnoreCase):
+                return Model.B760_DS3H_GEN5;
+            case var _ when name.Equals("B760 DS3H WIFI6E GEN5", StringComparison.OrdinalIgnoreCase):
+                return Model.B760_DS3H_WIFI6E_GEN5;
+            case var _ when name.Equals("B760 GAMING X", StringComparison.OrdinalIgnoreCase):
+                return Model.B760_GAMING_X;
+            case var _ when name.Equals("B760 GAMING X AX", StringComparison.OrdinalIgnoreCase):
+                return Model.B760_GAMING_X_AX;
+            case var _ when name.Equals("B760 GAMING X AX DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B760_GAMING_X_AX_DDR4;
+            case var _ when name.Equals("B760 GAMING X DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B760_GAMING_X_DDR4;
+            case var _ when name.Equals("B760 GAMING X DDR4 GEN5", StringComparison.OrdinalIgnoreCase):
+                return Model.B760_GAMING_X_DDR4_GEN5;
+            case var _ when name.Equals("B760 GAMING X GEN5", StringComparison.OrdinalIgnoreCase):
+                return Model.B760_GAMING_X_GEN5;
+            case var _ when name.Equals("B760 GAMING X WIFI6E GEN5", StringComparison.OrdinalIgnoreCase):
+                return Model.B760_GAMING_X_WIFI6E_GEN5;
+            case var _ when name.Equals("B760I AORUS PRO", StringComparison.OrdinalIgnoreCase):
+                return Model.B760I_AORUS_PRO;
+            case var _ when name.Equals("B760I AORUS PRO DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B760I_AORUS_PRO_DDR4;
+            case var _ when name.Equals("B760M AORUS ARI WIFI6E DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_AORUS_ARI_WIFI6E_DDR4;
+            case var _ when name.Equals("B760M AORUS ELITE", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_AORUS_ELITE;
+            case var _ when name.Equals("B760M AORUS ELITE AX", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_AORUS_ELITE_AX;
+            case var _ when name.Equals("B760M AORUS ELITE AX DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_AORUS_ELITE_AX_DDR4;
+            case var _ when name.Equals("B760M AORUS ELITE AX-P", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_AORUS_ELITE_AX_P;
+            case var _ when name.Equals("B760M AORUS ELITE DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_AORUS_ELITE_DDR4;
+            case var _ when name.Equals("B760M AORUS ELITE DDR4 GEN5", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_AORUS_ELITE_DDR4_GEN5;
+            case var _ when name.Equals("B760M AORUS ELITE GEN5", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_AORUS_ELITE_GEN5;
+            case var _ when name.Equals("B760M AORUS ELITE WIFI6E D4 GEN5", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_AORUS_ELITE_WIFI6E_D4_GEN5;
+            case var _ when name.Equals("B760M AORUS ELITE WIFI6E GEN5", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_AORUS_ELITE_WIFI6E_GEN5;
+            case var _ when name.Equals("B760M AORUS ELITE WIFI6E-P GEN5", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_AORUS_ELITE_WIFI6E_P_GEN5;
+            case var _ when name.Equals("B760M AORUS ELITE X AX", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_AORUS_ELITE_X_AX;
+            case var _ when name.Equals("B760M AORUS PRO", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_AORUS_PRO;
+            case var _ when name.Equals("B760M AORUS PRO AX", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_AORUS_PRO_AX;
+            case var _ when name.Equals("B760M AORUS PRO AX DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_AORUS_PRO_AX_DDR4;
+            case var _ when name.Equals("B760M AORUS PRO DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_AORUS_PRO_DDR4;
+            case var _ when name.Equals("B760M C", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_C;
+            case var _ when name.Equals("B760M C DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_C_DDR4;
+            case var _ when name.Equals("B760M C V2", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_C_V2;
+            case var _ when name.Equals("B760M C V3", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_C_V3;
+            case var _ when name.Equals("B760M D", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_D;
+            case var _ when name.Equals("B760M D2H", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_D2H;
+            case var _ when name.Equals("B760M D2H DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_D2H_DDR4;
+            case var _ when name.Equals("B760M D2HX LITE SI", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_D2HX_LITE_SI;
+            case var _ when name.Equals("B760M D2HX LITE SI GEN5", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_D2HX_LITE_SI_GEN5;
+            case var _ when name.Equals("B760M D2HX SI", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_D2HX_SI;
+            case var _ when name.Equals("B760M D2HX SI DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_D2HX_SI_DDR4;
+            case var _ when name.Equals("B760M D2HX SI DDR4 5G", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_D2HX_SI_DDR4_5G;
+            case var _ when name.Equals("B760M D3H", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_D3H;
+            case var _ when name.Equals("B760M D3H DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_D3H_DDR4;
+            case var _ when name.Equals("B760M D3HP", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_D3HP;
+            case var _ when name.Equals("B760M D3HP DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_D3HP_DDR4;
+            case var _ when name.Equals("B760M D3HP WIFI6", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_D3HP_WIFI6;
+            case var _ when name.Equals("B760M D3HX SI", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_D3HX_SI;
+            case var _ when name.Equals("B760M D3HX SI GEN5", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_D3HX_SI_GEN5;
+            case var _ when name.Equals("B760M D3HX SI V2", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_D3HX_SI_V2;
+            case var _ when name.Equals("B760M D DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_D_DDR4;
+            case var _ when name.Equals("B760M DS3H", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_DS3H;
+            case var _ when name.Equals("B760M DS3H AX", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_DS3H_AX;
+            case var _ when name.Equals("B760M DS3H AX DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_DS3H_AX_DDR4;
+            case var _ when name.Equals("B760M DS3H DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_DS3H_DDR4;
+            case var _ when name.Equals("B760M DS3H DDR4 GEN5", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_DS3H_DDR4_GEN5;
+            case var _ when name.Equals("B760M DS3H GEN5", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_DS3H_GEN5;
+            case var _ when name.Equals("B760M DS3H WIFI6E DDR4 GEN5", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_DS3H_WIFI6E_DDR4_GEN5;
+            case var _ when name.Equals("B760M DS3H WIFI6E GEN5", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_DS3H_WIFI6E_GEN5;
+            case var _ when name.Equals("B760M E", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_E;
+            case var _ when name.Equals("B760M G AX", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_G_AX;
+            case var _ when name.Equals("B760M GAMING", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_GAMING;
+            case var _ when name.Equals("B760M GAMING AC", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_GAMING_AC;
+            case var _ when name.Equals("B760M GAMING AC DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_GAMING_AC_DDR4;
+            case var _ when name.Equals("B760M GAMING AC DDR4 GEN5", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_GAMING_AC_DDR4_GEN5;
+            case var _ when name.Equals("B760M GAMING DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_GAMING_DDR4;
+            case var _ when name.Equals("B760M GAMING PLUS WIFI DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_GAMING_PLUS_WIFI_DDR4;
+            case var _ when name.Equals("B760M GAMING WIFI", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_GAMING_WIFI;
+            case var _ when name.Equals("B760M GAMING WIFI6 PLUS GEN5", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_GAMING_WIFI6_PLUS_GEN5;
+            case var _ when name.Equals("B760M GAMING WIFI6E DDR4 GEN5", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_GAMING_WIFI6E_DDR4_GEN5;
+            case var _ when name.Equals("B760M GAMING WIFI6E GEN5", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_GAMING_WIFI6E_GEN5;
+            case var _ when name.Equals("B760M GAMING WIFI PLUS", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_GAMING_WIFI_PLUS;
+            case var _ when name.Equals("B760M GAMING X", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_GAMING_X;
+            case var _ when name.Equals("B760M GAMING X AX", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_GAMING_X_AX;
+            case var _ when name.Equals("B760M GAMING X AX DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_GAMING_X_AX_DDR4;
+            case var _ when name.Equals("B760M GAMING X DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_GAMING_X_DDR4;
+            case var _ when name.Equals("B760M GAMING X DDR4 GEN5", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_GAMING_X_DDR4_GEN5;
+            case var _ when name.Equals("B760M GAMING X GEN5", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_GAMING_X_GEN5;
+            case var _ when name.Equals("B760M GAMING X WIFI6E DDR4 GEN5", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_GAMING_X_WIFI6E_DDR4_GEN5;
+            case var _ when name.Equals("B760M GAMING X WIFI6E GEN5", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_GAMING_X_WIFI6E_GEN5;
+            case var _ when name.Equals("B760M H", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_H;
+            case var _ when name.Equals("B760M H DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_H_DDR4;
+            case var _ when name.Equals("B760M H V2", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_H_V2;
+            case var _ when name.Equals("B760M K DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_K_DDR4;
+            case var _ when name.Equals("B760M K V2 DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_K_V2_DDR4;
+            case var _ when name.Equals("B760M POWER", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_POWER;
+            case var _ when name.Equals("B760M POWER DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_POWER_DDR4;
+            case var _ when name.Equals("B760M YT PIONEER WIFI", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_YT_PIONEER_WIFI;
+            case var _ when name.Equals("B760M YT PIONEER WIFI PLUS", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_YT_PIONEER_WIFI_PLUS;
+            case var _ when name.Equals("H610I", StringComparison.OrdinalIgnoreCase):
+                return Model.H610I;
+            case var _ when name.Equals("H610I DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.H610I_DDR4;
+            case var _ when name.Equals("H610M D2VX SI DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.H610M_D2VX_SI_DDR4;
+            case var _ when name.Equals("H610M D2VX SI V2 DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.H610M_D2VX_SI_V2_DDR4;
+            case var _ when name.Equals("H610M D3H DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.H610M_D3H_DDR4;
+            case var _ when name.Equals("H610M D3H WIFI DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.H610M_D3H_WIFI_DDR4;
+            case var _ when name.Equals("H610M D3W", StringComparison.OrdinalIgnoreCase):
+                return Model.H610M_D3W;
+            case var _ when name.Equals("H610M D3W DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.H610M_D3W_DDR4;
+            case var _ when name.Equals("H610M D3W WIFI6", StringComparison.OrdinalIgnoreCase):
+                return Model.H610M_D3W_WIFI6;
+            case var _ when name.Equals("H610M GAMING WIFI DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.H610M_GAMING_WIFI_DDR4;
+            case var _ when name.Equals("H610M H", StringComparison.OrdinalIgnoreCase):
+                return Model.H610M_H;
+            case var _ when name.Equals("H610M H DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.H610M_H_DDR4;
+            case var _ when name.Equals("H610M H GEN5", StringComparison.OrdinalIgnoreCase):
+                return Model.H610M_H_GEN5;
+            case var _ when name.Equals("H610M H V2", StringComparison.OrdinalIgnoreCase):
+                return Model.H610M_H_V2;
+            case var _ when name.Equals("H610M H V2 DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.H610M_H_V2_DDR4;
+            case var _ when name.Equals("H610M H V3 DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.H610M_H_V3_DDR4;
+            case var _ when name.Equals("H610M HD3P", StringComparison.OrdinalIgnoreCase):
+                return Model.H610M_HD3P;
+            case var _ when name.Equals("H610M K", StringComparison.OrdinalIgnoreCase):
+                return Model.H610M_K;
+            case var _ when name.Equals("H610M K DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.H610M_K_DDR4;
+            case var _ when name.Equals("H610M K DDR4 GEN5", StringComparison.OrdinalIgnoreCase):
+                return Model.H610M_K_DDR4_GEN5;
+            case var _ when name.Equals("H610M K GEN5", StringComparison.OrdinalIgnoreCase):
+                return Model.H610M_K_GEN5;
+            case var _ when name.Equals("H610M K V2", StringComparison.OrdinalIgnoreCase):
+                return Model.H610M_K_V2;
+            case var _ when name.Equals("H610M S2", StringComparison.OrdinalIgnoreCase):
+                return Model.H610M_S2;
+            case var _ when name.Equals("H610M S2 DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.H610M_S2_DDR4;
+            case var _ when name.Equals("H610M S2 V2", StringComparison.OrdinalIgnoreCase):
+                return Model.H610M_S2_V2;
+            case var _ when name.Equals("H610M S2 V2 DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.H610M_S2_V2_DDR4;
+            case var _ when name.Equals("H610M S2 V3 DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.H610M_S2_V3_DDR4;
+            case var _ when name.Equals("H610M S2H", StringComparison.OrdinalIgnoreCase):
+                return Model.H610M_S2H;
+            case var _ when name.Equals("H610M S2H DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.H610M_S2H_DDR4;
+            case var _ when name.Equals("H610M S2H V2", StringComparison.OrdinalIgnoreCase):
+                return Model.H610M_S2H_V2;
+            case var _ when name.Equals("H610M S2H V2 DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.H610M_S2H_V2_DDR4;
+            case var _ when name.Equals("H610M S2H V3 DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.H610M_S2H_V3_DDR4;
+            case var _ when name.Equals("Q670M D3H", StringComparison.OrdinalIgnoreCase):
+                return Model.Q670M_D3H;
+            case var _ when name.Equals("Q670M D3H DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.Q670M_D3H_DDR4;
+            case var _ when name.Equals("Z690 AERO D", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690_AERO_D;
+            case var _ when name.Equals("Z690 AERO G", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690_AERO_G;
+            case var _ when name.Equals("Z690 AERO G DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690_AERO_G_DDR4;
+            case var _ when name.Equals("Z690 AORUS ELITE", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690_AORUS_ELITE;
+            case var _ when name.Equals("Z690 AORUS ELITE AX", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690_AORUS_ELITE_AX;
+            case var _ when name.Equals("Z690 AORUS ELITE AX DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690_AORUS_ELITE_AX_DDR4;
+            case var _ when name.Equals("Z690 AORUS ELITE AX DDR4 V2", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690_AORUS_ELITE_AX_DDR4_V2;
+            case var _ when name.Equals("Z690 AORUS ELITE DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690_AORUS_ELITE_DDR4;
+            case var _ when name.Equals("Z690 AORUS ELITE DDR4 V2", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690_AORUS_ELITE_DDR4_V2;
+            case var _ when name.Equals("Z690 AORUS ELITE STEALTH", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690_AORUS_ELITE_STEALTH;
+            case var _ when name.Equals("Z690 AORUS PRO DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690_AORUS_PRO_DDR4;
+            case var _ when name.Equals("Z690 AORUS TACHYON", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690_AORUS_TACHYON;
+            case var _ when name.Equals("Z690 AORUS XTREME", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690_AORUS_XTREME;
+            case var _ when name.Equals("Z690 AORUS XTREME WB", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690_AORUS_XTREME_WB;
+            case var _ when name.Equals("Z690 GAMING X", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690_GAMING_X;
+            case var _ when name.Equals("Z690 GAMING X DDR4 V2", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690_GAMING_X_DDR4_V2;
+            case var _ when name.Equals("Z690 UD", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690_UD;
+            case var _ when name.Equals("Z690 UD AC-Y1", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690_UD_AC_Y1;
+            case var _ when name.Equals("Z690 UD AX", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690_UD_AX;
+            case var _ when name.Equals("Z690 UD AX DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690_UD_AX_DDR4;
+            case var _ when name.Equals("Z690 UD AX DDR4 V2", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690_UD_AX_DDR4_V2;
+            case var _ when name.Equals("Z690 UD AX V2", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690_UD_AX_V2;
+            case var _ when name.Equals("Z690 UD DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690_UD_DDR4;
+            case var _ when name.Equals("Z690 UD DDR4 V2", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690_UD_DDR4_V2;
+            case var _ when name.Equals("Z690I A ULTRA LITE", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690I_A_ULTRA_LITE;
+            case var _ when name.Equals("Z690I A ULTRA LITE D4", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690I_A_ULTRA_LITE_D4;
+            case var _ when name.Equals("Z690I A ULTRA PLUS", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690I_A_ULTRA_PLUS;
+            case var _ when name.Equals("Z690I A ULTRA PLUS D4", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690I_A_ULTRA_PLUS_D4;
+            case var _ when name.Equals("Z690I AORUS ULTRA", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690I_AORUS_ULTRA;
+            case var _ when name.Equals("Z690I AORUS ULTRA DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690I_AORUS_ULTRA_DDR4;
+            case var _ when name.Equals("Z690M AORUS ELITE AX DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690M_AORUS_ELITE_AX_DDR4;
+            case var _ when name.Equals("Z690M AORUS ELITE DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690M_AORUS_ELITE_DDR4;
+            case var _ when name.Equals("Z690M DS3H DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.Z690M_DS3H_DDR4;
+            case var _ when name.Equals("Z790 A PRO X WIFI7", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_A_PRO_X_WIFI7;
+            case var _ when name.Equals("Z790 AERO G", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_AERO_G;
+            case var _ when name.Equals("Z790 AORUS ELITE", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_AORUS_ELITE;
+            case var _ when name.Equals("Z790 AORUS ELITE AX", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_AORUS_ELITE_AX;
+            case var _ when name.Equals("Z790 AORUS ELITE AX DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_AORUS_ELITE_AX_DDR4;
+            case var _ when name.Equals("Z790 AORUS ELITE AX ICE", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_AORUS_ELITE_AX_ICE;
+            case var _ when name.Equals("Z790 AORUS ELITE AX-W", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_AORUS_ELITE_AX_W;
+            case var _ when name.Equals("Z790 AORUS ELITE DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_AORUS_ELITE_DDR4;
+            case var _ when name.Equals("Z790 AORUS ELITE X", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_AORUS_ELITE_X;
+            case var _ when name.Equals("Z790 AORUS ELITE X AX", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_AORUS_ELITE_X_AX;
+            case var _ when name.Equals("Z790 AORUS ELITE X WIFI7", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_AORUS_ELITE_X_WIFI7;
+            case var _ when name.Equals("Z790 AORUS ELITE X-YM", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_AORUS_ELITE_X_YM;
+            case var _ when name.Equals("Z790 AORUS MASTER", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_AORUS_MASTER;
+            case var _ when name.Equals("Z790 AORUS MASTER X", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_AORUS_MASTER_X;
+            case var _ when name.Equals("Z790 AORUS TACHYON", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_AORUS_TACHYON;
+            case var _ when name.Equals("Z790 AORUS TACHYON X", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_AORUS_TACHYON_X;
+            case var _ when name.Equals("Z790 AORUS XTREME", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_AORUS_XTREME;
+            case var _ when name.Equals("Z790 AORUS XTREME X", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_AORUS_XTREME_X;
+            case var _ when name.Equals("Z790 AORUS XTREME X ICE", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_AORUS_XTREME_X_ICE;
+            case var _ when name.Equals("Z790 D", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_D;
+            case var _ when name.Equals("Z790 D AC", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_D_AC;
+            case var _ when name.Equals("Z790 D AX", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_D_AX;
+            case var _ when name.Equals("Z790 D DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_D_DDR4;
+            case var _ when name.Equals("Z790 D WIFI", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_D_WIFI;
+            case var _ when name.Equals("Z790 EAGLE", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_EAGLE;
+            case var _ when name.Equals("Z790 EAGLE AX", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_EAGLE_AX;
+            case var _ when name.Equals("Z790 GAMING PLUS AX", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_GAMING_PLUS_AX;
+            case var _ when name.Equals("Z790 S DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_S_DDR4;
+            case var _ when name.Equals("Z790 S WIFI DDR4", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_S_WIFI_DDR4;
+            case var _ when name.Equals("Z790 UD AX", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_UD_AX;
+            case var _ when name.Equals("Z790 UD WIFI7", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_UD_WIFI7;
+            case var _ when name.Equals("Z790I AORUS ULTRA", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790I_AORUS_ULTRA;
+            case var _ when name.Equals("Z790M AORUS ELITE", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790M_AORUS_ELITE;
+            case var _ when name.Equals("Z790M AORUS ELITE AX", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790M_AORUS_ELITE_AX;
+            case var _ when name.Equals("Z790M AORUS ELITE AX ICE", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790M_AORUS_ELITE_AX_ICE;
             case var _ when name.Equals("PROART B760-CREATOR D4", StringComparison.OrdinalIgnoreCase):
                 return Model.PROART_B760_CREATOR_D4;
             case var _ when name.Equals("TUF GAMING B450-PLUS II", StringComparison.OrdinalIgnoreCase):

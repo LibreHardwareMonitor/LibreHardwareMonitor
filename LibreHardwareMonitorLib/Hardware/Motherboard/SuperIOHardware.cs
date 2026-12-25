@@ -4135,6 +4135,713 @@ internal sealed class SuperIOHardware : Hardware
 
                         break;
 
+                    case Model.B660_AORUS_ELITE_AX_DDR4: // ITE IT8689E
+                    case Model.B660_GAMING_X_AX_DDR4: // ITE IT8689E
+                    case Model.B660_GAMING_X_DDR4: // ITE IT8689E
+                    case Model.B660M_AORUS_PRO_AX_DDR4: // ITE IT8689E
+                    case Model.B660M_AORUS_PRO_DDR4: // ITE IT8689E
+                    case Model.B760_AORUS_ELITE_AX_DDR4: // ITE IT8689E
+                    case Model.B760_AORUS_ELITE_DDR4: // ITE IT8689E
+                    case Model.B760_GAMING_X_AX_DDR4: // ITE IT8689E
+                    case Model.B760_GAMING_X_DDR4: // ITE IT8689E
+                    case Model.B760_GAMING_X_DDR4_GEN5: // ITE IT8689E
+                    case Model.B760M_AORUS_PRO_AX_DDR4: // ITE IT8689E
+                    case Model.B760M_AORUS_PRO_DDR4: // ITE IT8689E
+                    case Model.Z690_AORUS_ELITE_AX_DDR4: // ITE IT8689E
+                    case Model.Z690_AORUS_ELITE_AX_DDR4_V2: // ITE IT8689E
+                    case Model.Z690_AORUS_ELITE_DDR4: // ITE IT8689E
+                    case Model.Z690_AORUS_ELITE_DDR4_V2: // ITE IT8689E
+                    case Model.Z690_GAMING_X_DDR4_V2: // ITE IT8689E
+                    case Model.Z690M_AORUS_ELITE_AX_DDR4: // ITE IT8689E
+                    case Model.Z690M_AORUS_ELITE_DDR4: // ITE IT8689E
+                    case Model.Z790_AORUS_ELITE_AX_DDR4: // ITE IT8689E
+                    case Model.Z790_AORUS_ELITE_DDR4: // ITE IT8689E
+                    case Model.Z790_S_DDR4: // ITE IT8689E
+                    case Model.Z790_S_WIFI_DDR4: // ITE IT8689E
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System #1", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        t.Add(new Temperature("CPU", 2));
+                        t.Add(new Temperature("PCIe x16", 3));
+                        t.Add(new Temperature("VRM MOS", 4));
+                        t.Add(new Temperature("System #2", 5));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+                        f.Add(new Fan("System Fan #3", 3));
+                        f.Add(new Fan("CPU Optional Fan", 4));
+                        f.Add(new Fan("System Fan #4 / Pump", 5));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+                        c.Add(new Control("System Fan #2", 2));
+                        c.Add(new Control("System Fan #3", 3));
+                        c.Add(new Control("CPU Optional Fan", 4));
+                        c.Add(new Control("System Fan #4 / Pump", 5));
+
+                        break;
+
+                    case Model.B660_AORUS_MASTER: // ITE IT8689E
+                    case Model.Z690_AERO_D: // ITE IT8689E
+                    case Model.Z690_AERO_G: // ITE IT8689E
+                    case Model.Z690_AORUS_TACHYON: // ITE IT8689E
+                    case Model.Z690_AORUS_XTREME: // ITE IT8689E
+                    case Model.Z690_AORUS_XTREME_WB: // ITE IT8689E
+                    case Model.Z790_A_PRO_X_WIFI7: // ITE IT8689E
+                    case Model.Z790_AERO_G: // ITE IT8689E
+                    case Model.Z790_AORUS_MASTER: // ITE IT8689E
+                    case Model.Z790_AORUS_MASTER_X: // ITE IT8689E
+                    case Model.Z790_AORUS_TACHYON: // ITE IT8689E
+                    case Model.Z790_AORUS_TACHYON_X: // ITE IT8689E
+                    case Model.Z790_AORUS_XTREME: // ITE IT8689E
+                    case Model.Z790_AORUS_XTREME_X: // ITE IT8689E
+                    case Model.Z790_AORUS_XTREME_X_ICE: // ITE IT8689E
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System #1", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        t.Add(new Temperature("CPU", 2));
+                        t.Add(new Temperature("PCIe x16", 3));
+                        t.Add(new Temperature("VRM MOS", 4));
+                        t.Add(new Temperature("External #1", 5));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+                        f.Add(new Fan("System Fan #3", 3));
+                        f.Add(new Fan("CPU Optional Fan", 4));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+                        c.Add(new Control("System Fan #2", 2));
+                        c.Add(new Control("System Fan #3", 3));
+                        c.Add(new Control("CPU Optional Fan", 4));
+
+                        break;
+
+                    case Model.B660_AORUS_MASTER_DDR4: // ITE IT8689E
+                    case Model.B760_AORUS_MASTER_DDR4: // ITE IT8689E
+                    case Model.Z690_AERO_G_DDR4: // ITE IT8689E
+                    case Model.Z690_AORUS_PRO_DDR4: // ITE IT8689E
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System #1", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        t.Add(new Temperature("CPU", 2));
+                        t.Add(new Temperature("PCIe x16", 3));
+                        t.Add(new Temperature("VRM MOS", 4));
+                        t.Add(new Temperature("External #1", 5));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+                        f.Add(new Fan("System Fan #3", 3));
+                        f.Add(new Fan("CPU Optional Fan", 4));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+                        c.Add(new Control("System Fan #2", 2));
+                        c.Add(new Control("System Fan #3", 3));
+                        c.Add(new Control("CPU Optional Fan", 4));
+
+                        break;
+
+                    case Model.B660_DS3H_AX_DDR4: // ITE IT8689E
+                    case Model.Z690_UD_AX_DDR4: // ITE IT8689E
+                    case Model.Z690_UD_AX_DDR4_V2: // ITE IT8689E
+                    case Model.Z690_UD_DDR4: // ITE IT8689E
+                    case Model.Z690_UD_DDR4_V2: // ITE IT8689E
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System #1", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        t.Add(new Temperature("CPU", 2));
+                        t.Add(new Temperature("PCIe x16", 3));
+                        t.Add(new Temperature("VRM MOS", 4));
+                        t.Add(new Temperature("System #2", 5));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+                        f.Add(new Fan("System Fan #2A", 2));
+                        f.Add(new Fan("System Fan #3 / Pump", 3));
+                        f.Add(new Fan("CPU Optional Fan", 4));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+                        c.Add(new Control("System Fan #2A", 2));
+                        c.Add(new Control("System Fan #3 / Pump", 3));
+                        c.Add(new Control("CPU Optional Fan", 4));
+
+                        break;
+
+                    case Model.B660_GAMING_X: // ITE IT8689E
+                    case Model.B660M_AORUS_PRO: // ITE IT8689E
+                    case Model.B660M_AORUS_PRO_AX: // ITE IT8689E
+                    case Model.B760_AORUS_ELITE: // ITE IT8689E
+                    case Model.B760_AORUS_ELITE_AX: // ITE IT8689E
+                    case Model.B760_GAMING_X: // ITE IT8689E
+                    case Model.B760_GAMING_X_AX: // ITE IT8689E
+                    case Model.B760_GAMING_X_GEN5: // ITE IT8689E
+                    case Model.B760_GAMING_X_WIFI6E_GEN5: // ITE IT8689E
+                    case Model.B760M_AORUS_PRO: // ITE IT8689E
+                    case Model.B760M_AORUS_PRO_AX: // ITE IT8689E
+                    case Model.Z690_AORUS_ELITE: // ITE IT8689E
+                    case Model.Z690_AORUS_ELITE_AX: // ITE IT8689E
+                    case Model.Z690_AORUS_ELITE_STEALTH: // ITE IT8689E
+                    case Model.Z690_GAMING_X: // ITE IT8689E
+                    case Model.Z790_AORUS_ELITE: // ITE IT8689E
+                    case Model.Z790_AORUS_ELITE_AX: // ITE IT8689E
+                    case Model.Z790_AORUS_ELITE_AX_ICE: // ITE IT8689E
+                    case Model.Z790_AORUS_ELITE_AX_W: // ITE IT8689E
+                    case Model.Z790_AORUS_ELITE_X: // ITE IT8689E
+                    case Model.Z790_AORUS_ELITE_X_AX: // ITE IT8689E
+                    case Model.Z790_AORUS_ELITE_X_WIFI7: // ITE IT8689E
+                    case Model.Z790_AORUS_ELITE_X_YM: // ITE IT8689E
+                    case Model.Z790_GAMING_PLUS_AX: // ITE IT8689E
+                    case Model.Z790M_AORUS_ELITE: // ITE IT8689E
+                    case Model.Z790M_AORUS_ELITE_AX: // ITE IT8689E
+                    case Model.Z790M_AORUS_ELITE_AX_ICE: // ITE IT8689E
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System #1", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        t.Add(new Temperature("CPU", 2));
+                        t.Add(new Temperature("PCIe x16", 3));
+                        t.Add(new Temperature("VRM MOS", 4));
+                        t.Add(new Temperature("System #2", 5));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+                        f.Add(new Fan("System Fan #3", 3));
+                        f.Add(new Fan("CPU Optional Fan", 4));
+                        f.Add(new Fan("System Fan #4 / Pump", 5));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+                        c.Add(new Control("System Fan #2", 2));
+                        c.Add(new Control("System Fan #3", 3));
+                        c.Add(new Control("CPU Optional Fan", 4));
+                        c.Add(new Control("System Fan #4 / Pump", 5));
+
+                        break;
+
+                    case Model.B660I_AORUS_PRO_DDR4: // ITE IT8689E
+                    case Model.B760I_AORUS_PRO_DDR4: // ITE IT8689E
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System #1", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        t.Add(new Temperature("CPU", 2));
+                        t.Add(new Temperature("VRM MOS", 4));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+                        f.Add(new Fan("CPU Optional Fan", 4));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+                        c.Add(new Control("CPU Optional Fan", 4));
+
+                        break;
+
+                    case Model.B660M_AORUS_ELITE_AX_DDR4: // ITE IT8689E
+                    case Model.B660M_AORUS_ELITE_DDR4: // ITE IT8689E
+                    case Model.B660M_D3H_DDR4: // ITE IT8689E
+                    case Model.B660M_DS3H_DDR4: // ITE IT8689E
+                    case Model.B660M_GAMING_AC_DDR4: // ITE IT8689E
+                    case Model.B660M_GAMING_DDR4: // ITE IT8689E
+                    case Model.B660M_GAMING_X_AX_DDR4: // ITE IT8689E
+                    case Model.B660M_GAMING_X_DDR4: // ITE IT8689E
+                    case Model.B760M_AORUS_ARI_WIFI6E_DDR4: // ITE IT8689E
+                    case Model.B760M_AORUS_ELITE_AX_DDR4: // ITE IT8689E
+                    case Model.B760M_AORUS_ELITE_DDR4: // ITE IT8689E
+                    case Model.B760M_AORUS_ELITE_DDR4_GEN5: // ITE IT8689E
+                    case Model.B760M_AORUS_ELITE_WIFI6E_D4_GEN5: // ITE IT8689E
+                    case Model.B760M_D3H_DDR4: // ITE IT8689E
+                    case Model.B760M_D3HP_DDR4: // ITE IT8689E
+                    case Model.B760M_DS3H_AX_DDR4: // ITE IT8689E
+                    case Model.B760M_DS3H_DDR4: // ITE IT8689E
+                    case Model.B760M_DS3H_DDR4_GEN5: // ITE IT8689E
+                    case Model.B760M_DS3H_WIFI6E_DDR4_GEN5: // ITE IT8689E
+                    case Model.B760M_GAMING_AC_DDR4: // ITE IT8689E
+                    case Model.B760M_GAMING_AC_DDR4_GEN5: // ITE IT8689E
+                    case Model.B760M_GAMING_DDR4: // ITE IT8689E
+                    case Model.B760M_GAMING_PLUS_WIFI_DDR4: // ITE IT8689E
+                    case Model.B760M_GAMING_WIFI6E_DDR4_GEN5: // ITE IT8689E
+                    case Model.B760M_GAMING_X_AX_DDR4: // ITE IT8689E
+                    case Model.B760M_GAMING_X_DDR4: // ITE IT8689E
+                    case Model.B760M_GAMING_X_DDR4_GEN5: // ITE IT8689E
+                    case Model.B760M_GAMING_X_WIFI6E_DDR4_GEN5: // ITE IT8689E
+                    case Model.Q670M_D3H_DDR4: // ITE IT8689E
+                    case Model.Z690M_DS3H_DDR4: // ITE IT8689E
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System #1", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        t.Add(new Temperature("CPU", 2));
+                        t.Add(new Temperature("PCIe x16", 3));
+                        t.Add(new Temperature("VRM MOS", 4));
+                        t.Add(new Temperature("System #2", 5));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+                        f.Add(new Fan("System Fan #3", 3));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+                        c.Add(new Control("System Fan #2", 2));
+                        c.Add(new Control("System Fan #3", 3));
+
+                        break;
+
+                    case Model.B660M_D2H_DDR4: // ITE IT8689E
+                    case Model.B660M_D2HX_SI_DDR4: // ITE IT8689E
+                    case Model.B660M_K_DDR4: // ITE IT8689E
+                    case Model.B660M_POWER_DDR4: // ITE IT8689E
+                    case Model.B760M_D2H_DDR4: // ITE IT8689E
+                    case Model.B760M_D2HX_SI_DDR4: // ITE IT8689E
+                    case Model.B760M_D2HX_SI_DDR4_5G: // ITE IT8689E
+                    case Model.B760M_D_DDR4: // ITE IT8689E
+                    case Model.B760M_H_DDR4: // ITE IT8689E
+                    case Model.B760M_K_DDR4: // ITE IT8689E
+                    case Model.B760M_K_V2_DDR4: // ITE IT8689E
+                    case Model.B760M_POWER_DDR4: // ITE IT8689E
+                    case Model.H610I_DDR4: // ITE IT8689E
+                    case Model.H610M_D2VX_SI_DDR4: // ITE IT8689E
+                    case Model.H610M_D2VX_SI_V2_DDR4: // ITE IT8689E
+                    case Model.H610M_D3H_DDR4: // ITE IT8689E
+                    case Model.H610M_D3H_WIFI_DDR4: // ITE IT8689E
+                    case Model.H610M_D3W_DDR4: // ITE IT8689E
+                    case Model.H610M_GAMING_WIFI_DDR4: // ITE IT8689E
+                    case Model.H610M_H_DDR4: // ITE IT8689E
+                    case Model.H610M_H_V2_DDR4: // ITE IT8689E
+                    case Model.H610M_H_V3_DDR4: // ITE IT8689E
+                    case Model.H610M_S2_DDR4: // ITE IT8689E
+                    case Model.H610M_S2_V2_DDR4: // ITE IT8689E
+                    case Model.H610M_S2_V3_DDR4: // ITE IT8689E
+                    case Model.H610M_S2H_DDR4: // ITE IT8689E
+                    case Model.H610M_S2H_V2_DDR4: // ITE IT8689E
+                    case Model.H610M_S2H_V3_DDR4: // ITE IT8689E
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System #1", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        t.Add(new Temperature("CPU", 2));
+                        t.Add(new Temperature("VRM MOS", 4));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+                        c.Add(new Control("System Fan #2", 2));
+
+                        break;
+
+                    case Model.B660M_GAMING_AC: // ITE IT8689E
+                    case Model.B660M_GAMING_X: // ITE IT8689E
+                    case Model.B660M_GAMING_X_AX: // ITE IT8689E
+                    case Model.B760M_AORUS_ELITE: // ITE IT8689E
+                    case Model.B760M_AORUS_ELITE_AX: // ITE IT8689E
+                    case Model.B760M_AORUS_ELITE_AX_P: // ITE IT8689E
+                    case Model.B760M_AORUS_ELITE_GEN5: // ITE IT8689E
+                    case Model.B760M_AORUS_ELITE_WIFI6E_GEN5: // ITE IT8689E
+                    case Model.B760M_AORUS_ELITE_WIFI6E_P_GEN5: // ITE IT8689E
+                    case Model.B760M_AORUS_ELITE_X_AX: // ITE IT8689E
+                    case Model.B760M_C: // ITE IT8689E
+                    case Model.B760M_C_DDR4: // ITE IT8689E
+                    case Model.B760M_C_V2: // ITE IT8689E
+                    case Model.B760M_C_V3: // ITE IT8689E
+                    case Model.B760M_D3H: // ITE IT8689E
+                    case Model.B760M_D3HP: // ITE IT8689E
+                    case Model.B760M_D3HP_WIFI6: // ITE IT8689E
+                    case Model.B760M_D3HX_SI: // ITE IT8689E
+                    case Model.B760M_D3HX_SI_GEN5: // ITE IT8689E
+                    case Model.B760M_D3HX_SI_V2: // ITE IT8689E
+                    case Model.B760M_DS3H: // ITE IT8689E
+                    case Model.B760M_DS3H_AX: // ITE IT8689E
+                    case Model.B760M_DS3H_GEN5: // ITE IT8689E
+                    case Model.B760M_DS3H_WIFI6E_GEN5: // ITE IT8689E
+                    case Model.B760M_G_AX: // ITE IT8689E
+                    case Model.B760M_GAMING: // ITE IT8689E
+                    case Model.B760M_GAMING_AC: // ITE IT8689E
+                    case Model.B760M_GAMING_WIFI: // ITE IT8689E
+                    case Model.B760M_GAMING_WIFI6_PLUS_GEN5: // ITE IT8689E
+                    case Model.B760M_GAMING_WIFI6E_GEN5: // ITE IT8689E
+                    case Model.B760M_GAMING_WIFI_PLUS: // ITE IT8689E
+                    case Model.B760M_GAMING_X: // ITE IT8689E
+                    case Model.B760M_GAMING_X_AX: // ITE IT8689E
+                    case Model.B760M_GAMING_X_GEN5: // ITE IT8689E
+                    case Model.B760M_GAMING_X_WIFI6E_GEN5: // ITE IT8689E
+                    case Model.B760M_YT_PIONEER_WIFI: // ITE IT8689E
+                    case Model.B760M_YT_PIONEER_WIFI_PLUS: // ITE IT8689E
+                    case Model.Q670M_D3H: // ITE IT8689E
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System #1", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        t.Add(new Temperature("CPU", 2));
+                        t.Add(new Temperature("PCIe x16", 3));
+                        t.Add(new Temperature("VRM MOS", 4));
+                        t.Add(new Temperature("System #2", 5));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+                        f.Add(new Fan("System Fan #3", 3));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+                        c.Add(new Control("System Fan #2", 2));
+                        c.Add(new Control("System Fan #3", 3));
+
+                        break;
+
+                    case Model.B660M_HD3: // ITE IT8689E
+                    case Model.B660M_HD3P: // ITE IT8689E
+                    case Model.B760M_D: // ITE IT8689E
+                    case Model.B760M_D2H: // ITE IT8689E
+                    case Model.B760M_D2HX_LITE_SI: // ITE IT8689E
+                    case Model.B760M_D2HX_LITE_SI_GEN5: // ITE IT8689E
+                    case Model.B760M_D2HX_SI: // ITE IT8689E
+                    case Model.B760M_E: // ITE IT8689E
+                    case Model.B760M_H: // ITE IT8689E
+                    case Model.B760M_H_V2: // ITE IT8689E
+                    case Model.B760M_POWER: // ITE IT8689E
+                    case Model.H610M_D3W: // ITE IT8689E
+                    case Model.H610M_D3W_WIFI6: // ITE IT8689E
+                    case Model.H610M_H: // ITE IT8689E
+                    case Model.H610M_H_GEN5: // ITE IT8689E
+                    case Model.H610M_H_V2: // ITE IT8689E
+                    case Model.H610M_HD3P: // ITE IT8689E
+                    case Model.H610M_S2: // ITE IT8689E
+                    case Model.H610M_S2_V2: // ITE IT8689E
+                    case Model.H610M_S2H: // ITE IT8689E
+                    case Model.H610M_S2H_V2: // ITE IT8689E
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System #1", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        t.Add(new Temperature("CPU", 2));
+                        t.Add(new Temperature("VRM MOS", 4));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+                        c.Add(new Control("System Fan #2", 2));
+
+                        break;
+
+                    case Model.B760_DS3H: // ITE IT8689E
+                    case Model.B760_DS3H_AC: // ITE IT8689E
+                    case Model.B760_DS3H_AX: // ITE IT8689E
+                    case Model.B760_DS3H_AX_V2: // ITE IT8689E
+                    case Model.B760_DS3H_GEN5: // ITE IT8689E
+                    case Model.B760_DS3H_WIFI6E_GEN5: // ITE IT8689E
+                    case Model.Z790_D: // ITE IT8689E
+                    case Model.Z790_D_AC: // ITE IT8689E
+                    case Model.Z790_D_AX: // ITE IT8689E
+                    case Model.Z790_D_WIFI: // ITE IT8689E
+                    case Model.Z790_EAGLE: // ITE IT8689E
+                    case Model.Z790_EAGLE_AX: // ITE IT8689E
+                    case Model.Z790_UD_AX: // ITE IT8689E
+                    case Model.Z790_UD_WIFI7: // ITE IT8689E
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System #1", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        t.Add(new Temperature("CPU", 2));
+                        t.Add(new Temperature("PCIe x16", 3));
+                        t.Add(new Temperature("VRM MOS", 4));
+                        t.Add(new Temperature("System #2", 5));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+                        f.Add(new Fan("System Fan #2A/B", 2));
+                        f.Add(new Fan("System Fan #3 / Pump", 3));
+                        f.Add(new Fan("CPU Optional Fan", 4));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+                        c.Add(new Control("System Fan #2A/B", 2));
+                        c.Add(new Control("System Fan #3 / Pump", 3));
+                        c.Add(new Control("CPU Optional Fan", 4));
+
+                        break;
+
+                    case Model.B760_DS3H_AC_DDR4: // ITE IT8689E
+                    case Model.B760_DS3H_AX_DDR4: // ITE IT8689E
+                    case Model.B760_DS3H_DDR4: // ITE IT8689E
+                    case Model.Z790_D_DDR4: // ITE IT8689E
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System #1", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        t.Add(new Temperature("CPU", 2));
+                        t.Add(new Temperature("PCIe x16", 3));
+                        t.Add(new Temperature("VRM MOS", 4));
+                        t.Add(new Temperature("System #2", 5));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+                        f.Add(new Fan("System Fan #2A/B", 2));
+                        f.Add(new Fan("System Fan #3 / Pump", 3));
+                        f.Add(new Fan("CPU Optional Fan", 4));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+                        c.Add(new Control("System Fan #2A/B", 2));
+                        c.Add(new Control("System Fan #3 / Pump", 3));
+                        c.Add(new Control("CPU Optional Fan", 4));
+
+                        break;
+
+                    case Model.B760I_AORUS_PRO: // ITE IT8689E
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System #1", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        t.Add(new Temperature("CPU", 2));
+                        t.Add(new Temperature("VRM MOS", 4));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+                        f.Add(new Fan("CPU Optional Fan", 4));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+                        c.Add(new Control("CPU Optional Fan", 4));
+
+                        break;
+
+                    case Model.H610I: // ITE IT8689E
+                    case Model.H610M_K: // ITE IT8689E
+                    case Model.H610M_K_GEN5: // ITE IT8689E
+                    case Model.H610M_K_V2: // ITE IT8689E
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System #1", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        t.Add(new Temperature("CPU", 2));
+                        t.Add(new Temperature("VRM MOS", 4));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+
+                        break;
+
+                    case Model.H610M_K_DDR4: // ITE IT8689E
+                    case Model.H610M_K_DDR4_GEN5: // ITE IT8689E
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System #1", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        t.Add(new Temperature("CPU", 2));
+                        t.Add(new Temperature("VRM MOS", 4));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+
+                        break;
+
+                    case Model.Z690_UD: // ITE IT8689E
+                    case Model.Z690_UD_AC_Y1: // ITE IT8689E
+                    case Model.Z690_UD_AX: // ITE IT8689E
+                    case Model.Z690_UD_AX_V2: // ITE IT8689E
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System #1", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        t.Add(new Temperature("CPU", 2));
+                        t.Add(new Temperature("PCIe x16", 3));
+                        t.Add(new Temperature("VRM MOS", 4));
+                        t.Add(new Temperature("System #2", 5));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+                        f.Add(new Fan("System Fan #2A", 2));
+                        f.Add(new Fan("System Fan #3 / Pump", 3));
+                        f.Add(new Fan("CPU Optional Fan", 4));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+                        c.Add(new Control("System Fan #2A", 2));
+                        c.Add(new Control("System Fan #3 / Pump", 3));
+                        c.Add(new Control("CPU Optional Fan", 4));
+
+                        break;
+
+                    case Model.Z690I_A_ULTRA_LITE: // ITE IT8689E
+                    case Model.Z690I_A_ULTRA_PLUS: // ITE IT8689E
+                    case Model.Z690I_AORUS_ULTRA: // ITE IT8689E
+                    case Model.Z790I_AORUS_ULTRA: // ITE IT8689E
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System #1", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        t.Add(new Temperature("CPU", 2));
+                        t.Add(new Temperature("PCIe x16", 3));
+                        t.Add(new Temperature("VRM MOS", 4));
+                        t.Add(new Temperature("System #2", 5));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+                        f.Add(new Fan("CPU Optional Fan", 4));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+                        c.Add(new Control("System Fan #2", 2));
+                        c.Add(new Control("CPU Optional Fan", 4));
+
+                        break;
+
+                    case Model.Z690I_A_ULTRA_LITE_D4: // ITE IT8689E
+                    case Model.Z690I_A_ULTRA_PLUS_D4: // ITE IT8689E
+                    case Model.Z690I_AORUS_ULTRA_DDR4: // ITE IT8689E
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
+                        v.Add(new Voltage("+12V", 2, 5f, 1));
+                        v.Add(new Voltage("+5V", 3, 1.5f, 1));
+                        v.Add(new Voltage("iGPU VAXG", 4));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        v.Add(new Voltage("AVCC3", 9, true));
+                        t.Add(new Temperature("System #1", 0));
+                        t.Add(new Temperature("PCH", 1));
+                        t.Add(new Temperature("CPU", 2));
+                        t.Add(new Temperature("PCIe x16", 3));
+                        t.Add(new Temperature("VRM MOS", 4));
+                        t.Add(new Temperature("System #2", 5));
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+                        f.Add(new Fan("CPU Optional Fan", 4));
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+                        c.Add(new Control("System Fan #2", 2));
+                        c.Add(new Control("CPU Optional Fan", 4));
+
+                        break;
+
                     default:
                         v.Add(new Voltage("Voltage #1", 0, true));
                         v.Add(new Voltage("Voltage #2", 1, true));
@@ -5043,6 +5750,88 @@ internal sealed class SuperIOHardware : Hardware
                         f.Add(new Fan("System Fan #4", 2));
                         c.Add(new Control("System Fan #6 / Pump", 0));
                         c.Add(new Control("System Fan #5 / Pump", 1));
+                        c.Add(new Control("System Fan #4", 2));
+
+                        break;
+
+                    case Model.B660_AORUS_MASTER: // ITE IT87952E
+                    case Model.B760_AORUS_MASTER_DDR4: // ITE IT87952E
+                    case Model.Z690_AERO_G: // ITE IT87952E
+                    case Model.Z790_A_PRO_X_WIFI7: // ITE IT87952E
+                    case Model.Z790_AERO_G: // ITE IT87952E
+                    case Model.Z790_AORUS_MASTER: // ITE IT87952E
+                    case Model.Z790_AORUS_MASTER_X: // ITE IT87952E
+                    case Model.Z790_AORUS_XTREME: // ITE IT87952E
+                    case Model.Z790_AORUS_XTREME_X: // ITE IT87952E
+                    case Model.Z790_AORUS_XTREME_X_ICE: // ITE IT87952E
+                        v.Add(new Voltage("Voltage #1", 0, true));
+                        v.Add(new Voltage("CPU VDD2", 1));
+                        v.Add(new Voltage("PCH +0.82V", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("CPU System Agent", 4));
+                        v.Add(new Voltage("PCH +1.8V", 5));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        t.Add(new Temperature("PCIe x4", 0));
+                        t.Add(new Temperature("External #2", 1));
+                        t.Add(new Temperature("System #2", 2));
+                        f.Add(new Fan("System Fan #5 / Pump", 0));
+                        f.Add(new Fan("System Fan #6 / Pump", 1));
+                        f.Add(new Fan("System Fan #4", 2));
+                        c.Add(new Control("System Fan #5 / Pump", 0));
+                        c.Add(new Control("System Fan #6 / Pump", 1));
+                        c.Add(new Control("System Fan #4", 2));
+
+                        break;
+
+                    case Model.B660_AORUS_MASTER_DDR4: // ITE IT87952E
+                    case Model.Z690_AERO_G_DDR4: // ITE IT87952E
+                    case Model.Z690_AORUS_PRO_DDR4: // ITE IT87952E
+                        v.Add(new Voltage("Voltage #1", 0, true));
+                        v.Add(new Voltage("Voltage #2", 1, true));
+                        v.Add(new Voltage("PCH +0.82V", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("CPU System Agent", 4));
+                        v.Add(new Voltage("PCH +1.8V", 5));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        t.Add(new Temperature("PCIe x4", 0));
+                        t.Add(new Temperature("External #2", 1));
+                        t.Add(new Temperature("System #2", 2));
+                        f.Add(new Fan("System Fan #5 / Pump", 0));
+                        f.Add(new Fan("System Fan #6 / Pump", 1));
+                        f.Add(new Fan("System Fan #4", 2));
+                        c.Add(new Control("System Fan #5 / Pump", 0));
+                        c.Add(new Control("System Fan #6 / Pump", 1));
+                        c.Add(new Control("System Fan #4", 2));
+
+                        break;
+
+                    case Model.Z690_AERO_D: // ITE IT87952E
+                    case Model.Z690_AORUS_TACHYON: // ITE IT87952E
+                    case Model.Z690_AORUS_XTREME: // ITE IT87952E
+                    case Model.Z690_AORUS_XTREME_WB: // ITE IT87952E
+                    case Model.Z790_AORUS_TACHYON: // ITE IT87952E
+                    case Model.Z790_AORUS_TACHYON_X: // ITE IT87952E
+                        v.Add(new Voltage("Voltage #1", 0, true));
+                        v.Add(new Voltage("CPU VDD2", 1));
+                        v.Add(new Voltage("PCH +0.82V", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("CPU System Agent", 4));
+                        v.Add(new Voltage("PCH +1.8V", 5));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 1, 1));
+                        v.Add(new Voltage("CMOS Battery", 8, 1, 1));
+                        t.Add(new Temperature("PCIe x8", 0));
+                        t.Add(new Temperature("External #2", 1));
+                        t.Add(new Temperature("System #2", 2));
+                        f.Add(new Fan("System Fan #5 / Pump", 0));
+                        f.Add(new Fan("System Fan #6 / Pump", 1));
+                        f.Add(new Fan("System Fan #4", 2));
+                        c.Add(new Control("System Fan #5 / Pump", 0));
+                        c.Add(new Control("System Fan #6 / Pump", 1));
                         c.Add(new Control("System Fan #4", 2));
 
                         break;
