@@ -813,6 +813,205 @@ internal class Identification
                 return Model.B650M_HDV_M_2;
             case var _ when name.Equals("X670 AORUS ELITE AX", StringComparison.OrdinalIgnoreCase):
                 return Model.X670_AORUS_ELITE_AX;
+            case var _ when name.Equals("B150-HD3 DDR3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B150_HD3_DDR3;
+            case var _ when name.Equals("B150-HD3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B150_HD3;
+            case var _ when name.Equals("B150-HD3P-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B150_HD3P;
+            case var _ when name.Equals("B150M-D2V DDR3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_D2V_DDR3;
+            case var _ when name.Equals("B150M-D2V-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_D2V;
+            case var _ when name.Equals("B150M-D2VX-SI-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_D2VX_SI;
+            case var _ when name.Equals("B150M-D3H DDR3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_D3H_DDR3;
+            case var _ when name.Equals("B150M-D3H-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_D3H;
+            case var _ when name.Equals("B150M-D3V DDR3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_D3V_DDR3;
+            case var _ when name.Equals("B150M-D3V-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_D3V;
+            case var _ when name.Equals("B150M-DS3H DDR3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_DS3H_DDR3;
+            case var _ when name.Equals("B150M-DS3H-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_DS3H;
+            case var _ when name.Equals("B150M-DS3P-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_DS3P;
+            case var _ when name.Equals("B150M-Gaming 3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_GAMING_3;
+            case var _ when name.Equals("B150M-Gaming-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_GAMING;
+            case var _ when name.Equals("B150M-HD3 DDR3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_HD3_DDR3;
+            case var _ when name.Equals("B150M-HD3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_HD3;
+            case var _ when name.Equals("B150N Phoenix-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B150N_PHOENIX;
+            case var _ when name.Equals("B150N Phoenix-WIFI-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B150N_PHOENIX_WIFI;
+            case var _ when name.Equals("B150N-GSM-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.B150N_GSM;
+            case var _ when name.Equals("G1.SNIPER B7-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.G1_SNIPER_B7;
+            case var _ when name.Equals("G1.SNIPER M7-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.G1_SNIPER_M7;
+            case var _ when name.Equals("G1.Sniper Z170-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.G1_SNIPER_Z170;
+            case var _ when name.Equals("GA-H110M-DS2-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.GA_H110M_DS2;
+            case var _ when name.Equals("GA-H110M-H-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.GA_H110M_H;
+            case var _ when name.Equals("H110-D3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H110_D3;
+            case var _ when name.Equals("H110-D3A-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H110_D3A;
+            case var _ when name.Equals("H110M-A-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_A;
+            case var _ when name.Equals("H110M-D3H R2-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_D3H_R2;
+            case var _ when name.Equals("H110M-D3H-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_D3H;
+            case var _ when name.Equals("H110M-DS2 DDR3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_DS2_DDR3;
+            case var _ when name.Equals("H110M-DS2-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_DS2;
+            case var _ when name.Equals("H110M-DS2V DDR3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_DS2V_DDR3;
+            case var _ when name.Equals("H110M-DS2V-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_DS2V;
+            case var _ when name.Equals("H110M-Gaming3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_GAMING3;
+            case var _ when name.Equals("H110M-H DDR3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_H_DDR3;
+            case var _ when name.Equals("H110M-H-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_H;
+            case var _ when name.Equals("H110M-HD2-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_HD2;
+            case var _ when name.Equals("H110M-HD3 DDR3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_HD3_DDR3;
+            case var _ when name.Equals("H110M-M2-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_M2;
+            case var _ when name.Equals("H110M-S2 DDR3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_S2_DDR3;
+            case var _ when name.Equals("H110M-S2-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_S2;
+            case var _ when name.Equals("H110M-S2H DDR3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_S2H_DDR3;
+            case var _ when name.Equals("H110M-S2H-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_S2H;
+            case var _ when name.Equals("H110M-S2HP-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_S2HP;
+            case var _ when name.Equals("H110M-S2PH", StringComparison.OrdinalIgnoreCase):
+            case var _ when name.Equals("H110M-S2PH-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_S2PH;
+            case var _ when name.Equals("H110M-S2PH DDR3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_S2PH_DDR3;
+            case var _ when name.Equals("H110M-S2PT-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_S2PT;
+            case var _ when name.Equals("H110M-S2PV DDR3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_S2PV_DDR3;
+            case var _ when name.Equals("H110M-S2PV-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_S2PV;
+            case var _ when name.Equals("H110M-S2V DDR3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_S2V_DDR3;
+            case var _ when name.Equals("H110M-S2V-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_S2V;
+            case var _ when name.Equals("H110M-WW-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_WW;
+            case var _ when name.Equals("H110MSTX-HD3", StringComparison.OrdinalIgnoreCase):
+                return Model.H110MSTX_HD3;
+            case var _ when name.Equals("H110N-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H110N;
+            case var _ when name.Equals("H110TN-E", StringComparison.OrdinalIgnoreCase):
+                return Model.H110TN_E;
+            case var _ when name.Equals("H110TN-M-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H110TN_M;
+            case var _ when name.Equals("H170-D3H-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H170_D3H;
+            case var _ when name.Equals("H170-D3HP-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H170_D3HP;
+            case var _ when name.Equals("H170-Designare-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H170_DESIGNARE;
+            case var _ when name.Equals("H170-Gaming 3", StringComparison.OrdinalIgnoreCase):
+                return Model.H170_GAMING_3;
+            case var _ when name.Equals("H170-HD3 DDR3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H170_HD3_DDR3;
+            case var _ when name.Equals("H170-HD3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H170_HD3;
+            case var _ when name.Equals("H170M-D3H-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H170M_D3H;
+            case var _ when name.Equals("H170M-D3H-GSM-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H170M_D3H_GSM;
+            case var _ when name.Equals("H170M-DS3H-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H170M_DS3H;
+            case var _ when name.Equals("H170M-HD3 DDR3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H170M_HD3_DDR3;
+            case var _ when name.Equals("H170N-WIFI-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.H170N_WIFI;
+            case var _ when name.Equals("P110-D3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.P110_D3;
+            case var _ when name.Equals("Q170M-MK", StringComparison.OrdinalIgnoreCase):
+                return Model.Q170M_MK;
+            case var _ when name.Equals("X150-PLUS WS-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.X150_PLUS_WS;
+            case var _ when name.Equals("X150-PRO ECC-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.X150_PRO_ECC;
+            case var _ when name.Equals("X150M-PLUS WS-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.X150M_PLUS_WS;
+            case var _ when name.Equals("X150M-PRO ECC-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.X150M_PRO_ECC;
+            case var _ when name.Equals("X170-Extreme ECC", StringComparison.OrdinalIgnoreCase):
+                return Model.X170_EXTREME_ECC;
+            case var _ when name.Equals("Z170-D3H-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170_D3H;
+            case var _ when name.Equals("Z170-Gaming K3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170_GAMING_K3;
+            case var _ when name.Equals("Z170-HD3 DDR3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170_HD3_DDR3;
+            case var _ when name.Equals("Z170-HD3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170_HD3;
+            case var _ when name.Equals("Z170-HD3P-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170_HD3P;
+            case var _ when name.Equals("Z170M-D3H DDR3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170M_D3H_DDR3;
+            case var _ when name.Equals("Z170M-D3H-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170M_D3H;
+            case var _ when name.Equals("Z170M-HERO-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170M_HERO;
+            case var _ when name.Equals("Z170MX-Gaming 5", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170MX_GAMING_5;
+            case var _ when name.Equals("Z170N-Gaming 5", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170N_GAMING_5;
+            case var _ when name.Equals("Z170X-Designare-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170X_DESIGNARE;
+            case var _ when name.Equals("Z170X-Gaming 3", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170X_GAMING_3;
+            case var _ when name.Equals("Z170X-Gaming 5", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170X_GAMING_5;
+            case var _ when name.Equals("Z170X-Gaming 6", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170X_GAMING_6;
+            case var _ when name.Equals("Z170X-Gaming 7", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170X_GAMING_7;
+            case var _ when name.Equals("Z170X-Gaming GT", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170X_GAMING_GT;
+            case var _ when name.Equals("Z170X-GamingG1", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170X_GAMINGG1;
+            case var _ when name.Equals("Z170X-SOC Force-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170X_SOC_FORCE;
+            case var _ when name.Equals("Z170X-UD3 Ultra-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170X_UD3_ULTRA;
+            case var _ when name.Equals("Z170X-UD3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170X_UD3;
+            case var _ when name.Equals("Z170X-UD5 TH-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170X_UD5_TH;
+            case var _ when name.Equals("Z170X-UD5-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170X_UD5;
+            case var _ when name.Equals("Z170X-Ultra Gaming-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170X_ULTRA_GAMING;
+            case var _ when name.Equals("Z170XP-SLI-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170XP_SLI;
             case var _ when name.Equals("PROART B760-CREATOR D4", StringComparison.OrdinalIgnoreCase):
                 return Model.PROART_B760_CREATOR_D4;
             case var _ when name.Equals("TUF GAMING B450-PLUS II", StringComparison.OrdinalIgnoreCase):
