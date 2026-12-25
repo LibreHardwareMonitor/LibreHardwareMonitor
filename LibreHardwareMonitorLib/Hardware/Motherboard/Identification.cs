@@ -2308,6 +2308,270 @@ internal class Identification
                 return Model.X570S_I_AORUS_PRO_AX;
             case var _ when name.Equals("X570S UD", StringComparison.OrdinalIgnoreCase):
                 return Model.X570S_UD;
+            case var _ when name.Equals("A620AM C", StringComparison.OrdinalIgnoreCase):
+                return Model.A620AM_C;
+            case var _ when name.Equals("A620M C-Y1", StringComparison.OrdinalIgnoreCase):
+                return Model.A620M_C_Y1;
+            case var _ when name.Equals("A620M DS3H", StringComparison.OrdinalIgnoreCase):
+                return Model.A620M_DS3H;
+            case var _ when name.Equals("A620M GAMING X", StringComparison.OrdinalIgnoreCase):
+                return Model.A620M_GAMING_X;
+            case var _ when name.Equals("A620M GAMING X AX", StringComparison.OrdinalIgnoreCase):
+                return Model.A620M_GAMING_X_AX;
+            case var _ when name.Equals("A620M H", StringComparison.OrdinalIgnoreCase):
+                return Model.A620M_H;
+            case var _ when name.Equals("A620M S2H", StringComparison.OrdinalIgnoreCase):
+                return Model.A620M_S2H;
+            case var _ when name.Equals("B650 AERO G", StringComparison.OrdinalIgnoreCase):
+                return Model.B650_AERO_G;
+            case var _ when name.Equals("B650 AORUS PRO AX", StringComparison.OrdinalIgnoreCase):
+                return Model.B650_AORUS_PRO_AX;
+            case var _ when name.Equals("B650 EAGLE", StringComparison.OrdinalIgnoreCase):
+                return Model.B650_EAGLE;
+            case var _ when name.Equals("B650 GAMING X", StringComparison.OrdinalIgnoreCase):
+                return Model.B650_GAMING_X;
+            case var _ when name.Equals("B650 GAMING X AX V2", StringComparison.OrdinalIgnoreCase):
+                return Model.B650_GAMING_X_AX_V2;
+            case var _ when name.Equals("B650 GAMING X V2", StringComparison.OrdinalIgnoreCase):
+                return Model.B650_GAMING_X_V2;
+            case var _ when name.Equals("B650 UD AC-Y1", StringComparison.OrdinalIgnoreCase):
+                return Model.B650_UD_AC_Y1;
+            case var _ when name.Equals("B650 UD AX-Y1", StringComparison.OrdinalIgnoreCase):
+                return Model.B650_UD_AX_Y1;
+            case var _ when name.Equals("B650E AORUS ELITE X AX ICE", StringComparison.OrdinalIgnoreCase):
+                return Model.B650E_AORUS_ELITE_X_AX_ICE;
+            case var _ when name.Equals("B650E AORUS MASTER", StringComparison.OrdinalIgnoreCase):
+                return Model.B650E_AORUS_MASTER;
+            case var _ when name.Equals("B650E AORUS PRO X USB4", StringComparison.OrdinalIgnoreCase):
+                return Model.B650E_AORUS_PRO_X_USB4;
+            case var _ when name.Equals("B650E AORUS STEALTH ICE", StringComparison.OrdinalIgnoreCase):
+                return Model.B650E_AORUS_STEALTH_ICE;
+            case var _ when name.Equals("B650E AORUS TACHYON", StringComparison.OrdinalIgnoreCase):
+                return Model.B650E_AORUS_TACHYON;
+            case var _ when name.Equals("B650E EAGLE", StringComparison.OrdinalIgnoreCase):
+                return Model.B650E_EAGLE;
+            case var _ when name.Equals("B650E EAGLE WIFI6E", StringComparison.OrdinalIgnoreCase):
+                return Model.B650E_EAGLE_WIFI6E;
+            case var _ when name.Equals("B650EM C", StringComparison.OrdinalIgnoreCase):
+                return Model.B650EM_C;
+            case var _ when name.Equals("B650EM D2HX SI", StringComparison.OrdinalIgnoreCase):
+                return Model.B650EM_D2HX_SI;
+            case var _ when name.Equals("B650EM DS3H WIFI6E", StringComparison.OrdinalIgnoreCase):
+                return Model.B650EM_DS3H_WIFI6E;
+            case var _ when name.Equals("B650EM FORCE WIFI6E", StringComparison.OrdinalIgnoreCase):
+                return Model.B650EM_FORCE_WIFI6E;
+            case var _ when name.Equals("B650I AORUS ULTRA", StringComparison.OrdinalIgnoreCase):
+                return Model.B650I_AORUS_ULTRA;
+            case var _ when name.Equals("B650M AORUS ELITE AX ICE", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_AORUS_ELITE_AX_ICE;
+            case var _ when name.Equals("B650M C V2-Y1", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_C_V2_Y1;
+            case var _ when name.Equals("B650M C V3-Y1", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_C_V3_Y1;
+            case var _ when name.Equals("B650M C-Y1", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_C_Y1;
+            case var _ when name.Equals("B650M D2H", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_D2H;
+            case var _ when name.Equals("B650M D2HP", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_D2HP;
+            case var _ when name.Equals("B650M D3HP", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_D3HP;
+            case var _ when name.Equals("B650M D3HP AX", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_D3HP_AX;
+            case var _ when name.Equals("B650M D3HX SI", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_D3HX_SI;
+            case var _ when name.Equals("B650M DS3H", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_DS3H;
+            case var _ when name.Equals("B650M GAMING PLUS WIFI", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_GAMING_PLUS_WIFI;
+            case var _ when name.Equals("B650M GAMING WIFI", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_GAMING_WIFI;
+            case var _ when name.Equals("B650M GAMING WIFI6E", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_GAMING_WIFI6E;
+            case var _ when name.Equals("B650M GAMING X AX", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_GAMING_X_AX;
+            case var _ when name.Equals("B650M H", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_H;
+            case var _ when name.Equals("B650M K", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_K;
+            case var _ when name.Equals("B650M S2H", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_S2H;
+            case var _ when name.Equals("B840 EAGLE WIFI6E", StringComparison.OrdinalIgnoreCase):
+                return Model.B840_EAGLE_WIFI6E;
+            case var _ when name.Equals("B840 GAMING X WIFI6E", StringComparison.OrdinalIgnoreCase):
+                return Model.B840_GAMING_X_WIFI6E;
+            case var _ when name.Equals("B840M AORUS ELITE WIFI6E", StringComparison.OrdinalIgnoreCase):
+                return Model.B840M_AORUS_ELITE_WIFI6E;
+            case var _ when name.Equals("B840M C", StringComparison.OrdinalIgnoreCase):
+                return Model.B840M_C;
+            case var _ when name.Equals("B840M D2H", StringComparison.OrdinalIgnoreCase):
+                return Model.B840M_D2H;
+            case var _ when name.Equals("B840M D2HX SI", StringComparison.OrdinalIgnoreCase):
+                return Model.B840M_D2HX_SI;
+            case var _ when name.Equals("B840M D2HX SI 5G", StringComparison.OrdinalIgnoreCase):
+                return Model.B840M_D2HX_SI_5G;
+            case var _ when name.Equals("B840M D3HP", StringComparison.OrdinalIgnoreCase):
+                return Model.B840M_D3HP;
+            case var _ when name.Equals("B840M D3HP WIFI6E", StringComparison.OrdinalIgnoreCase):
+                return Model.B840M_D3HP_WIFI6E;
+            case var _ when name.Equals("B840M DS3H", StringComparison.OrdinalIgnoreCase):
+                return Model.B840M_DS3H;
+            case var _ when name.Equals("B840M DS3H WIFI6", StringComparison.OrdinalIgnoreCase):
+                return Model.B840M_DS3H_WIFI6;
+            case var _ when name.Equals("B840M EAGLE WIFI6", StringComparison.OrdinalIgnoreCase):
+                return Model.B840M_EAGLE_WIFI6;
+            case var _ when name.Equals("B840M FORCE WIFI6E", StringComparison.OrdinalIgnoreCase):
+                return Model.B840M_FORCE_WIFI6E;
+            case var _ when name.Equals("B840M GAMING PLUS WIFI6E", StringComparison.OrdinalIgnoreCase):
+                return Model.GIGABYTE_B840M_GAMING_PLUS_WIFI6E;
+            case var _ when name.Equals("B840M GAMING X WIFI6E", StringComparison.OrdinalIgnoreCase):
+                return Model.B840M_GAMING_X_WIFI6E;
+            case var _ when name.Equals("B840M H", StringComparison.OrdinalIgnoreCase):
+                return Model.B840M_H;
+            case var _ when name.Equals("B850 AI TOP", StringComparison.OrdinalIgnoreCase):
+                return Model.B850_AI_TOP;
+            case var _ when name.Equals("B850 AORUS ARI", StringComparison.OrdinalIgnoreCase):
+                return Model.B850_AORUS_ARI;
+            case var _ when name.Equals("B850 AORUS ELITE WIFI7", StringComparison.OrdinalIgnoreCase):
+                return Model.B850_AORUS_ELITE_WIFI7;
+            case var _ when name.Equals("B850 AORUS ELITE WIFI7 ICE", StringComparison.OrdinalIgnoreCase):
+                return Model.B850_AORUS_ELITE_WIFI7_ICE;
+            case var _ when name.Equals("B850 AORUS ELITE X3D", StringComparison.OrdinalIgnoreCase):
+                return Model.B850_AORUS_ELITE_X3D;
+            case var _ when name.Equals("B850 AORUS ELITE-P ICE", StringComparison.OrdinalIgnoreCase):
+                return Model.B850_AORUS_ELITE_P_ICE;
+            case var _ when name.Equals("B850 AORUS STEALTH", StringComparison.OrdinalIgnoreCase):
+                return Model.B850_AORUS_STEALTH;
+            case var _ when name.Equals("B850 AORUS STEALTH ICE", StringComparison.OrdinalIgnoreCase):
+                return Model.B850_AORUS_STEALTH_ICE;
+            case var _ when name.Equals("B850 EAGLE ICE", StringComparison.OrdinalIgnoreCase):
+                return Model.B850_EAGLE_ICE;
+            case var _ when name.Equals("B850 EAGLE WIFI6E", StringComparison.OrdinalIgnoreCase):
+                return Model.B850_EAGLE_WIFI6E;
+            case var _ when name.Equals("B850 EAGLE WIFI7", StringComparison.OrdinalIgnoreCase):
+                return Model.B850_EAGLE_WIFI7;
+            case var _ when name.Equals("B850 EAGLE WIFI7 ICE", StringComparison.OrdinalIgnoreCase):
+                return Model.B850_EAGLE_WIFI7_ICE;
+            case var _ when name.Equals("B850 GAMING WIFI6", StringComparison.OrdinalIgnoreCase):
+                return Model.B850_GAMING_WIFI6;
+            case var _ when name.Equals("B850 GAMING WIFI6E", StringComparison.OrdinalIgnoreCase):
+                return Model.B850_GAMING_WIFI6E;
+            case var _ when name.Equals("B850 GAMING WIFI7", StringComparison.OrdinalIgnoreCase):
+                return Model.B850_GAMING_WIFI7;
+            case var _ when name.Equals("B850 GAMING X WIFI6E", StringComparison.OrdinalIgnoreCase):
+                return Model.B850_GAMING_X_WIFI6E;
+            case var _ when name.Equals("B850I AORUS PRO", StringComparison.OrdinalIgnoreCase):
+                return Model.B850I_AORUS_PRO;
+            case var _ when name.Equals("B850M AORUS ELITE", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_AORUS_ELITE;
+            case var _ when name.Equals("B850M AORUS ELITE WIFI6E", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_AORUS_ELITE_WIFI6E;
+            case var _ when name.Equals("B850M AORUS ELITE WIFI6E ICE", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_AORUS_ELITE_WIFI6E_ICE;
+            case var _ when name.Equals("B850M AORUS ELITE WIFI7 ICE-P", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_AORUS_ELITE_WIFI7_ICE_P;
+            case var _ when name.Equals("B850M AORUS PRO WIFI7", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_AORUS_PRO_WIFI7;
+            case var _ when name.Equals("B850M AORUS STEALTH", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_AORUS_STEALTH;
+            case var _ when name.Equals("B850M AORUS STEALTH ICE", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_AORUS_STEALTH_ICE;
+            case var _ when name.Equals("B850M C", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_C;
+            case var _ when name.Equals("B850M D2HX SI", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_D2HX_SI;
+            case var _ when name.Equals("B850M D2HX SI 5G", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_D2HX_SI_5G;
+            case var _ when name.Equals("B850M D3HP", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_D3HP;
+            case var _ when name.Equals("B850M D3HX SI", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_D3HX_SI;
+            case var _ when name.Equals("B850M D5HX SI 5G", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_D5HX_SI_5G;
+            case var _ when name.Equals("B850M DS3H", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_DS3H;
+            case var _ when name.Equals("B850M DS3H ICE", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_DS3H_ICE;
+            case var _ when name.Equals("B850M EAGLE WIFI6E", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_EAGLE_WIFI6E;
+            case var _ when name.Equals("B850M EAGLE WIFI6E ICE", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_EAGLE_WIFI6E_ICE;
+            case var _ when name.Equals("B850M EAGLE WIFI7", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_EAGLE_WIFI7;
+            case var _ when name.Equals("B850M FORCE", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_FORCE;
+            case var _ when name.Equals("B850M FORCE V2", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_FORCE_V2;
+            case var _ when name.Equals("B850M FORCE WIFI6E", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_FORCE_WIFI6E;
+            case var _ when name.Equals("B850M FORCE WIFI6E V2", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_FORCE_WIFI6E_V2;
+            case var _ when name.Equals("B850M GAMING X WIFI6E", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_GAMING_X_WIFI6E;
+            case var _ when name.Equals("EAGLE 5", StringComparison.OrdinalIgnoreCase):
+                return Model.EAGLE_5;
+            case var _ when name.Equals("X670 GAMING X AX", StringComparison.OrdinalIgnoreCase):
+                return Model.X670_GAMING_X_AX;
+            case var _ when name.Equals("X670 GAMING X AX V2", StringComparison.OrdinalIgnoreCase):
+                return Model.X670_GAMING_X_AX_V2;
+            case var _ when name.Equals("X670E AORUS MASTER", StringComparison.OrdinalIgnoreCase):
+                return Model.X670E_AORUS_MASTER;
+            case var _ when name.Equals("X670E AORUS PRO X", StringComparison.OrdinalIgnoreCase):
+                return Model.X670E_AORUS_PRO_X;
+            case var _ when name.Equals("X870 AORUS ELITE X3D", StringComparison.OrdinalIgnoreCase):
+                return Model.X870_AORUS_ELITE_X3D;
+            case var _ when name.Equals("X870 AORUS ELITE X3D ICE", StringComparison.OrdinalIgnoreCase):
+                return Model.X870_AORUS_ELITE_X3D_ICE;
+            case var _ when name.Equals("X870 AORUS INFINITY", StringComparison.OrdinalIgnoreCase):
+                return Model.X870_AORUS_INFINITY;
+            case var _ when name.Equals("X870 AORUS STEALTH", StringComparison.OrdinalIgnoreCase):
+                return Model.X870_AORUS_STEALTH;
+            case var _ when name.Equals("X870 AORUS STEALTH ICE", StringComparison.OrdinalIgnoreCase):
+                return Model.X870_AORUS_STEALTH_ICE;
+            case var _ when name.Equals("X870 AORUS TACHYON ICE", StringComparison.OrdinalIgnoreCase):
+                return Model.X870_AORUS_TACHYON_ICE;
+            case var _ when name.Equals("X870 EAGLE WIFI7", StringComparison.OrdinalIgnoreCase):
+                return Model.X870_EAGLE_WIFI7;
+            case var _ when name.Equals("X870 GAMING WIFI6", StringComparison.OrdinalIgnoreCase):
+                return Model.X870_GAMING_WIFI6;
+            case var _ when name.Equals("X870 GAMING WIFI7", StringComparison.OrdinalIgnoreCase):
+                return Model.X870_GAMING_WIFI7;
+            case var _ when name.Equals("X870 GAMING X WIFI7", StringComparison.OrdinalIgnoreCase):
+                return Model.X870_GAMING_X_WIFI7;
+            case var _ when name.Equals("X870E AERO X3D DARK WOOD", StringComparison.OrdinalIgnoreCase):
+                return Model.X870E_AERO_X3D_DARK_WOOD;
+            case var _ when name.Equals("X870E AERO X3D WOOD", StringComparison.OrdinalIgnoreCase):
+                return Model.X870E_AERO_X3D_WOOD;
+            case var _ when name.Equals("X870E AORUS ELITE WIFI7", StringComparison.OrdinalIgnoreCase):
+                return Model.X870E_AORUS_ELITE_WIFI7;
+            case var _ when name.Equals("X870E AORUS ELITE WIFI7 ICE", StringComparison.OrdinalIgnoreCase):
+                return Model.X870E_AORUS_ELITE_WIFI7_ICE;
+            case var _ when name.Equals("X870E AORUS ELITE X3D", StringComparison.OrdinalIgnoreCase):
+                return Model.X870E_AORUS_ELITE_X3D;
+            case var _ when name.Equals("X870E AORUS ELITE X3D ICE", StringComparison.OrdinalIgnoreCase):
+                return Model.X870E_AORUS_ELITE_X3D_ICE;
+            case var _ when name.Equals("X870E AORUS MASTER", StringComparison.OrdinalIgnoreCase):
+                return Model.X870E_AORUS_MASTER;
+            case var _ when name.Equals("X870E AORUS MASTER X3D", StringComparison.OrdinalIgnoreCase):
+                return Model.X870E_AORUS_MASTER_X3D;
+            case var _ when name.Equals("X870E AORUS MASTER X3D ICE", StringComparison.OrdinalIgnoreCase):
+                return Model.X870E_AORUS_MASTER_X3D_ICE;
+            case var _ when name.Equals("X870E AORUS PRO X3D", StringComparison.OrdinalIgnoreCase):
+                return Model.X870E_AORUS_PRO_X3D;
+            case var _ when name.Equals("X870E AORUS PRO X3D ICE", StringComparison.OrdinalIgnoreCase):
+                return Model.X870E_AORUS_PRO_X3D_ICE;
+            case var _ when name.Equals("X870E AORUS XTREME X3D AI TOP", StringComparison.OrdinalIgnoreCase):
+                return Model.X870E_AORUS_XTREME_X3D_AI_TOP;
+            case var _ when name.Equals("X870E EAGLE WIFI7", StringComparison.OrdinalIgnoreCase):
+                return Model.X870E_EAGLE_WIFI7;
+            case var _ when name.Equals("X870E EAGLE X3D WIFI7", StringComparison.OrdinalIgnoreCase):
+                return Model.X870E_EAGLE_X3D_WIFI7;
+            case var _ when name.Equals("X870I AORUS PRO ICE", StringComparison.OrdinalIgnoreCase):
+                return Model.X870I_AORUS_PRO_ICE;
+            case var _ when name.Equals("X870M AORUS ELITE WIFI7", StringComparison.OrdinalIgnoreCase):
+                return Model.X870M_AORUS_ELITE_WIFI7;
+            case var _ when name.Equals("X870M AORUS ELITE WIFI7 ICE", StringComparison.OrdinalIgnoreCase):
+                return Model.X870M_AORUS_ELITE_WIFI7_ICE;
             case var _ when name.Equals("PROART B760-CREATOR D4", StringComparison.OrdinalIgnoreCase):
                 return Model.PROART_B760_CREATOR_D4;
             case var _ when name.Equals("TUF GAMING B450-PLUS II", StringComparison.OrdinalIgnoreCase):
