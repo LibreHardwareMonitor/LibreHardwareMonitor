@@ -1517,6 +1517,42 @@ internal class Identification
                 return Model.Z590M;
             case var _ when name.Equals("Z590M GAMING X", StringComparison.OrdinalIgnoreCase):
                 return Model.Z590M_GAMING_X;
+            case var _ when name.Equals("C621 AORUS XTREME", StringComparison.OrdinalIgnoreCase):
+                return Model.C621_AORUS_XTREME;
+            case var _ when name.Equals("TRX40 AORUS MASTER", StringComparison.OrdinalIgnoreCase):
+                return Model.TRX40_AORUS_MASTER;
+            case var _ when name.Equals("TRX40 AORUS PRO WIFI", StringComparison.OrdinalIgnoreCase):
+                return Model.TRX40_AORUS_PRO_WIFI;
+            case var _ when name.Equals("TRX40 AORUS XTREME", StringComparison.OrdinalIgnoreCase):
+                return Model.TRX40_AORUS_XTREME;
+            case var _ when name.Equals("TRX40 DESIGNARE", StringComparison.OrdinalIgnoreCase):
+                return Model.TRX40_DESIGNARE;
+            case var _ when name.Equals("X299 AORUS Gaming 3 Pro-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.X299_AORUS_GAMING_3_PRO;
+            case var _ when name.Equals("X299 AORUS Gaming 3-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.X299_AORUS_GAMING_3;
+            case var _ when name.Equals("X299 AORUS Gaming 7", StringComparison.OrdinalIgnoreCase):
+                return Model.X299_AORUS_GAMING_7;
+            case var _ when name.Equals("X299 AORUS Gaming 7 Pro", StringComparison.OrdinalIgnoreCase):
+                return Model.X299_AORUS_GAMING_7_PRO;
+            case var _ when name.Equals("X299 AORUS Gaming 9", StringComparison.OrdinalIgnoreCase):
+                return Model.X299_AORUS_GAMING_9;
+            case var _ when name.Equals("X299 AORUS Gaming-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.X299_AORUS_GAMING;
+            case var _ when name.Equals("X299 AORUS MASTER", StringComparison.OrdinalIgnoreCase):
+                return Model.X299_AORUS_MASTER;
+            case var _ when name.Equals("X299 AORUS Ultra Gaming Pro-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.X299_AORUS_ULTRA_GAMING_PRO;
+            case var _ when name.Equals("X299 AORUS Ultra Gaming-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.X299_AORUS_ULTRA_GAMING;
+            case var _ when name.Equals("X299 DESIGNARE EX-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.X299_DESIGNARE_EX;
+            case var _ when name.Equals("X299 UD4 Pro-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.X299_UD4_PRO;
+            case var _ when name.Equals("X299 UD4-CF", StringComparison.OrdinalIgnoreCase):
+                return Model.X299_UD4;
+            case var _ when name.Equals("X299X AORUS MASTER", StringComparison.OrdinalIgnoreCase):
+                return Model.X299X_AORUS_MASTER;
             case var _ when name.Equals("PROART B760-CREATOR D4", StringComparison.OrdinalIgnoreCase):
                 return Model.PROART_B760_CREATOR_D4;
             case var _ when name.Equals("TUF GAMING B450-PLUS II", StringComparison.OrdinalIgnoreCase):
