@@ -59,10 +59,7 @@ public class SensorNode : Node
                 Format = "{0:F1} W";
                 break;
             case SensorType.Data:
-                Format = "{0:F1} GB";
-                break;
-            case SensorType.SmallData:
-                Format = "{0:F1} MB";
+                Format = "{0:F1} B";
                 break;
             case SensorType.Factor:
                 Format = "{0:F3}";
@@ -165,6 +162,8 @@ public class SensorNode : Node
         set { Sensor.Name = value; }
     }
 
+    public bool HasCustomName => _settings.Contains(new Identifier(Sensor.Identifier, "name").ToString());
+
     public override string ToolTip
     {
         get
@@ -196,53 +195,13 @@ public class SensorNode : Node
                     {
                         return $"{value * 1.8 + 32:F1} °F";
                     }
+                case SensorType.Data:
+                    {
+                        return UnitManager.BytesToString(value);
+                    }
                 case SensorType.Throughput:
                     {
-                        string result;
-                        switch (Sensor.Name)
-                        {
-                            case "Connection Speed":
-                                {
-                                    switch (value)
-                                    {
-                                        case 100000000:
-                                            {
-                                                result = "100Mbps";
-                                                break;
-                                            }
-                                        case 1000000000:
-                                            {
-                                                result = "1Gbps";
-                                                break;
-                                            }
-                                        default:
-                                            {
-                                                if (value < 1024)
-                                                    result = $"{value:F0} bps";
-                                                else if (value < 1048576)
-                                                    result = $"{value / 1024:F1} Kbps";
-                                                else if (value < 1073741824)
-                                                    result = $"{value / 1048576:F1} Mbps";
-                                                else
-                                                    result = $"{value / 1073741824:F1} Gbps";
-                                            }
-
-                                            break;
-                                    }
-
-                                    break;
-                                }
-                            default:
-                                {
-                                    const int _1MB = 1048576;
-
-                                    result = value < _1MB ? $"{value / 1024:F1} KB/s" : $"{value / _1MB:F1} MB/s";
-
-                                    break;
-                                }
-                        }
-
-                        return result;
+                        return UnitManager.ThroughputToString(Sensor.Name, value);
                     }
                 case SensorType.TimeSpan:
                     {

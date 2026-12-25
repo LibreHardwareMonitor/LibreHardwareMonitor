@@ -1,4 +1,4 @@
-// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+﻿// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
 // If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
 // Copyright (C) LibreHardwareMonitor and Contributors.
 // Partial Copyright (C) Michael Möller <mmoeller@openhardwaremonitor.org> and Contributors.
@@ -8,52 +8,51 @@ using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text;
-using System.Threading;
-using System.Threading.Tasks;
-using RAMSPDToolkit.I2CSMBus;
-using RAMSPDToolkit.SPD;
-using RAMSPDToolkit.SPD.Enums;
-using RAMSPDToolkit.SPD.Interop.Shared;
-using RAMSPDToolkit.Windows.Driver;
+using BlackSharp.Hardware.Abstractions.Events;
+using BlackSharp.Hardware.Memory.Hardware;
+using BlackSharp.Hardware.Memory.Provider;
+using LibreHardwareMonitor.KernelDriver;
 
 namespace LibreHardwareMonitor.Hardware.Memory;
 
 internal class MemoryGroup : IGroup, IHardwareChanged
 {
-    private static readonly object _lock = new();
-    private List<Hardware> _hardware = [];
-
-    private CancellationTokenSource _cancellationTokenSource;
+    private readonly object _lock = new();
+    private readonly Dictionary<string, DimmMemory> _dimms = new(StringComparer.OrdinalIgnoreCase);
+    private readonly MemoryHardwareProvider _provider;
+    private readonly ISettings _settings;
+    private volatile List<Hardware> _hardware;
     private Exception _lastException;
-    private bool _disposed = false;
+    private bool _disposed;
 
     public MemoryGroup(ISettings settings)
     {
-        if (DriverManager.Driver is null || !DriverManager.Driver.IsOpen)
+        _settings = settings;
+
+        _hardware = [new VirtualMemory(settings), new TotalMemory(settings)];
+
+        try
         {
-            // Assign implementation of IDriver.
-            DriverManager.Driver = new RAMSPDToolkitDriver();
-            SMBusManager.UseWMI = false;
+            var access = HardwareDriver.Instance.CreateMemory();
+            if (access?.SMBus == null)
+            {
+                return;
+            }
+
+            _provider = new MemoryHardwareProvider(access);
+            _provider.HardwareChanged += OnHardwareChanged;
         }
-
-        _hardware.Add(new VirtualMemory(settings));
-        _hardware.Add(new TotalMemory(settings));
-
-        if (DriverManager.Driver == null || !DriverManager.LoadDriver())
+        catch (Exception ex)
         {
+            _lastException = ex;
             return;
         }
 
-        if (!TryAddDimms(settings))
-        {
-            StartRetryTask(settings);
-        }
+        DiscoverMemoryHardware();
     }
 
-#pragma warning disable 67
     public event HardwareEventHandler HardwareAdded;
     public event HardwareEventHandler HardwareRemoved;
-#pragma warning restore 67
 
     public IReadOnlyList<IHardware> Hardware => _hardware;
 
@@ -61,6 +60,7 @@ internal class MemoryGroup : IGroup, IHardwareChanged
     {
         StringBuilder report = new();
         report.AppendLine("Memory Report:");
+
         if (_lastException != null)
         {
             report.AppendLine($"Error while detecting memory: {_lastException.Message}");
@@ -70,6 +70,8 @@ internal class MemoryGroup : IGroup, IHardwareChanged
         {
             report.AppendLine($"{hardware.Name} ({hardware.Identifier}):");
             report.AppendLine();
+            report.AppendLine(hardware.GetReport());
+
             foreach (ISensor sensor in hardware.Sensors)
             {
                 report.AppendLine($"{sensor.Name}: {sensor.Value?.ToString() ?? "No value"}");
@@ -81,35 +83,49 @@ internal class MemoryGroup : IGroup, IHardwareChanged
 
     public void Close()
     {
-        _cancellationTokenSource?.Cancel();
-        _cancellationTokenSource?.Dispose();
-        _cancellationTokenSource = null;
+        lock (_lock)
+        {
+            if (_disposed)
+            {
+                return;
+            }
+
+            _disposed = true;
+            if (_provider != null)
+            {
+                _provider.HardwareChanged -= OnHardwareChanged;
+            }
+        }
 
         lock (_lock)
         {
             foreach (Hardware ram in _hardware)
+            {
                 ram.Close();
+            }
 
+            _dimms.Clear();
             _hardware = [];
-            _disposed = true;
         }
     }
 
-    private bool TryAddDimms(ISettings settings)
+    private void DiscoverMemoryHardware()
     {
         try
         {
             lock (_lock)
             {
-                if (_disposed)
+                if (_disposed || _provider == null)
                 {
-                    return false;
+                    return;
                 }
 
-                if (DetectThermalSensors(out List<SPDAccessor> accessors))
+                var modules = _provider.DiscoverMemoryHardware();
+                _lastException = null;
+
+                foreach (MemoryHardware module in modules)
                 {
-                    AddDimms(accessors, settings);
-                    return true;
+                    AddDimm(module, false);
                 }
             }
         }
@@ -118,80 +134,64 @@ internal class MemoryGroup : IGroup, IHardwareChanged
             _lastException = ex;
             Debug.Assert(false, "Exception while detecting RAM: " + ex.Message);
         }
-
-        return false;
     }
 
-    private void StartRetryTask(ISettings settings)
+    private void OnHardwareChanged(object sender, HardwareChangedEventArgs<MemoryHardware> e)
     {
-        _cancellationTokenSource = new CancellationTokenSource();
-
-        Task.Run(async () =>
+        lock (_lock)
         {
-            int retryRemaining = 5;
-
-            while (!_cancellationTokenSource.IsCancellationRequested && --retryRemaining > 0)
+            if (_disposed)
             {
-                await Task.Delay(TimeSpan.FromSeconds(2.5), _cancellationTokenSource.Token).ConfigureAwait(false);
+                return;
+            }
 
-                if (TryAddDimms(settings))
-                {
+            switch (e.ChangeType)
+            {
+                case HardwareChangeType.Added:
+                    AddDimm(e.Hardware, true);
                     break;
-                }
-            }
-        }, _cancellationTokenSource.Token);
-    }
-
-    private static bool DetectThermalSensors(out List<SPDAccessor> accessors)
-    {
-        accessors = [];
-
-        bool ramDetected = false;
-
-        SMBusManager.DetectSMBuses();
-
-        //Go through detected SMBuses
-        foreach (SMBusInterface smbus in SMBusManager.RegisteredSMBuses)
-        {
-            //Go through possible RAM slots
-            for (byte i = SPDConstants.SPD_BEGIN; i <= SPDConstants.SPD_END; ++i)
-            {
-                //Detect type of RAM, if available
-                SPDDetector detector = new(smbus, i);
-
-                //RAM available and detected
-                if (detector.Accessor != null)
-                {
-                    //Add all detected modules
-                    accessors.Add(detector.Accessor);
-
-                    ramDetected = true;
-                }
+                case HardwareChangeType.Removed:
+                    RemoveDimm(e.Hardware.ID);
+                    break;
             }
         }
-
-        return ramDetected;
     }
 
-    private void AddDimms(List<SPDAccessor> accessors, ISettings settings)
+    private void AddDimm(MemoryHardware module, bool raiseEvent)
     {
-        List<Hardware> additions = [];
-
-        foreach (SPDAccessor ram in accessors)
+        if (_dimms.ContainsKey(module.ID))
         {
-            //Default value
-            string name = $"DIMM #{ram.Index}";
-
-            //Check if we can switch to the correct page
-            if (ram.ChangePage(PageData.ModulePartNumber))
-                name = $"{ram.GetModuleManufacturerString()} - {ram.ModulePartNumber()} (#{ram.Index})";
-
-            DimmMemory memory = new(ram, name, new Identifier("memory", "dimm", $"{ram.Index}"), settings);
-            additions.Add(memory);
+            return;
         }
 
-        _hardware = [.. _hardware, .. additions];
-        foreach (Hardware hardware in additions)
-            HardwareAdded?.Invoke(hardware);
+        var dimm = new DimmMemory(module, _settings);
+
+        _dimms.Add(module.ID, dimm);
+        _hardware = [.. _hardware, dimm];
+
+        if (raiseEvent)
+        {
+            HardwareAdded?.Invoke(dimm);
+        }
+    }
+
+    private void RemoveDimm(string hardwareId)
+    {
+        if (!_dimms.TryGetValue(hardwareId, out DimmMemory dimm))
+        {
+            return;
+        }
+
+        _dimms.Remove(hardwareId);
+        _hardware = _hardware.FindAll(hardware => !ReferenceEquals(hardware, dimm));
+
+        try
+        {
+            HardwareRemoved?.Invoke(dimm);
+        }
+        finally
+        {
+            dimm.Close();
+        }
     }
 }

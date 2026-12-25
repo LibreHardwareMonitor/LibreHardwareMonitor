@@ -8,6 +8,7 @@ using System;
 using System.Globalization;
 using System.Linq;
 using System.Text;
+using LibreHardwareMonitor.KernelDriver;
 
 // ReSharper disable once InconsistentNaming
 
@@ -17,34 +18,41 @@ internal class IT87XX : ISuperIO
 {
     private const int MaxFanHeaders = 6;
     private readonly ushort _address;
-    private readonly ushort _addressReg;
     private readonly int _bankCount;
-    private readonly ushort _dataReg;
     private readonly bool[] _fansDisabled = Array.Empty<bool>();
     private readonly ushort _gpioAddress;
     private readonly int _gpioCount;
+    private readonly ISuperIoRegister _gpioRegister;
     private readonly bool _has16BitFanCounter;
-    private readonly bool _hasExtReg;
     private readonly bool _hasAlt6thFanReg;
-    private readonly bool[] _initialFanOutputModeEnabled = new bool[3]; // Initial Fan Controller Main Control Register value. 
+    private readonly bool _hasExtReg;
+    private readonly bool[] _initialFanOutputModeEnabled = new bool[3]; // Initial Fan Controller Main Control Register value.
     private readonly byte[] _initialFanPwmControl = new byte[MaxFanHeaders]; // This will also store the 2nd control register value.
     private readonly byte[] _initialFanPwmControlExt = new byte[MaxFanHeaders];
+    private readonly LpcPort _port;
+    private readonly ISuperIoRegister _register;
+    private readonly bool _requiresBankSelect; // Fix #780 Set to true for those chips that need a SelectBank(0) to fix dodgy temps and fan speeds
     private readonly bool[] _restoreDefaultFanPwmControlRequired = new bool[MaxFanHeaders];
     private readonly byte _version;
     private readonly float _voltageGain;
-    private IGigabyteController _gigabyteController;
-    private readonly LpcPort _port;
-    private readonly bool _requiresBankSelect;  // Fix #780 Set to true for those chips that need a SelectBank(0) to fix dodgy temps and fan speeds
+    private readonly IGigabyteController _gigabyteController;
 
-    private bool SupportsMultipleBanks => _bankCount > 1;
-
-    public IT87XX(LpcPort port, Chip chip, ushort address, ushort gpioAddress, byte version, Motherboard motherboard, IGigabyteController gigabyteController)
+    public IT87XX
+    (
+        LpcPort port,
+        Chip chip,
+        ushort address,
+        ushort gpioAddress,
+        byte version,
+        IGigabyteController gigabyteController,
+        ISuperIoRegister register,
+        ISuperIoRegister gpioRegister)
     {
         _port = port;
+        _register = register;
+        _gpioRegister = gpioRegister;
         _address = address;
         _version = version;
-        _addressReg = (ushort)(address + ADDRESS_REGISTER_OFFSET);
-        _dataReg = (ushort)(address + DATA_REGISTER_OFFSET);
         _gpioAddress = gpioAddress;
         _gigabyteController = gigabyteController;
         _requiresBankSelect = false;
@@ -289,7 +297,7 @@ internal class IT87XX : ISuperIO
         if (index >= _gpioCount)
             return null;
 
-        return _port.ReadIoPort((ushort)(_gpioAddress + index));
+        return _gpioRegister.TryReadRegister((ushort)index, out byte value) ? value : null;
     }
 
     public void WriteGpio(int index, byte value)
@@ -297,7 +305,7 @@ internal class IT87XX : ISuperIO
         if (index >= _gpioCount)
             return;
 
-        _port.WriteIoPort((ushort)(_gpioAddress + index), value);
+        _gpioRegister.WriteRegister((ushort)index, value);
     }
 
     public void SetControl(int index, byte? value)
@@ -308,16 +316,30 @@ internal class IT87XX : ISuperIO
         if (!Mutexes.WaitIsaBus(10))
             return;
 
-        if (value.HasValue)
+        try
         {
-            SaveDefaultFanPwmControl(index);
+            if (!value.HasValue)
+            {
+                RestoreDefaultFanPwmControl(index);
+                return;
+            }
+
+            byte fanMainControl = 0;
+            bool needsFanMainControl = index < 3 &&
+                (!_restoreDefaultFanPwmControlRequired[index] || !_initialFanOutputModeEnabled[index]);
+
+            if (needsFanMainControl && !_register.TryReadRegister(FAN_MAIN_CTRL_REG, out fanMainControl))
+                return;
+
+            if (!TrySaveDefaultFanPwmControl(index, fanMainControl))
+                return;
 
             // Disable the controller when setting values to prevent it from overriding them
             if (_gigabyteController != null)
                 _gigabyteController.Enable(false);
 
             if (index < 3 && !_initialFanOutputModeEnabled[index])
-                WriteByte(FAN_MAIN_CTRL_REG, (byte)(ReadByte(FAN_MAIN_CTRL_REG, out _) | (1 << index)));
+                WriteByte(FAN_MAIN_CTRL_REG, (byte)(fanMainControl | (1 << index)));
 
             if (_hasExtReg)
             {
@@ -329,6 +351,7 @@ internal class IT87XX : ISuperIO
                 {
                     WriteByte(FAN_PWM_CTRL_REG[index], (byte)(_initialFanPwmControl[index] & 0x7F));
                 }
+
                 WriteByte(FAN_PWM_CTRL_EXT_REG[index], value.Value);
             }
             else
@@ -336,12 +359,10 @@ internal class IT87XX : ISuperIO
                 WriteByte(FAN_PWM_CTRL_REG[index], (byte)(value.Value >> 1));
             }
         }
-        else
+        finally
         {
-            RestoreDefaultFanPwmControl(index);
+            Mutexes.ReleaseIsaBus();
         }
-
-        Mutexes.ReleaseIsaBus();
     }
 
     public string GetReport()
@@ -373,6 +394,7 @@ internal class IT87XX : ISuperIO
             {
                 SelectBank(b);
             }
+
             r.AppendLine($"Environment Controller Registers Bank {b}");
             r.AppendLine();
             r.AppendLine("      00 01 02 03 04 05 06 07 08 09 0A 0B 0C 0D 0E 0F");
@@ -416,37 +438,17 @@ internal class IT87XX : ISuperIO
         return r.ToString();
     }
 
-    /// <summary>
-    /// Selects another bank. Memory from 0x10-0xAF swaps to data from new bank.
-    /// Beware to select the default bank 0 after changing.
-    /// Bank selection is reset after power cycle.
-    /// </summary>
-    /// <param name="bankIndex">New bank index. Can be a value of 0-3.</param>
-    private void SelectBank(byte bankIndex)
-    {
-        if (bankIndex >= _bankCount)
-            return; // current chip does not support that many banks
-
-        // hard cap SelectBank to 2 bit values. If we ever have chips with more bank bits rewrite this method.
-        bankIndex &= 0x3;
-
-        byte value = ReadByte(BANK_REGISTER, out bool valid);
-        if (valid)
-        {
-            value &= 0x9F;
-            value |= (byte)(bankIndex << 5);
-            WriteByte(BANK_REGISTER, value);
-        }
-    }
-
     public void Update()
     {
         if (!Mutexes.WaitIsaBus(10))
             return;
 
         // Is this needed on every update?  Yes, until a way to detect resume from sleep/hibernation is added, as that invalidates the bank select.
-        if (_requiresBankSelect)
-            SelectBank(0);
+        if (_requiresBankSelect && !SelectBank(0))
+        {
+            Mutexes.ReleaseIsaBus();
+            return;
+        }
 
         for (int i = 0; i < Voltages.Length; i++)
         {
@@ -552,56 +554,88 @@ internal class IT87XX : ISuperIO
     public void Close()
     {
         _gigabyteController?.Dispose();
+        _register.Close();
+        _gpioRegister.Close();
         _port.Close();
+    }
+
+    private bool SupportsMultipleBanks => _bankCount > 1;
+
+    /// <summary>
+    /// Selects another bank. Memory from 0x10-0xAF swaps to data from new bank.
+    /// Beware to select the default bank 0 after changing.
+    /// Bank selection is reset after power cycle.
+    /// </summary>
+    /// <param name="bankIndex">New bank index. Can be a value of 0-3.</param>
+    private bool SelectBank(byte bankIndex)
+    {
+        if (bankIndex >= _bankCount)
+            return false;
+
+        // hard cap SelectBank to 2 bit values. If we ever have chips with more bank bits rewrite this method.
+        bankIndex &= 0x3;
+
+        byte value = ReadByte(BANK_REGISTER, out bool valid);
+        if (!valid)
+            return false;
+
+        value &= 0x9F;
+        value |= (byte)(bankIndex << 5);
+        WriteByte(BANK_REGISTER, value);
+
+        return true;
     }
 
     private byte ReadByte(byte register, out bool valid)
     {
-        _port.WriteIoPort(_addressReg, register);
-        byte value = _port.ReadIoPort(_dataReg);
-        valid = register == _port.ReadIoPort(_addressReg) || Chip == Chip.IT8688E;
-        // IT8688E doesn't return the value we wrote to
-        // addressReg when we read it back.
-
+        valid = _register.TryReadRegister(register, out byte value);
         return value;
     }
 
     private void WriteByte(byte register, byte value)
     {
-        _port.WriteIoPort(_addressReg, register);
-        _port.WriteIoPort(_dataReg, value);
-        _port.ReadIoPort(_addressReg);
+        _register.WriteRegister(register, value);
     }
 
-    private void SaveDefaultFanPwmControl(int index)
+    private bool TrySaveDefaultFanPwmControl(int index, byte fanMainControl)
     {
-        if (!_restoreDefaultFanPwmControlRequired[index])
-        {
-            _initialFanPwmControl[index] = ReadByte(FAN_PWM_CTRL_REG[index], out bool _);
+        if (_restoreDefaultFanPwmControlRequired[index])
+            return true;
 
-            if (index < 3)
-                _initialFanOutputModeEnabled[index] = (ReadByte(FAN_MAIN_CTRL_REG, out bool _) & (1 << index)) != 0; // Save default control bit value.
+        if (!_register.TryReadRegister(FAN_PWM_CTRL_REG[index], out byte control))
+            return false;
 
-            if (_hasExtReg)
-                _initialFanPwmControlExt[index] = ReadByte(FAN_PWM_CTRL_EXT_REG[index], out _);
-        }
+        byte extControl = 0;
+        if (_hasExtReg && !_register.TryReadRegister(FAN_PWM_CTRL_EXT_REG[index], out extControl))
+            return false;
+
+        _initialFanPwmControl[index] = control;
+
+        if (index < 3)
+            _initialFanOutputModeEnabled[index] = (fanMainControl & (1 << index)) != 0;
+
+        if (_hasExtReg)
+            _initialFanPwmControlExt[index] = extControl;
 
         _restoreDefaultFanPwmControlRequired[index] = true;
+        return true;
     }
 
     private void RestoreDefaultFanPwmControl(int index)
     {
         if (_restoreDefaultFanPwmControlRequired[index])
         {
+            byte fanMainControl = 0;
+            if (index < 3 && !_register.TryReadRegister(FAN_MAIN_CTRL_REG, out fanMainControl))
+                return;
+
             WriteByte(FAN_PWM_CTRL_REG[index], _initialFanPwmControl[index]);
 
             if (index < 3)
             {
-                byte value = ReadByte(FAN_MAIN_CTRL_REG, out _);
-
-                bool isEnabled = (value & (1 << index)) != 0;
+                bool isEnabled = (fanMainControl & (1 << index)) != 0;
                 if (isEnabled != _initialFanOutputModeEnabled[index])
-                    WriteByte(FAN_MAIN_CTRL_REG, (byte)(value ^ (1 << index)));
+                    WriteByte(FAN_MAIN_CTRL_REG, (byte)(fanMainControl ^ (1 << index)));
             }
 
             if (_hasExtReg)
@@ -610,7 +644,7 @@ internal class IT87XX : ISuperIO
             _restoreDefaultFanPwmControlRequired[index] = false;
 
             // restore the GB controller when all fans become restored
-            if (_gigabyteController != null && _restoreDefaultFanPwmControlRequired.All(e => e == false))
+            if (_gigabyteController != null && _restoreDefaultFanPwmControlRequired.All(e => !e))
                 _gigabyteController.Restore();
         }
     }
@@ -618,10 +652,7 @@ internal class IT87XX : ISuperIO
     // ReSharper disable InconsistentNaming
 #pragma warning disable IDE1006 // Naming Styles
 
-    private const byte ADDRESS_REGISTER_OFFSET = 0x05;
-
     private const byte CONFIGURATION_REGISTER = 0x00;
-    private const byte DATA_REGISTER_OFFSET = 0x06;
     private const byte BANK_REGISTER = 0x06; // bit 5-6 define selected bank
     private const byte FAN_TACHOMETER_16BIT_REGISTER = 0x0C;
     private const byte FAN_TACHOMETER_16BIT_REGISTER_ALT = 0x0B;

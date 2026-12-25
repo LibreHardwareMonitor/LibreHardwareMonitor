@@ -7,7 +7,7 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
-using LibreHardwareMonitor.PawnIo;
+using LibreHardwareMonitor.KernelDriver;
 
 namespace LibreHardwareMonitor.Hardware.Cpu;
 
@@ -16,11 +16,11 @@ internal sealed class Amd17Cpu : AmdCpu
     private readonly Processor _processor;
     private readonly Dictionary<SensorType, int> _sensorTypeIndex;
     private readonly RyzenSMU _smu;
-    private readonly AmdFamily17 _pawnModule;
+    private readonly IAmdFamily17 _amdFamily17;
 
     public Amd17Cpu(int processorIndex, CpuId[][] cpuId, ISettings settings) : base(processorIndex, cpuId, settings)
     {
-        _pawnModule = new AmdFamily17();
+        _amdFamily17 = HardwareDriver.Instance.CreateAmdFamily17();
 
         _sensorTypeIndex = new Dictionary<SensorType, int>();
         foreach (SensorType type in Enum.GetValues(typeof(SensorType)))
@@ -81,7 +81,7 @@ internal sealed class Amd17Cpu : AmdCpu
     public override void Close()
     {
         base.Close();
-        _pawnModule.Close();
+        _amdFamily17.Close();
         _smu.Close();
     }
 
@@ -108,7 +108,7 @@ internal sealed class Amd17Cpu : AmdCpu
     {
         private readonly Sensor _busClock;
         private readonly Sensor _avgClock;
-        private readonly Sensor _avgClockEffcetive;
+        private readonly Sensor _avgClockEffective;
 
         private readonly Sensor[] _ccdTemperatures;
         private readonly Sensor _coreTemperatureTctl;
@@ -122,6 +122,8 @@ internal sealed class Amd17Cpu : AmdCpu
 
         private Sensor _ccdsAverageTemperature;
         private Sensor _ccdsMaxTemperature;
+        private Sensor _coreVids;
+        private float[] _pmTable = [];
         private DateTime _lastSampleTime = new(0);
         private uint _lastPwrValue;
 
@@ -133,16 +135,18 @@ internal sealed class Amd17Cpu : AmdCpu
             _coreTemperatureTctl = new Sensor("Core (Tctl)", _cpu._sensorTypeIndex[SensorType.Temperature]++, SensorType.Temperature, _cpu, _cpu._settings);
             _coreTemperatureTdie = new Sensor("Core (Tdie)", _cpu._sensorTypeIndex[SensorType.Temperature]++, SensorType.Temperature, _cpu, _cpu._settings);
             _coreTemperatureTctlTdie = new Sensor("Core (Tctl/Tdie)", _cpu._sensorTypeIndex[SensorType.Temperature]++, SensorType.Temperature, _cpu, _cpu._settings);
-            _ccdTemperatures = new Sensor[8]; // Hardcoded until there's a way to get max CCDs.
+            _ccdTemperatures = new Sensor[16]; // Turin / Shimada Peak expose up to 16 CCDs (k10temp).
             _coreVoltage = new Sensor("Core (SVI2 TFN)", _cpu._sensorTypeIndex[SensorType.Voltage]++, SensorType.Voltage, _cpu, _cpu._settings);
             _socVoltage = new Sensor("SoC (SVI2 TFN)", _cpu._sensorTypeIndex[SensorType.Voltage]++, SensorType.Voltage, _cpu, _cpu._settings);
             _busClock = new Sensor("Bus Speed", _cpu._sensorTypeIndex[SensorType.Clock]++, SensorType.Clock, _cpu, _cpu._settings);
             _avgClock = new Sensor("Cores (Average)", _cpu._sensorTypeIndex[SensorType.Clock]++, SensorType.Clock, _cpu, _cpu._settings);
-            _avgClockEffcetive = new Sensor("Cores (Average Effective)", _cpu._sensorTypeIndex[SensorType.Clock]++, SensorType.Clock, _cpu, _cpu._settings);
+            _avgClockEffective = new Sensor("Cores (Average Effective)", _cpu._sensorTypeIndex[SensorType.Clock]++, SensorType.Clock, _cpu, _cpu._settings);
 
             _cpu.ActivateSensor(_packagePower);
             _cpu.ActivateSensor(_avgClock);
-            _cpu.ActivateSensor(_avgClockEffcetive);
+            _cpu.ActivateSensor(_avgClockEffective);
+
+            _coreVids = new Sensor("Core VIDs", _cpu._sensorTypeIndex[SensorType.Voltage]++, SensorType.Voltage, _cpu, _cpu._settings);
 
             foreach (KeyValuePair<uint, RyzenSMU.SmuSensorType> sensor in _cpu._smu.GetPmTableStructure())
             {
@@ -151,6 +155,8 @@ internal sealed class Amd17Cpu : AmdCpu
         }
 
         public List<NumaNode> Nodes { get; } = new();
+
+        public float[] PmTable => _pmTable;
 
         public void UpdateSensors()
         {
@@ -161,21 +167,19 @@ internal sealed class Amd17Cpu : AmdCpu
             if (cpuId == null)
                 return;
 
-            GroupAffinity previousAffinity = ThreadAffinity.Set(cpuId.Affinity);
-
             // MSRC001_0299
             // TU [19:16]
             // ESU [12:8] -> Unit 15.3 micro Joule per increment (default), 1/2^ESU micro Joule
             // PU [3:0]
-            _cpu._pawnModule.ReadMsr(MSR_PWR_UNIT, out uint eax, out uint _);
+            bool hasPowerUnit = _cpu._amdFamily17.ReadMsr(MSR_PWR_UNIT, out uint eax, out _, cpuId.Affinity);
             int esu = (int)((eax >> 8) & 0x1F);
-            double energyBaseUnit = Math.Pow(0.5,esu);
+            double energyBaseUnit = Math.Pow(0.5, esu);
 
 
             // MSRC001_029B
             // total_energy [31:0]
             DateTime sampleTime = DateTime.UtcNow;
-            _cpu._pawnModule.ReadMsr(MSR_PKG_ENERGY_STAT, out eax, out _);
+            bool hasTotalEnergy = _cpu._amdFamily17.ReadMsr(MSR_PKG_ENERGY_STAT, out eax, out _, cpuId.Affinity);
 
             uint totalEnergy = eax;
 
@@ -183,15 +187,19 @@ internal sealed class Amd17Cpu : AmdCpu
             uint smuSvi0TelPlane0 = 0;
             uint smuSvi0TelPlane1 = 0;
 
+            bool hasSmuSvi0Tfn = false;
+            bool hasSmuSvi0TelPlane0 = false;
+            bool hasSmuSvi0TelPlane1 = false;
+
             if (Mutexes.WaitPciBus(10))
             {
                 // THM_TCON_CUR_TMP
                 // CUR_TEMP [31:21]
-                uint temperature = _cpu._pawnModule.ReadSmn(F17H_M01H_THM_TCON_CUR_TMP);
+                bool hasTemperature = _cpu._amdFamily17.TryReadSmn(F17H_M01H_THM_TCON_CUR_TMP, out uint temperature);
 
                 // SVI0_TFN_PLANE0 [0]
                 // SVI0_TFN_PLANE1 [1]
-                smuSvi0Tfn = _cpu._pawnModule.ReadSmn(F17H_M01H_SVI + 0x8);
+                hasSmuSvi0Tfn = _cpu._amdFamily17.TryReadSmn(F17H_M01H_SVI + 0x8, out smuSvi0Tfn);
 
                 bool supportsPerCcdTemperatures = false;
 
@@ -227,101 +235,128 @@ internal sealed class Amd17Cpu : AmdCpu
                         break;
                 }
 
+                // Zen 5 HEDT/server: family 0x1A models 0x00-0x2F (Turin / Shimada Peak).
+                // Threadripper 9970X is model 0x08. Desktop Granite Ridge is 0x40-0x4F (0x44 above).
+                bool isZen5Turin = cpuId.Family == 0x1A && cpuId.Model <= 0x2F;
+                if (isZen5Turin)
+                    supportsPerCcdTemperatures = true;
+
                 // SVI0_PLANE0_VDDCOR [24:16]
                 // SVI0_PLANE0_IDDCOR [7:0]
-                smuSvi0TelPlane0 = _cpu._pawnModule.ReadSmn(sviPlane0Offset);
+                hasSmuSvi0TelPlane0 = _cpu._amdFamily17.TryReadSmn(sviPlane0Offset, out smuSvi0TelPlane0);
 
                 // SVI0_PLANE1_VDDCOR [24:16]
                 // SVI0_PLANE1_IDDCOR [7:0]
-                smuSvi0TelPlane1 = _cpu._pawnModule.ReadSmn(sviPlane1Offset);
+                hasSmuSvi0TelPlane1 = _cpu._amdFamily17.TryReadSmn(sviPlane1Offset, out smuSvi0TelPlane1);
 
-                ThreadAffinity.Set(previousAffinity);
-
-                TimeSpan deltaTime = sampleTime - _lastSampleTime;
-                if (_lastSampleTime.Ticks == 0)
+                if (hasPowerUnit && hasTotalEnergy)
                 {
-                    deltaTime = new(0);
+                    TimeSpan deltaTime = sampleTime - _lastSampleTime;
+                    if (_lastSampleTime.Ticks == 0)
+                    {
+                        deltaTime = new TimeSpan(0);
+                        _lastSampleTime = sampleTime;
+                        _lastPwrValue = totalEnergy;
+                    }
+
                     _lastSampleTime = sampleTime;
+
+                    // ticks diff
+                    // power consumption
+                    // power.Value = (float) ((double)pu * 0.125);
+                    // energyBaseUnit = micro Joule per increment, from [ESU]
+
+                    long pwr;
+                    if (_lastPwrValue <= totalEnergy)
+                        pwr = totalEnergy - _lastPwrValue;
+                    else
+                        pwr = (0xffffffff - _lastPwrValue) + totalEnergy;
+
+                    // update for next sample
                     _lastPwrValue = totalEnergy;
+
+                    if (deltaTime.Ticks > 0)
+                    {
+                        double energy = energyBaseUnit * pwr;
+                        energy /= deltaTime.TotalSeconds;
+
+                        if (!double.IsNaN(energy))
+                            _packagePower.Value = (float)energy;
+                    }
                 }
 
-                _lastSampleTime = sampleTime;
-
-                // ticks diff
-                // power consumption
-                // power.Value = (float) ((double)pu * 0.125);
-                // energyBaseUnit = micro Joule per increment, from [ESU]
-
-                long pwr;
-                if (_lastPwrValue <= totalEnergy)
-                    pwr = totalEnergy - _lastPwrValue;
-                else
-                    pwr = (0xffffffff - _lastPwrValue) + totalEnergy;
-
-                // update for next sample
-                _lastPwrValue = totalEnergy;
-
-                if (deltaTime.Ticks > 0)
+                if (hasTemperature)
                 {
-                    double energy = energyBaseUnit * pwr;
-                    energy /= deltaTime.TotalSeconds;
+                    // current temp Bit [31:21]
+                    // Newer Zen parts can signal the 49 C adjustment through TJ_SEL[17:16] as well as RANGE_SEL[19].
+                    bool tempOffsetFlag = (temperature & F17H_TEMP_RANGE_SEL_MASK) != 0 || (temperature & F17H_TEMP_TJ_SEL_MASK) == F17H_TEMP_TJ_SEL_MASK;
+                    temperature = (temperature >> 21) * 125;
 
-                    if (!double.IsNaN(energy))
-                        _packagePower.Value = (float)energy;
+                    float offset = 0.0f;
+
+                    // Offset table: https://github.com/torvalds/linux/blob/master/drivers/hwmon/k10temp.c#L78
+                    if (string.IsNullOrWhiteSpace(cpuId.Name))
+                        offset = 0;
+                    else if (cpuId.Name.Contains("1600X") || cpuId.Name.Contains("1700X") || cpuId.Name.Contains("1800X"))
+                        offset = -20.0f;
+                    else if (cpuId.Name.Contains("Threadripper 19") || cpuId.Name.Contains("Threadripper 29"))
+                        offset = -27.0f;
+                    else if (cpuId.Name.Contains("2700X"))
+                        offset = -10.0f;
+
+                    float t = temperature * 0.001f;
+                    if (tempOffsetFlag)
+                        t += -49.0f;
+
+                    if (offset < 0)
+                    {
+                        _coreTemperatureTctl.Value = t;
+                        _coreTemperatureTdie.Value = t + offset;
+
+                        _cpu.ActivateSensor(_coreTemperatureTctl);
+                        _cpu.ActivateSensor(_coreTemperatureTdie);
+                    }
+                    else
+                    {
+                        // Zen 2 doesn't have an offset so Tdie and Tctl are the same.
+                        _coreTemperatureTctlTdie.Value = t;
+                        _cpu.ActivateSensor(_coreTemperatureTctlTdie);
+                    }
                 }
 
-                // current temp Bit [31:21]
-                // Newer Zen parts can signal the 49 C adjustment through TJ_SEL[17:16] as well as RANGE_SEL[19].
-                bool tempOffsetFlag = (temperature & F17H_TEMP_RANGE_SEL_MASK) != 0
-                                      || (temperature & F17H_TEMP_TJ_SEL_MASK) == F17H_TEMP_TJ_SEL_MASK;
-                temperature = (temperature >> 21) * 125;
-
-                float offset = 0.0f;
-
-                // Offset table: https://github.com/torvalds/linux/blob/master/drivers/hwmon/k10temp.c#L78
-                if (string.IsNullOrWhiteSpace(cpuId.Name))
-                    offset = 0;
-                else if (cpuId.Name.Contains("1600X") || cpuId.Name.Contains("1700X") || cpuId.Name.Contains("1800X"))
-                    offset = -20.0f;
-                else if (cpuId.Name.Contains("Threadripper 19") || cpuId.Name.Contains("Threadripper 29"))
-                    offset = -27.0f;
-                else if (cpuId.Name.Contains("2700X"))
-                    offset = -10.0f;
-
-                float t = temperature * 0.001f;
-                if (tempOffsetFlag)
-                    t += -49.0f;
-
-                if (offset < 0)
-                {
-                    _coreTemperatureTctl.Value = t;
-                    _coreTemperatureTdie.Value = t + offset;
-
-                    _cpu.ActivateSensor(_coreTemperatureTctl);
-                    _cpu.ActivateSensor(_coreTemperatureTdie);
-                }
-                else
-                {
-                    // Zen 2 doesn't have an offset so Tdie and Tctl are the same.
-                    _coreTemperatureTctlTdie.Value = t;
-                    _cpu.ActivateSensor(_coreTemperatureTctlTdie);
-                }
-
-                // Tested only on R5 3600 & Threadripper 3960X, 5900X, 7900X
+                // Tested only on R5 3600 & Threadripper 3960X, 5900X, 7900X.
+                // Zen 5 Turin CCD map: linux/drivers/hwmon/k10temp.c (offset 0x1F0 from 0x59800).
                 if (supportsPerCcdTemperatures)
                 {
-                    for (uint i = 0; i < _ccdTemperatures.Length; i++)
+                    uint ccdBase;
+                    uint ccdCount;
+                    if (isZen5Turin)
                     {
-                        uint ccd1Offset = 0;
-                        if (cpuId.Model is 0x61 or 0x44) // Raphael or GraniteRidge
-                            ccd1Offset = F17H_M61H_CCD1_TEMP + i * 0x4;
-                        else
-                            ccd1Offset = F17H_M70H_CCD1_TEMP + i * 0x4;
-                        uint ccdRawTemp = _cpu._pawnModule.ReadSmn(ccd1Offset);
+                        ccdBase = F1AH_M00H_CCD1_TEMP;
+                        ccdCount = 16;
+                    }
+                    else if (cpuId.Model is 0x61 or 0x44) // Raphael or GraniteRidge
+                    {
+                        ccdBase = F17H_M61H_CCD1_TEMP;
+                        ccdCount = 8;
+                    }
+                    else
+                    {
+                        ccdBase = F17H_M70H_CCD1_TEMP;
+                        ccdCount = 8;
+                    }
 
+                    for (uint i = 0; i < ccdCount; i++)
+                    {
+                        if (!_cpu._amdFamily17.TryReadSmn(ccdBase + i * 0x4, out uint ccdRawTemp))
+                            continue;
+
+                        bool ccdPresent = isZen5Turin
+                            ? (ccdRawTemp & F17H_CCD_TEMP_VALID) != 0
+                            : (ccdRawTemp & 0xFFF) > 0;
                         ccdRawTemp &= 0xFFF;
                         float ccdTemp = ((ccdRawTemp * 125) - 305000) * 0.001f;
-                        if (ccdRawTemp > 0 && ccdTemp < 125) // Zen 2 reports 95 degrees C max, but it might exceed that.
+                        if (ccdPresent && ccdTemp < 125) // Zen 2 reports 95 degrees C max, but it might exceed that.
                         {
                             if (_ccdTemperatures[i] == null)
                             {
@@ -376,7 +411,7 @@ internal sealed class Amd17Cpu : AmdCpu
                 smuSvi0Tfn |= 0x01 | 0x02;
 
             // Core (0x01).
-            if ((smuSvi0Tfn & 0x01) == 0)
+            if (hasSmuSvi0Tfn && hasSmuSvi0TelPlane0 && (smuSvi0Tfn & 0x01) == 0)
             {
                 svi0PlaneXVddCor = (smuSvi0TelPlane0 >> 16) & 0xff;
                 vcc = 1.550 - (vidStep * svi0PlaneXVddCor);
@@ -386,7 +421,8 @@ internal sealed class Amd17Cpu : AmdCpu
             }
 
             // SoC (0x02), not every Zen cpu has this voltage.
-            if (cpuId.Model is 0x11 or 0x21 or 0x71 or 0x31 || (smuSvi0Tfn & 0x02) == 0)
+            if (hasSmuSvi0Tfn && hasSmuSvi0TelPlane1 &&
+                (cpuId.Model is 0x11 or 0x21 or 0x71 or 0x31 || (smuSvi0Tfn & 0x02) == 0))
             {
                 svi0PlaneXVddCor = (smuSvi0TelPlane1 >> 16) & 0xff;
                 vcc = 1.550 - (vidStep * svi0PlaneXVddCor);
@@ -395,25 +431,22 @@ internal sealed class Amd17Cpu : AmdCpu
                 _cpu.ActivateSensor(_socVoltage);
             }
 
-            double timeStampCounterMultiplier = GetTimeStampCounterMultiplier();
+            double timeStampCounterMultiplier = GetTimeStampCounterMultiplier(cpuId.Affinity);
             if (timeStampCounterMultiplier > 0)
             {
                 _busClock.Value = (float)(_cpu.TimeStampCounterFrequency / timeStampCounterMultiplier);
                 _cpu.ActivateSensor(_busClock);
             }
 
-            if (_cpu._smu.IsPmTableLayoutDefined())
-            {
-                float[] smuData = _cpu._smu.GetPmTable();
+            _pmTable = _cpu._smu.IsPmTableLayoutDefined() ? _cpu._smu.GetPmTable() : [];
 
-                foreach (KeyValuePair<KeyValuePair<uint, RyzenSMU.SmuSensorType>, Sensor> sensor in _smuSensors)
+            foreach (KeyValuePair<KeyValuePair<uint, RyzenSMU.SmuSensorType>, Sensor> sensor in _smuSensors)
+            {
+                if (_pmTable.Length > sensor.Key.Key)
                 {
-                    if (smuData.Length > sensor.Key.Key)
-                    {
-                        sensor.Value.Value = smuData[sensor.Key.Key] * sensor.Key.Value.Scale;
-                        if (sensor.Value.Value != 0)
-                            _cpu.ActivateSensor(sensor.Value);
-                    }
+                    sensor.Value.Value = _pmTable[sensor.Key.Key] * sensor.Key.Value.Scale;
+                    if (sensor.Value.Value != 0)
+                        _cpu.ActivateSensor(sensor.Value);
                 }
             }
         }
@@ -423,16 +456,32 @@ internal sealed class Amd17Cpu : AmdCpu
             if (Nodes == null || Nodes.Count == 0)
                 return;
 
-            double clock = Nodes.Average(x => x.CoreClock);
-            _avgClock.Value = (float)Math.Round(clock, 0);
+            // Core clocks need two counter samples. Do not record the initial
+            // placeholder zeros, or a partial average, in Min/Max and history.
+            if (Nodes.All(node => node.Cores.Count > 0 && node.Cores.All(core => core.HasCoreClock)))
+                _avgClock.Value = (float)Math.Round(Nodes.Average(x => x.CoreClock), 0);
+            else
+                _avgClock.Value = null;
 
-            clock = Nodes.Average(x => x.EffectiveClock);
-            _avgClockEffcetive.Value = (float)Math.Round(clock, 0);
+            double clock = Nodes.Average(x => x.EffectiveClock);
+            _avgClockEffective.Value = (float)Math.Round(clock, 0);
+
+            double voltage = Nodes.Average(x => x.CoreVoltage);
+            if (voltage > 0)
+            {
+                _coreVids.Value = (float)Math.Round(voltage, 4);
+                _cpu.ActivateSensor(_coreVids);
+            }
+            else
+            {
+                _coreVids.Value = null;
+            }
         }
 
-        private double GetTimeStampCounterMultiplier()
+        private double GetTimeStampCounterMultiplier(GroupAffinity affinity)
         {
-            _cpu._pawnModule.ReadMsr(MSR_PSTATE_0, out uint eax, out _);
+            if (!_cpu._amdFamily17.ReadMsr(MSR_PSTATE_0, out uint eax, out _, affinity))
+                return 0;
 
             if (_cpu._family == 0x1a)
             {
@@ -444,8 +493,25 @@ internal sealed class Amd17Cpu : AmdCpu
             {
                 uint cpuDfsId = (eax >> 8) & 0x3f;
                 uint cpuFid = eax & 0xff;
-                return 2.0 * cpuFid / cpuDfsId;
+                return cpuDfsId == 0 ? 0 : 2.0 * cpuFid / cpuDfsId;
             }
+        }
+
+        public sealed class PerCoreBaseIndices
+        {
+            public int Frequency { get; set; }
+            public int Voltage { get; set; }
+            public int Temperature { get; set; }
+            public int Power { get; set; }
+        }
+
+        public static PerCoreBaseIndices GetPerCoreBaseIndices(uint pmTableVersion)
+        {
+            return pmTableVersion switch
+            {
+                0x00620205 or 0x00621202 => new PerCoreBaseIndices { Frequency = 349, Voltage = 317, Temperature = 333, Power = 301 },
+                _ => null,
+            };
         }
 
         public void AppendThread(CpuId thread, int numaId, int coreId)
@@ -490,7 +556,7 @@ internal sealed class Amd17Cpu : AmdCpu
         {
             get
             {
-                if(Cores == null)
+                if (Cores == null)
                     return 0;
 
                 return Cores.Average(x => x.CoreClock);
@@ -508,6 +574,16 @@ internal sealed class Amd17Cpu : AmdCpu
             }
         }
 
+        public double CoreVoltage
+        {
+            get
+            {
+                if (Cores == null)
+                    return 0;
+
+                return Cores.Average(x => x.CoreVoltage);
+            }
+        }
 
         public void AppendThread(CpuId thread, int coreId)
         {
@@ -525,7 +601,7 @@ internal sealed class Amd17Cpu : AmdCpu
             }
 
             if (thread != null)
-                core.AppedThread(thread);
+                core.AppendThread(thread);
         }
 
         public static void UpdateSensors()
@@ -547,10 +623,10 @@ internal sealed class Amd17Cpu : AmdCpu
         private Amd17Cpu _cpu;
         public CpuId Cpu { get { return _cpuId; } }
 
-        public TimeSpan SampleDuration { get; private set; }= TimeSpan.Zero;
+        public TimeSpan SampleDuration { get; private set; } = TimeSpan.Zero;
         public double EffectiveClock { get; private set; } = 0;
 
-        public ulong MperfDelta { get {  return _mperfDelta; } }
+        public ulong MperfDelta { get { return _mperfDelta; } }
         public ulong AperfDelta { get { return _aperfDelta; } }
 
         public CpuThread(Amd17Cpu cpu, CpuId cpuId)
@@ -567,10 +643,11 @@ internal sealed class Amd17Cpu : AmdCpu
 
             // performance counter
             // MSRC000_00E7, P0 state counter
-            _cpu._pawnModule.ReadMsr(MSR_MPERF_RO, out ulong edxeax);
+            _cpu._amdFamily17.ReadMsr(MSR_MPERF_RO, out ulong edxeax, Cpu.Affinity);
             _mperf = edxeax;
+
             // MSRC000_00E8, C0 state counter
-            _cpu._pawnModule.ReadMsr(MSR_APERF_RO, out edxeax);
+            _cpu._amdFamily17.ReadMsr(MSR_APERF_RO, out edxeax, Cpu.Affinity);
             _aperf = edxeax;
         }
 
@@ -606,7 +683,7 @@ internal sealed class Amd17Cpu : AmdCpu
             if (_aperfDelta > 20000e6)
                 _aperfDelta = 0;
 
-            if(_aperfDelta == 0 || _mperfDelta == 0)
+            if (_aperfDelta == 0 || _mperfDelta == 0)
             {
                 //overflow possible, numbers are > 20 GHz
                 _lastSampleTime = new(0);
@@ -631,13 +708,17 @@ internal sealed class Amd17Cpu : AmdCpu
         private readonly Amd17Cpu _cpu;
         private readonly Sensor _multiplier;
         private readonly Sensor _power;
+        private readonly Sensor _temperature;
         private readonly Sensor _vcore;
         private ISensor _busSpeed;
         private DateTime _lastSampleTime = new(0);
         private uint _lastPwrValue = 0;
+        private float? _pmTableVoltage;
 
-        public double CoreClock { get; set; } = 0;
+        public double CoreClock => _clock.Value.GetValueOrDefault();
+        public bool HasCoreClock => _clock.Value.HasValue;
         public double EffectiveClock { get; set; } = 0;
+        public double CoreVoltage => _pmTableVoltage.GetValueOrDefault();
 
         public Core(Amd17Cpu cpu, int id)
         {
@@ -648,6 +729,7 @@ internal sealed class Amd17Cpu : AmdCpu
             _multiplier = new Sensor("Core #" + CoreId, cpu._sensorTypeIndex[SensorType.Factor]++, SensorType.Factor, cpu, cpu._settings);
             _power = new Sensor("Core #" + CoreId + " (SMU)", cpu._sensorTypeIndex[SensorType.Power]++, SensorType.Power, cpu, cpu._settings);
             _vcore = new Sensor("Core #" + CoreId + " VID", cpu._sensorTypeIndex[SensorType.Voltage]++, SensorType.Voltage, cpu, cpu._settings);
+            _temperature = new Sensor("Core #" + CoreId, cpu._sensorTypeIndex[SensorType.Temperature]++, SensorType.Temperature, cpu, cpu._settings);
 
             cpu.ActivateSensor(_clock);
             cpu.ActivateSensor(_clockEffective);
@@ -660,7 +742,7 @@ internal sealed class Amd17Cpu : AmdCpu
 
         public List<CpuThread> Threads { get; } = new List<CpuThread>();
 
-        public void AppedThread(CpuId cpuId)
+        public void AppendThread(CpuId cpuId)
         {
             CpuThread t = new CpuThread(_cpu, cpuId);
             Threads.Add(t);
@@ -678,14 +760,14 @@ internal sealed class Amd17Cpu : AmdCpu
             // TU [19:16]
             // ESU [12:8] -> Unit 15.3 micro Joule per increment (default), 1/2^ESU micro Joule
             // PU [3:0]
-            _cpu._pawnModule.ReadMsr(MSR_PWR_UNIT, out uint eax, out uint _);
+            _cpu._amdFamily17.ReadMsr(MSR_PWR_UNIT, out uint eax, out uint _, thread.Cpu.Affinity);
             int esu = (int)((eax >> 8) & 0x1F);
             double energyBaseUnit = Math.Pow(0.5, esu);
 
             // MSRC001_029A
             // total_energy [31:0]
             DateTime sampleTime = DateTime.UtcNow;
-            _cpu._pawnModule.ReadMsr(MSR_CORE_ENERGY_STAT, out eax, out _);
+            _cpu._amdFamily17.ReadMsr(MSR_CORE_ENERGY_STAT, out eax, out _, thread.Cpu.Affinity);
             uint totalEnergy = eax;
 
             // MSRC001_0293
@@ -694,11 +776,9 @@ internal sealed class Amd17Cpu : AmdCpu
             // CurCpuDfsId [13:8]
             // CurCpuFid [7:0] zen1..4
             // CurCpuFid [11:0] zen5
-            _cpu._pawnModule.ReadMsr(MSR_HARDWARE_PSTATE_STATUS, out eax, out _);
-            uint msrPstate = eax;
-            int curCpuVid = (int)((eax >> 14) & 0xff);
+            bool hasPstateStatus = _cpu._amdFamily17.ReadMsr(MSR_HARDWARE_PSTATE_STATUS, out uint msrPstate, out _, thread.Cpu.Affinity);
 
-            foreach(var t in Threads)
+            foreach (var t in Threads)
             {
                 t.ReadPerformanceCounter();
             }
@@ -726,7 +806,15 @@ internal sealed class Amd17Cpu : AmdCpu
             EffectiveClock = Threads.Average(x => x.EffectiveClock);
             _clockEffective.Value = (float)EffectiveClock;
 
-            if (thread.HasValidCounters())
+            bool isZen5 = thread.Cpu.Family == 0x1a;
+            bool hasValidPstateClock = hasPstateStatus && (isZen5 || ((msrPstate >> 8) & 0x3f) != 0);
+
+            if (!hasValidPstateClock)
+            {
+                _clock.Value = null;
+                _multiplier.Value = null;
+            }
+            else if (thread.HasValidCounters())
             {
                 double coreClock = 0;
                 double busClock = 100.0; //bus speed in MHz
@@ -734,7 +822,7 @@ internal sealed class Amd17Cpu : AmdCpu
                 if (_busSpeed?.Value.HasValue == true && _busSpeed.Value > 0)
                     busClock = (double)_busSpeed.Value;
 
-                if (thread.Cpu.Family == 0x1A)
+                if (isZen5)
                 {
                     // zen5 (0x1A)
                     // 57896-B0-PUB_3.00.pdf, CoreCOF
@@ -767,14 +855,8 @@ internal sealed class Amd17Cpu : AmdCpu
                 if (thread.AperfDelta < thread.MperfDelta)
                     coreClock = ((double)thread.AperfDelta / (double)thread.MperfDelta) * coreClock;
 
-                CoreClock = Math.Round(coreClock);
-                _clock.Value = (float)CoreClock;
+                _clock.Value = (float)Math.Round(coreClock);
             }
-
-            // Vcore voltage
-            const double vidStep = 0.00625;
-            double vcc = 1.550 - (vidStep * curCpuVid);
-            _vcore.Value = (float)vcc;
 
             // core power consumption
             //current delta time
@@ -807,6 +889,59 @@ internal sealed class Amd17Cpu : AmdCpu
                 if (!double.IsNaN(energy))
                     _power.Value = (float)energy;
             }
+
+            UpdatePmTableSensors();
+
+            if (_pmTableVoltage.HasValue)
+            {
+                _vcore.Value = _pmTableVoltage;
+            }
+            else if (hasPstateStatus)
+            {
+                const double vidStep = 0.00625;
+                uint curCpuVid = (msrPstate >> 14) & 0xff;
+                _vcore.Value = (float)(1.550 - (vidStep * curCpuVid));
+            }
+            else
+            {
+                _vcore.Value = null;
+            }
+        }
+
+        private void UpdatePmTableSensors()
+        {
+            _pmTableVoltage = null;
+
+            Processor.PerCoreBaseIndices indices = Processor.GetPerCoreBaseIndices(_cpu._smu.PmTableVersion);
+            if (indices is null)
+            {
+                return;
+            }
+
+            float[] pmTable = _cpu._processor.PmTable;
+            if (pmTable.Length == 0)
+            {
+                return;
+            }
+
+            int coreIndex = CoreId - 1;
+
+            int voltageIndex = indices.Voltage + coreIndex;
+            if ((uint)voltageIndex < (uint)pmTable.Length && pmTable[voltageIndex] is > 0.1f and < 3.0f)
+            {
+                _pmTableVoltage = pmTable[voltageIndex];
+            }
+
+            int temperatureIndex = indices.Temperature + coreIndex;
+            if ((uint)temperatureIndex < (uint)pmTable.Length)
+            {
+                float temperature = pmTable[temperatureIndex];
+                if (temperature is > 0 and < 125)
+                {
+                    _temperature.Value = temperature;
+                    _cpu.ActivateSensor(_temperature);
+                }
+            }
         }
     }
 
@@ -816,6 +951,8 @@ internal sealed class Amd17Cpu : AmdCpu
     private const uint F17H_M01H_THM_TCON_CUR_TMP = 0x00059800;
     private const uint F17H_M70H_CCD1_TEMP = 0x00059954;
     private const uint F17H_M61H_CCD1_TEMP = 0x00059b08;
+    private const uint F1AH_M00H_CCD1_TEMP = 0x000599F0; // 0x59800 + 0x1F0 (k10temp Turin / Shimada Peak)
+    private const uint F17H_CCD_TEMP_VALID = 0x800;
     private const uint F17H_TEMP_RANGE_SEL_MASK = 0x80000;
     private const uint F17H_TEMP_TJ_SEL_MASK = 0x30000;
     private const uint FAMILY_17H_PCI_CONTROL_REGISTER = 0x60;

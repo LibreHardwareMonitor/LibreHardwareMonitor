@@ -28,12 +28,15 @@ namespace LibreHardwareMonitor.Windows.Forms.Utilities;
 public class HttpServer
 {
     private readonly HttpListener _listener;
+    private readonly object _requestLock = new();
     private readonly Node _root;
     private readonly IElement _rootElement;
     private readonly Version _version = typeof(HttpServer).Assembly.GetName().Version;
 
     private Task _listenerTask;
     private CancellationTokenSource _cts;
+    private int _activeRequests;
+    private TaskCompletionSource<bool> _requestDrain;
 
     public HttpServer(Node node, IElement rootElement, string ip, int port, bool authEnabled = false, string userName = "", string passwordSHA256 = "")
     {
@@ -100,7 +103,7 @@ public class HttpServer
 
             // validate that the selected IP exists (it could have been previously selected before switching networks)
             IPHostEntry host = Dns.GetHostEntry(Dns.GetHostName());
-            bool ipFound = false;
+            bool ipFound = ListenerIp == IPAddress.Loopback.ToString();
             foreach (IPAddress ip in host.AddressList)
             {
                 if (ListenerIp == ip.ToString())
@@ -157,6 +160,33 @@ public class HttpServer
         { }
 
         return true;
+    }
+
+    internal Task PauseRequestsAsync()
+    {
+        lock (_requestLock)
+        {
+            if (_requestDrain == null)
+            {
+                _requestDrain = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+
+                if (_activeRequests == 0)
+                    _requestDrain.SetResult(true);
+            }
+
+            return _requestDrain.Task;
+        }
+    }
+
+    internal void ResumeRequests()
+    {
+        lock (_requestLock)
+        {
+            if (_requestDrain != null && !_requestDrain.Task.IsCompleted)
+                throw new InvalidOperationException("Wait for active HTTP requests before resuming.");
+
+            _requestDrain = null;
+        }
     }
 
     private async Task ProcessRequestsAsync(CancellationToken cancellationToken)
@@ -303,8 +333,59 @@ public class HttpServer
         }
     }
 
-    //Handles http POST requests in a REST like manner.
-    //Currently the only supported base URL is http://localhost:8085/Sensor.
+    // A page open in the user's browser can send requests to this server too: an <img> or a <form> needs no CORS permission to do it, and a DNS rebinding page even runs under this server's origin.
+    // A change (Set, ResetMinMax, ResetAllMinMax) is refused when the browser marks the request as sent from another site, or when the Host is not this computer.
+    // Scripts and tools send neither Sec-Fetch-Site nor Origin, so they keep working over GET and POST.
+    private bool IsForbidden(HttpListenerRequest request)
+    {
+        string action = HttpUtility.ParseQueryString(request.Url.Query)["action"];
+        if ((action == null || string.Equals(action, "Get", StringComparison.OrdinalIgnoreCase)) &&
+            !request.RawUrl.Contains("ResetAllMinMax", StringComparison.OrdinalIgnoreCase))
+        {
+            return false;
+        }
+
+        string site = request.Headers["Sec-Fetch-Site"];
+        if (site != null && !string.Equals(site, "same-origin", StringComparison.OrdinalIgnoreCase) && !string.Equals(site, "none", StringComparison.OrdinalIgnoreCase))
+            return true;
+
+        string origin = request.Headers["Origin"];
+        if (origin != null && !IsSameOrigin(origin, request.Url))
+            return true;
+
+        return !IsLocalMachine(request.Url.Host);
+    }
+
+    private bool IsSameOrigin(string origin, Uri target)
+    {
+        return Uri.TryCreate(origin, UriKind.Absolute, out Uri uri) &&
+               uri.Scheme == Uri.UriSchemeHttp && target.Scheme == Uri.UriSchemeHttp &&
+               uri.Port == ListenerPort && target.Port == ListenerPort &&
+               string.Equals(uri.IdnHost, target.IdnHost, StringComparison.OrdinalIgnoreCase);
+    }
+
+    private static bool IsLocalMachine(string host)
+    {
+        if (string.Equals(host, "localhost", StringComparison.OrdinalIgnoreCase))
+            return true;
+
+        try
+        {
+            if (IPAddress.TryParse(host.Trim('[', ']'), out IPAddress address))
+                return IPAddress.IsLoopback(address) || Dns.GetHostEntry(Dns.GetHostName()).AddressList.Contains(address);
+
+            string machineName = Dns.GetHostName();
+            return string.Equals(host, machineName, StringComparison.OrdinalIgnoreCase) ||
+                   string.Equals(host, Dns.GetHostEntry(machineName).HostName, StringComparison.OrdinalIgnoreCase);
+        }
+        catch
+        {
+            return false;
+        }
+    }
+
+    // Handles http POST requests in a REST like manner.
+    // Currently the only supported base URL is http://localhost:8085/Sensor.
     private string HandlePostRequest(HttpListenerRequest request)
     {
         var result = new Dictionary<string, object> { ["result"] = "ok" };
@@ -333,6 +414,49 @@ public class HttpServer
         return System.Text.Json.JsonSerializer.Serialize(result);
     }
 
+    private bool TryRunHardwareRequest<T>(HttpListenerResponse response, Func<T> run, out T result)
+    {
+        bool admitted;
+
+        lock (_requestLock)
+        {
+            admitted = _requestDrain == null;
+
+            if (admitted)
+                ++_activeRequests;
+        }
+
+        if (!admitted)
+        {
+            try
+            {
+                response.StatusCode = (int)HttpStatusCode.ServiceUnavailable;
+                response.Close();
+            }
+            catch (HttpListenerException)
+            { }
+            catch (ObjectDisposedException)
+            { }
+
+            result = default;
+            return false;
+        }
+
+        try
+        {
+            result = run();
+            return true;
+        }
+        finally
+        {
+            lock (_requestLock)
+            {
+                if (--_activeRequests == 0)
+                    _requestDrain?.SetResult(true);
+            }
+        }
+    }
+
     private async Task HandleContextAsync(HttpListenerContext context)
     {
         HttpListenerRequest request = context.Request;
@@ -351,13 +475,24 @@ public class HttpServer
             }
         }
 
-        if (authenticated)
+        if (authenticated && IsForbidden(request))
+        {
+            context.Response.StatusCode = 403;
+            await SendResponseAsync(context.Response, System.Text.Json.JsonSerializer.Serialize(new Dictionary<string, object>
+            {
+                ["result"] = "fail",
+                ["message"] = "Changes are forbidden from a page of another site and under a different host name"
+            }), "application/json");
+        }
+        else if (authenticated)
         {
             switch (request.HttpMethod)
             {
                 case "POST":
                     {
-                        string postResult = HandlePostRequest(request);
+                        if (!TryRunHardwareRequest(context.Response, () => HandlePostRequest(request), out string postResult))
+                            return;
+
                         await SendResponseAsync(context.Response, postResult, "application/json");
                         break;
                     }
@@ -385,20 +520,13 @@ public class HttpServer
 
                         if (requestedFile.Contains("Sensor"))
                         {
-                            var sensorResult = new Dictionary<string, object>();
-                            HandleSensorRequest(request, sensorResult);
-                            await SendJsonSensorAsync(context.Response, sensorResult);
+                            await SendJsonSensorAsync(context.Response, request);
                             return;
                         }
 
                         if (requestedFile.Contains("ResetAllMinMax"))
                         {
-                            _rootElement.Accept(new SensorVisitor(delegate (ISensor sensor)
-                            {
-                                sensor.ResetMin();
-                                sensor.ResetMax();
-                            }));
-                            await SendJsonAsync(context.Response, request);
+                            await SendJsonAsync(context.Response, request, resetMinMax: true);
                             return;
                         }
 
@@ -517,8 +645,17 @@ public class HttpServer
         response.Close();
     }
 
-    private async Task SendJsonAsync(HttpListenerResponse response, HttpListenerRequest request = null)
+    private byte[] BuildJsonResponse(bool resetMinMax)
     {
+        if (resetMinMax)
+        {
+            _rootElement.Accept(new SensorVisitor(delegate (ISensor sensor)
+            {
+                sensor.ResetMin();
+                sensor.ResetMax();
+            }));
+        }
+
         Dictionary<string, object> json = new();
 
         int nodeIndex = 0;
@@ -533,13 +670,19 @@ public class HttpServer
 
         json["Children"] = new List<object> { GenerateJsonForNode(_root, ref nodeIndex) };
 
-        byte[] buffer = Encoding.UTF8.GetBytes(System.Text.Json.JsonSerializer.Serialize(
+        return Encoding.UTF8.GetBytes(System.Text.Json.JsonSerializer.Serialize(
             json,
             new System.Text.Json.JsonSerializerOptions
             {
                 NumberHandling = System.Text.Json.Serialization.JsonNumberHandling.AllowNamedFloatingPointLiterals, // Allow "NaN"
             }
         ));
+    }
+
+    private async Task SendJsonAsync(HttpListenerResponse response, HttpListenerRequest request, bool resetMinMax = false)
+    {
+        if (!TryRunHardwareRequest(response, () => BuildJsonResponse(resetMinMax), out byte[] buffer))
+            return;
 
         bool acceptGzip;
         try
@@ -590,7 +733,7 @@ public class HttpServer
            { SensorType.Conductivity, ("seconds_per_centimeter", 0.000001) }, //originally microseconds per centimeter
            { SensorType.Control, ("percent", 1) },
            { SensorType.Current, ("amperes", 1) },
-           { SensorType.Data, ("bytes", 1000000000) },                        //originally GB
+           { SensorType.Data, ("bytes", 1) },
            { SensorType.Energy, ("watthour", 0.001) },
            { SensorType.Factor, ("", 1) },
            { SensorType.Fan, ("rpm", 1) },
@@ -602,7 +745,6 @@ public class HttpServer
            { SensorType.Load, ("percent", 1) },
            { SensorType.Noise, ("decibels", 1) },
            { SensorType.Power, ("watts", 1) },
-           { SensorType.SmallData, ("bytes", 1024*1024) },                    //originally MiB
            { SensorType.Temperature, ("celsius", 1) },
            { SensorType.Throughput, ("bytes_per_second", 1) },
            { SensorType.TimeSpan, ("seconds", 1) },
@@ -770,7 +912,9 @@ public class HttpServer
             prometheusSettings["lastvalue"] = lastvalue;
         }
 
-        string responseContent = GeneratePrometheusResponse(_root, prometheusSettings);
+        if (!TryRunHardwareRequest(response, () => GeneratePrometheusResponse(_root, prometheusSettings), out string responseContent))
+            return;
+
         response.AddHeader("Cache-Control", "no-cache");
         response.AddHeader("Access-Control-Allow-Origin", "*");
 
@@ -782,13 +926,21 @@ public class HttpServer
         await SendResponseAsync(response, responseContent, "text/plain");
     }
 
-    private async Task SendJsonSensorAsync(HttpListenerResponse response, Dictionary<string, object> sensorData)
+    private async Task SendJsonSensorAsync(HttpListenerResponse response, HttpListenerRequest request)
     {
-        // Convert the JObject to a JSON string
-        string responseContent = System.Text.Json.JsonSerializer.Serialize(sensorData);
+        if (!TryRunHardwareRequest(response, BuildResponse, out string responseContent))
+            return;
+
         response.AddHeader("Cache-Control", "no-cache");
         response.AddHeader("Access-Control-Allow-Origin", "*");
         await SendResponseAsync(response, responseContent, "application/json");
+
+        string BuildResponse()
+        {
+            var sensorData = new Dictionary<string, object>();
+            HandleSensorRequest(request, sensorData);
+            return System.Text.Json.JsonSerializer.Serialize(sensorData);
+        }
     }
         
     private Dictionary<string, object> GenerateJsonForNode(Node n, ref int nodeIndex)

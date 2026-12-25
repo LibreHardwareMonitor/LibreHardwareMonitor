@@ -6,9 +6,12 @@
 
 using System.Collections.Generic;
 using System.Linq;
-using DiskInfoToolkit.Monitoring;
+using BlackSharp.Hardware.Storage.Monitoring;
 using LibreHardwareMonitor.Hardware.Storage.StorageSpaces;
-using StorageDIT = DiskInfoToolkit.Storage;
+using LibreHardwareMonitor.KernelDriver;
+using DeviceHost = LibreHardwareMonitor.KernelDriver.Hawk.DeviceHost;
+using StorageBackend = BlackSharp.Hardware.Storage.Storage;
+using StorageDisk = BlackSharp.Hardware.Storage.Devices.StorageDevice;
 
 namespace LibreHardwareMonitor.Hardware.Storage;
 
@@ -23,6 +26,7 @@ internal class StorageGroup : IGroup, IHardwareChanged
     private readonly List<StorageSpacesPool> _pools = new();
 
     private readonly ISettings _settings;
+    private readonly DeviceHost _deviceHost;
 
     //Tree changes come from both the disk monitor and the pool refresh, each on its own thread
     private readonly object _lock = new();
@@ -35,6 +39,7 @@ internal class StorageGroup : IGroup, IHardwareChanged
     public StorageGroup(ISettings settings)
     {
         _settings = settings;
+        _deviceHost = HardwareDriver.GetStorageDeviceHost();
 
         AddHardware(settings);
     }
@@ -43,17 +48,17 @@ internal class StorageGroup : IGroup, IHardwareChanged
 
     private void AddHardware(ISettings settings)
     {
-        StorageDIT.DevicesChanged -= OnStoragesChanged;
+        StorageBackend.DevicesChanged -= OnStoragesChanged;
         StorageSpacesData.MembersChanged -= OnPoolMembersChanged;
 
         //Get all disks
-        var disks = StorageDIT.GetDisks();
+        var disks = GetDisks();
 
         //Read the Storage Spaces pools first, so that a space's disk and pool members can show their state
         StorageSpacesData.Initialize();
 
         //Transform storage device to hardware
-        _disks.AddRange(disks.Select(s => new StorageDevice(s, settings)));
+        _disks.AddRange(disks.Select(s => new StorageDevice(s, settings, _deviceHost)));
 
         //Pool members are shown under their pool instead of at the top level
         CreatePools();
@@ -61,7 +66,7 @@ internal class StorageGroup : IGroup, IHardwareChanged
         _hardware.AddRange(_disks.Where(d => d.Parent == null));
         _hardware.AddRange(_pools);
 
-        StorageDIT.DevicesChanged += OnStoragesChanged;
+        StorageBackend.DevicesChanged += OnStoragesChanged;
         StorageSpacesData.MembersChanged += OnPoolMembersChanged;
     }
 
@@ -105,9 +110,16 @@ internal class StorageGroup : IGroup, IHardwareChanged
 
             StorageSpacesData.Initialize();
 
-            foreach (var added in e.Added)
+            if (e.Added.Count > 0)
             {
-                _disks.Add(new StorageDevice(added, _settings));
+                //Probe separate disk snapshots with the driver borrowed by this group. A missing disk does not count as shown, so that it can come back
+                foreach (var disk in GetDisks())
+                {
+                    if (e.Added.Contains(disk) && !_disks.Any(sd => !sd.IsMissing && sd.Storage == disk))
+                    {
+                        _disks.Add(new StorageDevice(disk, _settings, _deviceHost));
+                    }
+                }
             }
 
             UpdateTree();
@@ -142,7 +154,7 @@ internal class StorageGroup : IGroup, IHardwareChanged
                 HardwareRemoved?.Invoke(storageDevice);
             }
 
-            _disks[i] = new StorageDevice(storageDevice.Storage, _settings);
+            _disks[i] = new StorageDevice(storageDevice.Storage, _settings, _deviceHost);
         }
 
         //A missing disk is dropped once it is back, which can be with a new disk number, once another disk has its identifier, or once it has left its pool
@@ -248,13 +260,27 @@ internal class StorageGroup : IGroup, IHardwareChanged
         return _disks.Where(sd => sd.StorageSpacesObjectId != null && pool.PhysicalDisks.Any(pd => pd.ObjectId == sd.StorageSpacesObjectId));
     }
 
+    private List<StorageDisk> GetDisks()
+    {
+        if (_deviceHost == null || !_deviceHost.TryAcquire(out DeviceHost.Lease lease))
+            return StorageBackend.GetDisks();
+
+        using (lease)
+            return StorageBackend.GetDisks(lease.Driver);
+    }
+
     public void Close()
     {
-        StorageDIT.DevicesChanged -= OnStoragesChanged;
+        StorageBackend.DevicesChanged -= OnStoragesChanged;
         StorageSpacesData.MembersChanged -= OnPoolMembersChanged;
 
         lock (_lock)
         {
+            if (_closed)
+            {
+                return;
+            }
+
             _closed = true;
 
             foreach (var pool in _pools)

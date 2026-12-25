@@ -5,7 +5,7 @@
 
 using System.Diagnostics;
 using System.Threading;
-using LibreHardwareMonitor.PawnIo;
+using LibreHardwareMonitor.KernelDriver;
 
 namespace LibreHardwareMonitor.Hardware.Motherboard.Lpc.EC;
 
@@ -25,14 +25,14 @@ public class WindowsEmbeddedControllerIO : IEmbeddedControllerIO
     // implementation
     private const int WaitSpins = 50;
 
-    private readonly LpcAcpiEc _pawnModule;
+    private readonly ILpcAcpiEc _lpcAcpiEc;
     private bool _disposed;
 
     private int _waitReadFailures;
 
     public WindowsEmbeddedControllerIO()
     {
-        _pawnModule = new LpcAcpiEc();
+        _lpcAcpiEc = HardwareDriver.Instance.CreateLpcAcpiEc();
 
         if (!Mutexes.WaitEc(10))
         {
@@ -74,7 +74,7 @@ public class WindowsEmbeddedControllerIO : IEmbeddedControllerIO
         {
             _disposed = true;
             Mutexes.ReleaseEc();
-            _pawnModule.Close();
+            _lpcAcpiEc.Close();
         }
     }
 
@@ -183,12 +183,12 @@ public class WindowsEmbeddedControllerIO : IEmbeddedControllerIO
 
     private byte ReadIOPort(Port port)
     {
-        return _pawnModule.ReadPort((byte)port);
+        return _lpcAcpiEc.ReadPort((byte)port);
     }
 
     private void WriteIOPort(Port port, byte datum)
     {
-        _pawnModule.WritePort((byte)port, datum);
+        _lpcAcpiEc.WritePort((byte)port, datum);
     }
 
     protected bool ReadByteOp(byte register, out byte value)

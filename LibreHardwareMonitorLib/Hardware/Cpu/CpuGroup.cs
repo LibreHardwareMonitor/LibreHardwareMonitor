@@ -1,13 +1,14 @@
-// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+﻿// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
 // If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
 // Copyright (C) LibreHardwareMonitor and Contributors.
-// Partial Copyright (C) Michael M�ller <mmoeller@openhardwaremonitor.org> and Contributors.
+// Partial Copyright (C) Michael Möller <mmoeller@openhardwaremonitor.org> and Contributors.
 // All Rights Reserved.
 
 using System;
 using System.Collections.Generic;
 using System.Globalization;
 using System.Text;
+using LibreHardwareMonitor.KernelDriver;
 
 namespace LibreHardwareMonitor.Hardware.Cpu;
 
@@ -47,8 +48,9 @@ internal class CpuGroup : IGroup
                         case 0x14:
                         case 0x15:
                         case 0x16:
-                            // TODO: https://github.com/namazso/PawnIO.Modules/issues/32
-                            //_hardware.Add(new Amd10Cpu(index, coreThreads, settings));
+                            // PawnIO remains disabled: https://github.com/namazso/PawnIO.Modules/issues/32
+                            if (HardwareDriver.Kind == HardwareDriverKind.Hawk)
+                                _hardware.Add(new Amd10Cpu(index, coreThreads, settings));
                             break;
                         case 0x17:
                         case 0x19:

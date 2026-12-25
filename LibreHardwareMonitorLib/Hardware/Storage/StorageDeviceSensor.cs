@@ -4,11 +4,11 @@
 // Partial Copyright (C) Michael Möller <mmoeller@openhardwaremonitor.org> and Contributors.
 // All Rights Reserved.
 
-using StorageDeviceDIT = DiskInfoToolkit.Devices.StorageDevice;
+using StorageDisk = BlackSharp.Hardware.Storage.Devices.StorageDevice;
 
 namespace LibreHardwareMonitor.Hardware.Storage;
 
-internal delegate float GetStorageDeviceSensorValue(StorageDeviceDIT storage);
+internal delegate float GetStorageDeviceSensorValue(StorageDisk storage);
 
 internal class StorageDeviceSensor : Sensor
 {
@@ -20,7 +20,7 @@ internal class StorageDeviceSensor : Sensor
         _getValue = getValue;
     }
 
-    public void Update(StorageDeviceDIT storage)
+    public void Update(StorageDisk storage)
     {
         var value = _getValue(storage);
 

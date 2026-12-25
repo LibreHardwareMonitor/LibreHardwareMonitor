@@ -451,10 +451,12 @@ internal sealed class SuperIOHardware : Hardware
                         f.Add(new Fan("Water Pump", 0)); // W_PUMP
                         f.Add(new Fan("Chassis Fan #3", 1)); // CHA_FAN3
                         f.Add(new Fan("Chassis Fan #4", 2)); // CHA_FAN4
+                        f.Add(new Fan("MOS Fan", 3)); // MOS_FAN1
 
                         c.Add(new Control("Water Pump", 0)); // W_PUMP
                         c.Add(new Control("Chassis Fan #3", 1)); // CHA_FAN3
                         c.Add(new Control("Chassis Fan #4", 2)); // CHA_FAN4
+                        c.Add(new Control("MOS Fan", 3)); // MOS_FAN1
                         break;
                     case Manufacturer.ASRock when model == Model.B850I_LIGHTNING_WIFI:
                         v.Add(new Voltage("+12V", 0));
@@ -748,7 +750,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("AVSB", 12));
                         v.Add(new Voltage("CMOS Battery", 13));
 
-                        t.Add(new Temperature("PCIe x1", 5));
+                        t.Add(new Temperature("Chipset B", 5));
                         t.Add(new Temperature("Thermistor Sensor #1", 6));
                         t.Add(new Temperature("Thermistor Sensor #2", 4));
 
@@ -1074,6 +1076,7 @@ internal sealed class SuperIOHardware : Hardware
 
                         break;
 
+                    case Model.EX58_UD5: // IT8720F
                     case Model.EX58_EXTREME: // IT8720F
                         v.Add(new Voltage("Vcore", 0));
                         v.Add(new Voltage("DIMM", 1));
@@ -1086,6 +1089,12 @@ internal sealed class SuperIOHardware : Hardware
                         f.Add(new Fan("System Fan #2", 1));
                         f.Add(new Fan("Power Fan", 2));
                         f.Add(new Fan("System Fan #1", 3));
+
+                        // usually CPU_FAN and SYS_FAN2 can be controlled
+                        // on some mainboards PWR_FAN (2) controlls CPU_FAN (0)
+                        // default detection to assign available controls manually
+                        for (int i = 0; i < superIO.Controls.Length; i++)
+                            c.Add(new Control("Fan #" + (i + 1), i));
 
                         break;
 
@@ -1432,6 +1441,7 @@ internal sealed class SuperIOHardware : Hardware
                         break;
 
                     case Model.TUF_X470_PLUS_GAMING: // IT8665E
+                    case Model.ROG_STRIX_B450_F_GAMING: // IT8665E
                         v.Add(new Voltage("Vcore", 0));
                         v.Add(new Voltage("Southbridge 2.5V", 1));
                         v.Add(new Voltage("+12V", 2, 5, 1));
@@ -4539,6 +4549,7 @@ internal sealed class SuperIOHardware : Hardware
                         break;
 
                     case Model.ROG_MAXIMUS_XI_FORMULA: //NC6798D
+                    case Model.ROG_MAXIMUS_XI_HERO: //NCT6798D, same fan header layout as the XI Formula
                         v.Add(new Voltage("Vcore", 0));
                         v.Add(new Voltage("+5V", 1, 4, 1));
                         v.Add(new Voltage("AVSB", 2, 34, 34));
@@ -5121,6 +5132,47 @@ internal sealed class SuperIOHardware : Hardware
 
                         break;
 
+                    case Model.TUF_GAMING_A620M_PLUS: // NCT6799D
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4.02f, 1));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 10.98f, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        v.Add(new Voltage("Voltage #16", 15, true));
+
+                        t.Add(new Temperature("CPU", 22));
+                        t.Add(new Temperature("Motherboard", 2));
+                        t.Add(new Temperature("Temperature #1", 1));
+                        t.Add(new Temperature("Temperature #3", 3));
+                        t.Add(new Temperature("Temperature #5", 5));
+                        t.Add(new Temperature("Temperature #6", 6));
+                        t.Add(new Temperature("Temperature #7", 7));
+                        t.Add(new Temperature("Temperature #8", 8));
+
+                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("Chassis Fan #2", 2));
+                        for (int i = 3; i < superIO.Fans.Length; i++)
+                            f.Add(new Fan("Fan #" + (i + 1), i));
+
+                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("Chassis Fan #2", 2));
+                        for (int i = 3; i < superIO.Controls.Length; i++)
+                            c.Add(new Control("Fan #" + (i + 1), i));
+
+                        break;
+
                     case Model.PRIME_B650_PLUS: // NCT6799D
                         v.Add(new Voltage("Vcore", 0));
                         v.Add(new Voltage("+5V", 1, 4, 1));
@@ -5355,21 +5407,22 @@ internal sealed class SuperIOHardware : Hardware
                             v.Add(new Voltage("1.8V PLL", 14, 17, 36));
 
                             // The following mappings only apply when FanXpert is off in Armoury Crate.
-                            t.Add(new Temperature("CPU Package", 0));
-                            t.Add(new Temperature("VRM", 1));
-                            t.Add(new Temperature("Motherboard", 2));
+                            t.Add(new Temperature("CPU Package", 26)); // CPU PACKAGE
+                            t.Add(new Temperature("CPU Socket", 1)); // CPUTIN
+                            t.Add(new Temperature("Motherboard", 2)); // SYSTIN
+                            t.Add(new Temperature("DIMM Thermistor", 28));
 
                             // BIOS 1804 or above moved CPU Temp Sensor to 21
-                            t.Add(new Temperature("CPU", 21));
+                            t.Add(new Temperature("CPU", 21)); // PECI_0_CAL
 
                             // For BIOS 1803 or older
-                            t.Add(new Temperature("CPU", 22));
+                            t.Add(new Temperature("CPU", 22)); // PECI_1_CAL
 
                             // Add all unmapped temperature sensors
-                            for (int i = 3; i < superIO.Temperatures.Length; i++)
+                            for (int i = 0; i < superIO.Temperatures.Length; i++)
                             {
                                 // 21 and 22 are not used at the same time
-                                if (i != 21 && i != 22)
+                                if (i is not (1 or 2 or 21 or 22 or 26 or 28))
                                 {
                                     t.Add(new Temperature($"Temperature #{i}", i));
                                 }

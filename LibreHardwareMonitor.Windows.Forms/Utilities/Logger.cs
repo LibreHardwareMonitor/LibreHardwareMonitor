@@ -166,6 +166,15 @@ public class Logger
 
     public TimeSpan LoggingInterval { get; set; }
 
+    internal void StartNewSession()
+    {
+        if (FileRotationMethod == LoggerFileRotation.PerSession)
+        {
+            _fileName = null;
+            _lastLoggedTime = DateTime.MinValue;
+        }
+    }
+
     public void Log()
     {
         DateTime now = DateTime.Now;
