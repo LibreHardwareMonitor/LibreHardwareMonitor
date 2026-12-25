@@ -149,6 +149,7 @@ namespace LibreHardwareMonitor.Windows.Forms.UI
             this.timeWindow24hMenuItem = new LibreHardwareMonitor.Windows.Forms.UI.ToolStripRadioButtonMenuItem();
             this.webMenuItemSeparator = new System.Windows.Forms.ToolStripSeparator();
             this.webMenuItem = new System.Windows.Forms.ToolStripMenuItem();
+            this.localPipeMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.runWebServerMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.serverInterfacePortMenuItem = new System.Windows.Forms.ToolStripMenuItem();
             this.authWebServerMenuItem = new System.Windows.Forms.ToolStripMenuItem();
@@ -499,7 +500,8 @@ namespace LibreHardwareMonitor.Windows.Forms.UI
             this.fileRotationMethod,
             this.sensorValuesTimeWindowMenuItem,
             this.webMenuItemSeparator,
-            this.webMenuItem});
+            this.webMenuItem,
+            this.localPipeMenuItem});
             this.optionsMenuItem.Name = "optionsMenuItem";
             this.optionsMenuItem.Size = new System.Drawing.Size(61, 20);
             this.optionsMenuItem.Text = "Options";
@@ -1049,6 +1051,11 @@ namespace LibreHardwareMonitor.Windows.Forms.UI
             this.webMenuItem.Size = new System.Drawing.Size(221, 22);
             this.webMenuItem.Text = "Remote Web Server";
             //
+            // localPipeMenuItem
+            //
+            this.localPipeMenuItem.Name = "localPipeMenuItem";
+            this.localPipeMenuItem.Text = "Local named pipe";
+            //
             // runWebServerMenuItem
             //
             this.runWebServerMenuItem.Name = "runWebServerMenuItem";
@@ -1249,6 +1256,7 @@ namespace LibreHardwareMonitor.Windows.Forms.UI
         private ToolStripRadioButtonMenuItem splitPanelFixedSensorScalingMenuItem;
         private System.Windows.Forms.ToolStripMenuItem webMenuItem;
         private System.Windows.Forms.ToolStripMenuItem runWebServerMenuItem;
+        private System.Windows.Forms.ToolStripMenuItem localPipeMenuItem;
         private System.Windows.Forms.ToolStripMenuItem serverInterfacePortMenuItem;
         private System.Windows.Forms.ToolStripMenuItem menuItemFileHardware;
         private System.Windows.Forms.ToolStripMenuItem mainboardMenuItem;
