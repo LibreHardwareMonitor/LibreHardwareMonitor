@@ -2250,10 +2250,9 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CPU VCCGT", 4));
                         v.Add(new Voltage("CPU System Agent", 5));
                         v.Add(new Voltage("DDR", 6));
-                        v.Add(new Voltage("Voltage #7", 7, true));
-                        v.Add(new Voltage("+3V Standby", 8, 1f, 1f, -0.312f));
-                        v.Add(new Voltage("CMOS Battery", 9, 6f, 1f, 0.01f));
-                        v.Add(new Voltage("AVCC3", 10, 6f, 1f, 0.048f));
+                        v.Add(new Voltage("+3V Standby", 7, 1f, 1f));
+                        v.Add(new Voltage("CMOS Battery", 8, 1f, 1f));
+                        v.Add(new Voltage("AVCC3", 9, true));
                         t.Add(new Temperature("System #1", 0));
                         t.Add(new Temperature("PCH", 1));
                         t.Add(new Temperature("CPU", 2));
@@ -6799,18 +6798,18 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Chipset Core", 2));
                         v.Add(new Voltage("Voltage #3", 3, true));
                         v.Add(new Voltage("VCCIO", 4));
-                        v.Add(new Voltage("Voltage #7", 5, true));
-                        v.Add(new Voltage("DDR VPP", 6));
+                        v.Add(new Voltage("DDR VPP", 5, 6.5F, 10));
+                        v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 1f, 1f));
                         v.Add(new Voltage("CMOS Battery", 8, 1f, 1f));
                         t.Add(new Temperature("PCIe x8", 0));
                         t.Add(new Temperature("External #2", 1));
                         t.Add(new Temperature("System #2", 2));
-                        f.Add(new Fan("System Fan #5 / Pump", 0));
-                        f.Add(new Fan("System Fan #6 / Pump", 1));
+                        f.Add(new Fan("System Fan #6 / Pump", 0));
+                        f.Add(new Fan("System Fan #5 / Pump", 1));
                         f.Add(new Fan("System Fan #4", 2));
-                        c.Add(new Control("System Fan #5 / Pump", 0));
-                        c.Add(new Control("System Fan #6 / Pump", 1));
+                        c.Add(new Control("System Fan #6 / Pump", 0));
+                        c.Add(new Control("System Fan #5 / Pump", 1));
                         c.Add(new Control("System Fan #4", 2));
 
                         break;
