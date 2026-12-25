@@ -7,7 +7,7 @@ using System.Collections.Generic;
 using System.Text;
 using BlackSharp.Core.Converters;
 using BlackSharp.Core.Converters.Enums;
-using StorageDeviceDIT = DiskInfoToolkit.Devices.StorageDevice;
+using StorageDisk = BlackSharp.Hardware.Storage.Devices.StorageDevice;
 
 namespace LibreHardwareMonitor.Hardware.Storage.StorageSpaces;
 
@@ -33,7 +33,7 @@ internal abstract class StorageSpacesDiskSensors
     /// Creates the sensors for a disk that is a storage space or a pool member, or returns
     /// <see langword="null" /> for any other disk.
     /// </summary>
-    public static StorageSpacesDiskSensors Create(Hardware hardware, StorageDeviceDIT storage, ISettings settings)
+    public static StorageSpacesDiskSensors Create(Hardware hardware, StorageDisk storage, ISettings settings)
     {
         StorageSpacesDiskSensors sensors = null;
 
@@ -58,7 +58,7 @@ internal abstract class StorageSpacesDiskSensors
     /// <see langword="null" /> for any other disk. Differs from <see cref="ObjectId" /> once a disk
     /// joins or leaves a pool.
     /// </summary>
-    public static string GetObjectId(StorageDeviceDIT storage)
+    public static string GetObjectId(StorageDisk storage)
     {
         return StorageSpacesData.FindSpace(storage)?.ObjectId ?? StorageSpacesData.FindPhysicalDisk(storage)?.ObjectId;
     }
@@ -66,7 +66,7 @@ internal abstract class StorageSpacesDiskSensors
     /// <summary>
     /// Gets the name for a disk that is a storage space, or <see langword="null" /> for any other disk.
     /// </summary>
-    public static string GetName(StorageDeviceDIT storage)
+    public static string GetName(StorageDisk storage)
     {
         // Several spaces all report the same product name, so name the disk after its space.
         StorageSpaceInfo space = StorageSpacesData.FindSpace(storage);

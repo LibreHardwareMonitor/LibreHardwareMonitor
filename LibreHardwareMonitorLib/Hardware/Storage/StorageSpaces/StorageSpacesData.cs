@@ -7,8 +7,8 @@ using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Threading.Tasks;
-using DiskInfoToolkit.Devices;
-using StorageDeviceDIT = DiskInfoToolkit.Devices.StorageDevice;
+using BlackSharp.Hardware.Storage.Devices;
+using StorageDisk = BlackSharp.Hardware.Storage.Devices.StorageDevice;
 
 namespace LibreHardwareMonitor.Hardware.Storage.StorageSpaces;
 
@@ -133,7 +133,7 @@ internal static class StorageSpacesData
     /// <summary>
     /// Finds the storage space shown as a disk, or returns <see langword="null" /> for any other disk.
     /// </summary>
-    public static StorageSpaceInfo FindSpace(StorageDeviceDIT disk)
+    public static StorageSpaceInfo FindSpace(StorageDisk disk)
     {
         if (disk.BusType != StorageBusType.Spaces || !disk.StorageDeviceNumber.HasValue)
             return null;
@@ -152,7 +152,7 @@ internal static class StorageSpacesData
     /// <summary>
     /// Finds the pool member that is a disk, or returns <see langword="null" /> for any other disk.
     /// </summary>
-    public static StorageSpacesPhysicalDiskInfo FindPhysicalDisk(StorageDeviceDIT disk)
+    public static StorageSpacesPhysicalDiskInfo FindPhysicalDisk(StorageDisk disk)
     {
         return Pools.SelectMany(pool => pool.PhysicalDisks).FirstOrDefault(physicalDisk => IsSameDisk(physicalDisk, disk));
     }
@@ -161,7 +161,7 @@ internal static class StorageSpacesData
     /// Checks whether a pool member is a disk. Matched by disk number, or by serial number when
     /// either has no number.
     /// </summary>
-    private static bool IsSameDisk(StorageSpacesPhysicalDiskInfo physicalDisk, StorageDeviceDIT disk)
+    private static bool IsSameDisk(StorageSpacesPhysicalDiskInfo physicalDisk, StorageDisk disk)
     {
         if (physicalDisk.IsMissing)
             return false;
