@@ -26,6 +26,7 @@ internal class IT87XX : ISuperIO
     private readonly bool _has16BitFanCounter;
     private readonly bool _hasAlt6thFanReg;
     private readonly bool _hasExtReg;
+    private readonly bool _hasVoltageLowBits; // Voltages have 10 bits: 8 in bank 0 and 2 in bank 2.
     private readonly bool[] _initialFanOutputModeEnabled = new bool[3]; // Initial Fan Controller Main Control Register value.
     private readonly byte[] _initialFanPwmControl = new byte[MaxFanHeaders]; // This will also store the 2nd control register value.
     private readonly byte[] _initialFanPwmControlExt = new byte[MaxFanHeaders];
@@ -91,9 +92,11 @@ internal class IT87XX : ISuperIO
 
         _bankCount = chip switch
         {
-            Chip.IT8689E => 4,
+            Chip.IT8689E or Chip.IT8696E => 4,
             _ => 1
         };
+
+        _hasVoltageLowBits = chip is Chip.IT8689E or Chip.IT8696E;
 
         _hasExtReg = chip is Chip.IT8721F or
             Chip.IT8728F or
@@ -178,6 +181,7 @@ internal class IT87XX : ISuperIO
                 Temperatures = new float?[6];
                 Fans = new float?[6];
                 Controls = new float?[6];
+                _requiresBankSelect = true;
                 break;
 
             case Chip.IT8696E:
@@ -185,6 +189,7 @@ internal class IT87XX : ISuperIO
                 Temperatures = new float?[6];
                 Fans = new float?[6];
                 Controls = new float?[6];
+                _requiresBankSelect = true;
                 break;
 
             case Chip.IT87952E:
@@ -450,12 +455,18 @@ internal class IT87XX : ISuperIO
             return;
         }
 
+        int voltageLowBits = _hasVoltageLowBits ? ReadVoltageLowBits() : 0;
+
         for (int i = 0; i < Voltages.Length; i++)
         {
             float value = _voltageGain * ReadByte(IT87_REG_VIN[i], out bool valid);
 
             if (!valid)
                 continue;
+
+            // Voltages 0-6 and 8 have two more bits, worth a quarter of a step each.
+            if (i is < 7 or 8)
+                value += _voltageGain / 4 * ((voltageLowBits >> (2 * Math.Min(i, 7))) & 0x3);
 
             if (value > 0)
                 Voltages[i] = value;
@@ -586,6 +597,25 @@ internal class IT87XX : ISuperIO
         return true;
     }
 
+    /// <summary>
+    /// Reads the two lowest bits of voltages 0-6 and 8 from bank 2 and selects bank 0 again.
+    /// </summary>
+    /// <returns>Two bits per voltage, voltage 0 lowest. 0 if they can't be read.</returns>
+    private int ReadVoltageLowBits()
+    {
+        if (!SelectBank(2))
+            return 0;
+
+        byte low = ReadByte(VOLTAGE_LOW_BITS_REG, out bool lowValid);
+        byte high = ReadByte(VOLTAGE_LOW_BITS_REG + 1, out bool highValid);
+
+        // Everything else needs bank 0.
+        for (int i = 0; i < 5 && !SelectBank(0); i++)
+        { }
+
+        return lowValid && highValid ? low | (high << 8) : 0;
+    }
+
     private byte ReadByte(byte register, out bool valid)
     {
         valid = _register.TryReadRegister(register, out byte value);
@@ -664,6 +694,7 @@ internal class IT87XX : ISuperIO
     private const byte VENDOR_ID_REGISTER = 0x58;
 
     // https://github.com/torvalds/linux/blob/master/drivers/hwmon/it87.c
+    private const byte VOLTAGE_LOW_BITS_REG = 0x2D; // bank 2
     private readonly byte[] IT87_REG_VIN = { 0x20, 0x21, 0x22, 0x23, 0x24, 0x25, 0x26, 0x27, 0x28, 0x2f, 0x2c, 0x2d, 0x2e };
 
     private readonly byte[] FAN_PWM_CTRL_REG;
