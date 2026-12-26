@@ -28,6 +28,11 @@ public sealed class MainWindowViewModel : ObservableObject
     private readonly ISettingsDialogService _settingsDialogService;
 
     /// <summary>
+    /// The service that requests application exit.
+    /// </summary>
+    private readonly IAppExitService _appExitService;
+
+    /// <summary>
     /// The most recent sensor snapshot supplied to <see cref="Apply"/>.
     /// </summary>
     private SensorTreeSnapshot _latestSnapshot;
@@ -48,13 +53,18 @@ public sealed class MainWindowViewModel : ObservableObject
     /// </summary>
     /// <param name="settings">The initial preferences. A null value selects the defaults.</param>
     /// <param name="settingsDialogService">The service that opens the settings dialog. A null value disables the settings command.</param>
-    public MainWindowViewModel(AppSettings settings = null, ISettingsDialogService settingsDialogService = null)
+    /// <param name="appExitService">The service that requests application exit. A null value disables the exit command.</param>
+    public MainWindowViewModel(AppSettings settings = null,
+        ISettingsDialogService settingsDialogService = null,
+        IAppExitService appExitService = null)
     {
         settings ??= new AppSettings();
 
         _settingsDialogService = settingsDialogService;
+        _appExitService = appExitService;
 
         OpenSettingsCommand = new AsyncRelayCommand(OpenSettingsAsync, CanOpenSettings);
+        ExitCommand = new RelayCommand(Exit, CanExit);
 
         _tree = new SensorTreeReconciler(settings.ExpandedNodes);
         _tree.ExpansionChanged += (identifier, isExpanded) => ExpansionChanged?.Invoke(identifier, isExpanded);
@@ -76,6 +86,11 @@ public sealed class MainWindowViewModel : ObservableObject
     /// Gets the command that opens the settings dialog.
     /// </summary>
     public IAsyncRelayCommand OpenSettingsCommand { get; }
+
+    /// <summary>
+    /// Gets the command that requests application exit.
+    /// </summary>
+    public IRelayCommand ExitCommand { get; }
 
     /// <summary>
     /// Gets the localized sensor name column header.
@@ -231,4 +246,15 @@ public sealed class MainWindowViewModel : ObservableObject
     /// </summary>
     /// <returns>The dialog service's task.</returns>
     private Task OpenSettingsAsync() => _settingsDialogService.ShowAsync();
+
+    /// <summary>
+    /// Checks whether an application exit service is available.
+    /// </summary>
+    /// <returns>True when the exit service is set.</returns>
+    private bool CanExit() => _appExitService != null;
+
+    /// <summary>
+    /// Requests application exit if an exit service is available.
+    /// </summary>
+    private void Exit() => _appExitService?.Exit();
 }

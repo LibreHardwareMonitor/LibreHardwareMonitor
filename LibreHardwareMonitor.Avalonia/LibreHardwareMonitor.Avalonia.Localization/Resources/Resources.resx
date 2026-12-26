@@ -277,6 +277,9 @@
   <data name="OptionsMenuHeader" xml:space="preserve">
     <value>Options</value>
   </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Exit</value>
+  </data>
   <data name="SettingsWindowTitle" xml:space="preserve">
     <value>Settings</value>
   </data>
