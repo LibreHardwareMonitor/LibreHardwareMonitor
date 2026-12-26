@@ -10,6 +10,7 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
 using LibreHardwareMonitor.Interop;
+using Windows.Win32;
 
 namespace LibreHardwareMonitor.Hardware.Gpu;
 
@@ -48,6 +49,7 @@ internal sealed class AmdGpu : GenericGpu
     private readonly Sensor _memoryFree;
     private readonly bool _overdriveApiSupported;
     private readonly bool _pmLogStarted;
+    private volatile bool _pmLogReadFailed;
     private readonly Sensor _powerCore;
     private readonly Sensor _powerPpt;
     private readonly Sensor _powerSoC;
@@ -401,10 +403,8 @@ internal sealed class AmdGpu : GenericGpu
             }
 
             AtiAdlxx.ADLPMLogData adlPMLogData = new();
-            if (_pmLogStarted)
-            {
-                adlPMLogData = Marshal.PtrToStructure<AtiAdlxx.ADLPMLogData>(_adlPMLogStartOutput.pLoggingAddress);
-            }
+            if (IsPMLogReadable)
+                TryReadPMLogData(out adlPMLogData);
 
             GetAdlSensor(adlPMLogData, logDataOutput, AtiAdlxx.ADLPMLogSensors.ADL_PMLOG_CLK_GFXCLK, _coreClock, reset: false);
             GetAdlSensor(adlPMLogData, logDataOutput, AtiAdlxx.ADLPMLogSensors.ADL_PMLOG_CLK_SOCCLK, _socClock);
@@ -441,9 +441,34 @@ internal sealed class AmdGpu : GenericGpu
         }
     }
 
+    /// <summary>
+    /// Copies the PMLog data that the driver maps into this process at <c>pLoggingAddress</c>.
+    /// The driver can unmap it at any time, for example after a driver reset or when a game crashes.
+    /// Reading it with <see cref="Marshal.PtrToStructure{T}(IntPtr)" /> then raises an access violation inside the runtime,
+    /// which cannot be caught and terminates the process. ReadProcessMemory fails instead.
+    /// After a failed copy the PMLog path stays off and the Overdrive 8 data is used.
+    /// </summary>
+    private unsafe bool TryReadPMLogData(out AtiAdlxx.ADLPMLogData data)
+    {
+        data = new AtiAdlxx.ADLPMLogData();
+        int size = Marshal.SizeOf<AtiAdlxx.ADLPMLogData>();
+        byte* buffer = stackalloc byte[size];
+
+        if (!PInvoke.ReadProcessMemory(PInvoke.GetCurrentProcess(), (void*)_adlPMLogStartOutput.pLoggingAddress, buffer, (nuint)size, null))
+        {
+            _pmLogReadFailed = true;
+            return false;
+        }
+
+        data = Marshal.PtrToStructure<AtiAdlxx.ADLPMLogData>((IntPtr)buffer);
+        return true;
+    }
+
+    private bool IsPMLogReadable => _pmLogStarted && !_pmLogReadFailed;
+
     private bool IsSensorSupportedByPMLog(AtiAdlxx.ADLPMLogSensors sensorType)
     {
-        if (!_pmLogStarted || (int)sensorType == 0)
+        if (!IsPMLogReadable || (int)sensorType == 0)
             return false;
 
         for (int i = 0; i < AtiAdlxx.ADL_PMLOG_MAX_SENSORS; i++)
@@ -483,7 +508,7 @@ internal sealed class AmdGpu : GenericGpu
             return false;
         }
 
-        if (_pmLogStarted)
+        if (IsPMLogReadable)
         {
             //check if ulLastUpdated is a valid number, avoid timezone issues with unspecified kind and 48h offset
             DateTime now = new(DateTime.Now.Ticks, DateTimeKind.Unspecified);
@@ -922,10 +947,7 @@ internal sealed class AmdGpu : GenericGpu
                 var data = new AtiAdlxx.ADLPMLogDataOutput();
                 AtiAdlxx.ADLStatus status = AtiAdlxx.ADL2_New_QueryPMLogData_Get(_context, _adapterInfo.AdapterIndex, ref data);
                 AtiAdlxx.ADLPMLogData adlPMLogData = new();
-                if (_pmLogStarted)
-                {
-                    adlPMLogData = Marshal.PtrToStructure<AtiAdlxx.ADLPMLogData>(_adlPMLogStartOutput.pLoggingAddress);
-                }
+                bool pmLogRead = IsPMLogReadable && TryReadPMLogData(out adlPMLogData);
 
                 foreach (AtiAdlxx.ADLPMLogSensors sensorType in
 #if NET
@@ -942,7 +964,7 @@ internal sealed class AmdGpu : GenericGpu
                     bool supported = false;
 
                     string st = ((AtiAdlxx.ADLPMLogSensors)i).ToString();
-                    if (IsSensorSupportedByPMLog(sensorType))
+                    if (pmLogRead && IsSensorSupportedByPMLog(sensorType))
                     {
                         for (int k = 0; k < adlPMLogData.ulValues.Length - 1; k += 2)
                         {
