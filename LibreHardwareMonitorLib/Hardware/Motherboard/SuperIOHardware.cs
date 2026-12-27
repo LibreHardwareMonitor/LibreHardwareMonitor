@@ -763,11 +763,11 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("+12V", 0));
                         v.Add(new Voltage("+5V", 1));
                         v.Add(new Voltage("Vcore", 2));
-                        v.Add(new Voltage("VIN5", 3));
+                        v.Add(new Voltage("Voltage #5", 3));
                         v.Add(new Voltage("VDIMM", 4));
                         v.Add(new Voltage("Chipset", 5));
                         //v.Add(new Voltage("CPU System Agent", 6));
-                        v.Add(new Voltage("VIN7", 7));
+                        v.Add(new Voltage("Voltage #7", 7));
                         v.Add(new Voltage("+3.3V", 8));
                         v.Add(new Voltage("VTT", 9));
                         v.Add(new Voltage("+1.8V", 10));
@@ -791,7 +791,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("+12V", 0));
                         v.Add(new Voltage("+5V", 1));
                         v.Add(new Voltage("Vcore", 2));
-                        v.Add(new Voltage("VIN5", 3));
+                        v.Add(new Voltage("Voltage #5", 3));
                         v.Add(new Voltage("VDIMM", 4));
                         v.Add(new Voltage("Chipset", 5));
                         //v.Add(new Voltage("CPU System Agent", 6));
@@ -2484,7 +2484,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("DIMM A/B", 1));
                         v.Add(new Voltage("+12V", 2, 10, 2));
                         v.Add(new Voltage("+5V", 3, 15, 10));
-                        v.Add(new Voltage("VIN4", 4));
+                        v.Add(new Voltage("Voltage #4", 4));
                         v.Add(new Voltage("VCore", 5));
                         v.Add(new Voltage("DIMM C/D", 6));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
@@ -6705,7 +6705,7 @@ internal sealed class SuperIOHardware : Hardware
                     case Model.B550_AORUS_PRO_AC:
                     case Model.B550_AORUS_PRO_AX:
                     case Model.B550_VISION_D:
-                        v.Add(new Voltage("VIN0", 0));
+                        v.Add(new Voltage("Voltage #0", 0));
                         v.Add(new Voltage("DDRVTT AB", 1));
                         v.Add(new Voltage("Chipset Core", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
@@ -6727,10 +6727,10 @@ internal sealed class SuperIOHardware : Hardware
                         break;
 
                     case Model.X470_AORUS_GAMING_7_WIFI: // ITE IT8792
-                        v.Add(new Voltage("VIN0", 0, 0, 1));
+                        v.Add(new Voltage("Voltage #0", 0, 0, 1));
                         v.Add(new Voltage("DDR VTT", 1, 0, 1));
                         v.Add(new Voltage("Chipset Core", 2, 0, 1));
-                        v.Add(new Voltage("VIN3", 3, 0, 1));
+                        v.Add(new Voltage("Voltage #3", 3, 0, 1));
                         v.Add(new Voltage("CPU VDD 1.8V", 4, 0, 1));
                         v.Add(new Voltage("Chipset Core +2.5V", 5, 0.5F, 1));
                         v.Add(new Voltage("+3V Standby", 6, 1, 10));
@@ -6750,7 +6750,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("VCore", 0));
                         v.Add(new Voltage("DDRVTT AB", 1));
                         v.Add(new Voltage("Chipset Core", 2));
-                        v.Add(new Voltage("VIN3", 3, true));
+                        v.Add(new Voltage("Voltage #3", 3, true));
                         v.Add(new Voltage("VCCIO", 4));
                         v.Add(new Voltage("Voltage #7", 5, true));
                         v.Add(new Voltage("DDR VPP", 6));
@@ -6794,13 +6794,13 @@ internal sealed class SuperIOHardware : Hardware
                     case Model.X870E_AORUS_PRO:
                     case Model.X870E_AORUS_PRO_ICE: // ITE IT87952E
                     case Model.X870E_AORUS_XTREME_AI_TOP: // ITE IT87952E
-                        v.Add(new Voltage("VIN0", 0));
+                        v.Add(new Voltage("Voltage #0", 0));
                         v.Add(new Voltage("Voltage #2", 1, true));
                         v.Add(new Voltage("PM VCC 1.8V", 2));
-                        v.Add(new Voltage("VIN3", 3));
+                        v.Add(new Voltage("Voltage #3", 3));
                         v.Add(new Voltage("CPU VDD 1.8V", 4));
                         v.Add(new Voltage("PM VDD 1V", 5));
-                        v.Add(new Voltage("VIN6", 6));
+                        v.Add(new Voltage("Voltage #6", 6));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
                         t.Add(new Temperature("PCIe x4", 0));
@@ -8200,9 +8200,9 @@ internal sealed class SuperIOHardware : Hardware
                             v.Add(new Voltage("+12V", 1, 56, 10));
                             v.Add(new Voltage("AVCC", 2, 34, 34));
                             v.Add(new Voltage("+3.3V", 3, 34, 34));
-                            v.Add(new Voltage("VIN1", 4, true));
+                            v.Add(new Voltage("Voltage #1", 4, true));
                             v.Add(new Voltage("+5V", 5, 12, 3));
-                            v.Add(new Voltage("VIN3", 6, true));
+                            v.Add(new Voltage("Voltage #3", 6, true));
                             v.Add(new Voltage("+3V Standby", 7, 34, 34));
                             t.Add(new Temperature("CPU", 0));
                             t.Add(new Temperature("Auxiliary", 2));
@@ -8948,7 +8948,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #13", 12, 0, 1)); // VIN2
                         v.Add(new Voltage("+1.8V", 13, 10, 10));
                         v.Add(new Voltage("CPU VDDIO", 14, 0, 1)); // VDDIO
-                        v.Add(new Voltage("VIN9", 15, 0, 1));
+                        v.Add(new Voltage("Voltage #9", 15, 0, 1));
                         // These volates are displayed in HwInfo, but there are only 16 voltage registers currenty defined
                         // They sit at registers 0x470, 0x471
                         //v.Add(new Voltage("VHIF", 16, 34, 34));
@@ -9341,7 +9341,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("AVSB", 2, 34, 34));
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
                         v.Add(new Voltage("+12V", 4, 11, 1));
-                        v.Add(new Voltage("VIN8", 5));
+                        v.Add(new Voltage("Voltage #8", 5));
                         v.Add(new Voltage("CPU Graphics", 6));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
@@ -10634,7 +10634,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
                         v.Add(new Voltage("+12V", 4, 11, 1));
                         //v.Add(new Voltage("Voltage #6", 5));
-                        v.Add(new Voltage("VIN4", 6));
+                        v.Add(new Voltage("Voltage #4", 6));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
                         v.Add(new Voltage("CPU Termination", 9));
