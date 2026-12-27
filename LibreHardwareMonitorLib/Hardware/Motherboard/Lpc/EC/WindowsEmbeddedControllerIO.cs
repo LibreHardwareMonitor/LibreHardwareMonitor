@@ -1,8 +1,9 @@
-﻿// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
 // If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
 // Copyright (C) LibreHardwareMonitor and Contributors.
 // All Rights Reserved.
 
+using System;
 using System.Diagnostics;
 using System.Threading;
 using LibreHardwareMonitor.KernelDriver;
@@ -26,13 +27,20 @@ public class WindowsEmbeddedControllerIO : IEmbeddedControllerIO
     private const int WaitSpins = 50;
 
     private readonly ILpcAcpiEc _lpcAcpiEc;
+    private readonly bool _useBankSwitching;
+
     private bool _disposed;
 
     private int _waitReadFailures;
 
-    public WindowsEmbeddedControllerIO()
+    /// <param name="useBankSwitching">
+    /// <see langword="true" /> for ECs with register banks selected through register 0xFF (ASUS boards).
+    /// <see langword="false" /> for flat ECs: then nothing is ever written to the EC and only registers 0x00-0xFF can be read.
+    /// </param>
+    public WindowsEmbeddedControllerIO(bool useBankSwitching = true)
     {
         _lpcAcpiEc = HardwareDriver.Instance.CreateLpcAcpiEc();
+        _useBankSwitching = useBankSwitching;
 
         if (!Mutexes.WaitEc(10))
         {
@@ -44,6 +52,21 @@ public class WindowsEmbeddedControllerIO : IEmbeddedControllerIO
     {
         Trace.Assert(registers.Length <= data.Length,
                      "data buffer length has to be greater or equal to the registers array length");
+
+        if (!_useBankSwitching)
+        {
+            for (int i = 0; i < registers.Length; i++)
+            {
+                if (registers[i] > 0xFF)
+                {
+                    throw new ArgumentOutOfRangeException(nameof(registers), "register banks are not supported by this EC");
+                }
+
+                data[i] = ReadByte((byte)registers[i]);
+            }
+
+            return;
+        }
 
         byte bank = 0;
         byte prevBank = SwitchBank(bank);
