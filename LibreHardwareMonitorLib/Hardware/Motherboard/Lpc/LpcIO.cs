@@ -85,7 +85,7 @@ internal class LpcIO
         {
             var port = new LpcPort(REGISTER_PORTS[i], VALUE_PORTS[i]);
 
-            if (DetectWinbondFintek(port, motherboard, out int unknownWinbondChipId))
+            if (DetectWinbondFintek(port, motherboard, out int unknownChipId))
                 continue;
 
             // An ITE chip that the BIOS left in configuration mode (such as the second chip on 0x4E on
@@ -94,8 +94,8 @@ internal class LpcIO
             if (DetectIT87(port, motherboard))
                 continue;
 
-            if (unknownWinbondChipId != 0)
-                ReportUnknownChip(port, "Winbond / Nuvoton / Fintek", unknownWinbondChipId);
+            if (unknownChipId != 0)
+                ReportUnknownChip(port, "Winbond / Nuvoton / Fintek", unknownChipId);
 
             if (DetectSmsc(port))
                 continue;
