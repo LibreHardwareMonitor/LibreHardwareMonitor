@@ -1411,7 +1411,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("DIMM", 1, 1, 1));
                         v.Add(new Voltage("+12V", 2, 5, 1));
                         v.Add(new Voltage("+5V", 3, 1.5f, 1));
-                        v.Add(new Voltage("CPU SOC", 4, 1, 1));
+                        v.Add(new Voltage("CPU SoC", 4, 1, 1));
                         v.Add(new Voltage("VDDP", 5, 1, 1));
                         v.Add(new Voltage("1.8V PLL", 6, 1, 1));
                         v.Add(new Voltage("+3V Standby", 7, 10, 10));
@@ -1816,7 +1816,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("+3.3V", 1, 0.65f, 1));
                         v.Add(new Voltage("+12V", 2, 5, 1));
                         v.Add(new Voltage("+5V", 3, 1.5f, 1));
-                        v.Add(new Voltage("VSOC", 4));
+                        v.Add(new Voltage("VSoC", 4));
                         v.Add(new Voltage("VDDP", 5));
                         v.Add(new Voltage("DIMM", 6));
                         v.Add(new Voltage("+3V Standby", 7, 10, 10));
@@ -2843,7 +2843,7 @@ internal sealed class SuperIOHardware : Hardware
                         // The biostar utility shows CPU MISC Voltage.
                         v.Add(new Voltage("Voltage #5", 4));
                         v.Add(new Voltage("VDDP", 5));
-                        v.Add(new Voltage("VSOC", 6));
+                        v.Add(new Voltage("VSoC", 6));
 
                         t.Add(new Temperature("CPU", 0));
                         t.Add(new Temperature("VRM", 1));
@@ -3691,7 +3691,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("AVCC", 2, 10, 10));
                         v.Add(new Voltage("+3.3V", 3, 10, 10));
                         v.Add(new Voltage("+12V", 4, 56, 10));
-                        v.Add(new Voltage("VDDCR_SOC", 5, 0, 1));
+                        v.Add(new Voltage("VDDCR SoC", 5, 0, 1));
                         v.Add(new Voltage("DIMM", 6, 0, 1));
                         v.Add(new Voltage("+3V Standby", 7, 10, 10));
                         v.Add(new Voltage("CMOS Battery", 8, 10, 10));
@@ -5202,7 +5202,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
                         v.Add(new Voltage("+12V", 4, 11, 1));
                         v.Add(new Voltage("VMISC", 5, 9, 82));
-                        v.Add(new Voltage("CPU SOC", 6, 9, 82));
+                        v.Add(new Voltage("CPU SoC", 6, 9, 82));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
                         v.Add(new Voltage("VTT", 9, 34, 34));
@@ -5385,7 +5385,7 @@ internal sealed class SuperIOHardware : Hardware
                             v.Add(new Voltage("+3.3V", 3, 34, 34));
                             v.Add(new Voltage("+12V", 4, 11, 1));
                             v.Add(new Voltage("VMISC", 5, 9, 82));
-                            v.Add(new Voltage("CPU SOC", 6, 9, 82));
+                            v.Add(new Voltage("CPU SoC", 6, 9, 82));
                             v.Add(new Voltage("+3V Standby", 7, 34, 34));
                             v.Add(new Voltage("CMOS Battery", 8, 34, 34));
                             v.Add(new Voltage("VTT", 9, 34, 34));
@@ -5472,7 +5472,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
                         v.Add(new Voltage("+12V", 4, 11, 1));
                         v.Add(new Voltage("VMISC", 5, 9, 82));
-                        v.Add(new Voltage("CPU SOC", 6, 9, 82));
+                        v.Add(new Voltage("CPU SoC", 6, 9, 82));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
                         v.Add(new Voltage("VTT", 9, 34, 34));
@@ -5913,7 +5913,7 @@ internal sealed class SuperIOHardware : Hardware
 
                     case Model.X570_MS7C35:
                         // NCT6797D
-                        // NCT7802Y (on SMBus): SYS_FAN5, CPU 1.8V, Chipset SOC, Chipset CLDO - not supported
+                        // NCT7802Y (on SMBus): SYS_FAN5, CPU 1.8V, Chipset SoC, Chipset CLDO - not supported
                         // Unknown: PCIe 1, PCIe 3, M.2_1
 
                         v.Add(new Voltage("Vcore", 0));           // CPUVCORE
