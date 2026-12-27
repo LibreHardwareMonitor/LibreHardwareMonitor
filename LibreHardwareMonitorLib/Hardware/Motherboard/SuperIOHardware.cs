@@ -2374,8 +2374,8 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CPU NB/SoC", 4, 0, 1));
                         v.Add(new Voltage("CPU Misc", 5, 0, 1));
                         v.Add(new Voltage("CPU VDDIO", 6));
-                        v.Add(new Voltage("DRAM VDD", 7));
-                        v.Add(new Voltage("DRAM VDDQ", 8));
+                        v.Add(new Voltage("+3V Standby", 7, 10, 10));
+                        v.Add(new Voltage("CMOS Battery", 8, 10, 10));
 
                         t.Add(new Temperature("System #1", 0));
                         t.Add(new Temperature("PCH", 1));
@@ -6863,10 +6863,10 @@ internal sealed class SuperIOHardware : Hardware
                     case Model.X870_AORUS_ELITE_WIFI7_ICE: // ITE IT87952E
                         v.Add(new Voltage("Voltage #1", 0, true));
                         v.Add(new Voltage("Voltage #2", 1, true));
-                        v.Add(new Voltage("Voltage #3", 2, true));
+                        v.Add(new Voltage("PM VCC 1.8V", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
-                        v.Add(new Voltage("Voltage #5", 4, true));
-                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU VDD 1.8V", 4));
+                        v.Add(new Voltage("PM VDD 1V", 5));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 10, 10));
                         v.Add(new Voltage("CMOS Battery", 8, 10, 10));
