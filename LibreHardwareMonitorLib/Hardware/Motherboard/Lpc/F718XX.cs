@@ -6,7 +6,9 @@
 
 using System;
 using System.Globalization;
+using System.IO;
 using System.Text;
+using LibreHardwareMonitor.KernelDriver;
 
 // ReSharper disable once InconsistentNaming
 
@@ -15,6 +17,7 @@ namespace LibreHardwareMonitor.Hardware.Motherboard.Lpc;
 internal class F718XX : ISuperIO
 {
     private readonly LpcPort _port;
+    private readonly ISuperIoRegister _superIo;
     private readonly ushort _address;
     private readonly bool _hasFanPwmEnable;
     private readonly byte[] _initialFanPwmControl = new byte[4];
@@ -24,9 +27,10 @@ internal class F718XX : ISuperIO
     private byte _initialFanFaultT;
     private bool _restoreFanFaultTRequired;
 
-    public F718XX(LpcPort port, Chip chip, ushort address)
+    public F718XX(LpcPort port, Chip chip, ushort address, ISuperIoRegister superIo)
     {
         _port = port;
+        _superIo = superIo;
         _address = address;
         Chip = chip;
 
@@ -67,21 +71,31 @@ internal class F718XX : ISuperIO
         if (!Mutexes.WaitIsaBus(10))
             return;
 
-        if (value.HasValue)
+        try
         {
-            SaveDefaultFanPwmControl(index);
+            if (value.HasValue)
+            {
+                byte fanPwmEnable = SaveDefaultFanPwmControl(index);
 
-            if (_hasFanPwmEnable)
-                SetManualDutyCycleMode(index);
+                // Both bits set select manual duty-cycle mode.
+                if (_hasFanPwmEnable)
+                    WriteByte(FAN_PWM_ENABLE_REG, (byte)(fanPwmEnable | FanPwmEnableMask(index)));
 
-            WriteByte(FAN_PWM_REG[index], value.Value);
+                WriteByte(FAN_PWM_REG[index], value.Value);
+            }
+            else
+            {
+                RestoreDefaultFanPwmControl(index);
+            }
         }
-        else
+        catch (IOException)
         {
-            RestoreDefaultFanPwmControl(index);
+            // A failed register read leaves the fan control unchanged.
         }
-
-        Mutexes.ReleaseIsaBus();
+        finally
+        {
+            Mutexes.ReleaseIsaBus();
+        }
     }
 
     public string GetReport()
@@ -109,8 +123,7 @@ internal class F718XX : ISuperIO
             for (int j = 0; j <= 0xF; j++)
             {
                 r.Append(" ");
-                r.Append(ReadByte((byte)((i << 4) | j)).ToString("X2",
-                                                                 CultureInfo.InvariantCulture));
+                r.Append(_superIo.ReadRegister((ushort)((i << 4) | j)).ToString("X2", CultureInfo.InvariantCulture));
             }
 
             r.AppendLine();
@@ -127,6 +140,22 @@ internal class F718XX : ISuperIO
         if (!Mutexes.WaitIsaBus(10))
             return;
 
+        try
+        {
+            UpdateSensors();
+        }
+        catch (IOException)
+        {
+            // Leave unread sensors at their last values.
+        }
+        finally
+        {
+            Mutexes.ReleaseIsaBus();
+        }
+    }
+
+    private void UpdateSensors()
+    {
         for (int i = 0; i < Voltages.Length; i++)
         {
             if (Chip == Chip.F71808E && i == 6)
@@ -213,8 +242,6 @@ internal class F718XX : ISuperIO
             else
                 Controls[i] = ReadByte(FAN_PWM_REG[i]) * 100.0f / 0xFF;
         }
-
-        Mutexes.ReleaseIsaBus();
     }
 
     private float ReadFanPwmEnableControl(int index, byte fanPwmEnable)
@@ -235,37 +262,62 @@ internal class F718XX : ISuperIO
     /// <inheritdoc />
     public void Close()
     {
+        _superIo.Close();
         _port.Close();
     }
 
-    private void SaveDefaultFanPwmControl(int index)
+    private byte SaveDefaultFanPwmControl(int index)
     {
-        if (_restoreDefaultFanPwmControlRequired[index])
-            return;
-
-        if (_hasFanPwmEnable)
+        if (!_hasFanPwmEnable)
         {
-            if (!_restoreFanFaultTRequired)
+            if (!_restoreDefaultFanPwmControlRequired[index])
             {
-                // Bit 7 selects a second bank for the fan registers; the writes below must land in bank 0.
-                // The Linux driver clears it at probe on the F71889 parts and SpeedFan does on the F71878AD.
-                _initialFanFaultT = ReadByte(FAN_FAULT_T_REG);
-                WriteByte(FAN_FAULT_T_REG, (byte)(_initialFanFaultT & ~FAN_PROG_SEL));
+                _initialFanPwmControl[index] = ReadByte(FAN_PWM_REG[index]);
+                _restoreDefaultFanPwmControlRequired[index] = true;
+            }
+
+            return 0;
+        }
+
+        if (_restoreDefaultFanPwmControlRequired[index])
+            return ReadByte(FAN_PWM_ENABLE_REG);
+
+        // Bit 7 selects the fan register bank. Use bank 0 to read and update manual fan settings.
+        bool firstFanControl = !_restoreFanFaultTRequired;
+        byte fanFaultT = firstFanControl ? ReadByte(FAN_FAULT_T_REG) : (byte)0;
+
+        if (firstFanControl)
+        {
+            // The Linux driver clears it at probe on the F71889 parts and SpeedFan does on the F71878AD.
+            WriteByte(FAN_FAULT_T_REG, (byte)(fanFaultT & ~FAN_PROG_SEL));
+        }
+
+        try
+        {
+            byte fanPwmEnable = ReadByte(FAN_PWM_ENABLE_REG);
+
+            // The low byte holds the duty in duty-cycle mode. RPM mode uses the whole word.
+            ushort fanTarget = ReadWord(FAN_TARGET_REG[index]);
+
+            _initialFanPwmEnable[index] = (byte)(fanPwmEnable & FanPwmEnableMask(index));
+            _initialFanTarget[index] = fanTarget;
+
+            if (firstFanControl)
+            {
+                _initialFanFaultT = fanFaultT;
                 _restoreFanFaultTRequired = true;
             }
 
-            _initialFanPwmEnable[index] = (byte)(ReadByte(FAN_PWM_ENABLE_REG) & FanPwmEnableMask(index));
-
-            // The PWM register is the low byte of the fan target word, so this covers both the
-            // duty (duty-cycle mode) and the RPM target (RPM mode).
-            _initialFanTarget[index] = ReadWord(FAN_TARGET_REG[index]);
+            _restoreDefaultFanPwmControlRequired[index] = true;
+            return fanPwmEnable;
         }
-        else
+        catch (IOException)
         {
-            _initialFanPwmControl[index] = ReadByte(FAN_PWM_REG[index]);
-        }
+            if (firstFanControl)
+                WriteByte(FAN_FAULT_T_REG, fanFaultT);
 
-        _restoreDefaultFanPwmControlRequired[index] = true;
+            throw;
+        }
     }
 
     private void RestoreDefaultFanPwmControl(int index)
@@ -293,14 +345,6 @@ internal class F718XX : ISuperIO
         }
     }
 
-    private void SetManualDutyCycleMode(int index)
-    {
-        // Both bits set: the fan ignores the automatic curve and the RPM target and
-        // drives the output with the duty in the PWM register.
-        byte fanPwmEnable = ReadByte(FAN_PWM_ENABLE_REG);
-        WriteByte(FAN_PWM_ENABLE_REG, (byte)(fanPwmEnable | FanPwmEnableMask(index)));
-    }
-
     // Two bits per fan in FAN_PWM_ENABLE_REG: bit 2n = duty-cycle (1) or RPM (0) mode,
     // bit 2n+1 = manual (1) or automatic (0) control.
     private static byte FanDutyCycleModeBit(int index)
@@ -315,14 +359,15 @@ internal class F718XX : ISuperIO
 
     private byte ReadByte(byte register)
     {
-        _port.WriteIoPort((ushort)(_address + ADDRESS_REGISTER_OFFSET), register);
-        return _port.ReadIoPort((ushort)(_address + DATA_REGISTER_OFFSET));
+        if (!_superIo.TryReadRegister(register, out byte value))
+            throw new IOException($"Could not read Fintek register 0x{register:X2}.");
+
+        return value;
     }
 
     private void WriteByte(byte register, byte value)
     {
-        _port.WriteIoPort((ushort)(_address + ADDRESS_REGISTER_OFFSET), register);
-        _port.WriteIoPort((ushort)(_address + DATA_REGISTER_OFFSET), value);
+        _superIo.WriteRegister(register, value);
     }
 
     private ushort ReadWord(byte register)
@@ -339,8 +384,6 @@ internal class F718XX : ISuperIO
     // ReSharper disable InconsistentNaming
 #pragma warning disable IDE1006 // Naming Styles
 
-    private const byte ADDRESS_REGISTER_OFFSET = 0x05;
-    private const byte DATA_REGISTER_OFFSET = 0x06;
     private const byte TEMPERATURE_BASE_REG = 0x70;
     private const byte TEMPERATURE_CONFIG_REG = 0x69;
 

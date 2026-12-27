@@ -373,7 +373,8 @@ public abstract class EmbeddedController : Hardware
             ECSensor.TempCPU,
             ECSensor.TempCPUPackage,
             ECSensor.TempMB,
-            ECSensor.TempVrm),
+            ECSensor.TempVrm
+            ECSensor.TempTSensor2),
         new(Model.EM_APX938_V2_0,
             BoardFamily.NbookHx,
             ECSensor.TempCPU,
@@ -516,6 +517,7 @@ public abstract class EmbeddedController : Hardware
                 { ECSensor.PowerVrmCore, new EmbeddedControllerSource("VRM Vcore (Power Out)", SensorType.Power, 0x015C, 2, factor: 0.125f) },
                 { ECSensor.PowerVrmSoc, new EmbeddedControllerSource("VRM SOC (Power Out)", SensorType.Power, 0x041E, 2, isLittleEndian: true) },
                 { ECSensor.TempTSensor, new EmbeddedControllerSource("T Sensor", SensorType.Temperature, 0x0036, blank: -40) },
+                { ECSensor.TempTSensor2, new EmbeddedControllerSource("T Sensor", SensorType.Temperature, 0x0037, blank: -40) },
                 { ECSensor.TempTSensorAlt, new EmbeddedControllerSource("T Sensor", SensorType.Temperature, 0x0035, blank: -40) },
                 { ECSensor.FanCPUOpt, new EmbeddedControllerSource("CPU Optional Fan", SensorType.Fan, 0x00b0, 2) }
             }
@@ -672,7 +674,15 @@ public abstract class EmbeddedController : Hardware
 
         if (board.Family == BoardFamily.CrOS)
         {
-            return ChromeOSEmbeddedController.Create(settings);
+            try
+            {
+                return ChromeOSEmbeddedController.Create(settings);
+            }
+            catch (System.IO.IOException)
+            {
+                // A missing or inaccessible EC must not prevent motherboard discovery.
+                return null;
+            }
         }
 
         IEnumerable<EmbeddedControllerSource> sources = board.Sensors.Select(ecs => _knownSensors[board.Family][ecs]);
@@ -688,26 +698,26 @@ public abstract class EmbeddedController : Hardware
     {
         if (!TryUpdateData())
         {
-            // just skip this update cycle?
+            // Keep the last readings when the EC data is unavailable.
             return;
         }
 
         int readRegister = 0;
         for (int si = 0; si < _sensors.Count; ++si)
         {
-            int littleEndian    = _sources[si].IsLittleEndian ? 1 : 0;
-            int bigEndian       = _sources[si].IsLittleEndian ? 0 : 1;
+            EmbeddedControllerSource source = _sources[si];
 
-            int val = _sources[si].Size switch
+            int? value = DecodeRawSensorValue(source, _data, readRegister);
+            readRegister += source.Size;
+
+            if (value.HasValue && value.Value != source.Blank)
             {
-                1 => _sources[si].Type switch { SensorType.Temperature => unchecked((sbyte)_data[readRegister]), _ => _data[readRegister] },
-                2 => unchecked((short)((_data[readRegister + littleEndian] << 8) + _data[readRegister + bigEndian])),
-                _ => 0
-            };
-
-            readRegister += _sources[si].Size;
-
-            _sensors[si].Value = val != _sources[si].Blank ? (val * _sources[si].Factor) + _sources[si].Offset : null;
+                _sensors[si].Value = (value.Value * source.Factor) + source.Offset;
+            }
+            else
+            {
+                _sensors[si].Value = null;
+            }
         }
     }
 
@@ -756,6 +766,28 @@ public abstract class EmbeddedController : Hardware
     }
 
     protected abstract IEmbeddedControllerIO AcquireIOInterface();
+
+    /// <summary>
+    /// Decodes a sensor's register bytes into an unscaled value.
+    /// </summary>
+    /// <param name="source">The register size, byte order, and sensor type.</param>
+    /// <param name="data">The register bytes read for the update.</param>
+    /// <param name="offset">The position of the sensor's first byte in the buffer.</param>
+    /// <returns>
+    /// The unscaled value, or <see langword="null"/> for a protocol status that carries no measurement.
+    /// </returns>
+    protected virtual int? DecodeRawSensorValue(EmbeddedControllerSource source, byte[] data, int offset)
+    {
+        int high = source.IsLittleEndian ? 1 : 0;
+        int low = source.IsLittleEndian ? 0 : 1;
+
+        return source.Size switch
+        {
+            1 => source.Type == SensorType.Temperature ? unchecked((sbyte)data[offset]) : (int)data[offset],
+            2 => unchecked((short)((data[offset + high] << 8) | data[offset + low])),
+            _ => 0
+        };
+    }
 
     private bool TryUpdateData()
     {

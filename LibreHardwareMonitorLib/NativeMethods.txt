@@ -28,6 +28,7 @@ WIN32_ERROR
 HRESULT_FROM_WIN32
 GlobalMemoryStatusEx
 GetCurrentThread
+GetCurrentProcessorNumberEx
 GetActiveProcessorGroupCount
 GROUP_AFFINITY
 SetThreadGroupAffinity

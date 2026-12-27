@@ -17,10 +17,13 @@ public sealed class FontService : ViewModelBase, IFontService
         get => GlobalFontSettings.Current.FontFamily.Name;
         set
         {
-            GlobalFontSettings.Current.FontFamily = GlobalFontSettings.ResolveFontFamily(value);
-            GlobalResourceManager.GlobalFontFamily = GlobalFontSettings.Current.FontFamily;
+            var fontFamily = GlobalFontSettings.ResolveFontFamily(value);
 
-            NotifyAllPropertyChanged();
+            if (GlobalFontSettings.Current.FontFamily == fontFamily)
+                return;
+
+            GlobalFontSettings.Current.FontFamily = fontFamily;
+            OnPropertyChanged(nameof(GlobalFontFamily));
         }
     }
 
@@ -30,10 +33,11 @@ public sealed class FontService : ViewModelBase, IFontService
         get => GlobalFontSettings.Current.FontSize;
         set
         {
+            double previousSize = GlobalFontSettings.Current.FontSize;
             GlobalFontSettings.Current.FontSize = value;
-            GlobalResourceManager.GlobalFontSize = GlobalFontSettings.Current.FontSize;
 
-            NotifyAllPropertyChanged();
+            if (GlobalFontSettings.Current.FontSize != previousSize)
+                OnPropertyChanged(nameof(GlobalFontSize));
         }
     }
 

@@ -14,24 +14,23 @@ namespace LibreHardwareMonitor.Avalonia.UI.Views;
 public sealed partial class MainWindow : DecoratedWindow
 {
     /// <summary>
-    /// Initializes the window for XAML preview and runtime construction.
+    /// Creates a window with sample data in design mode or default settings at runtime.
     /// </summary>
     public MainWindow()
+        : this(Design.IsDesignMode ? MainWindowDesignData.MainWindow : new MainWindowViewModel())
     {
-        AvaloniaXamlLoader.Load(this);
-
-        if (Design.IsDesignMode)
-        {
-            DataContext = MainWindowDesignData.MainWindow;
-        }
     }
 
     /// <summary>
-    /// Initializes the window with live sensor presentation state.
+    /// Assigns the data context. Loads the window XAML.
     /// </summary>
-    /// <param name="viewModel">The sensor tree and status to display.</param>
-    public MainWindow(MainWindowViewModel viewModel) : this()
+    /// <param name="viewModel">The main window view model.</param>
+    /// <exception cref="ArgumentNullException"><paramref name="viewModel"/> is null.</exception>
+    public MainWindow(MainWindowViewModel viewModel)
     {
+        ArgumentNullException.ThrowIfNull(viewModel);
+
         DataContext = viewModel;
+        AvaloniaXamlLoader.Load(this);
     }
 }

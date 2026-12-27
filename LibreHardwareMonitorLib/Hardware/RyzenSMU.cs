@@ -4,7 +4,7 @@
 using System;
 using System.Collections.Generic;
 using System.Text;
-using LibreHardwareMonitor.PawnIo;
+using LibreHardwareMonitor.KernelDriver;
 
 // ReSharper disable InconsistentNaming
 
@@ -14,7 +14,7 @@ internal class RyzenSMU
 {
     private readonly CpuCodeName _cpuCodeName;
     private readonly bool _supportedCPU;
-    private readonly Exception _unsupportedCPUException;
+    private readonly string _pmTableInitializationError;
 
     private readonly Dictionary<uint, Dictionary<uint, SmuSensorType>> _supportedPmTableVersions = new()
     {
@@ -143,6 +143,40 @@ internal class RyzenSMU
             }
         },
         {
+            // Granite Ridge desktop (Ryzen 9 9950X3D, SMU 98.84.0, AGESA 1.3.0.1b PatchA). Same layout as 0x00621202,
+            // except that indices 0 and 1 stay zero: the PPT limit is at 2. The PPT held against that limit is at 277
+            // (3 and 26 are faster, noisier copies of it).
+            0x00620205, new Dictionary<uint, SmuSensorType>
+            {
+                { 2, new SmuSensorType { Name = "CPU PPT Limit", Type = SensorType.Power, Scale = 1 } },
+                { 277, new SmuSensorType { Name = "CPU PPT", Type = SensorType.Power, Scale = 1 } },
+                { 8, new SmuSensorType { Name = "TDC Limit", Type = SensorType.Current, Scale = 1 } },
+                { 63, new SmuSensorType { Name = "EDC Limit", Type = SensorType.Current, Scale = 1 } },
+                { 9, new SmuSensorType { Name = "TDC", Type = SensorType.Current, Scale = 1 } },
+                { 51, new SmuSensorType { Name = "EDC", Type = SensorType.Current, Scale = 1 } },
+                { 10, new SmuSensorType { Name = "CPU Temperature Limit", Type = SensorType.Temperature, Scale = 1 } },
+                { 11, new SmuSensorType { Name = "Package", Type = SensorType.Temperature, Scale = 1 } },
+                { 595, new SmuSensorType { Name = "L3 (CCD1)", Type = SensorType.Temperature, Scale = 1 } },
+                { 596, new SmuSensorType { Name = "L3 (CCD2)", Type = SensorType.Temperature, Scale = 1 } },
+                { 278, new SmuSensorType { Name = "IOD Hotspot", Type = SensorType.Temperature, Scale = 1 } },
+                { 52, new SmuSensorType { Name = "VDDCR VDD", Type = SensorType.Temperature, Scale = 1 } },
+                { 57, new SmuSensorType { Name = "VDDCR SoC", Type = SensorType.Temperature, Scale = 1 } },
+                { 62, new SmuSensorType { Name = "VDD Misc", Type = SensorType.Temperature, Scale = 1 } },
+                { 21, new SmuSensorType { Name = "SoC Power", Type = SensorType.Power, Scale = 1 } },
+                { 54, new SmuSensorType { Name = "SoC Voltage", Type = SensorType.Voltage, Scale = 1 } },
+                { 55, new SmuSensorType { Name = "SoC Current", Type = SensorType.Current, Scale = 1 } },
+                { 71, new SmuSensorType { Name = "Fabric", Type = SensorType.Clock, Scale = 1 } },
+                { 75, new SmuSensorType { Name = "Uncore", Type = SensorType.Clock, Scale = 1 } },
+                { 79, new SmuSensorType { Name = "Memory", Type = SensorType.Clock, Scale = 1 } },
+                { 275, new SmuSensorType { Name = "VDDCR VDD", Type = SensorType.Voltage, Scale = 1 } },
+                { 58, new SmuSensorType { Name = "VDD Misc", Type = SensorType.Voltage, Scale = 1 } },
+                { 83, new SmuSensorType { Name = "VDDCR SoC", Type = SensorType.Voltage, Scale = 1 } },
+                { 259, new SmuSensorType { Name = "CLDO VDDG IOD", Type = SensorType.Voltage, Scale = 1 } },
+                { 261, new SmuSensorType { Name = "CLDO VDDG CCD", Type = SensorType.Voltage, Scale = 1 } },
+                { 269, new SmuSensorType { Name = "CLDO VDDP", Type = SensorType.Voltage, Scale = 1 } },
+            }
+        },
+        {
             // Zen 5 (Granite Ridge)
             0x00621202, new Dictionary<uint, SmuSensorType>
             {
@@ -182,32 +216,46 @@ internal class RyzenSMU
     private uint _pmTableVersion;
     private uint _dramBaseAddr;
 
-    private readonly RyzenSmu _ryzenSmu;
+    private readonly IRyzenSmu _ryzenSmu;
 
     public RyzenSMU()
     {
         try
         {
-            _ryzenSmu = new RyzenSmu();
+            _ryzenSmu = HardwareDriver.Instance.CreateRyzenSmu();
 
             _cpuCodeName = (CpuCodeName)_ryzenSmu.GetCodeName();
+            if (_cpuCodeName == CpuCodeName.Undefined || !Enum.IsDefined(typeof(CpuCodeName), _cpuCodeName))
+            {
+                _pmTableInitializationError = "Unknown CPU code name.";
+                return;
+            }
 
             _ryzenSmu.ResolvePmTable(out _pmTableVersion, out _dramBaseAddr);
+            if (_pmTableVersion == 0 && _dramBaseAddr == 0)
+            {
+                _pmTableInitializationError = "PM table unavailable.";
+                return;
+            }
 
             SetupPmTableSize();
+            if (_pmTableSize == 0)
+            {
+                _pmTableInitializationError = "Unknown PM table size.";
+                return;
+            }
 
             _supportedCPU = true;
         }
         catch (Exception e)
         {
-            _supportedCPU = false;
-            _unsupportedCPUException = e;
+            _pmTableInitializationError = e.Message;
         }
     }
 
     public uint PmTableVersion => _pmTableVersion;
 
-    public void Close() => _ryzenSmu.Close();
+    public void Close() => _ryzenSmu?.Close();
 
     public string GetReport()
     {
@@ -229,6 +277,12 @@ internal class RyzenSMU
             try
             {
                 float[] pm_values = UpdateAndReadDram();
+                if (pm_values.Length == 0)
+                {
+                    r.AppendLine("  PM table data unavailable.");
+                    return r.ToString();
+                }
+
                 r.AppendLine("  Idx    Offset   Value");
                 r.AppendLine(" ------------------------");
                 for (int i = 0; i < pm_values.Length; i++)
@@ -243,7 +297,7 @@ internal class RyzenSMU
         }
         else
         {
-            r.AppendLine($" Initialization exception: {_unsupportedCPUException.Message}");
+            r.AppendLine($" Initialization error: {_pmTableInitializationError}");
         }
 
         return r.ToString();
@@ -259,42 +313,46 @@ internal class RyzenSMU
 
     public bool IsPmTableLayoutDefined()
     {
-        return _supportedPmTableVersions.ContainsKey(_pmTableVersion);
+        return _supportedCPU && _supportedPmTableVersions.ContainsKey(_pmTableVersion);
     }
 
     public float[] GetPmTable()
     {
         if (!_supportedCPU)
-            return [0];
+            return [];
 
-        float[] table = null;
+        float[] table = [];
         for (int tries_left = 2; tries_left != 0; --tries_left)
         {
-            table = null;
             try
             {
                 table = UpdateAndReadDram();
             }
             catch
             {
-                // ignored
+                table = [];
             }
 
-            if (table is { Length: > 0 } && table[0] != 0)
+            if (table.Length > 0 && table[0] != 0)
             {
                 return table;
             }
         }
 
-        return table is { Length: > 0 } ? table : [0];
+        return table;
     }
 
     private float[] UpdateAndReadDram()
     {
-        float[] table = new float[_pmTableSize / 4];
-
+        int wordCount = (int)((_pmTableSize + 7) / 8);
         _ryzenSmu.UpdatePmTable();
-        long[] read = _ryzenSmu.ReadPmTable((int)((_pmTableSize + 7) / 8));
+
+        long[] read = _ryzenSmu.ReadPmTable(wordCount);
+
+        if (read.Length < wordCount)
+            return [];
+
+        float[] table = new float[_pmTableSize / 4];
         Buffer.BlockCopy(read, 0, table, 0, (int)_pmTableSize);
 
         return table;
@@ -417,6 +475,7 @@ internal class RyzenSMU
             case CpuCodeName.GraniteRidge:
                 switch (_pmTableVersion)
                 {
+                    case 0x00620205:
                     case 0x00621202:
                         _pmTableSize = 0x994;
                         break;
@@ -439,7 +498,7 @@ internal class RyzenSMU
         public float Scale;
     }
 
-    private enum CpuCodeName
+    private enum CpuCodeName : long
     {
         Undefined = -1,
         Colfax,

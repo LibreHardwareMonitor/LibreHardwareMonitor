@@ -15,6 +15,9 @@ internal class LibC
     private const string DllName = "libc";
 
     [DllImport(DllName)]
+    internal static extern int sched_getcpu();
+
+    [DllImport(DllName)]
     internal static extern int sched_getaffinity(int pid, IntPtr maskSize, ref ulong mask);
 
     [DllImport(DllName)]

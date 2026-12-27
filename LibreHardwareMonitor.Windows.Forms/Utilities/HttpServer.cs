@@ -28,12 +28,15 @@ namespace LibreHardwareMonitor.Windows.Forms.Utilities;
 public class HttpServer
 {
     private readonly HttpListener _listener;
+    private readonly object _requestLock = new();
     private readonly Node _root;
     private readonly IElement _rootElement;
     private readonly Version _version = typeof(HttpServer).Assembly.GetName().Version;
 
     private Task _listenerTask;
     private CancellationTokenSource _cts;
+    private int _activeRequests;
+    private TaskCompletionSource<bool> _requestDrain;
 
     public HttpServer(Node node, IElement rootElement, string ip, int port, bool authEnabled = false, string userName = "", string passwordSHA256 = "")
     {
@@ -157,6 +160,33 @@ public class HttpServer
         { }
 
         return true;
+    }
+
+    internal Task PauseRequestsAsync()
+    {
+        lock (_requestLock)
+        {
+            if (_requestDrain == null)
+            {
+                _requestDrain = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+
+                if (_activeRequests == 0)
+                    _requestDrain.SetResult(true);
+            }
+
+            return _requestDrain.Task;
+        }
+    }
+
+    internal void ResumeRequests()
+    {
+        lock (_requestLock)
+        {
+            if (_requestDrain != null && !_requestDrain.Task.IsCompleted)
+                throw new InvalidOperationException("Wait for active HTTP requests before resuming.");
+
+            _requestDrain = null;
+        }
     }
 
     private async Task ProcessRequestsAsync(CancellationToken cancellationToken)
@@ -384,6 +414,49 @@ public class HttpServer
         return System.Text.Json.JsonSerializer.Serialize(result);
     }
 
+    private bool TryRunHardwareRequest<T>(HttpListenerResponse response, Func<T> run, out T result)
+    {
+        bool admitted;
+
+        lock (_requestLock)
+        {
+            admitted = _requestDrain == null;
+
+            if (admitted)
+                ++_activeRequests;
+        }
+
+        if (!admitted)
+        {
+            try
+            {
+                response.StatusCode = (int)HttpStatusCode.ServiceUnavailable;
+                response.Close();
+            }
+            catch (HttpListenerException)
+            { }
+            catch (ObjectDisposedException)
+            { }
+
+            result = default;
+            return false;
+        }
+
+        try
+        {
+            result = run();
+            return true;
+        }
+        finally
+        {
+            lock (_requestLock)
+            {
+                if (--_activeRequests == 0)
+                    _requestDrain?.SetResult(true);
+            }
+        }
+    }
+
     private async Task HandleContextAsync(HttpListenerContext context)
     {
         HttpListenerRequest request = context.Request;
@@ -417,7 +490,9 @@ public class HttpServer
             {
                 case "POST":
                     {
-                        string postResult = HandlePostRequest(request);
+                        if (!TryRunHardwareRequest(context.Response, () => HandlePostRequest(request), out string postResult))
+                            return;
+
                         await SendResponseAsync(context.Response, postResult, "application/json");
                         break;
                     }
@@ -445,20 +520,13 @@ public class HttpServer
 
                         if (requestedFile.Contains("Sensor"))
                         {
-                            var sensorResult = new Dictionary<string, object>();
-                            HandleSensorRequest(request, sensorResult);
-                            await SendJsonSensorAsync(context.Response, sensorResult);
+                            await SendJsonSensorAsync(context.Response, request);
                             return;
                         }
 
                         if (requestedFile.Contains("ResetAllMinMax"))
                         {
-                            _rootElement.Accept(new SensorVisitor(delegate (ISensor sensor)
-                            {
-                                sensor.ResetMin();
-                                sensor.ResetMax();
-                            }));
-                            await SendJsonAsync(context.Response, request);
+                            await SendJsonAsync(context.Response, request, resetMinMax: true);
                             return;
                         }
 
@@ -577,8 +645,17 @@ public class HttpServer
         response.Close();
     }
 
-    private async Task SendJsonAsync(HttpListenerResponse response, HttpListenerRequest request = null)
+    private byte[] BuildJsonResponse(bool resetMinMax)
     {
+        if (resetMinMax)
+        {
+            _rootElement.Accept(new SensorVisitor(delegate (ISensor sensor)
+            {
+                sensor.ResetMin();
+                sensor.ResetMax();
+            }));
+        }
+
         Dictionary<string, object> json = new();
 
         int nodeIndex = 0;
@@ -593,13 +670,19 @@ public class HttpServer
 
         json["Children"] = new List<object> { GenerateJsonForNode(_root, ref nodeIndex) };
 
-        byte[] buffer = Encoding.UTF8.GetBytes(System.Text.Json.JsonSerializer.Serialize(
+        return Encoding.UTF8.GetBytes(System.Text.Json.JsonSerializer.Serialize(
             json,
             new System.Text.Json.JsonSerializerOptions
             {
                 NumberHandling = System.Text.Json.Serialization.JsonNumberHandling.AllowNamedFloatingPointLiterals, // Allow "NaN"
             }
         ));
+    }
+
+    private async Task SendJsonAsync(HttpListenerResponse response, HttpListenerRequest request, bool resetMinMax = false)
+    {
+        if (!TryRunHardwareRequest(response, () => BuildJsonResponse(resetMinMax), out byte[] buffer))
+            return;
 
         bool acceptGzip;
         try
@@ -827,7 +910,9 @@ public class HttpServer
             prometheusSettings["lastvalue"] = lastvalue;
         }
 
-        string responseContent = GeneratePrometheusResponse(_root, prometheusSettings);
+        if (!TryRunHardwareRequest(response, () => GeneratePrometheusResponse(_root, prometheusSettings), out string responseContent))
+            return;
+
         response.AddHeader("Cache-Control", "no-cache");
         response.AddHeader("Access-Control-Allow-Origin", "*");
 
@@ -839,13 +924,21 @@ public class HttpServer
         await SendResponseAsync(response, responseContent, "text/plain");
     }
 
-    private async Task SendJsonSensorAsync(HttpListenerResponse response, Dictionary<string, object> sensorData)
+    private async Task SendJsonSensorAsync(HttpListenerResponse response, HttpListenerRequest request)
     {
-        // Convert the JObject to a JSON string
-        string responseContent = System.Text.Json.JsonSerializer.Serialize(sensorData);
+        if (!TryRunHardwareRequest(response, BuildResponse, out string responseContent))
+            return;
+
         response.AddHeader("Cache-Control", "no-cache");
         response.AddHeader("Access-Control-Allow-Origin", "*");
         await SendResponseAsync(response, responseContent, "application/json");
+
+        string BuildResponse()
+        {
+            var sensorData = new Dictionary<string, object>();
+            HandleSensorRequest(request, sensorData);
+            return System.Text.Json.JsonSerializer.Serialize(sensorData);
+        }
     }
         
     private Dictionary<string, object> GenerateJsonForNode(Node n, ref int nodeIndex)

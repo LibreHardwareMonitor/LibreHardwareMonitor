@@ -1,7 +1,6 @@
 ﻿// SPDX-License-Identifier: MPL-2.0
 
 using Avalonia;
-using LibreHardwareMonitor.Avalonia.Localization.Services;
 using LibreHardwareMonitor.Avalonia.UI.Application;
 
 namespace LibreHardwareMonitor.Avalonia;
@@ -12,14 +11,12 @@ namespace LibreHardwareMonitor.Avalonia;
 internal static class Program
 {
     /// <summary>
-    /// Starts the application using the language selected from the operating system.
+    /// Starts the desktop application.
     /// </summary>
     /// <param name="args">The command-line arguments.</param>
     [STAThread]
     private static void Main(string[] args)
     {
-        AppCulture.SetCurrent(AppCulture.GetSystemDefaultName());
-
         BuildAvaloniaApp().StartWithClassicDesktopLifetime(args);
     }
 

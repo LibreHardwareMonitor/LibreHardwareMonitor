@@ -267,6 +267,9 @@ internal static class OpCode
                                                        PAGE_PROTECTION_FLAGS.PAGE_EXECUTE_READWRITE);
         }
 
+        if (_codeBuffer == IntPtr.Zero || _codeBuffer == new IntPtr(-1))
+            throw new InvalidOperationException("Could not allocate the CPU instruction buffer.");
+
         Marshal.Copy(rdTscCode, 0, _codeBuffer, rdTscCode.Length);
         Rdtsc = Marshal.GetDelegateForFunctionPointer<RdtscDelegate>(_codeBuffer);
         IntPtr cpuidAddress = (IntPtr)((long)_codeBuffer + rdTscCode.Length);
@@ -279,6 +282,15 @@ internal static class OpCode
         Rdtsc = null;
         CpuId = null;
 
+        IntPtr buffer = _codeBuffer;
+        ulong size = _size;
+
+        _codeBuffer = IntPtr.Zero;
+        _size = 0;
+
+        if (buffer == IntPtr.Zero || buffer == new IntPtr(-1))
+            return;
+
         if (Software.OperatingSystem.IsUnix)
         {
 #if NETFRAMEWORK
@@ -286,14 +298,14 @@ internal static class OpCode
 
             Type sysCall = assembly.GetType("Mono.Unix.Native.Syscall");
             MethodInfo method = sysCall.GetMethod("munmap");
-            method?.Invoke(null, [_codeBuffer, _size]);
+            method?.Invoke(null, [buffer, size]);
 #else
-            Syscall.munmap(_codeBuffer, _size);
+            Syscall.munmap(buffer, size);
 #endif
         }
         else
         {
-            PInvoke.VirtualFree((void*)_codeBuffer, UIntPtr.Zero, VIRTUAL_FREE_TYPE.MEM_RELEASE);
+            PInvoke.VirtualFree((void*)buffer, UIntPtr.Zero, VIRTUAL_FREE_TYPE.MEM_RELEASE);
         }
     }
 }

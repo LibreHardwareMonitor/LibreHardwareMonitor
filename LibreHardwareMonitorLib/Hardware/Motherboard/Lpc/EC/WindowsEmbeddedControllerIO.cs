@@ -1,4 +1,4 @@
-﻿// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
+// This Source Code Form is subject to the terms of the Mozilla Public License, v. 2.0.
 // If a copy of the MPL was not distributed with this file, You can obtain one at http://mozilla.org/MPL/2.0/.
 // Copyright (C) LibreHardwareMonitor and Contributors.
 // All Rights Reserved.
@@ -6,7 +6,7 @@
 using System;
 using System.Diagnostics;
 using System.Threading;
-using LibreHardwareMonitor.PawnIo;
+using LibreHardwareMonitor.KernelDriver;
 
 namespace LibreHardwareMonitor.Hardware.Motherboard.Lpc.EC;
 
@@ -26,8 +26,9 @@ public class WindowsEmbeddedControllerIO : IEmbeddedControllerIO
     // implementation
     private const int WaitSpins = 50;
 
-    private readonly LpcAcpiEc _pawnModule;
+    private readonly ILpcAcpiEc _lpcAcpiEc;
     private readonly bool _useBankSwitching;
+
     private bool _disposed;
 
     private int _waitReadFailures;
@@ -38,8 +39,8 @@ public class WindowsEmbeddedControllerIO : IEmbeddedControllerIO
     /// </param>
     public WindowsEmbeddedControllerIO(bool useBankSwitching = true)
     {
+        _lpcAcpiEc = HardwareDriver.Instance.CreateLpcAcpiEc();
         _useBankSwitching = useBankSwitching;
-        _pawnModule = new LpcAcpiEc();
 
         if (!Mutexes.WaitEc(10))
         {
@@ -96,7 +97,7 @@ public class WindowsEmbeddedControllerIO : IEmbeddedControllerIO
         {
             _disposed = true;
             Mutexes.ReleaseEc();
-            _pawnModule.Close();
+            _lpcAcpiEc.Close();
         }
     }
 
@@ -205,12 +206,12 @@ public class WindowsEmbeddedControllerIO : IEmbeddedControllerIO
 
     private byte ReadIOPort(Port port)
     {
-        return _pawnModule.ReadPort((byte)port);
+        return _lpcAcpiEc.ReadPort((byte)port);
     }
 
     private void WriteIOPort(Port port, byte datum)
     {
-        _pawnModule.WritePort((byte)port, datum);
+        _lpcAcpiEc.WritePort((byte)port, datum);
     }
 
     protected bool ReadByteOp(byte register, out byte value)

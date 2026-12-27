@@ -5,7 +5,7 @@
 // All Rights Reserved.
 
 using System.Threading;
-using LibreHardwareMonitor.PawnIo;
+using LibreHardwareMonitor.KernelDriver;
 
 namespace LibreHardwareMonitor.Hardware.Cpu;
 
@@ -15,18 +15,18 @@ internal sealed class Amd0FCpu : AmdCpu
     private readonly Sensor[] _coreClocks;
     private readonly Sensor[] _coreTemperatures;
 
-    private readonly AmdFamily0F _pawnModule;
+    private readonly IAmdFamily0F _amdFamily0F;
 
     /// <inheritdoc />
     public override void Close()
     {
         base.Close();
-        _pawnModule.Close();
+        _amdFamily0F.Close();
     }
 
     public Amd0FCpu(int processorIndex, CpuId[][] cpuId, ISettings settings) : base(processorIndex, cpuId, settings)
     {
-        _pawnModule = new AmdFamily0F();
+        _amdFamily0F = HardwareDriver.Instance.CreateAmdFamily0F();
 
         float offset = -49.0f;
 
@@ -74,13 +74,7 @@ internal sealed class Amd0FCpu : AmdCpu
         {
             for (uint i = 0; i < _coreTemperatures.Length; i++)
             {
-                uint value;
-
-                try
-                {
-                    value = _pawnModule.GetThermtrip(Index, i);
-                }
-                catch
+                if (!_amdFamily0F.TryGetThermtrip(Index, i, out uint value))
                 {
                     DeactivateSensor(_coreTemperatures[i]);
                     continue;
@@ -101,7 +95,7 @@ internal sealed class Amd0FCpu : AmdCpu
             {
                 Thread.Sleep(1);
 
-                if (_pawnModule.ReadMsr(FIDVID_STATUS, out uint eax, out uint _, _cpuId[i][0].Affinity))
+                if (_amdFamily0F.ReadMsr(FIDVID_STATUS, out uint eax, out uint _, _cpuId[i][0].Affinity))
                 {
                     // CurrFID can be found in eax bits 0-5, MaxFID in 16-21
                     // 8-13 hold StartFID, we don't use that here.

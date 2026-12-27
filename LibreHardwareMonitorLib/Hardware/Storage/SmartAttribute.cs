@@ -4,7 +4,7 @@
 // Partial Copyright (C) Michael Möller <mmoeller@openhardwaremonitor.org> and Contributors.
 // All Rights Reserved.
 
-using DiskInfoToolkit.Smart;
+using BlackSharp.Hardware.Storage.Smart;
 
 namespace LibreHardwareMonitor.Hardware.Storage;
 
