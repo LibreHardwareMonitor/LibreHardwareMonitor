@@ -373,7 +373,7 @@ public abstract class EmbeddedController : Hardware
             ECSensor.TempCPU,
             ECSensor.TempCPUPackage,
             ECSensor.TempMB,
-            ECSensor.TempVrm
+            ECSensor.TempVrm,
             ECSensor.TempTSensor2),
         new(Model.EM_APX938_V2_0,
             BoardFamily.NbookHx,
