@@ -17,10 +17,10 @@ namespace LibreHardwareMonitor.Hardware.Storage;
 
 internal class StorageGroup : IGroup, IHardwareChanged
 {
-    //Every disk, including those shown under a Storage Spaces pool
+    // Every disk, including those shown under a Storage Spaces pool
     private readonly List<StorageDevice> _disks = new();
 
-    //The top level: disks that are not in a pool, and the pools
+    // The top level: disks that are not in a pool, and the pools
     private readonly List<IHardware> _hardware = new();
 
     private readonly List<StorageSpacesPool> _pools = new();
@@ -28,7 +28,7 @@ internal class StorageGroup : IGroup, IHardwareChanged
     private readonly ISettings _settings;
     private readonly DeviceHost _deviceHost;
 
-    //Tree changes come from both the disk monitor and the pool refresh, each on its own thread
+    // Tree changes come from both the disk monitor and the pool refresh, each on its own thread
     private readonly object _lock = new();
 
     private bool _closed;
@@ -51,16 +51,16 @@ internal class StorageGroup : IGroup, IHardwareChanged
         StorageBackend.DevicesChanged -= OnStoragesChanged;
         StorageSpacesData.MembersChanged -= OnPoolMembersChanged;
 
-        //Get all disks
+        // Get all disks
         var disks = GetDisks();
 
-        //Read the Storage Spaces pools first, so that a space's disk and pool members can show their state
+        // Read the Storage Spaces pools first, so that a space's disk and pool members can show their state
         StorageSpacesData.Initialize();
 
-        //Transform storage device to hardware
+        // Transform storage device to hardware
         _disks.AddRange(disks.Select(s => new StorageDevice(s, settings, _deviceHost)));
 
-        //Pool members are shown under their pool instead of at the top level
+        // Pool members are shown under their pool instead of at the top level
         CreatePools();
 
         _hardware.AddRange(_disks.Where(d => d.Parent == null));
@@ -72,7 +72,7 @@ internal class StorageGroup : IGroup, IHardwareChanged
 
     private void OnStoragesChanged(object sender, StorageDevicesChangedEventArgs e)
     {
-        //A rescan also reports disks whose details changed, such as their temperature, which leaves the tree as it is
+        // A rescan also reports disks whose details changed, such as their temperature, which leaves the tree as it is
         if (e.Added.Count == 0 && e.Removed.Count == 0)
         {
             return;
@@ -93,7 +93,7 @@ internal class StorageGroup : IGroup, IHardwareChanged
                     continue;
                 }
 
-                //A pool member whose disk has gone stays under its pool, so that it shows which disk is missing
+                // A pool member whose disk has gone stays under its pool, so that it shows which disk is missing
                 if (storageDevice.StorageSpacesObjectId != null && storageDevice.Parent is StorageSpacesPool)
                 {
                     storageDevice.SetMissing();
@@ -112,7 +112,7 @@ internal class StorageGroup : IGroup, IHardwareChanged
 
             if (e.Added.Count > 0)
             {
-                //Probe separate disk snapshots with the driver borrowed by this group. A missing disk does not count as shown, so that it can come back
+                // Probe separate disk snapshots with the driver borrowed by this group. A missing disk does not count as shown, so that it can come back
                 foreach (var disk in GetDisks())
                 {
                     if (e.Added.Contains(disk) && !_disks.Any(sd => !sd.IsMissing && sd.Storage == disk))
@@ -128,7 +128,7 @@ internal class StorageGroup : IGroup, IHardwareChanged
 
     private void OnPoolMembersChanged()
     {
-        //WMI can see a disk join or leave a pool after the disk itself was added or removed
+        // WMI can see a disk join or leave a pool after the disk itself was added or removed
         lock (_lock)
         {
             if (!_closed)
@@ -140,7 +140,7 @@ internal class StorageGroup : IGroup, IHardwareChanged
 
     private void UpdateTree()
     {
-        //Storage Spaces sensors are created with the disk, so a disk that became a space or pool member, or stopped being one, is created again
+        // Storage Spaces sensors are created with the disk, so a disk that became a space or pool member, or stopped being one, is created again
         for (int i = 0; i < _disks.Count; i++)
         {
             var storageDevice = _disks[i];
@@ -157,12 +157,12 @@ internal class StorageGroup : IGroup, IHardwareChanged
             _disks[i] = new StorageDevice(storageDevice.Storage, _settings, _deviceHost);
         }
 
-        //A missing disk is dropped once it is back, which can be with a new disk number, once another disk has its identifier, or once it has left its pool
+        // A missing disk is dropped once it is back, which can be with a new disk number, once another disk has its identifier, or once it has left its pool
         _disks.RemoveAll(missing => missing.IsMissing &&
                                     (_disks.Any(sd => !sd.IsMissing && (sd.StorageSpacesObjectId == missing.StorageSpacesObjectId || sd.Storage == missing.Storage || sd.Identifier == missing.Identifier)) ||
                                      StorageSpacesData.FindPhysicalDisk(missing.StorageSpacesObjectId) == null));
 
-        //A pool is only built again when it gains or loses a disk, as that removes it and its disks from the tree and adds them again
+        // A pool is only built again when it gains or loses a disk, as that removes it and its disks from the tree and adds them again
         bool rebuildPools = !HasSamePools();
         if (rebuildPools)
         {
@@ -178,7 +178,7 @@ internal class StorageGroup : IGroup, IHardwareChanged
             CreatePools();
         }
 
-        //Move disks between the top level and their pool
+        // Move disks between the top level and their pool
         foreach (var storageDevice in _disks)
         {
             bool isTopLevel = storageDevice.Parent == null;
@@ -242,7 +242,7 @@ internal class StorageGroup : IGroup, IHardwareChanged
             return now != current;
         }
 
-        //WMI can report a member missing before the disk is removed, so a member keeps its role for as long as its pool lists it
+        // WMI can report a member missing before the disk is removed, so a member keeps its role for as long as its pool lists it
         return current != null && StorageSpacesData.FindPhysicalDisk(current) == null && StorageSpacesData.FindSpace(current) == null;
     }
 
@@ -256,7 +256,7 @@ internal class StorageGroup : IGroup, IHardwareChanged
 
     private IEnumerable<StorageDevice> GetMembers(StorageSpacesPoolInfo pool)
     {
-        //Matched by the pool member each disk shows, which stays the same while the disk is missing
+        // Matched by the pool member each disk shows, which stays the same while the disk is missing
         return _disks.Where(sd => sd.StorageSpacesObjectId != null && pool.PhysicalDisks.Any(pd => pd.ObjectId == sd.StorageSpacesObjectId));
     }
 
