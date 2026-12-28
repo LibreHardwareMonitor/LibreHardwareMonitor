@@ -11,14 +11,15 @@ using System.IO;
 using System.Linq;
 using System.Text;
 using BlackSharp.Core.Converters;
-using DiskInfoToolkit.Devices;
-using DiskInfoToolkit.Smart;
+using BlackSharp.Hardware.Storage.Devices;
+using BlackSharp.Hardware.Storage.Smart;
+using LibreHardwareMonitor.KernelDriver.Hawk;
 using Windows.Win32;
 using Windows.Win32.Foundation;
 using Windows.Win32.Storage.FileSystem;
 using Windows.Win32.System.Ioctl;
-using StorageDeviceDIT = DiskInfoToolkit.Devices.StorageDevice;
-using StorageDIT = DiskInfoToolkit.Storage;
+using StorageBackend = BlackSharp.Hardware.Storage.Storage;
+using StorageDisk = BlackSharp.Hardware.Storage.Devices.StorageDevice;
 
 namespace LibreHardwareMonitor.Hardware.Storage;
 
@@ -27,7 +28,8 @@ public sealed class StorageDevice : Hardware, ISmart
     private readonly PerformanceValue _perfRead = new();
     private readonly PerformanceValue _perfTotal = new();
     private readonly PerformanceValue _perfWrite = new();
-    private readonly StorageDeviceDIT _storage;
+    private readonly StorageDisk _storage;
+    private readonly DeviceHost _deviceHost;
 
     private bool _initialized;
 
@@ -35,7 +37,6 @@ public sealed class StorageDevice : Hardware, ISmart
     private long _lastTime;
     private long _lastWriteCount;
 
-    private DateTime _lastUpdate = DateTime.MinValue;
     private uint _smartUpdateCycle;
 
     private readonly List<StorageDeviceSensor> _sensors = new();
@@ -49,10 +50,15 @@ public sealed class StorageDevice : Hardware, ISmart
     private Sensor _usageSensor;
     private Sensor _freeSpaceSensor;
 
-    public StorageDevice(StorageDeviceDIT storage, ISettings settings)
+    public StorageDevice(StorageDisk storage, ISettings settings)
+        : this(storage, settings, null)
+    { }
+
+    internal StorageDevice(StorageDisk storage, ISettings settings, DeviceHost deviceHost)
         : base(storage.ProductName, GetIdentifier(storage), settings)
     {
         _storage = storage;
+        _deviceHost = deviceHost;
 
         CreateAttributes();
 
@@ -61,20 +67,27 @@ public sealed class StorageDevice : Hardware, ISmart
 
     public override HardwareType HardwareType => HardwareType.Storage;
 
-    public StorageDeviceDIT Storage => _storage;
+    public StorageDisk Storage => _storage;
 
     public IReadOnlyList<SmartAttribute> Attributes => _attributes;
 
     /// <summary>
     /// Forces disk to wake up, if disk is asleep.
     /// </summary>
-    /// <remarks>See <see cref="StorageDIT.TryWakeUp"/> for more information.</remarks>
+    /// <remarks>See <see cref="StorageBackend.TryWakeUp"/> for more information.</remarks>
     public bool ForceWakeup { get; set; }
 
     /// <summary>
     /// Gets or sets the number of regular update cycles between S.M.A.R.T. data refreshes.
     /// </summary>
-    public static uint SmartUpdateCycleCount { get; set; } = 1;
+    public static uint SmartUpdateCycleCount { get; set; } = 10;
+
+    /// <inheritdoc cref="StorageBackend.ExcludeUsbDevices"/>
+    public static bool ExcludeUsbDevices
+    {
+        get => StorageBackend.ExcludeUsbDevices;
+        set => StorageBackend.ExcludeUsbDevices = value;
+    }
 
     public override void Update()
     {
@@ -89,7 +102,7 @@ public sealed class StorageDevice : Hardware, ISmart
         // Try waking up storage device if it is asleep and ForceWakeup is enabled
         if (ForceWakeup && !isDevicePoweredOn)
         {
-            StorageDIT.TryWakeUp(_storage);
+            StorageBackend.TryWakeUp(_storage);
             isDevicePoweredOn = _storage.IsDevicePowerOn.GetValueOrDefault(true);
         }
 
@@ -98,7 +111,7 @@ public sealed class StorageDevice : Hardware, ISmart
         //No updates for sleeping devices if we should not wake it up
         if (isDevicePoweredOn)
         {
-            hasChanges = StorageDIT.Refresh(_storage, refreshSmartData);
+            hasChanges = RefreshStorage(refreshSmartData);
         }
 
         if (!hasChanges)
@@ -111,12 +124,9 @@ public sealed class StorageDevice : Hardware, ISmart
             {
                 // If storage device has no changes, still update performance sensors to avoid stale throughput data
                 UpdatePerformanceSensors();
-                _lastUpdate = DateTime.UtcNow;
                 return;
             }
         }
-
-        _lastUpdate = DateTime.UtcNow;
 
         ToggleSpaceSensors();
         UpdatePerformanceSensors();
@@ -137,6 +147,15 @@ public sealed class StorageDevice : Hardware, ISmart
 
         // Update general sensors
         _sensors.ForEach(s => s.Update(_storage));
+    }
+
+    private bool RefreshStorage(bool refreshSmartData)
+    {
+        if (_deviceHost == null || !_deviceHost.TryAcquire(out DeviceHost.Lease lease))
+            return StorageBackend.Refresh(_storage, refreshSmartData);
+
+        using (lease)
+            return StorageBackend.Refresh(_storage, refreshSmartData, lease.Driver);
     }
 
     public override string GetReport()
@@ -217,7 +236,7 @@ public sealed class StorageDevice : Hardware, ISmart
             sensor.Accept(visitor);
     }
 
-    private static string GetID(StorageDeviceDIT disk)
+    private static string GetID(StorageDisk disk)
     {
         switch (disk.TransportKind)
         {
@@ -247,7 +266,7 @@ public sealed class StorageDevice : Hardware, ISmart
         }
     }
 
-    private static Identifier GetIdentifier(StorageDeviceDIT storage)
+    private static Identifier GetIdentifier(StorageDisk storage)
     {
         string id;
 
@@ -258,6 +277,10 @@ public sealed class StorageDevice : Hardware, ISmart
         else if (storage.Scsi.PathID.HasValue && storage.Scsi.TargetID.HasValue)
         {
             id = $"{storage.Scsi.PathID}::{storage.Scsi.TargetID}";
+        }
+        else if (!string.IsNullOrEmpty(storage.DevicePath))
+        {
+            id = storage.DevicePath;
         }
         else
         {
@@ -345,25 +368,28 @@ public sealed class StorageDevice : Hardware, ISmart
         };
         ActivateSensor(totalSpaceSensor);
 
-        _sensorDiskReadActivity = new Sensor("Read Activity", 51, SensorType.Load, this, _settings);
-        ActivateSensor(_sensorDiskReadActivity);
+        if (!Software.OperatingSystem.IsUnix)
+        {
+            _sensorDiskReadActivity = new Sensor("Read Activity", 51, SensorType.Load, this, _settings);
+            ActivateSensor(_sensorDiskReadActivity);
 
-        _sensorDiskWriteActivity = new Sensor("Write Activity", 52, SensorType.Load, this, _settings);
-        ActivateSensor(_sensorDiskWriteActivity);
+            _sensorDiskWriteActivity = new Sensor("Write Activity", 52, SensorType.Load, this, _settings);
+            ActivateSensor(_sensorDiskWriteActivity);
 
-        _sensorDiskTotalActivity = new Sensor("Total Activity", 53, SensorType.Load, this, _settings);
-        ActivateSensor(_sensorDiskTotalActivity);
+            _sensorDiskTotalActivity = new Sensor("Total Activity", 53, SensorType.Load, this, _settings);
+            ActivateSensor(_sensorDiskTotalActivity);
 
-        _sensorDiskReadRate = new Sensor("Read Rate", 54, SensorType.Throughput, this, _settings);
-        ActivateSensor(_sensorDiskReadRate);
+            _sensorDiskReadRate = new Sensor("Read Rate", 54, SensorType.Throughput, this, _settings);
+            ActivateSensor(_sensorDiskReadRate);
 
-        _sensorDiskWriteRate = new Sensor("Write Rate", 55, SensorType.Throughput, this, _settings);
-        ActivateSensor(_sensorDiskWriteRate);
+            _sensorDiskWriteRate = new Sensor("Write Rate", 55, SensorType.Throughput, this, _settings);
+            ActivateSensor(_sensorDiskWriteRate);
+        }
 
         AddSmartAttributeSensors();
     }
 
-    private void TryAddTemperatureSensor(StorageDeviceDIT storage, int index, bool defaultHidden, int thermalSensorIndex, string smartTextKey)
+    private void TryAddTemperatureSensor(StorageDisk storage, int index, bool defaultHidden, int thermalSensorIndex, string smartTextKey)
     {
         var attr = storage.SmartAttributes.FirstOrDefault(a => a.TextKey == smartTextKey);
 
@@ -384,10 +410,7 @@ public sealed class StorageDevice : Hardware, ISmart
 
     private void AddSensor(string name, int index, bool defaultHidden, SensorType sensorType, GetStorageDeviceSensorValue getValue)
     {
-        var sensor = new StorageDeviceSensor(name, index, defaultHidden, sensorType, this, _settings, getValue)
-        {
-            Value = 0
-        };
+        var sensor = new StorageDeviceSensor(name, index, defaultHidden, sensorType, this, _settings, getValue);
 
         ActivateSensor(sensor);
         _sensors.Add(sensor);
@@ -395,6 +418,9 @@ public sealed class StorageDevice : Hardware, ISmart
 
     private unsafe void UpdatePerformanceSensors()
     {
+        if (Software.OperatingSystem.IsUnix)
+            return;
+
         DISK_PERFORMANCE diskPerformance = new();
 
         using var handle = PInvoke.CreateFile(_storage.DevicePath,
@@ -412,13 +438,8 @@ public sealed class StorageDevice : Hardware, ISmart
         }
 
         _perfRead.Update(diskPerformance.ReadTime, diskPerformance.QueryTime);
-        _sensorDiskReadActivity.Value = (float)_perfRead.Result;
-
         _perfWrite.Update(diskPerformance.WriteTime, diskPerformance.QueryTime);
-        _sensorDiskWriteActivity.Value = (float)_perfWrite.Result;
-
         _perfTotal.Update(diskPerformance.IdleTime, diskPerformance.QueryTime);
-        _sensorDiskTotalActivity.Value = (float)(100 - _perfTotal.Result);
 
         long readCount = diskPerformance.BytesRead;
         long readDiff = readCount - _lastReadCount;
@@ -431,6 +452,11 @@ public sealed class StorageDevice : Hardware, ISmart
         long currentTime = Stopwatch.GetTimestamp();
         if (_lastTime != 0)
         {
+            // The disk counters are totals, so the first sample only sets the baseline.
+            _sensorDiskReadActivity.Value = (float)_perfRead.Result;
+            _sensorDiskWriteActivity.Value = (float)_perfWrite.Result;
+            _sensorDiskTotalActivity.Value = (float)(100 - _perfTotal.Result);
+
             double timeDeltaSeconds = (double)(currentTime - _lastTime) / Stopwatch.Frequency;
 
             if (timeDeltaSeconds > 0)

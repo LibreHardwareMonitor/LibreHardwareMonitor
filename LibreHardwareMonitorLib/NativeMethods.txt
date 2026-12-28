@@ -28,6 +28,7 @@ WIN32_ERROR
 HRESULT_FROM_WIN32
 GlobalMemoryStatusEx
 GetCurrentThread
+GetCurrentProcessorNumberEx
 GetActiveProcessorGroupCount
 GROUP_AFFINITY
 SetThreadGroupAffinity
@@ -42,6 +43,8 @@ BATTERY_WAIT_STATUS
 CreateFile
 VirtualFree
 VirtualAlloc
+ReadProcessMemory
+GetCurrentProcess
 DeviceIoControl
 IOCTL_*
 LoadLibrary

@@ -11,12 +11,14 @@ public class ChromeOSEmbeddedController : EmbeddedController
 {
     private const byte EC_FAN_SPEED_ENTRIES = 4;
     private const ushort EC_FAN_SPEED_NOT_PRESENT = 0xffff;
+    private const ushort EC_FAN_SPEED_STALLED_DEPRECATED = 0xfffe;
     private const byte EC_MEMMAP_FAN = 0x10;
     private const byte EC_MEMMAP_TEMP_SENSOR = 0x00;
     private const byte EC_MEMMAP_TEMP_SENSOR_B = 0x18;
     private const byte EC_TEMP_SENSOR_B_ENTRIES = 8;
     private const byte EC_TEMP_SENSOR_ENTRIES = 16;
     private const byte EC_TEMP_SENSOR_NOT_PRESENT = 0xff;
+    private const byte EC_TEMP_SENSOR_NOT_CALIBRATED = 0xfc;
 
     /*
      * The offset of temperature value stored in mapped memory.  This allows
@@ -33,8 +35,12 @@ public class ChromeOSEmbeddedController : EmbeddedController
 
         using ChromeOSEmbeddedControllerIO embeddedControllerIO = new();
 
-        // Copy the first 0x20 bytes of the EC memory map
-        byte[] data = embeddedControllerIO.ReadMemmap(0x00, 0x20);
+        byte[] data = embeddedControllerIO.ReadMemmap(0, ChromeOSEmbeddedControllerIO.SensorMemoryMapLength);
+
+        if (data.Length != ChromeOSEmbeddedControllerIO.SensorMemoryMapLength)
+        {
+            return null;
+        }
 
         for (int i = 0; i < EC_TEMP_SENSOR_ENTRIES; i++)
         {
@@ -87,6 +93,33 @@ public class ChromeOSEmbeddedController : EmbeddedController
         }
 
         return new ChromeOSEmbeddedController(sources, settings);
+    }
+
+    /// <inheritdoc />
+    protected override int? DecodeRawSensorValue(EmbeddedControllerSource source, byte[] data, int offset)
+    {
+        if (source.Type == SensorType.Temperature && source.Size == 1)
+        {
+            // Bytes 0xFC through 0xFF report sensor status.
+            byte value = data[offset];
+            return value < EC_TEMP_SENSOR_NOT_CALIBRATED ? value : null;
+        }
+
+        if (source.Type == SensorType.Fan && source.Size == 2)
+        {
+            int high = source.IsLittleEndian ? 1 : 0;
+            int low = source.IsLittleEndian ? 0 : 1;
+            ushort value = (ushort)((data[offset + high] << 8) | data[offset + low]);
+
+            return value switch
+            {
+                EC_FAN_SPEED_NOT_PRESENT => null,
+                EC_FAN_SPEED_STALLED_DEPRECATED => 0,
+                _ => value
+            };
+        }
+
+        return base.DecodeRawSensorValue(source, data, offset);
     }
 
     protected override IEmbeddedControllerIO AcquireIOInterface()

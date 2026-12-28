@@ -10,13 +10,15 @@ using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
 using LibreHardwareMonitor.Interop;
+using Windows.Win32;
 
 namespace LibreHardwareMonitor.Hardware.Gpu;
 
 internal sealed class AmdGpu : GenericGpu
 {
+    private static readonly TimeSpan _pmLogRestartDelay = TimeSpan.FromSeconds(10);
+
     private readonly AtiAdlxx.ADLAdapterInfo _adapterInfo;
-    private readonly AtiAdlxx.ADLPMLogStartOutput _adlPMLogStartOutput;
     private readonly AtiAdlxx.ADLPMLogSupportInfo _adlPMLogSupportInfo;
     private readonly AtiAdlxx.ADLGcnInfo _adlGcnInfo;
     private readonly IntPtr _context = IntPtr.Zero;
@@ -47,7 +49,6 @@ internal sealed class AmdGpu : GenericGpu
     private readonly Sensor _memoryUsed;
     private readonly Sensor _memoryFree;
     private readonly bool _overdriveApiSupported;
-    private readonly bool _pmLogStarted;
     private readonly Sensor _powerCore;
     private readonly Sensor _powerPpt;
     private readonly Sensor _powerSoC;
@@ -63,7 +64,13 @@ internal sealed class AmdGpu : GenericGpu
     private readonly Sensor _temperatureSoC;
     private readonly Sensor _temperatureVddc;
     private readonly ushort _pmLogSampleRate = 1000;
+
+    private AtiAdlxx.ADLPMLogStartInput _adlPMLogStartInput;
     private bool _overdrive8LogExists;
+    private IntPtr _pmLogAddress;   // non-zero once PMLog has been started
+    private DateTime _pmLogNextRestart;
+    private bool _pmLogReadable;    // false after a failed read: that block is never read again
+    private bool _pmLogStarted;
 
     public AmdGpu(IntPtr amdContext, AtiAdlxx.ADLAdapterInfo adapterInfo, AtiAdlxx.ADLGcnInfo gcnInfo, ISettings settings)
         : base(adapterInfo.AdapterName.Trim(), new Identifier("gpu-amd", adapterInfo.AdapterIndex.ToString(CultureInfo.InvariantCulture)), settings)
@@ -176,11 +183,11 @@ internal sealed class AmdGpu : GenericGpu
         if (AtiAdlxx.UsePmLogForFamily(_adlGcnInfo.ASICFamilyId) &&
             AtiAdlxx.ADL_Method_Exists(nameof(AtiAdlxx.ADL2_Adapter_PMLog_Support_Get)) &&
             AtiAdlxx.ADL_Method_Exists(nameof(AtiAdlxx.ADL2_Device_PMLog_Device_Create)) &&
-            AtiAdlxx.ADL_Method_Exists(nameof(AtiAdlxx.ADL2_Adapter_PMLog_Start)))
+            AtiAdlxx.ADL_Method_Exists(nameof(AtiAdlxx.ADL2_Adapter_PMLog_Start)) &&
+            AtiAdlxx.ADL_Method_Exists(nameof(AtiAdlxx.ADL2_Adapter_PMLog_Stop)))
         {
-            AtiAdlxx.ADLPMLogStartInput _adlPMLogStartInput = new();
+            _adlPMLogStartInput = new();
             _adlPMLogSupportInfo = new();
-            _adlPMLogStartOutput = new AtiAdlxx.ADLPMLogStartOutput();
             _adlPMLogStartInput.usSensors = new ushort[AtiAdlxx.ADL_PMLOG_MAX_SENSORS];
 
             if (_device == 0 &&
@@ -197,12 +204,15 @@ internal sealed class AmdGpu : GenericGpu
                 _adlPMLogStartInput.usSensors[i] = (ushort)AtiAdlxx.ADLPMLogSensors.ADL_SENSOR_MAXTYPES;
                 _adlPMLogStartInput.ulSampleRate = _pmLogSampleRate;
 
+                AtiAdlxx.ADLPMLogStartOutput pmLogStartOutput = new();
                 if (AtiAdlxx.ADL2_Adapter_PMLog_Start(_context,
                                                       adapterInfo.AdapterIndex,
                                                       ref _adlPMLogStartInput,
-                                                      ref _adlPMLogStartOutput,
+                                                      ref pmLogStartOutput,
                                                       _device) == AtiAdlxx.ADLStatus.ADL_OK)
                 {
+                    _pmLogAddress = pmLogStartOutput.pLoggingAddress;
+                    _pmLogReadable = true;
                     _pmLogStarted = true;
                 }
             }
@@ -401,9 +411,13 @@ internal sealed class AmdGpu : GenericGpu
             }
 
             AtiAdlxx.ADLPMLogData adlPMLogData = new();
-            if (_pmLogStarted)
+            // If the driver dropped the block (driver reset, game crash), start PMLog again for a new one,
+            // at most once every 10 s, counted from the end of the last try. Until then the Overdrive 8 data is used.
+            if (!TryReadPMLogData(out adlPMLogData) && _pmLogAddress != IntPtr.Zero && DateTime.UtcNow >= _pmLogNextRestart)
             {
-                adlPMLogData = Marshal.PtrToStructure<AtiAdlxx.ADLPMLogData>(_adlPMLogStartOutput.pLoggingAddress);
+                RestartPMLog();
+                TryReadPMLogData(out adlPMLogData);
+                _pmLogNextRestart = DateTime.UtcNow + _pmLogRestartDelay;
             }
 
             GetAdlSensor(adlPMLogData, logDataOutput, AtiAdlxx.ADLPMLogSensors.ADL_PMLOG_CLK_GFXCLK, _coreClock, reset: false);
@@ -441,9 +455,54 @@ internal sealed class AmdGpu : GenericGpu
         }
     }
 
+    /// <summary>
+    /// Copies the PMLog data that the driver maps into this process at <c>pLoggingAddress</c> (<see cref="_pmLogAddress" />).
+    /// The driver can unmap it at any time, for example after a driver reset or when a game crashes.
+    /// Reading it with <see cref="Marshal.PtrToStructure{T}(IntPtr)" /> then raises an access violation inside the runtime,
+    /// which cannot be caught and terminates the process. ReadProcessMemory fails instead.
+    /// After a failed copy the block is never read again until a restart, because its memory can be reused.
+    /// </summary>
+    private unsafe bool TryReadPMLogData(out AtiAdlxx.ADLPMLogData data)
+    {
+        data = new AtiAdlxx.ADLPMLogData();
+        if (!_pmLogReadable)
+            return false;
+
+        int size = Marshal.SizeOf<AtiAdlxx.ADLPMLogData>();
+        byte* buffer = stackalloc byte[size];
+
+        if (!PInvoke.ReadProcessMemory(PInvoke.GetCurrentProcess(), (void*)_pmLogAddress, buffer, (nuint)size, null))
+        {
+            _pmLogReadable = false;
+            return false;
+        }
+
+        data = Marshal.PtrToStructure<AtiAdlxx.ADLPMLogData>((IntPtr)buffer);
+        return true;
+    }
+
+    /// <summary>
+    /// Stops and starts PMLog again with the same sensors, so the driver maps a new block.
+    /// Called from <see cref="Update" /> only, after the old block could not be read.
+    /// </summary>
+    private void RestartPMLog()
+    {
+        // If Stop fails the old session may still run, so Close() must still try to stop it.
+        if (_pmLogStarted && AtiAdlxx.ADL2_Adapter_PMLog_Stop(_context, _adapterInfo.AdapterIndex, _device) == AtiAdlxx.ADLStatus.ADL_OK)
+            _pmLogStarted = false;
+
+        AtiAdlxx.ADLPMLogStartOutput output = new();
+        if (AtiAdlxx.ADL2_Adapter_PMLog_Start(_context, _adapterInfo.AdapterIndex, ref _adlPMLogStartInput, ref output, _device) == AtiAdlxx.ADLStatus.ADL_OK)
+        {
+            _pmLogAddress = output.pLoggingAddress;
+            _pmLogReadable = true;
+            _pmLogStarted = true;
+        }
+    }
+
     private bool IsSensorSupportedByPMLog(AtiAdlxx.ADLPMLogSensors sensorType)
     {
-        if (!_pmLogStarted || (int)sensorType == 0)
+        if (!_pmLogReadable || (int)sensorType == 0)
             return false;
 
         for (int i = 0; i < AtiAdlxx.ADL_PMLOG_MAX_SENSORS; i++)
@@ -483,7 +542,7 @@ internal sealed class AmdGpu : GenericGpu
             return false;
         }
 
-        if (_pmLogStarted)
+        if (_pmLogReadable)
         {
             //check if ulLastUpdated is a valid number, avoid timezone issues with unspecified kind and 48h offset
             DateTime now = new(DateTime.Now.Ticks, DateTimeKind.Unspecified);
@@ -922,10 +981,7 @@ internal sealed class AmdGpu : GenericGpu
                 var data = new AtiAdlxx.ADLPMLogDataOutput();
                 AtiAdlxx.ADLStatus status = AtiAdlxx.ADL2_New_QueryPMLogData_Get(_context, _adapterInfo.AdapterIndex, ref data);
                 AtiAdlxx.ADLPMLogData adlPMLogData = new();
-                if (_pmLogStarted)
-                {
-                    adlPMLogData = Marshal.PtrToStructure<AtiAdlxx.ADLPMLogData>(_adlPMLogStartOutput.pLoggingAddress);
-                }
+                bool pmLogRead = TryReadPMLogData(out adlPMLogData);
 
                 foreach (AtiAdlxx.ADLPMLogSensors sensorType in
 #if NET
@@ -942,7 +998,7 @@ internal sealed class AmdGpu : GenericGpu
                     bool supported = false;
 
                     string st = ((AtiAdlxx.ADLPMLogSensors)i).ToString();
-                    if (IsSensorSupportedByPMLog(sensorType))
+                    if (pmLogRead && IsSensorSupportedByPMLog(sensorType))
                     {
                         for (int k = 0; k < adlPMLogData.ulValues.Length - 1; k += 2)
                         {

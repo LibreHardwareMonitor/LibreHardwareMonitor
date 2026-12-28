@@ -1111,6 +1111,12 @@ public class SensorGadget : Gadget
 
     private void DrawProgress(Graphics g, float x, float y, float width, float height, float progress)
     {
+        // A NaN, infinite or huge value makes GDI+ throw an OverflowException.
+        if (float.IsNaN(progress) || progress < 0)
+            progress = 0;
+        else if (progress > 1)
+            progress = 1;
+
         Image barBack = _barBackTinted ?? _barBack;
         Image barFore = _barForeTinted ?? _barFore;
         g.DrawImage(barBack,
@@ -1228,41 +1234,7 @@ public class SensorGadget : Gadget
                             }
                             else if (sensor.SensorType == SensorType.Throughput)
                             {
-                                string result;
-                                switch (sensor.Name)
-                                {
-                                    case "Connection Speed":
-                                        {
-                                            switch (sensor.Value)
-                                            {
-                                                case 100000000:
-                                                    result = "100Mbps";
-                                                    break;
-                                                case 1000000000:
-                                                    result = "1Gbps";
-                                                    break;
-                                                default:
-                                                    {
-                                                        if (sensor.Value < 1024)
-                                                            result = $"{sensor.Value:F0} bps";
-                                                        else if (sensor.Value < 1048576)
-                                                            result = $"{sensor.Value / 1024:F1} Kbps";
-                                                        else if (sensor.Value < 1073741824)
-                                                            result = $"{sensor.Value / 1048576:F1} Mbps";
-                                                        else
-                                                            result = $"{sensor.Value / 1073741824:F1} Gbps";
-                                                    }
-                                                    break;
-                                            }
-                                        }
-                                        break;
-                                    default:
-                                        {
-                                            result = UnitManager.BytesPerSecondToString(sensor.Value);
-                                        }
-                                        break;
-                                }
-                                formatted = result;
+                                formatted = UnitManager.ThroughputToString(sensor.Name, sensor.Value);
                             }
                             else if (sensor.SensorType == SensorType.TimeSpan)
                             {

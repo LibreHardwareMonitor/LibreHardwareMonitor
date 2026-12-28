@@ -644,7 +644,8 @@ internal static class AtiAdlxx
     }
 
     //Structure containing information to start power management logging.
-    [StructLayout(LayoutKind.Explicit)]
+    //Size = 64: the native struct also has int ulReserved[14] after the pointer, and ADL can write all of it
+    [StructLayout(LayoutKind.Explicit, Size = 64)]
     internal struct ADLPMLogStartOutput
     {
         /// Pointer to memory address containing logging data
