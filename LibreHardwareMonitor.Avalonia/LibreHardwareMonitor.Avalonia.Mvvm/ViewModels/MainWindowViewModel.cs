@@ -33,6 +33,11 @@ public sealed class MainWindowViewModel : ObservableObject
     private readonly IAppExitService _appExitService;
 
     /// <summary>
+    /// The service that toggles the visibility of the main window.
+    /// </summary>
+    private readonly IWindowVisibilityService _windowVisibilityService;
+
+    /// <summary>
     /// The most recent sensor snapshot supplied to <see cref="Apply"/>.
     /// </summary>
     private SensorTreeSnapshot _latestSnapshot;
@@ -54,17 +59,23 @@ public sealed class MainWindowViewModel : ObservableObject
     /// <param name="settings">The initial preferences. A null value selects the defaults.</param>
     /// <param name="settingsDialogService">The service that opens the settings dialog. A null value disables the settings command.</param>
     /// <param name="appExitService">The service that requests application exit. A null value disables the exit command.</param>
+    /// <param name="windowVisibilityService">The service that toggles the main window. A null value disables the visibility command.</param>
     public MainWindowViewModel(AppSettings settings = null,
         ISettingsDialogService settingsDialogService = null,
-        IAppExitService appExitService = null)
+        IAppExitService appExitService = null,
+        IWindowVisibilityService windowVisibilityService = null)
     {
         settings ??= new AppSettings();
 
         _settingsDialogService = settingsDialogService;
         _appExitService = appExitService;
+        _windowVisibilityService = windowVisibilityService;
 
         OpenSettingsCommand = new AsyncRelayCommand(OpenSettingsAsync, CanOpenSettings);
+        ToggleWindowVisibilityCommand = new RelayCommand(ToggleWindowVisibility, CanToggleWindowVisibility);
         ExitCommand = new RelayCommand(Exit, CanExit);
+
+        OpenSettingsCommand.CanExecuteChanged += (_, _) => ToggleWindowVisibilityCommand.NotifyCanExecuteChanged();
 
         _tree = new SensorTreeReconciler(settings.ExpandedNodes);
         _tree.ExpansionChanged += (identifier, isExpanded) => ExpansionChanged?.Invoke(identifier, isExpanded);
@@ -86,6 +97,11 @@ public sealed class MainWindowViewModel : ObservableObject
     /// Gets the command that opens the settings dialog.
     /// </summary>
     public IAsyncRelayCommand OpenSettingsCommand { get; }
+
+    /// <summary>
+    /// Gets the command that toggles the visibility of the main window.
+    /// </summary>
+    public IRelayCommand ToggleWindowVisibilityCommand { get; }
 
     /// <summary>
     /// Gets the command that requests application exit.
@@ -246,6 +262,17 @@ public sealed class MainWindowViewModel : ObservableObject
     /// </summary>
     /// <returns>The dialog service's task.</returns>
     private Task OpenSettingsAsync() => _settingsDialogService.ShowAsync();
+
+    /// <summary>
+    /// Checks whether the main window can be hidden or shown.
+    /// </summary>
+    /// <returns>True when the visibility service is set and the settings command is idle.</returns>
+    private bool CanToggleWindowVisibility() => _windowVisibilityService != null && !OpenSettingsCommand.IsRunning;
+
+    /// <summary>
+    /// Requests a change to the main window visibility through the configured service.
+    /// </summary>
+    private void ToggleWindowVisibility() => _windowVisibilityService?.ToggleWindowVisibility();
 
     /// <summary>
     /// Checks whether an application exit service is available.

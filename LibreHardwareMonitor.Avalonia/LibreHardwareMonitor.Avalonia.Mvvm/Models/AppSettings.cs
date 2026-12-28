@@ -141,6 +141,11 @@ public sealed record AppSettings
     public bool StartMinimized { get; init; }
 
     /// <summary>
+    /// Gets whether the tray icon is visible.
+    /// </summary>
+    public bool ShowTrayIcon { get; init; } = true;
+
+    /// <summary>
     /// Gets the preference for launching the application at sign-in.
     /// </summary>
     public bool StartAtLogin { get; init; }

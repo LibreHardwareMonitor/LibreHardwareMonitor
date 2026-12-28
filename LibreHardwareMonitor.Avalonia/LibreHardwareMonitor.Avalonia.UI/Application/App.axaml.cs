@@ -5,7 +5,6 @@ using System.Diagnostics;
 using System.Globalization;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
-using Avalonia.Input;
 using Avalonia.Markup.Xaml;
 using Avalonia.Styling;
 using Avalonia.Threading;
@@ -25,7 +24,11 @@ namespace LibreHardwareMonitor.Avalonia.UI.Application;
 /// <summary>
 /// Creates the main window and starts sensor monitoring for the desktop application.
 /// </summary>
-public sealed partial class App : AvaloniaApplication, ISettingsDialogService, IAppSettingsService, IAppExitService
+public sealed partial class App : AvaloniaApplication,
+    ISettingsDialogService,
+    IAppSettingsService,
+    IAppExitService,
+    IWindowVisibilityService
 {
     /// <summary>
     /// The JSON store for application settings.
@@ -73,11 +76,6 @@ public sealed partial class App : AvaloniaApplication, ISettingsDialogService, I
     private SettingsWindowViewModel _settingsViewModel;
 
     /// <summary>
-    /// The stopwatch timestamp of the first tray click in a potential double-click.
-    /// </summary>
-    private long? _firstTrayClickTimestamp;
-
-    /// <summary>
     /// The timer that schedules a deferred write of tree expansion states.
     /// </summary>
     private DispatcherTimer _expansionSaveTimer;
@@ -121,7 +119,7 @@ public sealed partial class App : AvaloniaApplication, ISettingsDialogService, I
         {
             LinuxStartupProcessPriority.Apply(desktop.Args);
 
-            _viewModel = new MainWindowViewModel(_settings, this, this);
+            _viewModel = new MainWindowViewModel(_settings, this, this, this);
 
             bool minimizeAfterOpening = _settings.StartMinimized && OperatingSystem.IsLinux();
 
@@ -156,38 +154,15 @@ public sealed partial class App : AvaloniaApplication, ISettingsDialogService, I
     }
 
     /// <summary>
-    /// Connects the tray menu commands and shows the tray icon.
+    /// Initializes the tray icon.
     /// </summary>
     private void InitializeTrayIcon()
     {
         ((NativeMenuItem)Resources["SettingsTrayItem"]).Command = _viewModel.OpenSettingsCommand;
+        ((NativeMenuItem)Resources["HideShowTrayItem"]).Command = _viewModel.ToggleWindowVisibilityCommand;
         ((NativeMenuItem)Resources["ExitTrayItem"]).Command = _viewModel.ExitCommand;
 
-        TrayIcon.GetIcons(this)[0].IsVisible = true;
-    }
-
-    /// <summary>
-    /// Executes the settings command for two tray clicks within the platform's double-click interval.
-    /// </summary>
-    /// <param name="sender">The clicked tray icon.</param>
-    /// <param name="e">The click event data.</param>
-    private void OnTrayIconClicked(object sender, EventArgs e)
-    {
-        var timestamp = Stopwatch.GetTimestamp();
-        var interval = PlatformSettings.GetDoubleTapTime(PointerType.Mouse);
-
-        if (_firstTrayClickTimestamp is not long firstClick || Stopwatch.GetElapsedTime(firstClick, timestamp) > interval)
-        {
-            _firstTrayClickTimestamp = timestamp;
-            return;
-        }
-
-        _firstTrayClickTimestamp = null;
-
-        if (_viewModel.OpenSettingsCommand.CanExecute(null))
-        {
-            _viewModel.OpenSettingsCommand.Execute(null);
-        }
+        TrayIcon.GetIcons(this)[0].IsVisible = _settings.ShowTrayIcon;
     }
 
     /// <summary>
@@ -233,6 +208,37 @@ public sealed partial class App : AvaloniaApplication, ISettingsDialogService, I
     }
 
     /// <inheritdoc/>
+    void IWindowVisibilityService.ToggleWindowVisibility()
+    {
+        if (_mainWindow.IsVisible)
+        {
+            _mainWindow.Hide();
+        }
+        else
+        {
+            ShowMainWindow();
+        }
+    }
+
+    /// <summary>
+    /// Restores a minimized main window. Shows the window if hidden and activates it.
+    /// </summary>
+    private void ShowMainWindow()
+    {
+        if (_mainWindow.WindowState == WindowState.Minimized)
+        {
+            _mainWindow.WindowState = WindowState.Normal;
+        }
+
+        if (!_mainWindow.IsVisible)
+        {
+            _mainWindow.Show();
+        }
+
+        _mainWindow.Activate();
+    }
+
+    /// <inheritdoc/>
     async Task ISettingsDialogService.ShowAsync()
     {
         bool isStartupSupported = _startupService.IsSupported;
@@ -260,12 +266,8 @@ public sealed partial class App : AvaloniaApplication, ISettingsDialogService, I
 
         try
         {
-            if (_mainWindow.WindowState == WindowState.Minimized)
-            {
-                _mainWindow.WindowState = WindowState.Normal;
-            }
+            ShowMainWindow();
 
-            _mainWindow.Activate();
             await new SettingsWindow(_settingsViewModel).ShowDialog(_mainWindow);
         }
         finally
@@ -344,6 +346,8 @@ public sealed partial class App : AvaloniaApplication, ISettingsDialogService, I
         ApplyLanguage(_settings.Language);
         ApplyAppearance(_settings);
         _viewModel.ApplySettings(_settings);
+
+        TrayIcon.GetIcons(this)[0].IsVisible = _settings.ShowTrayIcon;
     }
 
     /// <summary>

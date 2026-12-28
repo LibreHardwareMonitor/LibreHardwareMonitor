@@ -130,6 +130,15 @@
                                   ContentTemplate="{StaticResource SettingsCheckText}"
                                   ToolTip.Tip="{DynamicResource SettingsStartMinimizedToolTip}"
                                   IsChecked="{Binding StartMinimized}"/>
+
+                        <TextBlock Theme="{StaticResource SettingsSectionTitleTheme}" FontSize="{StaticResource SettingsSectionTitleFontSize}"
+                                   Text="{DynamicResource SettingsNotificationArea}"/>
+
+                        <!-- Tray icon -->
+                        <CheckBox Content="{DynamicResource SettingsShowTrayIcon}"
+                                  ContentTemplate="{StaticResource SettingsCheckText}"
+                                  ToolTip.Tip="{DynamicResource SettingsShowTrayIconToolTip}"
+                                  IsChecked="{Binding ShowTrayIcon}"/>
                     </StackPanel>
                 </ScrollViewer>
 

@@ -15,6 +15,7 @@
             <imaging:Bitmap x:Key="LibreHardwareMonitorTitleBarIcon">avares://LibreHardwareMonitor.Avalonia.UI/Assets/Brand/packageicon.png</imaging:Bitmap>
 
             <NativeMenuItem x:Key="SettingsTrayItem" Header="{DynamicResource SettingsWindowTitle}"/>
+            <NativeMenuItem x:Key="HideShowTrayItem" Header="{DynamicResource TrayHideShow}"/>
             <NativeMenuItem x:Key="ExitTrayItem" Header="{DynamicResource TrayExit}"/>
 
             <ResourceDictionary.MergedDictionaries>
@@ -35,11 +36,11 @@
         <TrayIcons>
             <TrayIcon Icon="{StaticResource LibreHardwareMonitorWindowIcon}"
                       ToolTipText="{DynamicResource ApplicationTitle}"
-                      IsVisible="False"
-                      Clicked="OnTrayIconClicked">
+                      IsVisible="False">
                 <TrayIcon.Menu>
                     <NativeMenu>
                         <StaticResource ResourceKey="SettingsTrayItem"/>
+                        <StaticResource ResourceKey="HideShowTrayItem"/>
                         <NativeMenuItemSeparator/>
                         <StaticResource ResourceKey="ExitTrayItem"/>
                     </NativeMenu>
