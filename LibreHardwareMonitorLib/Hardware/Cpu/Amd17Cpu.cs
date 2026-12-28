@@ -323,6 +323,10 @@ internal sealed class Amd17Cpu : AmdCpu
                         _cpu.ActivateSensor(_coreTemperatureTctlTdie);
                     }
                 }
+                else
+                {
+                    InvalidatePackageTemperatures();
+                }
 
                 // Tested only on R5 3600 & Threadripper 3960X, 5900X, 7900X.
                 // Zen 5 Turin CCD map: linux/drivers/hwmon/k10temp.c (offset 0x1F0 from 0x59800).
@@ -349,7 +353,12 @@ internal sealed class Amd17Cpu : AmdCpu
                     for (uint i = 0; i < ccdCount; i++)
                     {
                         if (!_cpu._amdFamily17.TryReadSmn(ccdBase + i * 0x4, out uint ccdRawTemp))
+                        {
+                            if (_ccdTemperatures[i] != null)
+                                _ccdTemperatures[i].Value = null;
+
                             continue;
+                        }
 
                         bool ccdPresent = isZen5Turin
                             ? (ccdRawTemp & F17H_CCD_TEMP_VALID) != 0
@@ -368,6 +377,10 @@ internal sealed class Amd17Cpu : AmdCpu
                             }
 
                             _ccdTemperatures[i].Value = ccdTemp;
+                        }
+                        else if (_ccdTemperatures[i] != null)
+                        {
+                            _ccdTemperatures[i].Value = null;
                         }
                     }
 
@@ -394,12 +407,29 @@ internal sealed class Amd17Cpu : AmdCpu
                                                                                      _cpu._settings));
                         }
 
-                        _ccdsMaxTemperature.Value = activeCcds.Max(x => x.Value);
-                        _ccdsAverageTemperature.Value = activeCcds.Average(x => x.Value);
+                        // Do not report a partial maximum or average when a known CCD could not be read.
+                        bool allCcdsRead = activeCcds.All(x => x.Value.HasValue);
+                        _ccdsMaxTemperature.Value = allCcdsRead ? activeCcds.Max(x => x.Value) : null;
+                        _ccdsAverageTemperature.Value = allCcdsRead ? activeCcds.Average(x => x.Value) : null;
                     }
                 }
 
                 Mutexes.ReleasePciBus();
+            }
+            else
+            {
+                InvalidatePackageTemperatures();
+                foreach (Sensor ccd in _ccdTemperatures)
+                {
+                    if (ccd != null)
+                        ccd.Value = null;
+                }
+
+                if (_ccdsMaxTemperature != null)
+                    _ccdsMaxTemperature.Value = null;
+
+                if (_ccdsAverageTemperature != null)
+                    _ccdsAverageTemperature.Value = null;
             }
 
             // voltage
@@ -449,6 +479,13 @@ internal sealed class Amd17Cpu : AmdCpu
                         _cpu.ActivateSensor(sensor.Value);
                 }
             }
+        }
+
+        private void InvalidatePackageTemperatures()
+        {
+            _coreTemperatureTctl.Value = null;
+            _coreTemperatureTdie.Value = null;
+            _coreTemperatureTctlTdie.Value = null;
         }
 
         public void UpdateVirtualSensor()
