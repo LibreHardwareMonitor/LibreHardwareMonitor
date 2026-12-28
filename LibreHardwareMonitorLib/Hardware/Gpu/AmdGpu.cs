@@ -16,6 +16,8 @@ namespace LibreHardwareMonitor.Hardware.Gpu;
 
 internal sealed class AmdGpu : GenericGpu
 {
+    private static readonly TimeSpan _pmLogRestartDelay = TimeSpan.FromSeconds(10);
+
     private readonly AtiAdlxx.ADLAdapterInfo _adapterInfo;
     private readonly AtiAdlxx.ADLPMLogSupportInfo _adlPMLogSupportInfo;
     private readonly AtiAdlxx.ADLGcnInfo _adlGcnInfo;
@@ -62,7 +64,7 @@ internal sealed class AmdGpu : GenericGpu
     private readonly Sensor _temperatureSoC;
     private readonly Sensor _temperatureVddc;
     private readonly ushort _pmLogSampleRate = 1000;
-    private static readonly TimeSpan _pmLogRestartDelay = TimeSpan.FromSeconds(10);
+
     private AtiAdlxx.ADLPMLogStartInput _adlPMLogStartInput;
     private bool _overdrive8LogExists;
     private IntPtr _pmLogAddress;   // non-zero once PMLog has been started
