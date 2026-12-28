@@ -6,9 +6,14 @@ on:
 
 jobs:
   build:
+    permissions:
+      contents: read
+      pull-requests: read # dorny/paths-filter lists the changed files
     runs-on: windows-2022
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # 6.0.2
+        with:
+          persist-credentials: false
       - uses: actions/setup-dotnet@c2fa09f4bde5ebb9d1777cf28262a3eb3db3ced7 # 5.2.0
         with:
           dotnet-version: '11.0.x'
