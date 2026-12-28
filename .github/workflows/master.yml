@@ -9,7 +9,6 @@ jobs:
   build:
     permissions:
       contents: read
-      id-token: write
     runs-on: windows-2022
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # 6.0.2
@@ -133,13 +132,26 @@ jobs:
           path: |
             bin/Release/LibreHardwareMonitorLib.*.nupkg
 
+  publish:
+    if: github.repository == 'LibreHardwareMonitor/LibreHardwareMonitor'
+    needs: build
+    permissions:
+      id-token: write
+    runs-on: windows-2022
+    steps:
+      - uses: nuget/setup-nuget@fd55a6f3b34392fa83fde1454582407d8c714123 # 4.0.0
+
+      - name: Download nupkg
+        uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # 8.0.2
+        with:
+          name: LibreHardwareMonitorLib-nupkg
+          path: bin/Release
+
       - name: NuGet login (OIDC → temporary API key)
-        if: github.repository == 'LibreHardwareMonitor/LibreHardwareMonitor'
         uses: NuGet/login@8d196754b4036150537f80ac539e15c2f1028841 # 1.2.0
         id: login
         with:
           user: ${{ secrets.NUGET_USER }}
 
       - name: Publish to NuGet
-        if: github.repository == 'LibreHardwareMonitor/LibreHardwareMonitor'
         run: nuget push bin\Release\LibreHardwareMonitorLib.*.nupkg -Source 'https://api.nuget.org/v3/index.json' -ApiKey "${{ steps.login.outputs.NUGET_API_KEY }}"
