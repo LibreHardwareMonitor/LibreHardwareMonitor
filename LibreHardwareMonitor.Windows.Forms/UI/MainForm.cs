@@ -254,6 +254,9 @@ public sealed partial class MainForm : Form
 
         InitializeHardwareDriverMenu();
 
+        // The options below add the hardware, which is passed to the UI thread and so needs the window handle.
+        _ = Handle;
+
         _readMainboardSensors = new UserOption("mainboardMenuItem", true, mainboardMenuItem, _settings);
         _readMainboardSensors.Changed += delegate { _computer.IsMotherboardEnabled = _readMainboardSensors.Value; };
 
@@ -300,10 +303,6 @@ public sealed partial class MainForm : Form
 
         celsiusMenuItem.Checked = _unitManager.TemperatureUnit == TemperatureUnit.Celsius;
         fahrenheitMenuItem.Checked = !celsiusMenuItem.Checked;
-
-        // The web server can start before Show() and uses Invoke() to read the node tree.
-        // Create the form handle now so early requests can run on the UI thread.
-        _ = Handle;
 
         Server = new HttpServer(this,
                                 _root,
