@@ -573,8 +573,13 @@ public sealed partial class MainForm : Form
 
     private void PowerModeChanged(object sender, Microsoft.Win32.PowerModeChangedEventArgs eventArgs)
     {
-        if (eventArgs.Mode == Microsoft.Win32.PowerModes.Resume)
-            _uiContext.Post(_ => ResetHardware(), null);
+        if (eventArgs.Mode != Microsoft.Win32.PowerModes.Resume)
+            return;
+
+        if (IsDisposed || !IsHandleCreated)
+            return;
+
+        _uiContext.Post(_ => ResetHardware(), null);
     }
 
     private void SessionEnded(object sender, Microsoft.Win32.SessionEndedEventArgs eventArgs)
