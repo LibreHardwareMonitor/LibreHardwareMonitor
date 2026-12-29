@@ -311,6 +311,10 @@ public class SensorNotifyIcon : IDisposable
         {
             formattedValue = string.Format(format, Sensor.Name, TimeSpan.FromSeconds(Sensor.Value.Value));
         }
+        else if (Sensor.SensorType == SensorType.Health && Sensor.Value.HasValue)
+        {
+            formattedValue = string.Format(format, Sensor.Name, (StorageHealth)Sensor.Value);
+        }
         else if (Sensor.SensorType == SensorType.Data)
         {
             formattedValue = string.Format(format, Sensor.Name, UnitManager.BytesToGigaBytes(Sensor.Value));

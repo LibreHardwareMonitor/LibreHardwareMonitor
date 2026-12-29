@@ -14,6 +14,7 @@ using System.IO;
 using System.Linq;
 using System.Runtime.InteropServices;
 using LibreHardwareMonitor.Hardware;
+using LibreHardwareMonitor.Hardware.Storage.StorageSpaces;
 using LibreHardwareMonitor.Windows.Forms.UI.Themes;
 using LibreHardwareMonitor.Windows.Forms.Utilities;
 
@@ -1222,9 +1223,6 @@ public class SensorGadget : Gadget
                                 case SensorType.Conductivity:
                                     format = "{0:F1} µS/cm";
                                     break;
-                                case SensorType.Health:
-                                    format = "{0}";
-                                    break;
                             }
     
                             if (sensor.SensorType == SensorType.Temperature && _unitManager.TemperatureUnit == TemperatureUnit.Fahrenheit)
@@ -1242,6 +1240,10 @@ public class SensorGadget : Gadget
                             else if (sensor.SensorType == SensorType.TimeSpan)
                             {
                                 formatted = string.Format(format, TimeSpan.FromSeconds(sensor.Value.Value));
+                            }
+                            else if (sensor.SensorType == SensorType.Health)
+                            {
+                                formatted = $"{(StorageHealth)sensor.Value}";
                             }
                             else
                             {
