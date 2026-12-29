@@ -9,6 +9,7 @@ using System.Drawing;
 using System.Globalization;
 using System.Text;
 using LibreHardwareMonitor.Hardware;
+using LibreHardwareMonitor.Hardware.Storage.StorageSpaces;
 using LibreHardwareMonitor.Windows.Forms.Utilities;
 
 namespace LibreHardwareMonitor.Windows.Forms.UI;
@@ -87,6 +88,9 @@ public class SensorNode : Node
                 break;
             case SensorType.Humidity:
                 Format = "{0:F0} %";
+                break;
+            case SensorType.Health:
+                Format = "{0}";
                 break;
         }
 
@@ -203,6 +207,10 @@ public class SensorNode : Node
                 case SensorType.TimeSpan:
                     {
                         return string.Format(Format, TimeSpan.FromSeconds(value.Value));
+                    }
+                case SensorType.Health:
+                    {
+                        return $"{(StorageHealth)value}";
                     }
                 default:
                     {

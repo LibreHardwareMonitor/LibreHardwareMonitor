@@ -12,6 +12,7 @@ using System.Drawing.Text;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using LibreHardwareMonitor.Hardware;
+using LibreHardwareMonitor.Hardware.Storage.StorageSpaces;
 using LibreHardwareMonitor.Windows.Forms.Utilities;
 
 namespace LibreHardwareMonitor.Windows.Forms.UI;
@@ -167,6 +168,8 @@ public class SensorNotifyIcon : IDisposable
                 return $"{TimeSpan.FromSeconds(Sensor.Value.Value):g}";
             case SensorType.Timing:
                 return $"{Sensor.Value.Value:F3}";
+            case SensorType.Health:
+                return $"{(StorageHealth)Sensor.Value}";
             case SensorType.Clock:
             case SensorType.Fan:
             case SensorType.Flow:
@@ -294,6 +297,7 @@ public class SensorNotifyIcon : IDisposable
             case SensorType.Conductivity: format = "\n{0}: {1:F1} µS/cm"; break;
             case SensorType.Humidity: format = "\n{0}: {1:F0} %"; break;
             case SensorType.Timing: format = "\n{0}: {1:F3} ns"; break;
+            case SensorType.Health: format = "\n{0}: {1}"; break;
         }
 
         string formattedValue = string.Format(format, Sensor.Name, Sensor.Value);
@@ -306,6 +310,10 @@ public class SensorNotifyIcon : IDisposable
         else if (Sensor.SensorType == SensorType.TimeSpan && Sensor.Value.HasValue)
         {
             formattedValue = string.Format(format, Sensor.Name, TimeSpan.FromSeconds(Sensor.Value.Value));
+        }
+        else if (Sensor.SensorType == SensorType.Health && Sensor.Value.HasValue)
+        {
+            formattedValue = string.Format(format, Sensor.Name, (StorageHealth)Sensor.Value);
         }
         else if (Sensor.SensorType == SensorType.Data)
         {
