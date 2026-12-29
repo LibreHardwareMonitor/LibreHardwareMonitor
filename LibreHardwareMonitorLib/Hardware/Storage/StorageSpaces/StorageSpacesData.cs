@@ -210,11 +210,11 @@ internal static class StorageSpacesData
         switch (healthStatus)
         {
             case 0:
-                return SensorHealth.Healthy;
+                return (float)StorageHealth.Healthy;
             case 1:
-                return SensorHealth.Warning;
+                return (float)StorageHealth.Warning;
             case 2:
-                return SensorHealth.Critical;
+                return (float)StorageHealth.Critical;
             default:
                 return null;
         }
@@ -225,7 +225,17 @@ internal static class StorageSpacesData
     /// </summary>
     public static string GetHealthStatusText(int? healthStatus)
     {
-        return healthStatus == 2 ? "Unhealthy" : SensorHealth.ToDisplayString(ToSensorValue(healthStatus));
+        switch (healthStatus)
+        {
+            case 0:
+                return "Healthy";
+            case 1:
+                return "Warning";
+            case 2:
+                return "Unhealthy";
+            default:
+                return "Unknown";
+        }
     }
 
     /// <summary>

@@ -9,6 +9,7 @@ using System.Drawing;
 using System.Globalization;
 using System.Text;
 using LibreHardwareMonitor.Hardware;
+using LibreHardwareMonitor.Hardware.Storage.StorageSpaces;
 using LibreHardwareMonitor.Windows.Forms.Utilities;
 
 namespace LibreHardwareMonitor.Windows.Forms.UI;
@@ -209,7 +210,7 @@ public class SensorNode : Node
                     }
                 case SensorType.Health:
                     {
-                        return SensorHealth.ToDisplayString(value);
+                        return $"{(StorageHealth)value}";
                     }
                 default:
                     {

@@ -12,6 +12,7 @@ using System.Drawing.Text;
 using System.Runtime.InteropServices;
 using System.Windows.Forms;
 using LibreHardwareMonitor.Hardware;
+using LibreHardwareMonitor.Hardware.Storage.StorageSpaces;
 using LibreHardwareMonitor.Windows.Forms.Utilities;
 
 namespace LibreHardwareMonitor.Windows.Forms.UI;
@@ -168,7 +169,7 @@ public class SensorNotifyIcon : IDisposable
             case SensorType.Timing:
                 return $"{Sensor.Value.Value:F3}";
             case SensorType.Health:
-                return SensorHealth.ToDisplayString(Sensor.Value);
+                return $"{(StorageHealth)Sensor.Value}";
             case SensorType.Clock:
             case SensorType.Fan:
             case SensorType.Flow:
