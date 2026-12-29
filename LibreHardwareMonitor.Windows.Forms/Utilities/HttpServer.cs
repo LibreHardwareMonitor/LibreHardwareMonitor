@@ -27,6 +27,9 @@ namespace LibreHardwareMonitor.Windows.Forms.Utilities;
 
 public class HttpServer
 {
+    private const string SessionIntervalPath = "/api/session/update-interval";
+    private const string SessionCategoriesPath = "/api/session/categories";
+
     private readonly HttpListener _listener;
     private readonly object _requestLock = new();
     private readonly Node _root;
@@ -76,6 +79,10 @@ public class HttpServer
     public string ListenerIp { get; set; }
 
     public int ListenerPort { get; set; }
+
+    internal Func<int?, Task<int?>> SessionUpdateInterval { get; set; }
+
+    internal Func<string[], bool?, Task<Dictionary<string, bool>>> SessionCategories { get; set; }
 
     public void SetPassword(string plainPassword)
     {
@@ -345,15 +352,17 @@ public class HttpServer
             return false;
         }
 
+        return IsForeignBrowserRequest(request) || !IsLocalMachine(request.Url.Host);
+    }
+
+    private bool IsForeignBrowserRequest(HttpListenerRequest request)
+    {
         string site = request.Headers["Sec-Fetch-Site"];
         if (site != null && !string.Equals(site, "same-origin", StringComparison.OrdinalIgnoreCase) && !string.Equals(site, "none", StringComparison.OrdinalIgnoreCase))
             return true;
 
         string origin = request.Headers["Origin"];
-        if (origin != null && !IsSameOrigin(origin, request.Url))
-            return true;
-
-        return !IsLocalMachine(request.Url.Host);
+        return origin != null && !IsSameOrigin(origin, request.Url);
     }
 
     private bool IsSameOrigin(string origin, Uri target)
@@ -382,6 +391,102 @@ public class HttpServer
         {
             return false;
         }
+    }
+
+    private bool CanHandleSessionRequest(HttpListenerContext context, bool enabled)
+    {
+        HttpListenerRequest request = context.Request;
+        HttpListenerResponse response = context.Response;
+        response.AddHeader("Cache-Control", "no-store");
+
+        if (!enabled || ListenerIp != IPAddress.Loopback.ToString())
+        {
+            response.StatusCode = (int)HttpStatusCode.NotFound;
+            return false;
+        }
+
+        string host = request.Headers["Host"];
+        if (!(host == $"{ListenerIp}:{ListenerPort}" || (ListenerPort == 80 && host == ListenerIp)) ||
+            !IPAddress.IsLoopback(request.LocalEndPoint.Address) || !IPAddress.IsLoopback(request.RemoteEndPoint.Address) ||
+            IsForeignBrowserRequest(request))
+        {
+            response.StatusCode = (int)HttpStatusCode.Forbidden;
+            return false;
+        }
+
+        if (request.HttpMethod is not ("GET" or "PUT"))
+        {
+            response.StatusCode = (int)HttpStatusCode.MethodNotAllowed;
+            response.AddHeader("Allow", "GET, PUT");
+            return false;
+        }
+
+        if (request.HasEntityBody || (request.HttpMethod == "GET" && request.QueryString.Count != 0))
+        {
+            response.StatusCode = (int)HttpStatusCode.BadRequest;
+            return false;
+        }
+
+        return true;
+    }
+
+    private async Task HandleSessionRequestAsync(HttpListenerContext context)
+    {
+        HttpListenerRequest request = context.Request;
+        HttpListenerResponse response = context.Response;
+        var updateInterval = SessionUpdateInterval;
+        var categories = SessionCategories;
+        bool categoryRequest = request.Url.AbsolutePath == SessionCategoriesPath;
+        if (!CanHandleSessionRequest(context, categoryRequest ? categories != null : updateInterval != null))
+            return;
+
+        bool put = request.HttpMethod == "PUT";
+        NameValueCollection query = request.QueryString;
+        object result;
+        try
+        {
+            if (categoryRequest)
+            {
+                string[] names = null;
+                bool enabled = false;
+                if (put && (query.Count != 2 || query.GetValues("names")?.Length != 1 ||
+                            query.GetValues("enabled")?.Length != 1 || !bool.TryParse(query["enabled"], out enabled) ||
+                            !StartupOptions.TryParseCategories(query["names"], out names)))
+                {
+                    response.StatusCode = (int)HttpStatusCode.BadRequest;
+                    return;
+                }
+
+                result = await categories(names, put ? enabled : null);
+            }
+            else
+            {
+                int milliseconds = 0;
+                if (put && (query.Count != 1 || !int.TryParse(query["milliseconds"], NumberStyles.None, CultureInfo.InvariantCulture, out milliseconds) ||
+                            !StartupOptions.IsSupportedUpdateInterval(milliseconds)))
+                {
+                    response.StatusCode = (int)HttpStatusCode.BadRequest;
+                    return;
+                }
+
+                int? current = await updateInterval(put ? milliseconds : null);
+                result = current.HasValue ? new { milliseconds = current.Value } : null;
+            }
+        }
+        catch (Exception ex)
+        {
+            System.Diagnostics.Debug.WriteLine($"Session request failed: {ex}");
+            response.StatusCode = (int)HttpStatusCode.InternalServerError;
+            return;
+        }
+
+        if (result == null)
+        {
+            response.StatusCode = (int)HttpStatusCode.ServiceUnavailable;
+            return;
+        }
+
+        await SendResponseAsync(response, System.Text.Json.JsonSerializer.Serialize(result), "application/json");
     }
 
     // Handles http POST requests in a REST like manner.
@@ -475,7 +580,11 @@ public class HttpServer
             }
         }
 
-        if (authenticated && IsForbidden(request))
+        if (authenticated && request.Url.AbsolutePath is SessionCategoriesPath or SessionIntervalPath)
+        {
+            await HandleSessionRequestAsync(context);
+        }
+        else if (authenticated && IsForbidden(request))
         {
             context.Response.StatusCode = 403;
             await SendResponseAsync(context.Response, System.Text.Json.JsonSerializer.Serialize(new Dictionary<string, object>

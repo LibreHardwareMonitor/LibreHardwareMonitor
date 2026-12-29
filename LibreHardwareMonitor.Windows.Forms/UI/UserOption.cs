@@ -36,17 +36,19 @@ public class UserOption
     public bool Value
     {
         get { return _value; }
-        set
-        {
-            if (_value != value)
-            {
-                _value = value;
-                if (_name != null)
-                    _settings.SetValue(_name, value);
-                _menuItem.Checked = value;
-                _changed?.Invoke(this, null);
-            }
-        }
+        set { SetValue(value, persist: true); }
+    }
+
+    internal void SetValue(bool value, bool persist)
+    {
+        if (_value == value)
+            return;
+
+        _value = value;
+        if (persist && _name != null)
+            _settings.SetValue(_name, value);
+        _menuItem.Checked = value;
+        _changed?.Invoke(this, null);
     }
 
     public event EventHandler Changed
