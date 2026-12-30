@@ -7991,6 +7991,14 @@ internal sealed class SuperIOHardware : Hardware
             case Manufacturer.Gigabyte:
                 switch (model)
                 {
+                    case Model.B650E_AORUS_TACHYON: // ITE IT5701
+                        t.Add(new Temperature("Temperature #1", 0));
+                        t.Add(new Temperature("Temperature #2", 1));
+                        f.Add(new Fan("System Fan #7 / Pump", 0));
+                        c.Add(new Control("System Fan #7 / Pump", 0));
+                        break;
+
+                    case Model.B650E_AORUS_MASTER: // ITE IT5701
                     case Model.X670E_AORUS_MASTER: // ITE IT5701
                     case Model.X870E_AORUS_MASTER_X3D: // ITE IT5701
                     case Model.X870E_AORUS_MASTER_X3D_ICE: // ITE IT5701
