@@ -71,6 +71,20 @@ internal sealed class GigabyteController : IGigabyteController
         return true;
     }
 
+    /// <summary>
+    /// The driver only gives access to the enable register.
+    /// </summary>
+    public bool Read(ushort offset, byte[] buffer)
+    {
+        return false;
+    }
+
+    /// <inheritdoc cref="Read" />
+    public bool Write(ushort offset, byte value)
+    {
+        return false;
+    }
+
     public void Restore()
     {
         if (!_acquired || !_access.TryRelease())

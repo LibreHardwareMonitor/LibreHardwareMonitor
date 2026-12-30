@@ -244,6 +244,10 @@ internal sealed class SuperIOHardware : Hardware
                 GetIteConfigurationsC(superIO, manufacturer, model, v, t, f, c);
                 break;
 
+            case Chip.IT5701:
+                GetIteConfigurationsD(superIO, manufacturer, model, v, t, f, c);
+                break;
+
             case Chip.F71858:
                 v.Add(new Voltage("VCC3V", 0, 150, 150));
                 v.Add(new Voltage("VSB3V", 1, 150, 150));
@@ -7976,6 +7980,37 @@ internal sealed class SuperIOHardware : Hardware
                 for (int i = 0; i < superIO.Controls.Length; i++)
                     c.Add(new Control("Fan #" + (i + 1), i));
 
+                break;
+        }
+    }
+
+    private static void GetIteConfigurationsD(ISuperIO superIO, Manufacturer manufacturer, Model model, IList<Voltage> v, IList<Temperature> t, IList<Fan> f, IList<Control> c)
+    {
+        switch (manufacturer)
+        {
+            case Manufacturer.Gigabyte:
+                switch (model)
+                {
+                    case Model.X670E_AORUS_MASTER: // ITE IT5701
+                    case Model.X870E_AORUS_MASTER_X3D: // ITE IT5701
+                    case Model.X870E_AORUS_MASTER_X3D_ICE: // ITE IT5701
+                        t.Add(new Temperature("Temperature #1", 0));
+                        t.Add(new Temperature("Temperature #2", 1));
+                        f.Add(new Fan("System Fan #7 / Pump", 0));
+                        f.Add(new Fan("System Fan #8 / Pump", 1));
+                        c.Add(new Control("System Fan #7 / Pump", 0));
+                        c.Add(new Control("System Fan #8 / Pump", 1));
+                        break;
+
+                    default:
+                        GetDefaultConfiguration(superIO, v, t, f, c);
+                        break;
+                }
+
+                break;
+
+            default:
+                GetDefaultConfiguration(superIO, v, t, f, c);
                 break;
         }
     }
