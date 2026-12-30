@@ -56,7 +56,7 @@ internal class IT879xEcioPort
 
     private bool Init(byte command, ushort offset)
     {
-        if (!WriteToRegister(command))
+        if (!DiscardOldAnswer() || !WriteToRegister(command))
         {
             return false;
         }
@@ -69,6 +69,25 @@ internal class IT879xEcioPort
         if (!WriteToValue((byte)(offset & 0xFF)))
         {
             return false;
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    /// A program that is stopped in the middle of a read leaves the answer behind. The next read would take it for its own,
+    /// and all reads after that would be one answer late.
+    /// </summary>
+    private bool DiscardOldAnswer()
+    {
+        if (!WaitIBE())
+        {
+            return false;
+        }
+
+        if ((_lpcPort.ReadIoPort(EcioRegisterPort) & 1) != 0)
+        {
+            _lpcPort.ReadIoPort(EcioValuePort);
         }
 
         return true;
