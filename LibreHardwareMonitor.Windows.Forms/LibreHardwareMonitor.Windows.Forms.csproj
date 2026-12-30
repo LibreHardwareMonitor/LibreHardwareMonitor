@@ -39,6 +39,7 @@
 
   <ItemGroup>
     <Reference Include="System.Configuration.Install" />
+    <Reference Include="System.Net.Http" Condition="'$(TargetFramework)' == 'net472'" />
     <Reference Include="System.Web" />
   </ItemGroup>
 

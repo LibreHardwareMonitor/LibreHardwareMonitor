@@ -14,6 +14,7 @@ using System.IO;
 using System.IO.Compression;
 using System.Linq;
 using System.Net;
+using System.Net.Http.Headers;
 using System.Reflection;
 using System.Security.Cryptography;
 using System.Text;
@@ -132,7 +133,8 @@ public class HttpServer
             _listener.Start();
 
             _cts = new CancellationTokenSource();
-            _listenerTask = Task.Run(() => ProcessRequestsAsync(_cts.Token));
+            CancellationToken token = _cts.Token;
+            _listenerTask = Task.Run(() => ProcessRequestsAsync(token));
         }
         catch (Exception)
         {
@@ -150,8 +152,9 @@ public class HttpServer
         try
         {
             _cts?.Cancel();
-            _listenerTask?.Wait(TimeSpan.FromSeconds(5)); // Graceful wait
+            // Cancellation alone cannot wake a pending GetContextAsync.
             _listener?.Stop();
+            _listenerTask?.Wait(TimeSpan.FromSeconds(5));
             _cts?.Dispose();
         }
         catch (HttpListenerException)
@@ -200,7 +203,7 @@ public class HttpServer
             try
             {
                 var context = await _listener.GetContextAsync();
-                _ = Task.Run(() => HandleContextAsync(context), cancellationToken);
+                _ = Task.Run(() => HandleContextAsync(context));
             }
             catch (HttpListenerException ex) when (ex.ErrorCode == 50)
             {
@@ -228,7 +231,8 @@ public class HttpServer
         IDictionary<string, string> dict = new Dictionary<string, string>();
         foreach (string k in col.AllKeys)
         {
-            dict.Add(k, col[k]);
+            if (k != null)
+                dict.Add(k, col[k]);
         }
 
         return dict;
@@ -344,7 +348,7 @@ public class HttpServer
     {
         string action = HttpUtility.ParseQueryString(request.Url.Query)["action"];
         if ((action == null || string.Equals(action, "Get", StringComparison.OrdinalIgnoreCase)) &&
-            !request.RawUrl.Contains("ResetAllMinMax", StringComparison.OrdinalIgnoreCase))
+            request.Url.AbsolutePath != "/ResetAllMinMax")
         {
             return false;
         }
@@ -503,7 +507,7 @@ public class HttpServer
                     }
                 case "GET":
                     {
-                        string requestedFile = request.RawUrl.Substring(1);
+                        string requestedFile = request.Url.AbsolutePath.Substring(1);
 
                         if (requestedFile == "data.json")
                         {
@@ -511,25 +515,25 @@ public class HttpServer
                             return;
                         }
 
-                        if (requestedFile.Contains("images_icon"))
+                        if (requestedFile.StartsWith("images_icon/", StringComparison.Ordinal))
                         {
-                            await ServeResourceImageAsync(context.Response, requestedFile.Replace("images_icon/", string.Empty));
+                            await ServeResourceImageAsync(context.Response, requestedFile.Substring("images_icon/".Length));
                             return;
                         }
 
-                        if (requestedFile.StartsWith("metrics?") || requestedFile == "metrics")
+                        if (requestedFile == "metrics")
                         {
                             await SendPrometheusAsync(context.Response, request);
                             return;
                         }
 
-                        if (requestedFile.Contains("Sensor"))
+                        if (requestedFile == "Sensor")
                         {
                             await SendJsonSensorAsync(context.Response, request);
                             return;
                         }
 
-                        if (requestedFile.Contains("ResetAllMinMax"))
+                        if (requestedFile == "ResetAllMinMax")
                         {
                             await SendJsonAsync(context.Response, request, resetMinMax: true);
                             return;
@@ -546,7 +550,8 @@ public class HttpServer
                     }
                 default:
                     {
-                        context.Response.StatusCode = 404;
+                        context.Response.StatusCode = (int)HttpStatusCode.MethodNotAllowed;
+                        context.Response.AddHeader("Allow", "GET, POST");
                         break;
                     }
             }
@@ -684,28 +689,41 @@ public class HttpServer
         ));
     }
 
+    private static bool AcceptsGzip(string header)
+    {
+        if (string.IsNullOrEmpty(header))
+            return false;
+
+        // An explicit gzip;q=0 takes precedence over a wildcard in either order.
+        bool wildcard = false;
+        foreach (string value in header.Split(','))
+        {
+            if (!StringWithQualityHeaderValue.TryParse(value.Trim(), out var encoding))
+                continue;
+
+            if (encoding.Value.Equals("gzip", StringComparison.OrdinalIgnoreCase))
+                return encoding.Quality != 0;
+
+            if (encoding.Value == "*")
+                wildcard = encoding.Quality != 0;
+        }
+
+        return wildcard;
+    }
+
     private async Task SendJsonAsync(HttpListenerResponse response, HttpListenerRequest request, bool resetMinMax = false)
     {
         if (!TryRunHardwareRequest(response, () => BuildJsonResponse(resetMinMax), out byte[] buffer))
             return;
 
-        bool acceptGzip;
-        try
-        {
-            acceptGzip = (request != null) && (request.Headers["Accept-Encoding"].IndexOf("gzip", StringComparison.OrdinalIgnoreCase) >= 0);
-        }
-        catch
-        {
-            acceptGzip = false;
-        }
-
+        response.AddHeader("Vary", "Accept-Encoding");
         response.AddHeader("Cache-Control", "no-cache");
         response.AddHeader("Access-Control-Allow-Origin", "*");
         response.ContentType = "application/json";
 
         try
         {
-            if (acceptGzip)
+            if (AcceptsGzip(request.Headers["Accept-Encoding"]))
             {
                 response.AddHeader("Content-Encoding", "gzip");
                 using var ms = new MemoryStream();
@@ -943,7 +961,18 @@ public class HttpServer
         string BuildResponse()
         {
             var sensorData = new Dictionary<string, object>();
-            HandleSensorRequest(request, sensorData);
+            // GET runs on a detached task. Return a response even when sensor validation fails.
+            try
+            {
+                HandleSensorRequest(request, sensorData);
+            }
+            catch (Exception ex) when (ex is ArgumentException or FormatException or OverflowException)
+            {
+                response.StatusCode = (int)HttpStatusCode.BadRequest;
+                sensorData["result"] = "fail";
+                sensorData["message"] = ex.Message;
+            }
+
             return System.Text.Json.JsonSerializer.Serialize(sensorData);
         }
     }
