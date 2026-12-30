@@ -28,7 +28,6 @@ internal class IT87XX : ISuperIO
     private readonly bool _hasExtReg;
     private readonly bool _hasVoltageLowBits; // Voltages have 10 bits: 8 in bank 0 and 2 in bank 2.
     private readonly bool[] _initialFanOutputModeEnabled = new bool[3]; // Initial Fan Controller Main Control Register value.
-    private readonly byte[][] _initialFanCurves = new byte[MaxFanHeaders][];
     private readonly byte[] _initialFanPwmControl = new byte[MaxFanHeaders]; // This will also store the 2nd control register value.
     private readonly byte[] _initialFanPwmControlExt = new byte[MaxFanHeaders];
     private readonly LpcPort _port;
@@ -38,7 +37,7 @@ internal class IT87XX : ISuperIO
     private readonly byte _version;
     private readonly float _voltageGain;
     private readonly IGigabyteController _gigabyteController;
-    private readonly bool _keepGigabyteControllerEnabled;
+    private readonly GigabyteFanCurve[] _gigabyteFanCurves; // Only if the fans have to be controlled through the EC.
 
     public IT87XX
     (
@@ -59,7 +58,6 @@ internal class IT87XX : ISuperIO
         _version = version;
         _gpioAddress = gpioAddress;
         _gigabyteController = gigabyteController;
-        _keepGigabyteControllerEnabled = keepGigabyteControllerEnabled;
         _requiresBankSelect = false;
 
         Chip = chip;
@@ -242,6 +240,13 @@ internal class IT87XX : ISuperIO
 
         _fansDisabled = new bool[Fans.Length];
 
+        if (keepGigabyteControllerEnabled)
+        {
+            _gigabyteFanCurves = new GigabyteFanCurve[Controls.Length];
+            for (int i = 0; i < _gigabyteFanCurves.Length; i++)
+                _gigabyteFanCurves[i] = new GigabyteFanCurve(gigabyteController, (ushort)(GigabyteFanCurve.IT879xAddress + GigabyteFanCurve.Stride * i));
+        }
+
         // Voltage gain varies by model.
         // Conflicting reports on IT8792E: either 0.0109 in linux drivers or 0.011 comparing with Gigabyte board & SIV SW.
         _voltageGain = chip switch
@@ -328,9 +333,13 @@ internal class IT87XX : ISuperIO
         try
         {
             // An IT5701 on the same EC only works while the controller is enabled, so drive the fan through its EC curve instead.
-            if (_keepGigabyteControllerEnabled)
+            if (_gigabyteFanCurves != null)
             {
-                SetEcControl(index, value);
+                if (value.HasValue)
+                    _gigabyteFanCurves[index].SetDuty(value.Value);
+                else
+                    _gigabyteFanCurves[index].Restore();
+
                 return;
             }
 
@@ -688,58 +697,6 @@ internal class IT87XX : ISuperIO
             if (_gigabyteController != null && _restoreDefaultFanPwmControlRequired.All(e => !e))
                 _gigabyteController.Restore();
         }
-    }
-
-    private void SetEcControl(int index, byte? value)
-    {
-        if (!value.HasValue)
-        {
-            RestoreDefaultFanCurve(index);
-            return;
-        }
-
-        // The first time, save the fan's curve and flatten it, so the EC holds the duty at any temperature.
-        if (!_restoreDefaultFanPwmControlRequired[index])
-        {
-            if (!SaveDefaultFanCurve(index))
-                return;
-
-            _gigabyteController.Enable(true);
-            GigabyteFanCurve.Flatten(GetFanCurve(index), WriteEc);
-        }
-
-        GigabyteFanCurve.SetDuty(GetFanCurve(index), value.Value, WriteEc);
-    }
-
-    private static ushort GetFanCurve(int index)
-    {
-        return (ushort)(GigabyteFanCurve.IT879xAddress + GigabyteFanCurve.Stride * index);
-    }
-
-    private bool SaveDefaultFanCurve(int index)
-    {
-        byte[] curve = new byte[GigabyteFanCurve.Length];
-        if (!_gigabyteController.Read(GetFanCurve(index), curve))
-            return false;
-
-        _initialFanCurves[index] = curve;
-        _restoreDefaultFanPwmControlRequired[index] = true;
-        return true;
-    }
-
-    private void RestoreDefaultFanCurve(int index)
-    {
-        // Like RestoreDefaultFanPwmControl, only hand back fans this instance has taken.
-        if (_restoreDefaultFanPwmControlRequired[index])
-        {
-            GigabyteFanCurve.Restore(GetFanCurve(index), _initialFanCurves[index], WriteEc);
-            _restoreDefaultFanPwmControlRequired[index] = false;
-        }
-    }
-
-    private void WriteEc(ushort address, byte value)
-    {
-        _gigabyteController.Write(address, value);
     }
 
     // ReSharper disable InconsistentNaming

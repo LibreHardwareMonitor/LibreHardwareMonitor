@@ -29,8 +29,7 @@ internal class IT5701 : ISuperIO
     private const int RegisterCount = FanSpeedRegister + 2 * FanCount;
 
     private readonly IGigabyteController _controller;
-    private readonly byte[][] _initialFanCurves = new byte[FanCount][];
-    private readonly bool[] _restoreDefaultFanControlRequired = new bool[FanCount];
+    private readonly GigabyteFanCurve[] _fanCurves = new GigabyteFanCurve[FanCount];
 
     private IT5701(IGigabyteController controller)
     {
@@ -38,6 +37,9 @@ internal class IT5701 : ISuperIO
         Controls = new float?[FanCount];
         Fans = new float?[FanCount];
         Temperatures = new float?[FanCount];
+
+        for (int i = 0; i < FanCount; i++)
+            _fanCurves[i] = new GigabyteFanCurve(controller, (ushort)(BaseAddress + FanCurveRegister + GigabyteFanCurve.Stride * i));
     }
 
     public Chip Chip => Chip.IT5701;
@@ -81,22 +83,9 @@ internal class IT5701 : ISuperIO
         try
         {
             if (value.HasValue)
-            {
-                // The first time, save the fan's curve and flatten it, so the EC holds the duty at any temperature.
-                // The EC only follows its curves while the Gigabyte controller is enabled (EC 0x947).
-                if (!_restoreDefaultFanControlRequired[index] && SaveDefaultFanControl(index))
-                {
-                    _controller.Enable(true);
-                    GigabyteFanCurve.Flatten(GetFanCurve(index), Write);
-                }
-
-                if (_restoreDefaultFanControlRequired[index])
-                    GigabyteFanCurve.SetDuty(GetFanCurve(index), value.Value, Write);
-            }
+                _fanCurves[index].SetDuty(value.Value);
             else
-            {
-                RestoreDefaultFanControl(index);
-            }
+                _fanCurves[index].Restore();
         }
         finally
         {
@@ -120,12 +109,10 @@ internal class IT5701 : ISuperIO
 
                 // Where the applied duty reads 0 (e.g. X870E AORUS MASTER X3D ICE), report the duty in the curve of a fan
                 // this instance holds. Otherwise 0 means the BIOS curve is in control.
-                byte[] duty = { registers[PwmRegister + i] };
-                bool hasDuty = duty[0] != 0;
-                if (!hasDuty && _restoreDefaultFanControlRequired[i])
-                    hasDuty = Read((ushort)(GetFanCurve(i) + GigabyteFanCurve.DutyRegister), duty);
+                byte duty = registers[PwmRegister + i];
+                bool hasDuty = duty != 0 || _fanCurves[i].TryGetDuty(out duty);
 
-                Controls[i] = valid && hasDuty ? (float)Math.Round(duty[0] * 100.0 / 255.0) : null;
+                Controls[i] = valid && hasDuty ? (float)Math.Round(duty * 100.0 / 255.0) : null;
             }
 
             for (int i = 0; i < Temperatures.Length; i++)
@@ -184,39 +171,8 @@ internal class IT5701 : ISuperIO
         // The controller belongs to IT87XX, which disposes it.
     }
 
-    private static ushort GetFanCurve(int index)
-    {
-        return (ushort)(FanCurveRegister + GigabyteFanCurve.Stride * index);
-    }
-
-    private bool SaveDefaultFanControl(int index)
-    {
-        byte[] curve = new byte[GigabyteFanCurve.Length];
-        if (!Read(GetFanCurve(index), curve))
-            return false;
-
-        _initialFanCurves[index] = curve;
-        _restoreDefaultFanControlRequired[index] = true;
-        return true;
-    }
-
-    private void RestoreDefaultFanControl(int index)
-    {
-        // Only hand back fans this instance has taken, so another program's settings are left alone.
-        if (_restoreDefaultFanControlRequired[index])
-        {
-            GigabyteFanCurve.Restore(GetFanCurve(index), _initialFanCurves[index], Write);
-            _restoreDefaultFanControlRequired[index] = false;
-        }
-    }
-
     private bool Read(ushort register, byte[] buffer)
     {
         return _controller.Read((ushort)(BaseAddress + register), buffer);
-    }
-
-    private void Write(ushort register, byte value)
-    {
-        _controller.Write((ushort)(BaseAddress + register), value);
     }
 }
