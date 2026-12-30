@@ -11,10 +11,10 @@ internal sealed class PresentMonGroup : IGroup
 {
     private readonly PresentMonHardware _hardware;
 
-    public PresentMonGroup(ISettings settings, Func<uint> getProcessId)
+    public PresentMonGroup(ISettings settings)
     {
         if (!Software.OperatingSystem.IsUnix)
-            _hardware = new PresentMonHardware(settings, getProcessId);
+            _hardware = new PresentMonHardware(settings);
 
         Hardware = _hardware == null ? Array.Empty<IHardware>() : new IHardware[] { _hardware };
     }

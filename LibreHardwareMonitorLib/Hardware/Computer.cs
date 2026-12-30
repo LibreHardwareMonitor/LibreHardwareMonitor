@@ -99,13 +99,7 @@ public class Computer : IComputer
     }
 
     /// <summary>
-    /// Gets or sets the process to monitor with PresentMon. Zero follows the foreground window.
-    /// PresentMon monitoring must be enabled separately through <see cref="IsPresentMonEnabled"/>.
-    /// </summary>
-    public uint PresentMonProcessId { get; set; }
-
-    /// <summary>
-    /// Enables FPS sensors using the installed PresentMon service on Windows x64.
+    /// Enables FPS sensors for the foreground application using the installed PresentMon service on Windows x64.
     /// The service is contacted only when this option is enabled.
     /// </summary>
     public bool IsPresentMonEnabled
@@ -564,7 +558,7 @@ public class Computer : IComputer
                 yield return new MsiPsuGroup(_settings);
                 break;
             case HardwareCategoryKind.PresentMon:
-                yield return new PresentMonGroup(_settings, () => PresentMonProcessId);
+                yield return new PresentMonGroup(_settings);
                 break;
             case HardwareCategoryKind.Battery:
                 yield return new BatteryGroup(_settings);

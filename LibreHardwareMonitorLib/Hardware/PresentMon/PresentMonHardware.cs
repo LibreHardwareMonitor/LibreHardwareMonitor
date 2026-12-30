@@ -5,7 +5,6 @@
 using System;
 using System.Collections.Generic;
 using System.ComponentModel;
-using System.Diagnostics;
 using System.Globalization;
 using System.IO;
 using System.Runtime.InteropServices;
@@ -17,20 +16,17 @@ namespace LibreHardwareMonitor.Hardware.PresentMon;
 internal sealed class PresentMonHardware : Hardware
 {
     private readonly object _lock = new();
-    private readonly Func<uint> _getProcessId;
     private readonly Sensor _presentedFps;
     private readonly Sensor _displayedFps;
     private Interop.PresentMon _client;
     private uint _processId;
     private ulong _swapChain;
-    private long _nextAttempt;
     private string _status = "Waiting for the first update.";
     private bool _closed;
 
-    public PresentMonHardware(ISettings settings, Func<uint> getProcessId)
+    public PresentMonHardware(ISettings settings)
         : base("PresentMon", new Identifier("presentmon"), settings)
     {
-        _getProcessId = getProcessId;
         _presentedFps = new Sensor("Presented FPS", 0, SensorType.Factor, this, settings);
         _displayedFps = new Sensor("Displayed FPS", 1, SensorType.Factor, this, settings);
         ActivateSensor(_presentedFps);
@@ -48,9 +44,7 @@ internal sealed class PresentMonHardware : Hardware
                 return new SortedDictionary<string, string>
                 {
                     ["Process ID"] = _processId.ToString(CultureInfo.InvariantCulture),
-                    ["Swap chain"] = "0x" + _swapChain.ToString("X", CultureInfo.InvariantCulture),
-                    ["Status"] = _status,
-                    ["Window"] = "1000 ms; 200 ms offset"
+                    ["Status"] = _status
                 };
             }
         }
@@ -69,42 +63,40 @@ internal sealed class PresentMonHardware : Hardware
                 return;
             }
 
-            uint processId = _getProcessId();
-            if (processId == 0)
-                PInvoke.GetWindowThreadProcessId(PInvoke.GetForegroundWindow(), out processId);
+            if (PInvoke.GetWindowThreadProcessId(PInvoke.GetForegroundWindow(), out uint processId) == 0)
+                processId = 0;
 
-            // Each process owns its own swap chains. Never carry extrema across applications.
-            if (processId != _processId)
-            {
-                ReleaseClient();
-                _processId = processId;
-                ResetHistory();
-            }
+            UpdateProcess(processId);
+        }
+    }
 
-            if (processId == 0)
-            {
-                _status = "No foreground application.";
-                SetUnavailable();
-                return;
-            }
+    private void UpdateProcess(uint processId)
+    {
+        // Each process owns its own swap chains. Never carry extrema across applications.
+        if (processId != _processId)
+        {
+            ReleaseClient();
+            _processId = processId;
+            ResetHistory();
+        }
 
-            if (Stopwatch.GetTimestamp() < _nextAttempt)
-                return;
+        if (processId == 0)
+        {
+            _status = "No foreground application.";
+            return;
+        }
 
-            try
-            {
-                UpdateFrameRates();
-            }
-            catch (Exception exception) when (exception is InvalidOperationException or Win32Exception or
-                                             IOException or UnauthorizedAccessException or SecurityException or
-                                             DllNotFoundException or EntryPointNotFoundException or BadImageFormatException)
-            {
-                _status = exception.Message;
-                ReleaseClient();
-                SetUnavailable();
-                // Retry after installation/service restart without continuously loading the DLL.
-                _nextAttempt = Stopwatch.GetTimestamp() + 5 * Stopwatch.Frequency;
-            }
+        try
+        {
+            UpdateFrameRates();
+        }
+        catch (Exception exception) when (exception is InvalidOperationException or Win32Exception or
+                                         IOException or UnauthorizedAccessException or SecurityException or
+                                         DllNotFoundException or EntryPointNotFoundException or BadImageFormatException)
+        {
+            _status = exception.Message;
+            ReleaseClient();
+            ResetSensors();
         }
     }
 
@@ -114,10 +106,6 @@ internal sealed class PresentMonHardware : Hardware
         {
             _client = new Interop.PresentMon(Interop.PresentMon.GetInstalledPath());
             _client.Track(_processId);
-            _status = "Waiting for frame data.";
-            // Allow the one-second statistics window to fill after changing targets.
-            _nextAttempt = Stopwatch.GetTimestamp() + Stopwatch.Frequency;
-            return;
         }
 
         (float? presented, float? displayed, ulong swapChain) = _client.Poll();
@@ -133,7 +121,7 @@ internal sealed class PresentMonHardware : Hardware
         _status = presented.HasValue ? "Tracking." : "No recent frame data.";
     }
 
-    private void SetUnavailable()
+    private void ResetSensors()
     {
         _presentedFps.Value = null;
         _displayedFps.Value = null;
@@ -142,7 +130,8 @@ internal sealed class PresentMonHardware : Hardware
     private void ResetHistory()
     {
         _swapChain = 0;
-        SetUnavailable();
+        ResetSensors();
+
         foreach (Sensor sensor in new[] { _presentedFps, _displayedFps })
         {
             sensor.ResetMin();
@@ -161,7 +150,7 @@ internal sealed class PresentMonHardware : Hardware
     {
         lock (_lock)
         {
-            return $"PresentMon\nProcess ID: {_processId}\nSwap chain: 0x{_swapChain:X}\n{_status}\n";
+            return $"PresentMon\nProcess ID: {_processId}\n{_status}\n";
         }
     }
 
@@ -171,7 +160,7 @@ internal sealed class PresentMonHardware : Hardware
         {
             _closed = true;
             ReleaseClient();
-            SetUnavailable();
+            ResetSensors();
         }
 
         base.Close();

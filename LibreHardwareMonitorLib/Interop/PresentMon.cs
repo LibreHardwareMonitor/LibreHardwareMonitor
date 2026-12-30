@@ -20,6 +20,7 @@ namespace LibreHardwareMonitor.Interop;
 // No PresentMon binaries, ETW consumer, or hardware telemetry are bundled here.
 internal sealed class PresentMon : IDisposable
 {
+    private const string DllName = "PresentMonAPI2.dll";
     private const int MaxSwapChains = 64;
     private const int FrameCapacity = 256;
     private FreeLibrarySafeHandle _module;
@@ -34,13 +35,6 @@ internal sealed class PresentMon : IDisposable
     private int _frameStride;
     private int _timestampOffset;
     private ulong _lastFrameTimestamp;
-    private CloseHandleDelegate _closeSession;
-    private CloseHandleDelegate _freeQuery;
-    private CloseHandleDelegate _freeFrameQuery;
-    private TrackProcessDelegate _startTracking;
-    private TrackProcessDelegate _stopTracking;
-    private PollDelegate _poll;
-    private PollDelegate _consumeFrames;
 
     internal PresentMon(string path)
     {
@@ -59,10 +53,11 @@ internal sealed class PresentMon : IDisposable
 
     private unsafe void OpenSession(string path)
     {
-        if (!Path.IsPathRooted(path) || !File.Exists(path))
+        if (!Path.IsPathRooted(path) || !File.Exists(path) ||
+            !string.Equals(Path.GetFileName(path), DllName, StringComparison.OrdinalIgnoreCase))
             throw new InvalidOperationException("The registered PresentMon middleware path is unavailable.");
 
-        // Never search the current directory for the middleware or its dependencies.
+        // Preload the registered service DLL so DllImport can bind by name without changing the process search path.
         fixed (char* pathPointer = path)
         {
             HMODULE module = PInvoke.LoadLibraryEx(pathPointer, default,
@@ -73,39 +68,44 @@ internal sealed class PresentMon : IDisposable
         if (_module.IsInvalid)
             throw new Win32Exception(Marshal.GetLastWin32Error());
 
-        Check(GetFunction<GetVersionDelegate>("pmGetApiVersion")(out ApiVersion version), "Get API version");
+        int status = pmGetApiVersion(out ApiVersion version);
+        if (status != 0)
+            throw new InvalidOperationException($"PresentMon: Get API version failed (PM_STATUS {status}).");
+
         if (version.Major != 3 || version.Minor < 4)
             throw new InvalidOperationException($"PresentMon API 3.4 or newer 3.x is required; found {version.Major}.{version.Minor}.");
 
-        _closeSession = GetFunction<CloseHandleDelegate>("pmCloseSession");
-        _freeQuery = GetFunction<CloseHandleDelegate>("pmFreeDynamicQuery");
-        _freeFrameQuery = GetFunction<CloseHandleDelegate>("pmFreeFrameQuery");
-        _startTracking = GetFunction<TrackProcessDelegate>("pmStartTrackingProcess");
-        _stopTracking = GetFunction<TrackProcessDelegate>("pmStopTrackingProcess");
-        _poll = GetFunction<PollDelegate>("pmPollDynamicQuery");
-        _consumeFrames = GetFunction<PollDelegate>("pmConsumeFrames");
-        Check(GetFunction<OpenSessionDelegate>("pmOpenSession")(out _session), "Open session");
+        status = pmOpenSession(out _session);
+        if (status != 0)
+            throw new InvalidOperationException($"PresentMon: Open session failed (PM_STATUS {status}).");
+
         // Flush more frequently than the query offset to include the last completed frames.
-        Check(GetFunction<SetPeriodDelegate>("pmSetEtwFlushPeriod")(_session, 100), "Set ETW flush period");
+        status = pmSetEtwFlushPeriod(_session, 100);
+        if (status != 0)
+            throw new InvalidOperationException($"PresentMon: Set ETW flush period failed (PM_STATUS {status}).");
     }
 
     private void RegisterFpsQuery()
     {
-        _elements = new[]
-        {
-            new QueryElement { Metric = Metric.SwapChainAddress, Stat = Statistic.NewestPoint }, // SWAP_CHAIN_ADDRESS, NEWEST_POINT (uint64)
-            new QueryElement { Metric = Metric.PresentedFps, Stat = Statistic.Average }, // PRESENTED_FPS, AVG (double)
-            new QueryElement { Metric = Metric.DisplayedFps, Stat = Statistic.Average } // DISPLAYED_FPS, AVG (double)
-        };
+        _elements =
+        [
+            new QueryElement { Metric = Metric.SwapChainAddress, Stat = Statistic.NewestPoint },
+            new QueryElement { Metric = Metric.PresentedFps, Stat = Statistic.Average },
+            new QueryElement { Metric = Metric.DisplayedFps, Stat = Statistic.Average }
+        ];
+
         // Average over one second, ending 200 ms behind real time so display events can arrive.
-        Check(GetFunction<RegisterQueryDelegate>("pmRegisterDynamicQuery")(
-            _session, out _query, _elements, (ulong)_elements.Length, 1000, 200), "Register FPS query");
+        int status = pmRegisterDynamicQuery(_session, out _query, _elements, (ulong)_elements.Length, 1000, 200);
+        if (status != 0)
+            throw new InvalidOperationException($"PresentMon: Register FPS query failed (PM_STATUS {status}).");
+
         // The SDK writes offsets back into each element. Fields need not be contiguous.
         ulong end = 0;
         foreach (QueryElement element in _elements)
         {
             if (element.DataSize != 8 || element.DataOffset > 4096)
                 throw new InvalidOperationException("Unexpected PresentMon query layout.");
+
             end = Math.Max(end, element.DataOffset + element.DataSize);
         }
 
@@ -118,11 +118,14 @@ internal sealed class PresentMon : IDisposable
     {
         // Dynamic queries can retain the last value when rendering stops. Use frame
         // timestamps to reject stale results instead of treating cached FPS as live data.
-        QueryElement[] frameElements = { new() { Metric = Metric.CpuStartQpc, Stat = Statistic.None } }; // CPU_START_QPC, NONE
-        Check(GetFunction<RegisterFrameQueryDelegate>("pmRegisterFrameQuery")(
-            _session, out _frameQuery, frameElements, 1, out uint frameSize), "Register freshness query");
-        if (frameSize < 8 || frameSize > 4096 || frameElements[0].DataSize != 8 ||
-            frameElements[0].DataOffset > frameSize - 8)
+        QueryElement[] frameElements = [new QueryElement { Metric = Metric.CpuStartQpc, Stat = Statistic.None }];
+
+        int status = pmRegisterFrameQuery(_session, out _frameQuery, frameElements, 1, out uint frameSize);
+        if (status != 0)
+            throw new InvalidOperationException($"PresentMon: Register freshness query failed (PM_STATUS {status}).");
+
+        if (frameSize < 8 || frameSize > 4096 ||
+            frameElements[0].DataSize != 8 || frameElements[0].DataOffset > frameSize - 8)
             throw new InvalidOperationException("Unexpected PresentMon frame query layout.");
 
         _frameStride = (int)frameSize;
@@ -147,13 +150,20 @@ internal sealed class PresentMon : IDisposable
         {
             uint previous = _processId;
             _processId = 0;
-            Check(_stopTracking(_session, previous), "Stop tracking");
+
+            int status = pmStopTrackingProcess(_session, previous);
+            if (status != 0)
+                throw new InvalidOperationException($"PresentMon: Stop tracking failed (PM_STATUS {status}).");
         }
 
         _lastFrameTimestamp = 0;
+
         if (processId != 0)
         {
-            Check(_startTracking(_session, processId), "Start tracking");
+            int status = pmStartTrackingProcess(_session, processId);
+            if (status != 0)
+                throw new InvalidOperationException($"PresentMon: Start tracking failed (PM_STATUS {status}).");
+
             _processId = processId;
         }
     }
@@ -165,7 +175,11 @@ internal sealed class PresentMon : IDisposable
 
         uint swapChains = MaxSwapChains;
         Array.Clear(_blob, 0, _blob.Length);
-        Check(_poll(_query, _processId, _blob, ref swapChains), "Poll FPS");
+
+        int status = pmPollDynamicQuery(_query, _processId, _blob, ref swapChains);
+        if (status != 0)
+            throw new InvalidOperationException($"PresentMon: Poll FPS failed (PM_STATUS {status}).");
+
         if (swapChains > MaxSwapChains)
             throw new InvalidOperationException("Invalid PresentMon swap chain count.");
 
@@ -176,7 +190,8 @@ internal sealed class PresentMon : IDisposable
             ulong address = BitConverter.ToUInt64(_blob, offset + (int)_elements[0].DataOffset);
             float? presented = ValidFps(BitConverter.ToDouble(_blob, offset + (int)_elements[1].DataOffset));
             float? displayed = ValidFps(BitConverter.ToDouble(_blob, offset + (int)_elements[2].DataOffset));
-            // A process can own multiple swap chains. Select the busiest; never sum them.
+
+            // Select the busiest swap chain when a process has several.
             if (address != 0 && presented > 0 && (!result.Presented.HasValue || presented > result.Presented))
                 result = (presented, displayed, address);
         }
@@ -190,7 +205,11 @@ internal sealed class PresentMon : IDisposable
         for (int batch = 0; batch < 16; batch++)
         {
             uint count = FrameCapacity;
-            Check(_consumeFrames(_frameQuery, _processId, _frames, ref count), "Read frame timestamps");
+
+            int status = pmConsumeFrames(_frameQuery, _processId, _frames, ref count);
+            if (status != 0)
+                throw new InvalidOperationException($"PresentMon: Read frame timestamps failed (PM_STATUS {status}).");
+
             if (count > FrameCapacity)
                 throw new InvalidOperationException("Invalid PresentMon frame count.");
 
@@ -210,32 +229,20 @@ internal sealed class PresentMon : IDisposable
     private static float? ValidFps(double value) =>
         double.IsNaN(value) || double.IsInfinity(value) || value < 0 || value > float.MaxValue ? null : (float)value;
 
-    private T GetFunction<T>(string name) where T : Delegate
-    {
-        IntPtr address = PInvoke.GetProcAddress(_module, name);
-        if (address == IntPtr.Zero)
-            throw new EntryPointNotFoundException(name);
-
-        return Marshal.GetDelegateForFunctionPointer<T>(address);
-    }
-
-    private static void Check(int status, string operation)
-    {
-        if (status != 0)
-            throw new InvalidOperationException($"PresentMon: {operation} failed (PM_STATUS {status}).");
-    }
-
     public void Dispose()
     {
         if (_session != IntPtr.Zero)
         {
             if (_processId != 0)
-                _stopTracking(_session, _processId);
+                pmStopTrackingProcess(_session, _processId);
+
             if (_frameQuery != IntPtr.Zero)
-                _freeFrameQuery(_frameQuery);
+                pmFreeFrameQuery(_frameQuery);
+
             if (_query != IntPtr.Zero)
-                _freeQuery(_query);
-            _closeSession(_session);
+                pmFreeDynamicQuery(_query);
+
+            pmCloseSession(_session);
         }
 
         _processId = 0;
@@ -279,20 +286,51 @@ internal sealed class PresentMon : IDisposable
         public ushort Patch;
     }
 
-    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    private delegate int GetVersionDelegate(out ApiVersion version);
-    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    private delegate int OpenSessionDelegate(out IntPtr session);
-    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    private delegate int CloseHandleDelegate(IntPtr handle);
-    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    private delegate int TrackProcessDelegate(IntPtr session, uint processId);
-    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    private delegate int SetPeriodDelegate(IntPtr session, uint periodMs);
-    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    private delegate int RegisterQueryDelegate(IntPtr session, out IntPtr query, [In, Out] QueryElement[] elements, ulong count, double window, double offset);
-    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    private delegate int RegisterFrameQueryDelegate(IntPtr session, out IntPtr query, [In, Out] QueryElement[] elements, ulong count, out uint size);
-    [UnmanagedFunctionPointer(CallingConvention.Cdecl)]
-    private delegate int PollDelegate(IntPtr query, uint processId, [In, Out] byte[] data, ref uint count);
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+    private static extern int pmGetApiVersion(out ApiVersion version);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+    private static extern int pmOpenSession(out IntPtr session);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+    private static extern int pmCloseSession(IntPtr session);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+    private static extern int pmSetEtwFlushPeriod(IntPtr session, uint periodMs);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+    private static extern int pmStartTrackingProcess(IntPtr session, uint processId);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+    private static extern int pmStopTrackingProcess(IntPtr session, uint processId);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+    private static extern int pmRegisterDynamicQuery(IntPtr session, out IntPtr query, [In, Out] QueryElement[] elements, ulong count, double window, double offset);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+    private static extern int pmFreeDynamicQuery(IntPtr query);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+    private static extern int pmPollDynamicQuery(IntPtr query, uint processId, [Out] byte[] data, ref uint count);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+    private static extern int pmRegisterFrameQuery(IntPtr session, out IntPtr query, [In, Out] QueryElement[] elements, ulong count, out uint size);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+    private static extern int pmFreeFrameQuery(IntPtr query);
+
+    [DllImport(DllName, CallingConvention = CallingConvention.Cdecl, ExactSpelling = true)]
+    [DefaultDllImportSearchPaths(DllImportSearchPath.System32)]
+    private static extern int pmConsumeFrames(IntPtr query, uint processId, [Out] byte[] data, ref uint count);
 }
