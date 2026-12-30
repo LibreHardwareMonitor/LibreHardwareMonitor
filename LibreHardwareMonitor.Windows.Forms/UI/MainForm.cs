@@ -73,7 +73,7 @@ public sealed partial class MainForm : Form
     private bool _driveWakeupEnabled;
     private bool _switchingHardwareDriver;
     private bool _closeAfterDriverSwitch;
-    private volatile bool _closing;
+    private bool _closing;
     private Form _plotForm;
     private UserRadioGroup _plotLocation;
     private CancellationTokenSource _resumeResetCancellationTokenSource;
