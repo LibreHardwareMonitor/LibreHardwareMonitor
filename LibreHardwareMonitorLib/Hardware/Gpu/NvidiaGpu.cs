@@ -953,10 +953,6 @@ internal sealed class NvidiaGpu : GenericGpu
                 maximum = maximum.HasValue ? Math.Max(maximum.Value, value.Value) : value.Value;
                 ActivateSensor(sensor);
             }
-            else
-            {
-                DeactivateSensor(sensor);
-            }
         }
 
         if (maximum.HasValue)
@@ -970,9 +966,6 @@ internal sealed class NvidiaGpu : GenericGpu
         else if (_driverHotSpotMaximumActive)
         {
             _hotSpotTemperature.Value = null;
-
-            DeactivateSensor(_hotSpotTemperature);
-
             _driverHotSpotMaximumActive = false;
         }
     }
@@ -1000,10 +993,6 @@ internal sealed class NvidiaGpu : GenericGpu
             if (value.HasValue)
             {
                 ActivateSensor(sensor);
-            }
-            else
-            {
-                DeactivateSensor(sensor);
             }
         }
     }
