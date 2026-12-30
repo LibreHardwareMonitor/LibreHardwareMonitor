@@ -29,10 +29,13 @@ namespace LibreHardwareMonitor.Windows.Forms.UI;
 public sealed partial class MainForm : Form
 {
     private const string HardwareDriverSettingName = "hardwareDriver";
+    private static readonly TimeSpan ResumeResetDelay = TimeSpan.FromSeconds(3);
+    private static readonly TimeSpan ResetShutdownTimeout = TimeSpan.FromSeconds(5);
 
     private ToolStripMenuItem _autoThemeMenuItem;
     private readonly UserOption _autoStart;
     private readonly Computer _computer;
+    private readonly object _computerResetLock = new();
     private readonly object _driveWakeupLock = new();
     private readonly SensorGadget _gadget;
     private readonly Logger _logger;
@@ -73,6 +76,7 @@ public sealed partial class MainForm : Form
     private bool _closing;
     private Form _plotForm;
     private UserRadioGroup _plotLocation;
+    private CancellationTokenSource _resumeResetCancellationTokenSource;
     private UserRadioGroup _splitPanelScalingSetting;
     private bool _selectionDragging;
     private IDictionary<ISensor, Color> _sensorPlotColors = new Dictionary<ISensor, Color>();
@@ -146,7 +150,7 @@ public sealed partial class MainForm : Form
 
         _computer = new Computer(_settings);
 
-        _systemTray = new SystemTray(_computer, _settings, _unitManager);
+        _systemTray = new SystemTray(_computer, _settings, _unitManager, this);
         _systemTray.HideShowCommand += HideShowClick;
         _systemTray.ExitCommand += ExitClick;
 
@@ -167,7 +171,7 @@ public sealed partial class MainForm : Form
         {
             // Windows
             treeView.RowHeight = Math.Max(treeView.Font.Height + 1, 18);
-            _gadget = new SensorGadget(_computer, _settings, _unitManager);
+            _gadget = new SensorGadget(_computer, _settings, _unitManager, this);
             _gadget.HideShowCommand += HideShowClick;
         }
 
@@ -250,6 +254,9 @@ public sealed partial class MainForm : Form
 
         InitializeHardwareDriverMenu();
 
+        // The options below add the hardware, which is passed to the UI thread and so needs the window handle.
+        _ = Handle;
+
         _readMainboardSensors = new UserOption("mainboardMenuItem", true, mainboardMenuItem, _settings);
         _readMainboardSensors.Changed += delegate { _computer.IsMotherboardEnabled = _readMainboardSensors.Value; };
 
@@ -297,7 +304,8 @@ public sealed partial class MainForm : Form
         celsiusMenuItem.Checked = _unitManager.TemperatureUnit == TemperatureUnit.Celsius;
         fahrenheitMenuItem.Checked = !celsiusMenuItem.Checked;
 
-        Server = new HttpServer(_root,
+        Server = new HttpServer(this,
+                                _root,
                                 _computer,
                                 _settings.GetValue("listenerIp", "?"),
                                 _settings.GetValue("listenerPort", 8085),
@@ -573,8 +581,7 @@ public sealed partial class MainForm : Form
 
     private void PowerModeChanged(object sender, Microsoft.Win32.PowerModeChangedEventArgs eventArgs)
     {
-        if (eventArgs.Mode == Microsoft.Win32.PowerModes.Resume)
-            _uiContext.Post(_ => ResetHardware(), null);
+        _uiContext.Post(_ => HandlePowerModeChanged(eventArgs.Mode), null);
     }
 
     private void SessionEnded(object sender, Microsoft.Win32.SessionEndedEventArgs eventArgs)
@@ -582,10 +589,107 @@ public sealed partial class MainForm : Form
         _uiContext.Send(_ => CloseApplication(), null);
     }
 
-    private void ResetHardware()
+    private void HandlePowerModeChanged(Microsoft.Win32.PowerModes mode)
     {
-        if (!_switchingHardwareDriver && !_closing)
-            _computer.Reset();
+        switch (mode)
+        {
+            case Microsoft.Win32.PowerModes.Suspend:
+                CancelPendingResumeReset();
+                timer.Enabled = false;
+                break;
+            case Microsoft.Win32.PowerModes.Resume:
+                ScheduleResumeReset();
+                break;
+        }
+    }
+
+    private void ScheduleResumeReset()
+    {
+        // Switching the driver opens the hardware again, so it does not need a reset as well.
+        if (_switchingHardwareDriver || _closing)
+            return;
+
+        CancelPendingResumeReset();
+        timer.Enabled = false;
+
+        CancellationTokenSource cancellationTokenSource = new();
+
+        lock (_computerResetLock)
+            _resumeResetCancellationTokenSource = cancellationTokenSource;
+
+        _ = ResetAfterResumeAsync(cancellationTokenSource);
+    }
+
+    private async Task ResetAfterResumeAsync(CancellationTokenSource cancellationTokenSource)
+    {
+        try
+        {
+            await Task.Delay(ResumeResetDelay, cancellationTokenSource.Token).ConfigureAwait(false);
+
+            await Task.Run(() =>
+            {
+                lock (_computerResetLock)
+                {
+                    if (!_closing && !cancellationTokenSource.IsCancellationRequested)
+                        _computer.Reset();
+                }
+            }, cancellationTokenSource.Token).ConfigureAwait(false);
+        }
+        catch (OperationCanceledException)
+        {
+            return;
+        }
+        catch (Exception e)
+        {
+            Debug.WriteLine(e);
+        }
+        finally
+        {
+            BeginInvoke(() =>
+            {
+                lock (_computerResetLock)
+                {
+                    cancellationTokenSource.Dispose();
+
+                    if (_resumeResetCancellationTokenSource != cancellationTokenSource || _closing)
+                        return;
+
+                    _resumeResetCancellationTokenSource = null;
+                    timer.Enabled = true;
+                }
+            });
+        }
+    }
+
+    private void CancelPendingResumeReset()
+    {
+        lock (_computerResetLock)
+        {
+            _resumeResetCancellationTokenSource?.Cancel();
+            _resumeResetCancellationTokenSource = null;
+        }
+    }
+
+    private void CloseComputer()
+    {
+        // A running reset cannot be cancelled, so do not close its resources on timeout.
+        if (!Monitor.TryEnter(_computerResetLock, ResetShutdownTimeout))
+        {
+            Debug.WriteLine("Skipping computer close because a reset is still running.");
+            return;
+        }
+
+        try
+        {
+            _resumeResetCancellationTokenSource?.Cancel();
+            _resumeResetCancellationTokenSource = null;
+
+            _computer.Close();
+        }
+        finally
+        {
+            Monitor.Exit(_computerResetLock);
+        }
     }
 
     private void InitializeTheme()
@@ -818,7 +922,7 @@ public sealed partial class MainForm : Form
 
     private void SubHardwareAdded(IHardware hardware, Node node)
     {
-        HardwareNode hardwareNode = new(hardware, _settings, _unitManager);
+        HardwareNode hardwareNode = new(hardware, _settings, _unitManager, this);
         hardwareNode.PlotSelectionChanged += PlotSelectionChanged;
         InsertSorted(node.Nodes, hardwareNode);
         foreach (IHardware subHardware in hardware.SubHardware)
@@ -836,26 +940,32 @@ public sealed partial class MainForm : Form
         if (hardware is StorageDevice device)
             ApplyDriveWakeup(device);
 
-        SubHardwareAdded(hardware, _root);
-        PlotSelectionChanged(this, null);
+        BeginInvoke(() =>
+        {
+            SubHardwareAdded(hardware, _root);
+            PlotSelectionChanged(this, null);
+        });
     }
 
     private void HardwareRemoved(IHardware hardware)
     {
-        List<HardwareNode> nodesToRemove = new();
-        foreach (Node node in _root.Nodes)
+        BeginInvoke(() =>
         {
-            if (node is HardwareNode hardwareNode && hardwareNode.Hardware == hardware)
-                nodesToRemove.Add(hardwareNode);
-        }
+            List<HardwareNode> nodesToRemove = new();
+            foreach (Node node in _root.Nodes)
+            {
+                if (node is HardwareNode hardwareNode && hardwareNode.Hardware == hardware)
+                    nodesToRemove.Add(hardwareNode);
+            }
 
-        foreach (HardwareNode hardwareNode in nodesToRemove)
-        {
-            _root.Nodes.Remove(hardwareNode);
-            hardwareNode.PlotSelectionChanged -= PlotSelectionChanged;
-        }
+            foreach (HardwareNode hardwareNode in nodesToRemove)
+            {
+                _root.Nodes.Remove(hardwareNode);
+                hardwareNode.PlotSelectionChanged -= PlotSelectionChanged;
+            }
 
-        PlotSelectionChanged(this, null);
+            PlotSelectionChanged(this, null);
+        });
     }
 
     private void NodeTextBoxText_DrawText(object sender, DrawEventArgs e)
@@ -1112,7 +1222,7 @@ public sealed partial class MainForm : Form
     {
         _switchingHardwareDriver = true;
 
-        bool timerWasEnabled = timer.Enabled;
+        CancelPendingResumeReset();
         timer.Stop();
 
         try
@@ -1150,7 +1260,7 @@ public sealed partial class MainForm : Form
             else
             {
                 Server.ResumeRequests();
-                timer.Enabled = timerWasEnabled && _computer.IsOpen;
+                timer.Enabled = _computer.IsOpen;
             }
         }
 
@@ -1303,9 +1413,12 @@ public sealed partial class MainForm : Form
 
         Visible = false;
         _systemTray.IsMainIconEnabled = false;
+
         timer.Enabled = false;
-        _computer.Close();
+
+        CloseComputer();
         SaveConfiguration();
+
         if (_runWebServer.Value)
             Server.Quit();
 
@@ -1657,9 +1770,15 @@ public sealed partial class MainForm : Form
         // disable the fallback MainIcon during reset, otherwise icon visibility
         // might be lost
         _systemTray.IsMainIconEnabled = false;
-        _computer.Reset();
-        // restore the MainIcon setting
-        _systemTray.IsMainIconEnabled = _minimizeToTray.Value;
+
+        lock (_computerResetLock)
+        {
+            if (!_closing)
+                _computer.Reset();
+        }
+
+        // restore the MainIcon setting, once the sensor icons queued by the reset are back
+        BeginInvoke(() => _systemTray.IsMainIconEnabled = _minimizeToTray.Value);
     }
 
     private void TreeView_MouseMove(object sender, MouseEventArgs e)

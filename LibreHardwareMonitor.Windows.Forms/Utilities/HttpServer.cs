@@ -20,6 +20,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 using System.Web;
+using System.Windows.Forms;
 using LibreHardwareMonitor.Hardware;
 using LibreHardwareMonitor.Windows.Forms.UI;
 
@@ -29,6 +30,7 @@ public class HttpServer
 {
     private readonly HttpListener _listener;
     private readonly object _requestLock = new();
+    private readonly Control _owner;
     private readonly Node _root;
     private readonly IElement _rootElement;
     private readonly Version _version = typeof(HttpServer).Assembly.GetName().Version;
@@ -38,8 +40,10 @@ public class HttpServer
     private int _activeRequests;
     private TaskCompletionSource<bool> _requestDrain;
 
-    public HttpServer(Node node, IElement rootElement, string ip, int port, bool authEnabled = false, string userName = "", string passwordSHA256 = "")
+    public HttpServer(Control owner, Node node, IElement rootElement, string ip, int port, bool authEnabled = false, string userName = "", string passwordSHA256 = "")
     {
+        _owner = owner ?? throw new ArgumentNullException(nameof(owner));
+
         _root = node;
         _rootElement = rootElement;
         ListenerIp = ip;
@@ -444,7 +448,8 @@ public class HttpServer
 
         try
         {
-            result = run();
+            // Nodes are changed on the UI thread, so they are read there too.
+            result = (T)_owner.Invoke(run);
             return true;
         }
         finally
