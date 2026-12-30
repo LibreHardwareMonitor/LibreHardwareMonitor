@@ -28,6 +28,8 @@ internal class IT5701 : ISuperIO
     private const ushort FanCurveRegister = 0x30; // A GigabyteFanCurve per fan.
     private const int RegisterCount = FanSpeedRegister + 2 * FanCount;
 
+    private const ushort ControllerEnableAddress = 0x947; // See EcioPortGigabyteController.
+
     private readonly IGigabyteController _controller;
     private readonly GigabyteFanCurve[] _fanCurves = new GigabyteFanCurve[FanCount];
 
@@ -101,7 +103,10 @@ internal class IT5701 : ISuperIO
         try
         {
             byte[] registers = new byte[RegisterCount];
-            bool valid = Read(0, registers);
+            byte[] enabled = new byte[1];
+
+            // The EC only updates the registers while its fan control is on. Another program can have turned it off.
+            bool valid = _controller.Read(ControllerEnableAddress, enabled) && (enabled[0] & 1) != 0 && Read(0, registers);
 
             for (int i = 0; i < Fans.Length; i++)
             {
