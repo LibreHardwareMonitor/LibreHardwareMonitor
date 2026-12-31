@@ -149,7 +149,21 @@ public class Motherboard : IHardware
     }
 
     /// <inheritdoc />
-    public virtual IDictionary<string, string> Properties => new SortedDictionary<string, string>();
+    public virtual IDictionary<string, string> Properties
+    {
+        get
+        {
+            SortedDictionary<string, string> properties = new();
+
+            if (!string.IsNullOrWhiteSpace(SMBios.Bios?.Version))
+                properties["BIOS Version"] = SMBios.Bios.Version;
+
+            if (SMBios.Bios?.Date != null)
+                properties["BIOS Date"] = SMBios.Bios.Date.Value.ToShortDateString();
+
+            return properties;
+        }
+    }
 
     /// <inheritdoc />
     public ISensor[] Sensors
