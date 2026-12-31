@@ -1428,8 +1428,11 @@ internal sealed class SuperIOHardware : Hardware
 
                         f.Add(new Fan("CPU Fan", 0));
 
-                        for (int i = 1; i < superIO.Fans.Length; i++)
-                            f.Add(new Fan("Fan #" + (i + 1), i));
+                        f.Add(new Fan("Chassis Fan #1", 1));
+                        f.Add(new Fan("Chassis Fan #2", 2));
+                        f.Add(new Fan("Chassis Fan #3", 3));
+                        f.Add(new Fan("AIO Pump", 4));
+                        f.Add(new Fan("Water Pump", 5));
 
                         c.Add(new Control("CPU Fan", 0));
 
@@ -1493,8 +1496,11 @@ internal sealed class SuperIOHardware : Hardware
 
                         f.Add(new Fan("CPU Fan", 0));
 
-                        for (int i = 1; i < superIO.Fans.Length; i++)
-                            f.Add(new Fan("Fan #" + (i + 1), i));
+                        f.Add(new Fan("Chassis Fan #1", 1));
+                        f.Add(new Fan("Chassis Fan #2", 2));
+                        f.Add(new Fan("Chassis Fan #3", 3));
+                        f.Add(new Fan("Fan #5", 4));
+                        f.Add(new Fan("AIO Pump", 5));
 
                         for (int i = 0; i < superIO.Controls.Length; i++)
                             c.Add(new Control("Fan #" + (i + 1), i));
@@ -1523,7 +1529,7 @@ internal sealed class SuperIOHardware : Hardware
                         f.Add(new Fan("Chassis Fan #2", 2));
                         f.Add(new Fan("High Amp Fan", 3));
                         f.Add(new Fan("Fan 5", 4));
-                        f.Add(new Fan("Fan 6", 5));
+                        f.Add(new Fan("Water Pump", 5));
 
                         for (int i = 0; i < superIO.Controls.Length; i++)
                             c.Add(new Control("Fan #" + (i + 1), i));
@@ -1549,6 +1555,7 @@ internal sealed class SuperIOHardware : Hardware
                         //Does not work when in AIO pump mode (shows 0). I don't know how to fix it.
                         f.Add(new Fan("Chassis Fan #1", 1));
                         f.Add(new Fan("Chassis Fan #2", 2));
+                        f.Add(new Fan("AIO Pump", 5));
 
                         for (int i = 0; i < superIO.Controls.Length; i++)
                             c.Add(new Control("Fan #" + i, i));
