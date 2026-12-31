@@ -8595,15 +8595,15 @@ internal sealed class SuperIOHardware : Hardware
 
                         break;
 
-                    case Model.X570_Phantom_Gaming_ITX:
-                        v.Add(new Voltage("+12V", 0));
+                    case Model.X570_Phantom_Gaming_ITX: // NCT6683D: Nct677X multiplies inputs 0, 1 and 4 by 12, 5 and 2, the factors here take that into account
+                        v.Add(new Voltage("Vcore", 0, -20, 24));
                         v.Add(new Voltage("+5V", 1));
-                        v.Add(new Voltage("Vcore", 2));
-                        v.Add(new Voltage("Voltage #1", 3));
-                        v.Add(new Voltage("DIMM", 4));
-                        v.Add(new Voltage("CPU I/O", 5));
-                        v.Add(new Voltage("CPU System Agent", 6));
-                        v.Add(new Voltage("Voltage #2", 7));
+                        v.Add(new Voltage("+12V", 2, 11, 1));
+                        v.Add(new Voltage("CPU VDD 1.8V", 3, 1, 1));
+                        v.Add(new Voltage("DIMM", 4, -12, 24));
+                        v.Add(new Voltage("CPU SoC", 5));
+                        v.Add(new Voltage("VPPM", 6, 1, 1));
+                        v.Add(new Voltage("+3.3V", 7));
                         v.Add(new Voltage("AVCC3", 8));
                         v.Add(new Voltage("CPU Termination", 9));
                         v.Add(new Voltage("VRef", 10));
