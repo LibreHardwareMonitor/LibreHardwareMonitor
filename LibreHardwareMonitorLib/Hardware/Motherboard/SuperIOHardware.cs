@@ -1460,8 +1460,8 @@ internal sealed class SuperIOHardware : Hardware
                         f.Add(new Fan("CPU Fan", 0));
                         f.Add(new Fan("Chassis Fan #1", 1));
                         f.Add(new Fan("Chassis Fan #2", 2));
-                        f.Add(new Fan("AIO Pump", 3));
-                        f.Add(new Fan("CPU Optional Fan", 4));
+                        f.Add(new Fan("Fan #4", 3));
+                        f.Add(new Fan("AIO Pump", 4));
                         f.Add(new Fan("Water Pump", 5));
 
                         for (int i = 6; i < superIO.Fans.Length; i++)
@@ -9478,7 +9478,7 @@ internal sealed class SuperIOHardware : Hardware
                         t.Add(new Temperature("PCH", 12));
                         t.Add(new Temperature("Temperature #9", 21));
 
-                        fanControlNames = ["Chassis Fan 1", "CPU Fan", "Chassis Fan 2", "Chassis Fan 3", "Chassis Fan 4", "Waterpump", "AIO Pump"];
+                        fanControlNames = ["Chassis Fan 1", "CPU Fan", "Chassis Fan 2", "Chassis Fan 3", "High Amp Fan", "Waterpump", "AIO Pump"];
 
                         System.Diagnostics.Debug.Assert(fanControlNames.Length == superIO.Fans.Length,
                                                         $"Expected {fanControlNames.Length} fan register in the SuperIO chip");
@@ -10058,13 +10058,13 @@ internal sealed class SuperIOHardware : Hardware
                         f.Add(new Fan("Chassis Fan #1", 0));
                         f.Add(new Fan("Chassis Fan #2", 2));
                         f.Add(new Fan("Chassis Fan #3", 3));
-                        f.Add(new Fan("AIO Pump", 5));
+                        f.Add(new Fan("AIO Pump", 6));
 
                         c.Add(new Control("CPU Fan", 1));
                         c.Add(new Control("Chassis Fan #1", 0));
                         c.Add(new Control("Chassis Fan #2", 2));
                         c.Add(new Control("Chassis Fan #3", 3));
-                        c.Add(new Control("AIO Pump", 5));
+                        c.Add(new Control("AIO Pump", 6));
 
                         break;
 
@@ -10596,14 +10596,14 @@ internal sealed class SuperIOHardware : Hardware
                         f.Add(new Fan("Chassis Fan #2", 2)); // CHA_FAN_2
                         f.Add(new Fan("Chassis Fan #3", 3)); // CHA_FAN_3
                         f.Add(new Fan("CPU Optional Fan", 4)); // CPU_OPT
-                        f.Add(new Fan("AIO Pump", 5)); // AIO_PUMP
+                        f.Add(new Fan("AIO Pump", 6)); // AIO_PUMP
 
                         c.Add(new Control("Chassis Fan #1", 0)); // CHA_FAN_1
                         c.Add(new Control("CPU Fan", 1)); // CPU_FAN
                         c.Add(new Control("Chassis Fan #2", 2)); // CHA_FAN_2
                         c.Add(new Control("Chassis Fan #3", 3)); // CHA_FAN_3
                         c.Add(new Control("CPU Optional Fan", 4)); // CPU_OPT
-                        c.Add(new Control("AIO Pump", 5)); // AIO_PUMP
+                        c.Add(new Control("AIO Pump", 6)); // AIO_PUMP
                         break;
 
                     default:
