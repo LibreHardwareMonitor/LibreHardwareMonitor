@@ -8969,20 +8969,13 @@ internal sealed class SuperIOHardware : Hardware
 
             case Model.A620AI_WIFI:
             case Model.B840AI_WIFI:
-                v.Add(new Voltage("Voltage #1", 0, true));
-                v.Add(new Voltage("Voltage #2", 1, true));
-                v.Add(new Voltage("Voltage #3", 2, true));
-                v.Add(new Voltage("Voltage #4", 3, true));
-                v.Add(new Voltage("Voltage #5", 4, true));
-                v.Add(new Voltage("Voltage #6", 5, true));
-                v.Add(new Voltage("Voltage #7", 6, true));
-                v.Add(new Voltage("Voltage #8", 7, true));
-                v.Add(new Voltage("Voltage #9", 8, true));
-                v.Add(new Voltage("Voltage #10", 9, true));
-                v.Add(new Voltage("Voltage #11", 10, true));
-                v.Add(new Voltage("Voltage #12", 11, true));
-                v.Add(new Voltage("Voltage #13", 12, true));
-                v.Add(new Voltage("Voltage #14", 13, true));
+                v.Add(new Voltage("Vcore", 18));
+                v.Add(new Voltage("+5V", 19, 4.02f, 1));
+                v.Add(new Voltage("+12V", 20, 11, 1));
+                v.Add(new Voltage("CPU SoC", 22));
+                v.Add(new Voltage("VDD Misc", 23));
+                v.Add(new Voltage("DIMM", 24));
+                v.Add(new Voltage("+3.3V", 25));
                 t.Add(new Temperature("Motherboard", 1));
                 t.Add(new Temperature("CPU", 3));
                 f.Add(new Fan("CPU Fan #1", 0));
@@ -8999,20 +8992,13 @@ internal sealed class SuperIOHardware : Hardware
             case Model.B650E_PG_ITX_WIFI:
             case Model.B650E_PG_ITX_AX:
             case Model.B650I_LIGHTNING_WIFI:
-                v.Add(new Voltage("Voltage #1", 0, true));
-                v.Add(new Voltage("Voltage #2", 1, true));
-                v.Add(new Voltage("Voltage #3", 2, true));
-                v.Add(new Voltage("Voltage #4", 3, true));
-                v.Add(new Voltage("Voltage #5", 4, true));
-                v.Add(new Voltage("Voltage #6", 5, true));
-                v.Add(new Voltage("Voltage #7", 6, true));
-                v.Add(new Voltage("Voltage #8", 7, true));
-                v.Add(new Voltage("Voltage #9", 8, true));
-                v.Add(new Voltage("Voltage #10", 9, true));
-                v.Add(new Voltage("Voltage #11", 10, true));
-                v.Add(new Voltage("Voltage #12", 11, true));
-                v.Add(new Voltage("Voltage #13", 12, true));
-                v.Add(new Voltage("Voltage #14", 13, true));
+                v.Add(new Voltage("Vcore", 18));
+                v.Add(new Voltage("+5V", 19, 4.02f, 1));
+                v.Add(new Voltage("+12V", 20, 11, 1));
+                v.Add(new Voltage("CPU SoC", 22));
+                v.Add(new Voltage("VDD Misc", 23));
+                v.Add(new Voltage("DIMM", 24));
+                v.Add(new Voltage("+3.3V", 25));
                 t.Add(new Temperature("Motherboard", 1));
                 t.Add(new Temperature("CPU", 3));
                 f.Add(new Fan("CPU Fan #1", 0));
@@ -9093,20 +9079,6 @@ internal sealed class SuperIOHardware : Hardware
 
             case Model.B550_TAICHI:
             case Model.B550_TAICHI_RAZER_EDITION:
-                v.Add(new Voltage("Voltage #1", 0, true));
-                v.Add(new Voltage("Voltage #2", 1, true));
-                v.Add(new Voltage("Voltage #3", 2, true));
-                v.Add(new Voltage("Voltage #4", 3, true));
-                v.Add(new Voltage("Voltage #5", 4, true));
-                v.Add(new Voltage("Voltage #6", 5, true));
-                v.Add(new Voltage("Voltage #7", 6, true));
-                v.Add(new Voltage("Voltage #8", 7, true));
-                v.Add(new Voltage("Voltage #9", 8, true));
-                v.Add(new Voltage("Voltage #10", 9, true));
-                v.Add(new Voltage("Voltage #11", 10, true));
-                v.Add(new Voltage("Voltage #12", 11, true));
-                v.Add(new Voltage("Voltage #13", 12, true));
-                v.Add(new Voltage("Voltage #14", 13, true));
                 t.Add(new Temperature("Motherboard", 0));
                 t.Add(new Temperature("CPU", 1));
                 f.Add(new Fan("CPU Fan #1", 0));
@@ -9130,20 +9102,13 @@ internal sealed class SuperIOHardware : Hardware
             case Model.B650_STEEL_LEGEND_WIFI:
             case Model.B650E_STEEL_LEGEND_WIFI:
             case Model.X670E_STEEL_LEGEND:
-                v.Add(new Voltage("Voltage #1", 0, true));
-                v.Add(new Voltage("Voltage #2", 1, true));
-                v.Add(new Voltage("Voltage #3", 2, true));
-                v.Add(new Voltage("Voltage #4", 3, true));
-                v.Add(new Voltage("Voltage #5", 4, true));
-                v.Add(new Voltage("Voltage #6", 5, true));
-                v.Add(new Voltage("Voltage #7", 6, true));
-                v.Add(new Voltage("Voltage #8", 7, true));
-                v.Add(new Voltage("Voltage #9", 8, true));
-                v.Add(new Voltage("Voltage #10", 9, true));
-                v.Add(new Voltage("Voltage #11", 10, true));
-                v.Add(new Voltage("Voltage #12", 11, true));
-                v.Add(new Voltage("Voltage #13", 12, true));
-                v.Add(new Voltage("Voltage #14", 13, true));
+                v.Add(new Voltage("Vcore", 18));
+                v.Add(new Voltage("+5V", 19, 4.02f, 1));
+                v.Add(new Voltage("+12V", 20, 11, 1));
+                v.Add(new Voltage("CPU SoC", 22));
+                v.Add(new Voltage("VDD Misc", 23));
+                v.Add(new Voltage("DIMM", 24));
+                v.Add(new Voltage("+3.3V", 25));
                 t.Add(new Temperature("Motherboard", 1));
                 t.Add(new Temperature("CPU", 3));
                 f.Add(new Fan("CPU Fan #1", 0));
@@ -9164,20 +9129,6 @@ internal sealed class SuperIOHardware : Hardware
             case Model.B650E_TAICHI:
             case Model.X670E_TAICHI:
             case Model.X670E_TAICHI_CARRARA:
-                v.Add(new Voltage("Voltage #1", 0, true));
-                v.Add(new Voltage("Voltage #2", 1, true));
-                v.Add(new Voltage("Voltage #3", 2, true));
-                v.Add(new Voltage("Voltage #4", 3, true));
-                v.Add(new Voltage("Voltage #5", 4, true));
-                v.Add(new Voltage("Voltage #6", 5, true));
-                v.Add(new Voltage("Voltage #7", 6, true));
-                v.Add(new Voltage("Voltage #8", 7, true));
-                v.Add(new Voltage("Voltage #9", 8, true));
-                v.Add(new Voltage("Voltage #10", 9, true));
-                v.Add(new Voltage("Voltage #11", 10, true));
-                v.Add(new Voltage("Voltage #12", 11, true));
-                v.Add(new Voltage("Voltage #13", 12, true));
-                v.Add(new Voltage("Voltage #14", 13, true));
                 t.Add(new Temperature("MOS", 2));
                 f.Add(new Fan("Chassis Fan #4", 0));
                 f.Add(new Fan("Chassis Fan #5", 1));
@@ -9191,20 +9142,6 @@ internal sealed class SuperIOHardware : Hardware
                 break;
 
             case Model.B650E_TAICHI_LITE:
-                v.Add(new Voltage("Voltage #1", 0, true));
-                v.Add(new Voltage("Voltage #2", 1, true));
-                v.Add(new Voltage("Voltage #3", 2, true));
-                v.Add(new Voltage("Voltage #4", 3, true));
-                v.Add(new Voltage("Voltage #5", 4, true));
-                v.Add(new Voltage("Voltage #6", 5, true));
-                v.Add(new Voltage("Voltage #7", 6, true));
-                v.Add(new Voltage("Voltage #8", 7, true));
-                v.Add(new Voltage("Voltage #9", 8, true));
-                v.Add(new Voltage("Voltage #10", 9, true));
-                v.Add(new Voltage("Voltage #11", 10, true));
-                v.Add(new Voltage("Voltage #12", 11, true));
-                v.Add(new Voltage("Voltage #13", 12, true));
-                v.Add(new Voltage("Voltage #14", 13, true));
                 t.Add(new Temperature("MOS", 2));
                 f.Add(new Fan("Chassis Fan #4", 0));
                 f.Add(new Fan("Chassis Fan #5", 1));
@@ -9217,27 +9154,17 @@ internal sealed class SuperIOHardware : Hardware
 
             case Model.B660M_STX:
             case Model.B760M_STX:
-                v.Add(new Voltage("Voltage #1", 0, true));
-                v.Add(new Voltage("Voltage #2", 1, true));
-                v.Add(new Voltage("Voltage #3", 2, true));
-                v.Add(new Voltage("Voltage #4", 3, true));
-                v.Add(new Voltage("Voltage #5", 4, true));
-                v.Add(new Voltage("Voltage #6", 5, true));
-                v.Add(new Voltage("Voltage #7", 6, true));
-                v.Add(new Voltage("Voltage #8", 7, true));
-                v.Add(new Voltage("Voltage #9", 8, true));
-                v.Add(new Voltage("Voltage #10", 9, true));
-                v.Add(new Voltage("Voltage #11", 10, true));
-                v.Add(new Voltage("Voltage #12", 11, true));
-                v.Add(new Voltage("Voltage #13", 12, true));
-                v.Add(new Voltage("Voltage #14", 13, true));
+                v.Add(new Voltage("Vcore", 18));
+                v.Add(new Voltage("+5V", 19, 4.02f, 1));
+                v.Add(new Voltage("+12V", 20, 11, 1));
+                v.Add(new Voltage("+1.8V Standby", 21));
+                v.Add(new Voltage("CPU 1.05V", 22));
+                v.Add(new Voltage("DIMM", 23));
+                v.Add(new Voltage("Voltage #25", 24, true));
                 t.Add(new Temperature("Temperature #1", 0));
                 t.Add(new Temperature("Temperature #2", 1));
                 t.Add(new Temperature("Temperature #3", 2));
                 t.Add(new Temperature("Temperature #4", 3));
-                t.Add(new Temperature("Temperature #5", 4));
-                t.Add(new Temperature("Temperature #6", 5));
-                t.Add(new Temperature("Temperature #7", 6));
                 f.Add(new Fan("CPU Fan #1", 0));
                 f.Add(new Fan("CPU Fan #2", 1));
                 c.Add(new Control("CPU Fan #1", 0));
@@ -9251,20 +9178,13 @@ internal sealed class SuperIOHardware : Hardware
             case Model.X870_LIVEMIXER_WIFI:
             case Model.X870_RIPTIDE_WIFI:
             case Model.X870_STEEL_LEGEND_WIFI:
-                v.Add(new Voltage("Voltage #1", 0, true));
-                v.Add(new Voltage("Voltage #2", 1, true));
-                v.Add(new Voltage("Voltage #3", 2, true));
-                v.Add(new Voltage("Voltage #4", 3, true));
-                v.Add(new Voltage("Voltage #5", 4, true));
-                v.Add(new Voltage("Voltage #6", 5, true));
-                v.Add(new Voltage("Voltage #7", 6, true));
-                v.Add(new Voltage("Voltage #8", 7, true));
-                v.Add(new Voltage("Voltage #9", 8, true));
-                v.Add(new Voltage("Voltage #10", 9, true));
-                v.Add(new Voltage("Voltage #11", 10, true));
-                v.Add(new Voltage("Voltage #12", 11, true));
-                v.Add(new Voltage("Voltage #13", 12, true));
-                v.Add(new Voltage("Voltage #14", 13, true));
+                v.Add(new Voltage("Vcore", 18));
+                v.Add(new Voltage("+5V", 19, 4.02f, 1));
+                v.Add(new Voltage("+12V", 20, 11, 1));
+                v.Add(new Voltage("CPU SoC", 22));
+                v.Add(new Voltage("VDD Misc", 23));
+                v.Add(new Voltage("DIMM", 24));
+                v.Add(new Voltage("+3.3V", 25));
                 t.Add(new Temperature("T_Sensor #1", 0));
                 t.Add(new Temperature("Motherboard", 1));
                 t.Add(new Temperature("CPU", 3));
@@ -9290,20 +9210,13 @@ internal sealed class SuperIOHardware : Hardware
             case Model.Z890_LIVEMIXER:
             case Model.Z890_LIVEMIXER_WIFI:
             case Model.Z890_STEEL_LEGEND_WIFI:
-                v.Add(new Voltage("Voltage #1", 0, true));
-                v.Add(new Voltage("Voltage #2", 1, true));
-                v.Add(new Voltage("Voltage #3", 2, true));
-                v.Add(new Voltage("Voltage #4", 3, true));
-                v.Add(new Voltage("Voltage #5", 4, true));
-                v.Add(new Voltage("Voltage #6", 5, true));
-                v.Add(new Voltage("Voltage #7", 6, true));
-                v.Add(new Voltage("Voltage #8", 7, true));
-                v.Add(new Voltage("Voltage #9", 8, true));
-                v.Add(new Voltage("Voltage #10", 9, true));
-                v.Add(new Voltage("Voltage #11", 10, true));
-                v.Add(new Voltage("Voltage #12", 11, true));
-                v.Add(new Voltage("Voltage #13", 12, true));
-                v.Add(new Voltage("Voltage #14", 13, true));
+                v.Add(new Voltage("Vcore", 18));
+                v.Add(new Voltage("+5V", 20, 4.02f, 1));
+                v.Add(new Voltage("+12V", 21, 11, 1));
+                v.Add(new Voltage("+5V Standby", 22, 2.32f, 1));
+                v.Add(new Voltage("CPU System Agent", 23));
+                v.Add(new Voltage("CPU VDD", 24));
+                v.Add(new Voltage("+3.3V", 25));
                 t.Add(new Temperature("CPU", 0));
                 t.Add(new Temperature("Motherboard", 1));
                 t.Add(new Temperature("MOS", 2));
@@ -9328,20 +9241,13 @@ internal sealed class SuperIOHardware : Hardware
                 break;
 
             case Model.B860I_LIGHTNING_WIFI:
-                v.Add(new Voltage("Voltage #1", 0, true));
-                v.Add(new Voltage("Voltage #2", 1, true));
-                v.Add(new Voltage("Voltage #3", 2, true));
-                v.Add(new Voltage("Voltage #4", 3, true));
-                v.Add(new Voltage("Voltage #5", 4, true));
-                v.Add(new Voltage("Voltage #6", 5, true));
-                v.Add(new Voltage("Voltage #7", 6, true));
-                v.Add(new Voltage("Voltage #8", 7, true));
-                v.Add(new Voltage("Voltage #9", 8, true));
-                v.Add(new Voltage("Voltage #10", 9, true));
-                v.Add(new Voltage("Voltage #11", 10, true));
-                v.Add(new Voltage("Voltage #12", 11, true));
-                v.Add(new Voltage("Voltage #13", 12, true));
-                v.Add(new Voltage("Voltage #14", 13, true));
+                v.Add(new Voltage("Vcore", 18));
+                v.Add(new Voltage("+5V", 20, 4.02f, 1));
+                v.Add(new Voltage("+12V", 21, 11, 1));
+                v.Add(new Voltage("+5V Standby", 22, 2.32f, 1));
+                v.Add(new Voltage("CPU System Agent", 23));
+                v.Add(new Voltage("CPU VDD", 24));
+                v.Add(new Voltage("+3.3V", 25));
                 t.Add(new Temperature("CPU", 0));
                 t.Add(new Temperature("Motherboard", 1));
                 t.Add(new Temperature("PWM", 2));
@@ -9359,20 +9265,13 @@ internal sealed class SuperIOHardware : Hardware
 
             case Model.B860M_LIGHTNING_WIFI:
             case Model.B860M_STEEL_LEGEND_WIFI:
-                v.Add(new Voltage("Voltage #1", 0, true));
-                v.Add(new Voltage("Voltage #2", 1, true));
-                v.Add(new Voltage("Voltage #3", 2, true));
-                v.Add(new Voltage("Voltage #4", 3, true));
-                v.Add(new Voltage("Voltage #5", 4, true));
-                v.Add(new Voltage("Voltage #6", 5, true));
-                v.Add(new Voltage("Voltage #7", 6, true));
-                v.Add(new Voltage("Voltage #8", 7, true));
-                v.Add(new Voltage("Voltage #9", 8, true));
-                v.Add(new Voltage("Voltage #10", 9, true));
-                v.Add(new Voltage("Voltage #11", 10, true));
-                v.Add(new Voltage("Voltage #12", 11, true));
-                v.Add(new Voltage("Voltage #13", 12, true));
-                v.Add(new Voltage("Voltage #14", 13, true));
+                v.Add(new Voltage("Vcore", 18));
+                v.Add(new Voltage("+5V", 20, 4.02f, 1));
+                v.Add(new Voltage("+12V", 21, 11, 1));
+                v.Add(new Voltage("+5V Standby", 22, 2.32f, 1));
+                v.Add(new Voltage("CPU System Agent", 23));
+                v.Add(new Voltage("CPU VDD", 24));
+                v.Add(new Voltage("+3.3V", 25));
                 t.Add(new Temperature("CPU", 0));
                 t.Add(new Temperature("Motherboard", 1));
                 t.Add(new Temperature("MOS", 2));
@@ -9395,20 +9294,13 @@ internal sealed class SuperIOHardware : Hardware
                 break;
 
             case Model.B860M_LIVEMIXER_WIFI:
-                v.Add(new Voltage("Voltage #1", 0, true));
-                v.Add(new Voltage("Voltage #2", 1, true));
-                v.Add(new Voltage("Voltage #3", 2, true));
-                v.Add(new Voltage("Voltage #4", 3, true));
-                v.Add(new Voltage("Voltage #5", 4, true));
-                v.Add(new Voltage("Voltage #6", 5, true));
-                v.Add(new Voltage("Voltage #7", 6, true));
-                v.Add(new Voltage("Voltage #8", 7, true));
-                v.Add(new Voltage("Voltage #9", 8, true));
-                v.Add(new Voltage("Voltage #10", 9, true));
-                v.Add(new Voltage("Voltage #11", 10, true));
-                v.Add(new Voltage("Voltage #12", 11, true));
-                v.Add(new Voltage("Voltage #13", 12, true));
-                v.Add(new Voltage("Voltage #14", 13, true));
+                v.Add(new Voltage("Vcore", 18));
+                v.Add(new Voltage("+5V", 20, 4.02f, 1));
+                v.Add(new Voltage("+12V", 21, 11, 1));
+                v.Add(new Voltage("+5V Standby", 22, 2.32f, 1));
+                v.Add(new Voltage("CPU System Agent", 23));
+                v.Add(new Voltage("CPU VDD", 24));
+                v.Add(new Voltage("+3.3V", 25));
                 t.Add(new Temperature("CPU", 0));
                 t.Add(new Temperature("Motherboard", 1));
                 t.Add(new Temperature("MOS", 2));
@@ -9430,20 +9322,14 @@ internal sealed class SuperIOHardware : Hardware
 
             case Model.B860M_C:
             case Model.B860M_CW:
-                v.Add(new Voltage("Voltage #1", 0, true));
-                v.Add(new Voltage("Voltage #2", 1, true));
-                v.Add(new Voltage("Voltage #3", 2, true));
-                v.Add(new Voltage("Voltage #4", 3, true));
-                v.Add(new Voltage("Voltage #5", 4, true));
-                v.Add(new Voltage("Voltage #6", 5, true));
-                v.Add(new Voltage("Voltage #7", 6, true));
-                v.Add(new Voltage("Voltage #8", 7, true));
-                v.Add(new Voltage("Voltage #9", 8, true));
-                v.Add(new Voltage("Voltage #10", 9, true));
-                v.Add(new Voltage("Voltage #11", 10, true));
-                v.Add(new Voltage("Voltage #12", 11, true));
-                v.Add(new Voltage("Voltage #13", 12, true));
-                v.Add(new Voltage("Voltage #14", 13, true));
+                v.Add(new Voltage("CPU Input", 18));
+                v.Add(new Voltage("Vcore", 19));
+                v.Add(new Voltage("+5V", 20, 4.02f, 1));
+                v.Add(new Voltage("+12V", 21, 11, 1));
+                v.Add(new Voltage("+5V Standby", 22, 2.32f, 1));
+                v.Add(new Voltage("CPU System Agent", 23));
+                v.Add(new Voltage("CPU VDD", 24));
+                v.Add(new Voltage("+3.3V", 25));
                 t.Add(new Temperature("CPU", 0));
                 t.Add(new Temperature("Motherboard", 1));
                 t.Add(new Temperature("MOS", 2));
@@ -9580,20 +9466,15 @@ internal sealed class SuperIOHardware : Hardware
                 break;
 
             case Model.W790_WS:
-                v.Add(new Voltage("Voltage #1", 0, true));
-                v.Add(new Voltage("Voltage #2", 1, true));
-                v.Add(new Voltage("Voltage #3", 2, true));
-                v.Add(new Voltage("Voltage #4", 3, true));
-                v.Add(new Voltage("Voltage #5", 4, true));
-                v.Add(new Voltage("Voltage #6", 5, true));
-                v.Add(new Voltage("Voltage #7", 6, true));
-                v.Add(new Voltage("Voltage #8", 7, true));
-                v.Add(new Voltage("Voltage #9", 8, true));
-                v.Add(new Voltage("Voltage #10", 9, true));
-                v.Add(new Voltage("Voltage #11", 10, true));
-                v.Add(new Voltage("Voltage #12", 11, true));
-                v.Add(new Voltage("Voltage #13", 12, true));
-                v.Add(new Voltage("Voltage #14", 13, true));
+                v.Add(new Voltage("Chipset 0.82V", 17));
+                v.Add(new Voltage("CPU Input", 18, 1, 1));
+                v.Add(new Voltage("+5V", 19, 4.02f, 1));
+                v.Add(new Voltage("+12V", 20, 11, 1));
+                v.Add(new Voltage("+5V Standby", 21, 2, 1));
+                v.Add(new Voltage("VCCFAFIVRA", 22, 1, 1));
+                v.Add(new Voltage("VCCFAEHV", 23, 1, 1));
+                v.Add(new Voltage("VCCD High Voltage", 24));
+                v.Add(new Voltage("+3.3V", 25));
                 t.Add(new Temperature("CPU", 0));
                 t.Add(new Temperature("Motherboard", 1));
                 t.Add(new Temperature("MOS", 2));
@@ -9613,20 +9494,15 @@ internal sealed class SuperIOHardware : Hardware
                 break;
 
             case Model.W790_WS_R2_0:
-                v.Add(new Voltage("Voltage #1", 0, true));
-                v.Add(new Voltage("Voltage #2", 1, true));
-                v.Add(new Voltage("Voltage #3", 2, true));
-                v.Add(new Voltage("Voltage #4", 3, true));
-                v.Add(new Voltage("Voltage #5", 4, true));
-                v.Add(new Voltage("Voltage #6", 5, true));
-                v.Add(new Voltage("Voltage #7", 6, true));
-                v.Add(new Voltage("Voltage #8", 7, true));
-                v.Add(new Voltage("Voltage #9", 8, true));
-                v.Add(new Voltage("Voltage #10", 9, true));
-                v.Add(new Voltage("Voltage #11", 10, true));
-                v.Add(new Voltage("Voltage #12", 11, true));
-                v.Add(new Voltage("Voltage #13", 12, true));
-                v.Add(new Voltage("Voltage #14", 13, true));
+                v.Add(new Voltage("Chipset 0.82V", 17));
+                v.Add(new Voltage("CPU Input", 18, 1, 1));
+                v.Add(new Voltage("+5V", 19, 4.02f, 1));
+                v.Add(new Voltage("+12V", 20, 11, 1));
+                v.Add(new Voltage("+5V Standby", 21, 2, 1));
+                v.Add(new Voltage("VCCFAFIVRA", 22, 1, 1));
+                v.Add(new Voltage("VCCFAEHV", 23, 1, 1));
+                v.Add(new Voltage("VCCD High Voltage", 24));
+                v.Add(new Voltage("+3.3V", 25));
                 t.Add(new Temperature("CPU", 0));
                 t.Add(new Temperature("Motherboard", 1));
                 t.Add(new Temperature("MOS", 2));
@@ -9708,20 +9584,13 @@ internal sealed class SuperIOHardware : Hardware
                 break;
 
             case Model.X870_TAICHI_CREATOR:
-                v.Add(new Voltage("Voltage #1", 0, true));
-                v.Add(new Voltage("Voltage #2", 1, true));
-                v.Add(new Voltage("Voltage #3", 2, true));
-                v.Add(new Voltage("Voltage #4", 3, true));
-                v.Add(new Voltage("Voltage #5", 4, true));
-                v.Add(new Voltage("Voltage #6", 5, true));
-                v.Add(new Voltage("Voltage #7", 6, true));
-                v.Add(new Voltage("Voltage #8", 7, true));
-                v.Add(new Voltage("Voltage #9", 8, true));
-                v.Add(new Voltage("Voltage #10", 9, true));
-                v.Add(new Voltage("Voltage #11", 10, true));
-                v.Add(new Voltage("Voltage #12", 11, true));
-                v.Add(new Voltage("Voltage #13", 12, true));
-                v.Add(new Voltage("Voltage #14", 13, true));
+                v.Add(new Voltage("Vcore", 19));
+                v.Add(new Voltage("+5V", 20, 4.02f, 1));
+                v.Add(new Voltage("+12V", 21, 11, 1));
+                v.Add(new Voltage("CPU SoC", 23));
+                v.Add(new Voltage("VDD Misc", 24));
+                v.Add(new Voltage("DIMM", 25));
+                v.Add(new Voltage("+3.3V", 26));
                 t.Add(new Temperature("Motherboard", 1));
                 t.Add(new Temperature("CPU", 3));
                 t.Add(new Temperature("T_Sensor #1", 4));
@@ -9743,20 +9612,8 @@ internal sealed class SuperIOHardware : Hardware
                 break;
 
             case Model.X870E_TAICHI_WHITE:
-                v.Add(new Voltage("Voltage #1", 0, true));
-                v.Add(new Voltage("Voltage #2", 1, true));
-                v.Add(new Voltage("Voltage #3", 2, true));
-                v.Add(new Voltage("Voltage #4", 3, true));
-                v.Add(new Voltage("Voltage #5", 4, true));
-                v.Add(new Voltage("Voltage #6", 5, true));
-                v.Add(new Voltage("Voltage #7", 6, true));
-                v.Add(new Voltage("Voltage #8", 7, true));
-                v.Add(new Voltage("Voltage #9", 8, true));
-                v.Add(new Voltage("Voltage #10", 9, true));
-                v.Add(new Voltage("Voltage #11", 10, true));
-                v.Add(new Voltage("Voltage #12", 11, true));
-                v.Add(new Voltage("Voltage #13", 12, true));
-                v.Add(new Voltage("Voltage #14", 13, true));
+                v.Add(new Voltage("VDD Misc", 22));
+                v.Add(new Voltage("DIMM", 23));
                 t.Add(new Temperature("MOS", 2));
                 f.Add(new Fan("Water Pump", 0));
                 f.Add(new Fan("Chassis Fan #3", 1));
@@ -9862,20 +9719,13 @@ internal sealed class SuperIOHardware : Hardware
                 break;
 
             case Model.Z590_TAICHI:
-                v.Add(new Voltage("Voltage #1", 0, true));
-                v.Add(new Voltage("Voltage #2", 1, true));
-                v.Add(new Voltage("Voltage #3", 2, true));
-                v.Add(new Voltage("Voltage #4", 3, true));
-                v.Add(new Voltage("Voltage #5", 4, true));
-                v.Add(new Voltage("Voltage #6", 5, true));
-                v.Add(new Voltage("Voltage #7", 6, true));
-                v.Add(new Voltage("Voltage #8", 7, true));
-                v.Add(new Voltage("Voltage #9", 8, true));
-                v.Add(new Voltage("Voltage #10", 9, true));
-                v.Add(new Voltage("Voltage #11", 10, true));
-                v.Add(new Voltage("Voltage #12", 11, true));
-                v.Add(new Voltage("Voltage #13", 12, true));
-                v.Add(new Voltage("Voltage #14", 13, true));
+                v.Add(new Voltage("CPU Graphics", 17));
+                v.Add(new Voltage("Vcore", 18));
+                v.Add(new Voltage("+5V", 19, 4.02f, 1));
+                v.Add(new Voltage("+12V", 20, 11, 1));
+                v.Add(new Voltage("CPU VCCIO", 22));
+                v.Add(new Voltage("CPU System Agent", 23));
+                v.Add(new Voltage("DIMM", 24));
                 t.Add(new Temperature("CPU", 0));
                 t.Add(new Temperature("Motherboard", 1));
                 t.Add(new Temperature("VRM", 2));
@@ -9896,20 +9746,14 @@ internal sealed class SuperIOHardware : Hardware
 
             case Model.Z690_AQUA:
             case Model.Z690_AQUA_OC:
-                v.Add(new Voltage("Voltage #1", 0, true));
-                v.Add(new Voltage("Voltage #2", 1, true));
-                v.Add(new Voltage("Voltage #3", 2, true));
-                v.Add(new Voltage("Voltage #4", 3, true));
-                v.Add(new Voltage("Voltage #5", 4, true));
-                v.Add(new Voltage("Voltage #6", 5, true));
-                v.Add(new Voltage("Voltage #7", 6, true));
-                v.Add(new Voltage("Voltage #8", 7, true));
-                v.Add(new Voltage("Voltage #9", 8, true));
-                v.Add(new Voltage("Voltage #10", 9, true));
-                v.Add(new Voltage("Voltage #11", 10, true));
-                v.Add(new Voltage("Voltage #12", 11, true));
-                v.Add(new Voltage("Voltage #13", 12, true));
-                v.Add(new Voltage("Voltage #14", 13, true));
+                v.Add(new Voltage("Vcore", 17));
+                v.Add(new Voltage("+5V", 18, 4.02f, 1));
+                v.Add(new Voltage("+12V", 19, 11, 1));
+                v.Add(new Voltage("CPU Input Auxiliary", 20, 1, 1));
+                v.Add(new Voltage("CPU VDD", 21));
+                v.Add(new Voltage("CPU Graphics", 22));
+                v.Add(new Voltage("CPU 1.05V", 24));
+                v.Add(new Voltage("+3.3V", 25));
                 t.Add(new Temperature("Motherboard", 0));
                 t.Add(new Temperature("MOS", 1));
                 t.Add(new Temperature("CPU", 2));
@@ -9963,20 +9807,13 @@ internal sealed class SuperIOHardware : Hardware
 
             case Model.Z690_TAICHI:
             case Model.Z690_TAICHI_RAZER_EDITION:
-                v.Add(new Voltage("Voltage #1", 0, true));
-                v.Add(new Voltage("Voltage #2", 1, true));
-                v.Add(new Voltage("Voltage #3", 2, true));
-                v.Add(new Voltage("Voltage #4", 3, true));
-                v.Add(new Voltage("Voltage #5", 4, true));
-                v.Add(new Voltage("Voltage #6", 5, true));
-                v.Add(new Voltage("Voltage #7", 6, true));
-                v.Add(new Voltage("Voltage #8", 7, true));
-                v.Add(new Voltage("Voltage #9", 8, true));
-                v.Add(new Voltage("Voltage #10", 9, true));
-                v.Add(new Voltage("Voltage #11", 10, true));
-                v.Add(new Voltage("Voltage #12", 11, true));
-                v.Add(new Voltage("Voltage #13", 12, true));
-                v.Add(new Voltage("Voltage #14", 13, true));
+                v.Add(new Voltage("CPU Graphics", 17));
+                v.Add(new Voltage("Vcore", 18));
+                v.Add(new Voltage("+5V", 19, 4.02f, 1));
+                v.Add(new Voltage("+12V", 20, 11, 1));
+                v.Add(new Voltage("CPU System Agent", 22));
+                v.Add(new Voltage("CPU Input Auxiliary", 23, 1, 1));
+                v.Add(new Voltage("CPU VDD", 24));
                 t.Add(new Temperature("CPU", 0));
                 t.Add(new Temperature("Motherboard", 1));
                 t.Add(new Temperature("MOS", 2));
@@ -10024,20 +9861,12 @@ internal sealed class SuperIOHardware : Hardware
                 break;
 
             case Model.Z790_TAICHI_LITE:
-                v.Add(new Voltage("Voltage #1", 0, true));
-                v.Add(new Voltage("Voltage #2", 1, true));
-                v.Add(new Voltage("Voltage #3", 2, true));
-                v.Add(new Voltage("Voltage #4", 3, true));
-                v.Add(new Voltage("Voltage #5", 4, true));
-                v.Add(new Voltage("Voltage #6", 5, true));
-                v.Add(new Voltage("Voltage #7", 6, true));
-                v.Add(new Voltage("Voltage #8", 7, true));
-                v.Add(new Voltage("Voltage #9", 8, true));
-                v.Add(new Voltage("Voltage #10", 9, true));
-                v.Add(new Voltage("Voltage #11", 10, true));
-                v.Add(new Voltage("Voltage #12", 11, true));
-                v.Add(new Voltage("Voltage #13", 12, true));
-                v.Add(new Voltage("Voltage #14", 13, true));
+                v.Add(new Voltage("Vcore", 18));
+                v.Add(new Voltage("+5V", 19, 4.02f, 1));
+                v.Add(new Voltage("+12V", 20, 11, 1));
+                v.Add(new Voltage("CPU System Agent", 22));
+                v.Add(new Voltage("CPU Input Auxiliary", 23, 1, 1));
+                v.Add(new Voltage("CPU VDD", 24));
                 t.Add(new Temperature("CPU", 0));
                 t.Add(new Temperature("Motherboard", 1));
                 f.Add(new Fan("CPU Fan #1", 0));
@@ -10102,21 +9931,13 @@ internal sealed class SuperIOHardware : Hardware
             case Model.Z890_PRO_A_WIFI:
             case Model.Z890_C:
             case Model.Z890_CW:
-            case Model.Z890_PLUS:
-                v.Add(new Voltage("Voltage #1", 0, true));
-                v.Add(new Voltage("Voltage #2", 1, true));
-                v.Add(new Voltage("Voltage #3", 2, true));
-                v.Add(new Voltage("Voltage #4", 3, true));
-                v.Add(new Voltage("Voltage #5", 4, true));
-                v.Add(new Voltage("Voltage #6", 5, true));
-                v.Add(new Voltage("Voltage #7", 6, true));
-                v.Add(new Voltage("Voltage #8", 7, true));
-                v.Add(new Voltage("Voltage #9", 8, true));
-                v.Add(new Voltage("Voltage #10", 9, true));
-                v.Add(new Voltage("Voltage #11", 10, true));
-                v.Add(new Voltage("Voltage #12", 11, true));
-                v.Add(new Voltage("Voltage #13", 12, true));
-                v.Add(new Voltage("Voltage #14", 13, true));
+                v.Add(new Voltage("Vcore", 18));
+                v.Add(new Voltage("+5V", 20, 4.02f, 1));
+                v.Add(new Voltage("+12V", 21, 11, 1));
+                v.Add(new Voltage("+5V Standby", 22, 2.32f, 1));
+                v.Add(new Voltage("CPU System Agent", 23));
+                v.Add(new Voltage("CPU VDD", 24));
+                v.Add(new Voltage("+3.3V", 25));
                 t.Add(new Temperature("CPU", 0));
                 t.Add(new Temperature("Motherboard", 1));
                 t.Add(new Temperature("MOS", 2));
@@ -10140,20 +9961,13 @@ internal sealed class SuperIOHardware : Hardware
                 break;
 
             case Model.Z890_RIPTIDE_WIFI:
-                v.Add(new Voltage("Voltage #1", 0, true));
-                v.Add(new Voltage("Voltage #2", 1, true));
-                v.Add(new Voltage("Voltage #3", 2, true));
-                v.Add(new Voltage("Voltage #4", 3, true));
-                v.Add(new Voltage("Voltage #5", 4, true));
-                v.Add(new Voltage("Voltage #6", 5, true));
-                v.Add(new Voltage("Voltage #7", 6, true));
-                v.Add(new Voltage("Voltage #8", 7, true));
-                v.Add(new Voltage("Voltage #9", 8, true));
-                v.Add(new Voltage("Voltage #10", 9, true));
-                v.Add(new Voltage("Voltage #11", 10, true));
-                v.Add(new Voltage("Voltage #12", 11, true));
-                v.Add(new Voltage("Voltage #13", 12, true));
-                v.Add(new Voltage("Voltage #14", 13, true));
+                v.Add(new Voltage("Vcore", 18));
+                v.Add(new Voltage("+5V", 20, 4.02f, 1));
+                v.Add(new Voltage("+12V", 21, 11, 1));
+                v.Add(new Voltage("+5V Standby", 22, 2.32f, 1));
+                v.Add(new Voltage("CPU System Agent", 23));
+                v.Add(new Voltage("CPU VDD", 24));
+                v.Add(new Voltage("+3.3V", 25));
                 t.Add(new Temperature("CPU", 0));
                 t.Add(new Temperature("Motherboard", 1));
                 t.Add(new Temperature("MOS", 2));
@@ -10251,21 +10065,44 @@ internal sealed class SuperIOHardware : Hardware
 
                 break;
 
+            case Model.Z890_PLUS:
+                v.Add(new Voltage("Vcore", 19));
+                v.Add(new Voltage("+5V", 20, 4.02f, 1));
+                v.Add(new Voltage("+12V", 21, 11, 1));
+                v.Add(new Voltage("+5V Standby", 22, 2.32f, 1));
+                v.Add(new Voltage("CPU System Agent", 23));
+                v.Add(new Voltage("CPU VDD", 24));
+                v.Add(new Voltage("+3.3V", 25));
+                t.Add(new Temperature("CPU", 0));
+                t.Add(new Temperature("Motherboard", 1));
+                t.Add(new Temperature("MOS", 2));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("Chassis Fan #3", 1));
+                f.Add(new Fan("CPU Fan #2", 2));
+                f.Add(new Fan("Chassis Fan #1", 3));
+                f.Add(new Fan("Chassis Fan #2", 4));
+                f.Add(new Fan("Chassis Fan #4", 5));
+                f.Add(new Fan("Chassis Fan #5", 6));
+                f.Add(new Fan("AIO Pump", 7));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("Chassis Fan #3", 1));
+                c.Add(new Control("CPU Fan #2", 2));
+                c.Add(new Control("Chassis Fan #1", 3));
+                c.Add(new Control("Chassis Fan #2", 4));
+                c.Add(new Control("Chassis Fan #4", 5));
+                c.Add(new Control("Chassis Fan #5", 6));
+                c.Add(new Control("AIO Pump", 7));
+
+                break;
+
             case Model.Z890I_NOVA_WIFI:
-                v.Add(new Voltage("Voltage #1", 0, true));
-                v.Add(new Voltage("Voltage #2", 1, true));
-                v.Add(new Voltage("Voltage #3", 2, true));
-                v.Add(new Voltage("Voltage #4", 3, true));
-                v.Add(new Voltage("Voltage #5", 4, true));
-                v.Add(new Voltage("Voltage #6", 5, true));
-                v.Add(new Voltage("Voltage #7", 6, true));
-                v.Add(new Voltage("Voltage #8", 7, true));
-                v.Add(new Voltage("Voltage #9", 8, true));
-                v.Add(new Voltage("Voltage #10", 9, true));
-                v.Add(new Voltage("Voltage #11", 10, true));
-                v.Add(new Voltage("Voltage #12", 11, true));
-                v.Add(new Voltage("Voltage #13", 12, true));
-                v.Add(new Voltage("Voltage #14", 13, true));
+                v.Add(new Voltage("Vcore", 18));
+                v.Add(new Voltage("+5V", 20, 4.02f, 1));
+                v.Add(new Voltage("+12V", 21, 11, 1));
+                v.Add(new Voltage("+5V Standby", 22, 2.32f, 1));
+                v.Add(new Voltage("CPU System Agent", 23));
+                v.Add(new Voltage("CPU VDD", 24));
+                v.Add(new Voltage("+3.3V", 25));
                 t.Add(new Temperature("CPU", 0));
                 t.Add(new Temperature("Motherboard", 1));
                 t.Add(new Temperature("MOS", 2));
@@ -10282,20 +10119,13 @@ internal sealed class SuperIOHardware : Hardware
                 break;
 
             case Model.Z890M_RIPTIDE_WIFI:
-                v.Add(new Voltage("Voltage #1", 0, true));
-                v.Add(new Voltage("Voltage #2", 1, true));
-                v.Add(new Voltage("Voltage #3", 2, true));
-                v.Add(new Voltage("Voltage #4", 3, true));
-                v.Add(new Voltage("Voltage #5", 4, true));
-                v.Add(new Voltage("Voltage #6", 5, true));
-                v.Add(new Voltage("Voltage #7", 6, true));
-                v.Add(new Voltage("Voltage #8", 7, true));
-                v.Add(new Voltage("Voltage #9", 8, true));
-                v.Add(new Voltage("Voltage #10", 9, true));
-                v.Add(new Voltage("Voltage #11", 10, true));
-                v.Add(new Voltage("Voltage #12", 11, true));
-                v.Add(new Voltage("Voltage #13", 12, true));
-                v.Add(new Voltage("Voltage #14", 13, true));
+                v.Add(new Voltage("Vcore", 18));
+                v.Add(new Voltage("+5V", 20, 4.02f, 1));
+                v.Add(new Voltage("+12V", 21, 11, 1));
+                v.Add(new Voltage("+5V Standby", 22, 2.32f, 1));
+                v.Add(new Voltage("CPU System Agent", 23));
+                v.Add(new Voltage("CPU VDD", 24));
+                v.Add(new Voltage("+3.3V", 25));
                 t.Add(new Temperature("CPU", 0));
                 t.Add(new Temperature("Motherboard", 1));
                 t.Add(new Temperature("MOS", 2));
