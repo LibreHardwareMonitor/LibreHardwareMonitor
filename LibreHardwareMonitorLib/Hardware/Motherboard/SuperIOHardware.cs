@@ -808,7 +808,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("Voltage #8", 7, true));
                         v.Add(new Voltage("+3.3V", 8));
-                        v.Add(new Voltage("VTT", 9));
+                        v.Add(new Voltage("Voltage Termination", 9));
                         v.Add(new Voltage("VRef", 10));
                         v.Add(new Voltage("+3V Standby", 11));
                         v.Add(new Voltage("AVSB", 12));
