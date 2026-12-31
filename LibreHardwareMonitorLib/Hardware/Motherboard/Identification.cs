@@ -439,6 +439,7 @@ internal class Identification
             case var _ when name.Equals("B550-A PRO (MS-7C56)", StringComparison.OrdinalIgnoreCase):
             case var _ when name.Equals("PRO B550-VC (MS-7C56)", StringComparison.OrdinalIgnoreCase):
             case var _ when name.Equals("MPG B550 GAMING PLUS (MS-7C56)", StringComparison.OrdinalIgnoreCase):
+            case var _ when name.Equals("B550-A PRO[CEC] (MS-7C56)", StringComparison.OrdinalIgnoreCase):
                 return Model.B550A_PRO;
             case var _ when name.Equals("B450-A PRO (MS-7B86)", StringComparison.OrdinalIgnoreCase):
                 return Model.B450A_PRO;
@@ -1176,6 +1177,68 @@ internal class Identification
                 return Model.Z790_GAMING_PRO_WIFI;
             case var _ when name.Equals("Z790-S01 (MS-7D88)", StringComparison.OrdinalIgnoreCase):
                 return Model.Z790_S01;
+            case var _ when name.Equals("A520M-A PRO (MS-7C96)", StringComparison.OrdinalIgnoreCase):
+                return Model.A520M_A_PRO;
+            case var _ when name.Equals("A520M PRO (MS-7D14)", StringComparison.OrdinalIgnoreCase):
+                return Model.A520M_PRO;
+            case var _ when name.Equals("A520M PRO-VH (MS-7C96)", StringComparison.OrdinalIgnoreCase):
+                return Model.A520M_PRO_VH;
+            case var _ when name.Equals("B450M-A PRO MAX II (MS-7C52)", StringComparison.OrdinalIgnoreCase):
+                return Model.B450M_A_PRO_MAX_II;
+            case var _ when name.Equals("B550M-A PRO (MS-7C96)", StringComparison.OrdinalIgnoreCase):
+                return Model.B550M_A_PRO;
+            case var _ when name.Equals("B550M PRO (MS-7D14)", StringComparison.OrdinalIgnoreCase):
+                return Model.B550M_PRO;
+            case var _ when name.Equals("B550M PRO-DASH (MS-7C95)", StringComparison.OrdinalIgnoreCase):
+                return Model.B550M_PRO_DASH;
+            case var _ when name.Equals("B550M PRO-VDH (MS-7C95)", StringComparison.OrdinalIgnoreCase):
+                return Model.B550M_PRO_VDH;
+            case var _ when name.Equals("B550M PRO-VDH WIFI (MS-7C95)", StringComparison.OrdinalIgnoreCase):
+                return Model.B550M_PRO_VDH_WIFI;
+            case var _ when name.Equals("B550M PRO-VDH WIFI6 (MS-7C95)", StringComparison.OrdinalIgnoreCase):
+                return Model.B550M_PRO_VDH_WIFI6;
+            case var _ when name.Equals("B550M PRO-VDH WIFI [CEC] (MS-7C95)", StringComparison.OrdinalIgnoreCase):
+                return Model.B550M_PRO_VDH_WIFI_CEC;
+            case var _ when name.Equals("B550 GAMING WIFI (MS-7C56)", StringComparison.OrdinalIgnoreCase):
+                return Model.B550_GAMING_WIFI;
+            case var _ when name.Equals("MAG A520M VECTOR WIFI (MS-7D14)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_A520M_VECTOR_WIFI;
+            case var _ when name.Equals("MAG B550M BAZOOKA (MS-7C95)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B550M_BAZOOKA;
+            case var _ when name.Equals("MAG B550M MORTAR (MS-7C94)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B550M_MORTAR;
+            case var _ when name.Equals("MAG B550M MORTAR MAX (MS-7C94)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B550M_MORTAR_MAX;
+            case var _ when name.Equals("MAG B550M MORTAR MAX WIFI (MS-7C94)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B550M_MORTAR_MAX_WIFI;
+            case var _ when name.Equals("MAG B550M MORTAR WIFI (MS-7C94)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B550M_MORTAR_WIFI;
+            case var _ when name.Equals("MAG B550 TOMAHAWK (MS-7C91)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B550_TOMAHAWK;
+            case var _ when name.Equals("MAG B550 TOMAHAWK MAX WIFI (MS-7C91)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B550_TOMAHAWK_MAX_WIFI;
+            case var _ when name.Equals("MAG B550 TORPEDO (MS-7C91)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B550_TORPEDO;
+            case var _ when name.Equals("MEG B550 UNIFY (MS-7D13)", StringComparison.OrdinalIgnoreCase):
+                return Model.MEG_B550_UNIFY;
+            case var _ when name.Equals("MEG B550 UNIFY-X (MS-7D13)", StringComparison.OrdinalIgnoreCase):
+                return Model.MEG_B550_UNIFY_X;
+            case var _ when name.Equals("MEG X570S ACE MAX (MS-7D50)", StringComparison.OrdinalIgnoreCase):
+                return Model.MEG_X570S_ACE_MAX;
+            case var _ when name.Equals("MPG B550I GAMING EDGE MAX WIFI (MS-7C92)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_B550I_GAMING_EDGE_MAX_WIFI;
+            case var _ when name.Equals("MPG B550I GAMING EDGE WIFI (MS-7C92)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_B550I_GAMING_EDGE_WIFI;
+            case var _ when name.Equals("MPG B550 GAMING CARBON WIFI (MS-7C90)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_B550_GAMING_CARBON_WIFI;
+            case var _ when name.Equals("MPG B550 GAMING EDGE WIFI (MS-7C91)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_B550_GAMING_EDGE_WIFI;
+            case var _ when name.Equals("MPG X570S CARBON MAX WIFI (MS-7D52)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_X570S_CARBON_MAX_WIFI;
+            case var _ when name.Equals("MPG X570S EDGE MAX WIFI (MS-7D53)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_X570S_EDGE_MAX_WIFI;
+            case var _ when name.Equals("PRO B550M-VC WIFI (MS-7C95)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B550M_VC_WIFI;
             case var _ when name.Equals("B850M Steel Legend WiFi", StringComparison.OrdinalIgnoreCase):
                 return Model.B850M_STEEL_LEGEND_WIFI;
             case var _ when name.Equals("X870E Taichi", StringComparison.OrdinalIgnoreCase):
