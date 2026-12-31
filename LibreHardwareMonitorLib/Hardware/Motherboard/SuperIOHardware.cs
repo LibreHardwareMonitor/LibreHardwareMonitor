@@ -9335,7 +9335,7 @@ internal sealed class SuperIOHardware : Hardware
                         t.Add(new Temperature("Temperature #2", 1));
                         t.Add(new Temperature("Motherboard", 2));
                         t.Add(new Temperature("Temperature #4", 3));
-                        t.Add(new Temperature("CPU", 23));
+                        t.Add(new Temperature("CPU", 22));
 
                         fanControlNames = ["Chassis Fan 1", "CPU Fan", "CPU Optional Fan", "Chassis Fan 2", "Chassis Fan 3", "AIO Pump"];
                         System.Diagnostics.Debug.Assert(fanControlNames.Length == superIO.Fans.Length,
