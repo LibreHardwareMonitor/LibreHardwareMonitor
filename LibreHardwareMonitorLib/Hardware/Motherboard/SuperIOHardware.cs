@@ -8446,17 +8446,25 @@ internal sealed class SuperIOHardware : Hardware
                         t.Add(new Temperature("Auxiliary Index #2", 5));
                         //t.Add(new Temperature("Temperature #6", 6));
 
+                        string[] fanNames = model switch
+                        {
+                            Model.AB350_Pro4 or Model.Fatal1ty_AB350_Gaming_K4 or Model.B450_Pro4 or Model.B450_Steel_Legend => ["Chassis #3", "CPU Pump", "Chassis #1", "Chassis #2"],
+                            Model.B450M_Pro4 or Model.B450M_Steel_Legend => ["Chassis #1", "Chassis #2", "CPU Pump", "Chassis #3"],
+                            Model.AB350M_HDV => ["Chassis #1", "Chassis #2", "Fan #4", "Fan #5"],
+                            _ => ["Chassis #1", "CPU Pump", "Chassis #2", "Chassis #3"]
+                        };
+
                         f.Add(new Fan("CPU Fan", 1));
                         c.Add(new Control("CPU Fan", 1));
-                        f.Add(new Fan("CPU Pump", 2));
-                        c.Add(new Control("CPU Pump", 2));
+                        f.Add(new Fan(fanNames[1], 2));
+                        c.Add(new Control(fanNames[1], 2));
 
-                        f.Add(new Fan("Chassis #1", 0));
-                        c.Add(new Control("Chassis #1", 0));
-                        f.Add(new Fan("Chassis #2", 3));
-                        c.Add(new Control("Chassis #2", 3));
-                        f.Add(new Fan("Chassis #3", 4));
-                        c.Add(new Control("Chassis #3", 4));
+                        f.Add(new Fan(fanNames[0], 0));
+                        c.Add(new Control(fanNames[0], 0));
+                        f.Add(new Fan(fanNames[2], 3));
+                        c.Add(new Control(fanNames[2], 3));
+                        f.Add(new Fan(fanNames[3], 4));
+                        c.Add(new Control(fanNames[3], 4));
 
                         break;
 
