@@ -655,6 +655,14 @@ internal sealed class SuperIOHardware : Hardware
 
             case Chip.NCT6687DR:
 
+                // Input 2 isn't the same header on all boards
+                string fan2 = model switch
+                {
+                    Model.X870E_GODLIKE or Model.Z890_ACE or Model.Z890_UNIFY_X => "Pump Fan #2",
+                    Model.Z890I_EDGE_TI_WIFI => "VRM MOS Fan",
+                    _ => "Chipset Fan"
+                };
+
                 // Universal Sensor and Control defaults
                 t.Add(new Temperature("CPU Core", 0));
                 t.Add(new Temperature("System", 1));
@@ -663,7 +671,7 @@ internal sealed class SuperIOHardware : Hardware
 
                 f.Add(new Fan("CPU Fan", 0));
                 f.Add(new Fan("Pump Fan #1", 1));
-                f.Add(new Fan("Chipset Fan", 2));
+                f.Add(new Fan(fan2, 2));
                 f.Add(new Fan("System Fan #1", 10));
                 f.Add(new Fan("System Fan #2", 11));
                 f.Add(new Fan("System Fan #3", 12));
@@ -674,7 +682,7 @@ internal sealed class SuperIOHardware : Hardware
 
                 c.Add(new Control("CPU Fan", 0));
                 c.Add(new Control("Pump Fan", 1));
-                c.Add(new Control("Chipset Fan", 2));
+                c.Add(new Control(fan2, 2));
                 c.Add(new Control("System Fan #1", 10));
                 c.Add(new Control("System Fan #2", 11));
                 c.Add(new Control("System Fan #3", 12));
