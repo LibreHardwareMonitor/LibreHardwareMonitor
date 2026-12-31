@@ -465,7 +465,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Super I/O", 3));
                         v.Add(new Voltage("DRAM", 4));
                         v.Add(new Voltage("+3.3V", 8));
-                        v.Add(new Voltage("VTT", 9));
+                        v.Add(new Voltage("Voltage Termination", 9));
                         v.Add(new Voltage("+3.3V Standby", 11));
                         v.Add(new Voltage("Battery", 13));
 
@@ -9340,7 +9340,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
-                        v.Add(new Voltage("VTT", 9, 1, 1));
+                        v.Add(new Voltage("Voltage Termination", 9, 1, 1));
                         v.Add(new Voltage("DRAM", 10, 1, 1));
                         v.Add(new Voltage("Voltage #12", 11, true));
                         v.Add(new Voltage("Voltage #13", 12, true));
@@ -9478,7 +9478,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #7", 6));
                         v.Add(new Voltage("3VSB", 7, 34, 34));
                         v.Add(new Voltage("VBat", 8, 34, 34));
-                        v.Add(new Voltage("VTT", 9, 1, 1));
+                        v.Add(new Voltage("Voltage Termination", 9, 1, 1));
                         v.Add(new Voltage("DIMM", 10, 1.238f, 1));
                         v.Add(new Voltage("CPU VCCIO", 11, 1, 1));
                         v.Add(new Voltage("PCH", 12));
@@ -10125,7 +10125,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CPU SoC", 6, 9, 82));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
-                        v.Add(new Voltage("VTT", 9, 34, 34));
+                        v.Add(new Voltage("Voltage Termination", 9, 34, 34));
                         v.Add(new Voltage("Chipset 0 VDD", 10, 1, 1));
                         v.Add(new Voltage("Chipset 1 VDD", 11, 1, 1));
                         v.Add(new Voltage("1.8V Standby", 12, 36, 47)); // HWiNFO 1.8V_ALW
@@ -10174,7 +10174,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
-                        v.Add(new Voltage("VTT", 9, 34, 34));
+                        v.Add(new Voltage("Voltage Termination", 9, 34, 34));
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("Voltage #12", 11, true));
                         v.Add(new Voltage("Voltage #13", 12, true));
@@ -10217,7 +10217,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
-                        v.Add(new Voltage("VTT", 9, 34, 34));
+                        v.Add(new Voltage("Voltage Termination", 9, 34, 34));
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("CPU VDDIO Memory", 13, 0.11f, 1));
 
@@ -10310,7 +10310,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("+12V", 4, 10.98f, 1));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
-                        v.Add(new Voltage("VTT", 9, 34, 34));
+                        v.Add(new Voltage("Voltage Termination", 9, 34, 34));
                         v.Add(new Voltage("CPU VDDIO Memory", 10, 34, 34));
                         v.Add(new Voltage("VMISC", 11, 34, 34));
                         v.Add(new Voltage("1.8V Standby", 12, 7.66f, 10));
@@ -10341,7 +10341,7 @@ internal sealed class SuperIOHardware : Hardware
                             v.Add(new Voltage("CPU SoC", 6, 9, 82));
                             v.Add(new Voltage("+3V Standby", 7, 34, 34));
                             v.Add(new Voltage("CMOS Battery", 8, 34, 34));
-                            v.Add(new Voltage("VTT", 9, 34, 34));
+                            v.Add(new Voltage("Voltage Termination", 9, 34, 34));
                             v.Add(new Voltage("Chipset 0 VDD", 10, 1, 1));
                             v.Add(new Voltage("Chipset 1 VDD", 11, 1, 1));
                             v.Add(new Voltage("Chipset Standby", 12));
@@ -10430,7 +10430,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CPU SoC", 6, 9, 82));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
-                        v.Add(new Voltage("VTT", 9, 34, 34));
+                        v.Add(new Voltage("Voltage Termination", 9, 34, 34));
                         v.Add(new Voltage("Chipset 0 VDD", 10, 1, 1));
                         v.Add(new Voltage("Chipset 1 VDD", 11, 1, 1));
                         v.Add(new Voltage("Chipset Standby", 12));
@@ -10605,7 +10605,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
-                        v.Add(new Voltage("VTT", 9, 34, 34));
+                        v.Add(new Voltage("Voltage Termination", 9, 34, 34));
                         v.Add(new Voltage("CPU VDDIO Memory", 10, 34, 34));
                         v.Add(new Voltage("VMisc", 11, 34, 34));
                         v.Add(new Voltage("1.8V Standby", 12, 7.66f, 10));
@@ -10641,7 +10641,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
-                        v.Add(new Voltage("VTT", 9, 34, 34));
+                        v.Add(new Voltage("Voltage Termination", 9, 34, 34));
                         v.Add(new Voltage("CPU VDDIO Memory", 10, 34, 34));
                         v.Add(new Voltage("VMISC", 11, 34, 34));
                         v.Add(new Voltage("1,8V Standby", 12, 7.66f, 10));
@@ -10680,7 +10680,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
-                        v.Add(new Voltage("VTT", 9, 34, 34));
+                        v.Add(new Voltage("Voltage Termination", 9, 34, 34));
                         v.Add(new Voltage("CPU VDDIO Memory", 10, 34, 34));
                         v.Add(new Voltage("VMISC", 11, 34, 34));
                         v.Add(new Voltage("1,8V Standby", 12, 7.66f, 10));
