@@ -10765,7 +10765,7 @@ internal sealed class SuperIOHardware : Hardware
                         t.Add(new Temperature("System", 2));
                         t.Add(new Temperature("MOS", 3));
                         t.Add(new Temperature("Chipset", 5));
-                        t.Add(new Temperature("CPU", 9));
+                        t.Add(new Temperature("CPU", 8));
 
                         f.Add(new Fan("Pump Fan", 0));
                         f.Add(new Fan("CPU Fan", 1));
