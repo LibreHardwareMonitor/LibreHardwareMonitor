@@ -8965,7 +8965,7 @@ internal sealed class SuperIOHardware : Hardware
 
                         t.Add(new Temperature("Thermistor Sensor #1", 5)); // Thermistor Sensor 1
                         t.Add(new Temperature("Thermistor Sensor #2", 6)); // Thermistor Sensor 2
-                        t.Add(new Temperature("Thermistor Sensor #3", 8)); // Thermistor Sensor 3
+                        t.Add(new Temperature("Thermistor Sensor #3", 24)); // Thermistor Sensor 3 (0x4A2), TSENSOR in the list is AUXTIN4
 
                         f.Add(new Fan("CPU Fan #1", 1)); // CPU_FAN1
                         f.Add(new Fan("CPU Fan #2", 2)); // CPU_FAN2
