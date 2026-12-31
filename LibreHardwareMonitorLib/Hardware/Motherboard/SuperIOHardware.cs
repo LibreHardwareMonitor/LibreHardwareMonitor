@@ -11012,6 +11012,97 @@ internal sealed class SuperIOHardware : Hardware
 
                 break;
 
+            case Manufacturer.Sapphire when model is
+                Model.SAPPHIRE_B650M_E or
+                Model.SAPPHIRE_PULSE_A620AM or
+                Model.SAPPHIRE_PULSE_A620AM_WIFI or
+                Model.SAPPHIRE_PULSE_B650A_WIFI or
+                Model.SAPPHIRE_PULSE_B650M or
+                Model.SAPPHIRE_PULSE_B650M_WIFI or
+                Model.SAPPHIRE_PULSE_B650MP_WIFI or
+                Model.SAPPHIRE_PULSE_B850M_WIFI or
+                Model.SAPPHIRE_PULSE_B850MP_WIFI:
+                v.Add(new Voltage("Vcore", 0));
+                v.Add(new Voltage("+5V", 1, 4, 1));
+                v.Add(new Voltage("AVCC", 2, 34, 34));
+                v.Add(new Voltage("+3.3V", 3, 34, 34));
+                v.Add(new Voltage("+12V", 4, 11, 1));
+                v.Add(new Voltage("DIMM", 5));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                v.Add(new Voltage("Voltage #15", 14, true));
+                t.Add(new Temperature("CPU", 8)); // SMBUSMASTER0
+                t.Add(new Temperature("Temperature #1", 1));
+                t.Add(new Temperature("Temperature #2", 2));
+                t.Add(new Temperature("Temperature #3", 3));
+                t.Add(new Temperature("Temperature #4", 4));
+                t.Add(new Temperature("Temperature #5", 5));
+                t.Add(new Temperature("Temperature #6", 6));
+                f.Add(new Fan("Chassis Fan #1", 0));
+                f.Add(new Fan("CPU Fan", 1));
+                f.Add(new Fan("Chassis Fan #2", 2));
+                f.Add(new Fan("CPU Fan #3", 5));
+                f.Add(new Fan("AIO Pump", 6));
+                c.Add(new Control("Chassis Fan #1", 0));
+                c.Add(new Control("CPU Fan", 1));
+                c.Add(new Control("Chassis Fan #2", 2));
+                c.Add(new Control("CPU Fan #3", 5));
+                c.Add(new Control("AIO Pump", 6));
+
+                break;
+
+            case Manufacturer.Sapphire when model is
+                Model.SAPPHIRE_NITRO_PLUS_B650A_WIFI or
+                Model.SAPPHIRE_NITRO_PLUS_B650M_WIFI or
+                Model.SAPPHIRE_NITRO_PLUS_B850A_WIFI or
+                Model.SAPPHIRE_NITRO_PLUS_B850A_WIFI_7 or
+                Model.SAPPHIRE_NITRO_PLUS_B850M_WIFI or
+                Model.SAPPHIRE_PURE_B650M_WIFI or
+                Model.SAPPHIRE_PURE_B850A_WIFI or
+                Model.SAPPHIRE_PURE_B850A_WIFI_7 or
+                Model.SAPPHIRE_PURE_B850M_WIFI or
+                Model.SAPPHIRE_PURE_X870A_WIFI_7:
+                v.Add(new Voltage("Vcore", 0));
+                v.Add(new Voltage("+5V", 1, 4, 1));
+                v.Add(new Voltage("AVCC", 2, 34, 34));
+                v.Add(new Voltage("+3.3V", 3, 34, 34));
+                v.Add(new Voltage("+12V", 4, 11, 1));
+                v.Add(new Voltage("DIMM", 5));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                v.Add(new Voltage("Voltage #15", 14, true));
+                t.Add(new Temperature("CPU", 8)); // SMBUSMASTER0
+                t.Add(new Temperature("Temperature #1", 1));
+                t.Add(new Temperature("Temperature #2", 2));
+                t.Add(new Temperature("Temperature #3", 3));
+                t.Add(new Temperature("Temperature #4", 4));
+                t.Add(new Temperature("Temperature #5", 5));
+                t.Add(new Temperature("Temperature #6", 6));
+                f.Add(new Fan("Chassis Fan #1", 0));
+                f.Add(new Fan("CPU Fan", 1));
+                f.Add(new Fan("Chassis Fan #2", 2));
+                f.Add(new Fan("Fan #6", 5));
+                f.Add(new Fan("AIO Pump", 6));
+                c.Add(new Control("Chassis Fan #1", 0));
+                c.Add(new Control("CPU Fan", 1));
+                c.Add(new Control("Chassis Fan #2", 2));
+                c.Add(new Control("Fan #6", 5));
+                c.Add(new Control("AIO Pump", 6));
+
+                break;
+
             default:
                 v.Add(new Voltage("Vcore", 0));
                 v.Add(new Voltage("Voltage #2", 1, true));
