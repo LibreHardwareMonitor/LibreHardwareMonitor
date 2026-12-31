@@ -9288,22 +9288,22 @@ internal sealed class SuperIOHardware : Hardware
                         t.Add(new Temperature("AUX 2", 5));
                         t.Add(new Temperature("AUX 3", 6));
                         t.Add(new Temperature("AUX 4", 7));
-                        t.Add(new Temperature("SMBus 0", 8));
-                        t.Add(new Temperature("SMBus 1", 9));
-                        t.Add(new Temperature("PECI 1", 10));
-                        t.Add(new Temperature("PCH Chip CPU Max", 11));
-                        t.Add(new Temperature("PCH Chip", 12));
-                        t.Add(new Temperature("PCH CPU", 13));
-                        t.Add(new Temperature("PCH MCH", 14));
-                        t.Add(new Temperature("Agent 0 DIMM 0", 15));
-                        t.Add(new Temperature("Agent 0 DIMM 1", 16));
-                        t.Add(new Temperature("Agent 1 DIMM 0", 17));
-                        t.Add(new Temperature("Agent 1 DIMM 1", 18));
-                        t.Add(new Temperature("Device 0", 19));
-                        t.Add(new Temperature("Device 1", 20));
-                        t.Add(new Temperature("PECI 0 Calibrated", 21));
-                        t.Add(new Temperature("PECI 1 Calibrated", 22));
-                        t.Add(new Temperature("Virtual", 23));
+                        t.Add(new Temperature("SMBus 0", 9));
+                        t.Add(new Temperature("SMBus 1", 10));
+                        t.Add(new Temperature("PECI 1", 11));
+                        t.Add(new Temperature("PCH Chip CPU Max", 12));
+                        t.Add(new Temperature("PCH Chip", 13));
+                        t.Add(new Temperature("PCH CPU", 14));
+                        t.Add(new Temperature("PCH MCH", 15));
+                        t.Add(new Temperature("Agent 0 DIMM 0", 16));
+                        t.Add(new Temperature("Agent 0 DIMM 1", 17));
+                        t.Add(new Temperature("Agent 1 DIMM 0", 18));
+                        t.Add(new Temperature("Agent 1 DIMM 1", 19));
+                        t.Add(new Temperature("Device 0", 20));
+                        t.Add(new Temperature("Device 1", 21));
+                        t.Add(new Temperature("PECI 0 Calibrated", 22));
+                        t.Add(new Temperature("PECI 1 Calibrated", 23));
+                        t.Add(new Temperature("Virtual", 24));
 
                         for (int i = 0; i < superIO.Fans.Length; i++)
                             f.Add(new Fan("Fan #" + (i + 1), i));
@@ -9379,22 +9379,22 @@ internal sealed class SuperIOHardware : Hardware
                         t.Add(new Temperature("AUX 2", 5));
                         t.Add(new Temperature("AUX 3", 6));
                         t.Add(new Temperature("AUX 4", 7));
-                        t.Add(new Temperature("SMBus 0", 8));
-                        t.Add(new Temperature("SMBus 1", 9));
-                        t.Add(new Temperature("PECI 1", 10));
-                        t.Add(new Temperature("PCH Chip CPU Max", 11));
-                        t.Add(new Temperature("PCH Chip", 12));
-                        t.Add(new Temperature("PCH CPU", 13));
-                        t.Add(new Temperature("PCH MCH", 14));
-                        t.Add(new Temperature("Agent 0 DIMM 0", 15));
-                        t.Add(new Temperature("Agent 0 DIMM 1", 16));
-                        t.Add(new Temperature("Agent 1 DIMM 0", 17));
-                        t.Add(new Temperature("Agent 1 DIMM 1", 18));
-                        t.Add(new Temperature("Device 0", 19));
-                        t.Add(new Temperature("Device 1", 20));
-                        t.Add(new Temperature("PECI 0 Calibrated", 21));
-                        t.Add(new Temperature("PECI 1 Calibrated", 22));
-                        t.Add(new Temperature("Virtual", 23));
+                        t.Add(new Temperature("SMBus 0", 9));
+                        t.Add(new Temperature("SMBus 1", 10));
+                        t.Add(new Temperature("PECI 1", 11));
+                        t.Add(new Temperature("PCH Chip CPU Max", 12));
+                        t.Add(new Temperature("PCH Chip", 13));
+                        t.Add(new Temperature("PCH CPU", 14));
+                        t.Add(new Temperature("PCH MCH", 15));
+                        t.Add(new Temperature("Agent 0 DIMM 0", 16));
+                        t.Add(new Temperature("Agent 0 DIMM 1", 17));
+                        t.Add(new Temperature("Agent 1 DIMM 0", 18));
+                        t.Add(new Temperature("Agent 1 DIMM 1", 19));
+                        t.Add(new Temperature("Device 0", 20));
+                        t.Add(new Temperature("Device 1", 21));
+                        t.Add(new Temperature("PECI 0 Calibrated", 22));
+                        t.Add(new Temperature("PECI 1 Calibrated", 23));
+                        t.Add(new Temperature("Virtual", 24));
 
                         fanControlNames = ["Chassis Fan 1", "CPU Fan", "Chassis Fan 2", "Chassis Fan 3", "High Amp Fan", "Waterpump", "AIO Pump"];
                         System.Diagnostics.Debug.Assert(fanControlNames.Length == superIO.Fans.Length,
@@ -9475,8 +9475,8 @@ internal sealed class SuperIOHardware : Hardware
                         t.Add(new Temperature("Temperature #5", 5));
                         t.Add(new Temperature("Temperature #6", 6));
                         t.Add(new Temperature("Temperature #7", 7));
-                        t.Add(new Temperature("PCH", 12));
-                        t.Add(new Temperature("Temperature #9", 21));
+                        t.Add(new Temperature("PCH", 13));
+                        t.Add(new Temperature("Temperature #9", 22));
 
                         fanControlNames = ["Chassis Fan 1", "CPU Fan", "Chassis Fan 2", "Chassis Fan 3", "Chassis Fan 4", "Waterpump", "AIO Pump"];
 
@@ -9552,8 +9552,8 @@ internal sealed class SuperIOHardware : Hardware
                         t.Add(new Temperature("Temperature #5", 5));
                         t.Add(new Temperature("Temperature #6", 6));
                         t.Add(new Temperature("Temperature #7", 7));
-                        t.Add(new Temperature("PCH", 12));
-                        t.Add(new Temperature("Temperature #9", 21));
+                        t.Add(new Temperature("PCH", 13));
+                        t.Add(new Temperature("Temperature #9", 22));
 
                         fanControlNames = ["Chassis Fan 1", "CPU Fan", "Chassis Fan 2", "Chassis Fan 3", "Chassis Fan 4", "Waterpump", "AIO Pump"];
 
@@ -9596,8 +9596,8 @@ internal sealed class SuperIOHardware : Hardware
                         //t.Add(new Temperature("Temperature #5", 5));  // Varies from 15C to 123C. Probably bogus
                         //t.Add(new Temperature("Temperature #6", 6));  // Constant at 32C
                         //t.Add(new Temperature("Temperature #7", 7));  // Varies from 14C to 124C. Probably bogus
-                        t.Add(new Temperature("PCH", 12)); // Chipset. Match HWinfo & Armoury Crate
-                        t.Add(new Temperature("CPU", 21)); // Matches CPU in HWinfo & Armoury Crate.
+                        t.Add(new Temperature("PCH", 13)); // Chipset. Match HWinfo & Armoury Crate
+                        t.Add(new Temperature("CPU", 22)); // Matches CPU in HWinfo & Armoury Crate.
 
                         // note that CPU Opt Fan is on the ASUS EC controller. Together with VRM, Temperature Sensor, WaterIn, WaterOut and WaterFlow + additional sensors.
                         fanControlNames = ["Chassis Fan 1", "CPU Fan", "Chassis Fan 2", "Chassis Fan 3", "Chassis Fan 4", "Waterpump", "AIO Pump"];
@@ -9641,8 +9641,8 @@ internal sealed class SuperIOHardware : Hardware
                         t.Add(new Temperature("Temperature #5", 5));
                         t.Add(new Temperature("Temperature #6", 6));
                         t.Add(new Temperature("Temperature #7", 7));
-                        t.Add(new Temperature("PCH", 12));
-                        t.Add(new Temperature("Temperature #9", 21));
+                        t.Add(new Temperature("PCH", 13));
+                        t.Add(new Temperature("Temperature #9", 22));
 
                         fanControlNames = ["Chassis Fan 1", "CPU Fan", "Radiator Fan 1", "Radiator Fan 2", "Chassis Fan 2", "Water Pump 1", "Water Pump 2"];
                         System.Diagnostics.Debug.Assert(fanControlNames.Length == superIO.Fans.Length,
@@ -9810,19 +9810,19 @@ internal sealed class SuperIOHardware : Hardware
 
                         t.Add(new Temperature("CPU", 1));
                         t.Add(new Temperature("Motherboard", 2));
-                        t.Add(new Temperature("PCH Chip CPU Max", 11));
-                        t.Add(new Temperature("PCH Chip", 12));
-                        t.Add(new Temperature("PCH CPU", 13));
-                        t.Add(new Temperature("PCH MCH", 14));
-                        t.Add(new Temperature("Agent 0 DIMM 0", 15));
-                        //t.Add(new Temperature("Agent 0 DIMM 1", 16));
-                        t.Add(new Temperature("Agent 1 DIMM 0", 17));
-                        //t.Add(new Temperature("Agent 1 DIMM 1", 18));
-                        t.Add(new Temperature("Device 0", 19));
-                        t.Add(new Temperature("Device 1", 20));
-                        t.Add(new Temperature("PECI 0 Calibrated", 21));
-                        t.Add(new Temperature("PECI 1 Calibrated", 22));
-                        t.Add(new Temperature("Virtual", 23));
+                        t.Add(new Temperature("PCH Chip CPU Max", 12));
+                        t.Add(new Temperature("PCH Chip", 13));
+                        t.Add(new Temperature("PCH CPU", 14));
+                        t.Add(new Temperature("PCH MCH", 15));
+                        t.Add(new Temperature("Agent 0 DIMM 0", 16));
+                        //t.Add(new Temperature("Agent 0 DIMM 1", 17));
+                        t.Add(new Temperature("Agent 1 DIMM 0", 18));
+                        //t.Add(new Temperature("Agent 1 DIMM 1", 19));
+                        t.Add(new Temperature("Device 0", 20));
+                        t.Add(new Temperature("Device 1", 21));
+                        t.Add(new Temperature("PECI 0 Calibrated", 22));
+                        t.Add(new Temperature("PECI 1 Calibrated", 23));
+                        t.Add(new Temperature("Virtual", 24));
 
                         for (int i = 0; i < superIO.Fans.Length; i++)
                         {
@@ -9875,7 +9875,7 @@ internal sealed class SuperIOHardware : Hardware
                         t.Add(new Temperature("Temperature #5", 5));
                         t.Add(new Temperature("Temperature #6", 6));
                         t.Add(new Temperature("Temperature #7", 7));
-                        t.Add(new Temperature("Temperature #21", 21));
+                        t.Add(new Temperature("Temperature #22", 22));
 
                         for (int i = 0; i < superIO.Fans.Length; i++)
                         {
@@ -9933,7 +9933,7 @@ internal sealed class SuperIOHardware : Hardware
                         t.Add(new Temperature("Temperature #5", 5));
                         t.Add(new Temperature("Temperature #6", 6));
                         t.Add(new Temperature("Temperature #7", 7));
-                        t.Add(new Temperature("Temperature #21", 21));
+                        t.Add(new Temperature("Temperature #22", 22));
 
                         for (int i = 0; i < superIO.Fans.Length; i++)
                         {
