@@ -1239,6 +1239,58 @@ internal class Identification
                 return Model.MPG_X570S_EDGE_MAX_WIFI;
             case var _ when name.Equals("PRO B550M-VC WIFI (MS-7C95)", StringComparison.OrdinalIgnoreCase):
                 return Model.PRO_B550M_VC_WIFI;
+            case var _ when name.Equals("B650M APE WIFI (MS-7E09)", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_APE_WIFI;
+            case var _ when name.Equals("B650M BOMBER WIFI (MS-7E30)", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_BOMBER_WIFI;
+            case var _ when name.Equals("B650M PROJECT ZERO (MS-7E09)", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_PROJECT_ZERO;
+            case var _ when name.Equals("B650 GAMING PLUS (MS-7E26)", StringComparison.OrdinalIgnoreCase):
+                return Model.B650_GAMING_PLUS;
+            case var _ when name.Equals("B650 GAMING PLUS WIFI (MS-7E26)", StringComparison.OrdinalIgnoreCase):
+                return Model.B650_GAMING_PLUS_WIFI;
+            case var _ when name.Equals("MAG B650M MORTAR (MS-7D76)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B650M_MORTAR;
+            case var _ when name.Equals("MAG B650M MORTAR WIFI (MS-7D76)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B650M_MORTAR_WIFI;
+            case var _ when name.Equals("MAG X670E TOMAHAWK WIFI (MS-7E12)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_X670E_TOMAHAWK_WIFI;
+            case var _ when name.Equals("MEG X670E ACE (MS-7D69)", StringComparison.OrdinalIgnoreCase):
+                return Model.MEG_X670E_ACE;
+            case var _ when name.Equals("MPG B650I EDGE WIFI (MS-7D73)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_B650I_EDGE_WIFI;
+            case var _ when name.Equals("MPG B650 CARBON WIFI (MS-7D74)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_B650_CARBON_WIFI;
+            case var _ when name.Equals("MPG B650 EDGE WIFI (MS-7E10)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_B650_EDGE_WIFI;
+            case var _ when name.Equals("MPG X670E CARBON WIFI (MS-7D70)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_X670E_CARBON_WIFI;
+            case var _ when name.Equals("PRO A620M-E (MS-7E28)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_A620M_E;
+            case var _ when name.Equals("PRO A620M-E II (MS-7E28)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_A620M_E_II;
+            case var _ when name.Equals("PRO B650M-A (MS-7D77)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B650M_A;
+            case var _ when name.Equals("PRO B650M-A WIFI (MS-7D77)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B650M_A_WIFI;
+            case var _ when name.Equals("PRO B650M-B (MS-7E28)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B650M_B;
+            case var _ when name.Equals("PRO B650M-P (MS-7E27)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B650M_P;
+            case var _ when name.Equals("PRO B650-A WIFI (MS-7D75)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B650_A_WIFI;
+            case var _ when name.Equals("PRO B650-P WIFI (MS-7D78)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B650_P_WIFI;
+            case var _ when name.Equals("PRO B650-S (MS-7E26)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B650_S;
+            case var _ when name.Equals("PRO B650-S WIFI (MS-7E26)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B650_S_WIFI;
+            case var _ when name.Equals("PRO B650-VC WIFI (MS-7D78)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B650_VC_WIFI;
+            case var _ when name.Equals("PRO X670-P WIFI (MS-7D67)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_X670_P_WIFI;
+            case var _ when name.Equals("X670E GAMING PLUS WIFI (MS-7E16)", StringComparison.OrdinalIgnoreCase):
+                return Model.X670E_GAMING_PLUS_WIFI;
             case var _ when name.Equals("B850M Steel Legend WiFi", StringComparison.OrdinalIgnoreCase):
                 return Model.B850M_STEEL_LEGEND_WIFI;
             case var _ when name.Equals("X870E Taichi", StringComparison.OrdinalIgnoreCase):
