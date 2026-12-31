@@ -598,6 +598,15 @@ public sealed partial class SettingsWindowViewModel : ObservableObject
     }
 
     /// <summary>
+    /// Gets or sets whether to show the tray icon.
+    /// </summary>
+    public bool ShowTrayIcon
+    {
+        get => _draft.ShowTrayIcon;
+        set => UpdateDraft(_draft with { ShowTrayIcon = value });
+    }
+
+    /// <summary>
     /// Gets or sets the draft sign-in preference on supported desktops. Returns false when startup registration is unavailable.
     /// </summary>
     public bool StartAtLogin

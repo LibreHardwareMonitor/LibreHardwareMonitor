@@ -277,6 +277,15 @@
   <data name="OptionsMenuHeader" xml:space="preserve">
     <value>Optionen</value>
   </data>
+  <data name="TrayHide" xml:space="preserve">
+    <value>Ausblenden</value>
+  </data>
+  <data name="TrayShow" xml:space="preserve">
+    <value>Einblenden</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Beenden</value>
+  </data>
   <data name="SettingsWindowTitle" xml:space="preserve">
     <value>Einstellungen</value>
   </data>
@@ -336,6 +345,15 @@
   </data>
   <data name="SettingsStartMinimizedToolTip" xml:space="preserve">
     <value>Öffnet das Hauptfenster im minimierten Zustand.</value>
+  </data>
+  <data name="SettingsNotificationArea" xml:space="preserve">
+    <value>Infobereich</value>
+  </data>
+  <data name="SettingsShowTrayIcon" xml:space="preserve">
+    <value>Tray-Icon anzeigen</value>
+  </data>
+  <data name="SettingsShowTrayIconToolTip" xml:space="preserve">
+    <value>Über das Tray-Icon kannst du das Hauptfenster ein- und ausblenden.</value>
   </data>
   <data name="SettingsAppearanceAndUnits" xml:space="preserve">
     <value>Darstellung und Einheiten</value>

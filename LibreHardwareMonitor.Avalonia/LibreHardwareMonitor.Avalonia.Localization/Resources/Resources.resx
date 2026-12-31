@@ -277,6 +277,15 @@
   <data name="OptionsMenuHeader" xml:space="preserve">
     <value>Options</value>
   </data>
+  <data name="TrayHide" xml:space="preserve">
+    <value>Hide</value>
+  </data>
+  <data name="TrayShow" xml:space="preserve">
+    <value>Show</value>
+  </data>
+  <data name="TrayExit" xml:space="preserve">
+    <value>Exit</value>
+  </data>
   <data name="SettingsWindowTitle" xml:space="preserve">
     <value>Settings</value>
   </data>
@@ -336,6 +345,15 @@
   </data>
   <data name="SettingsStartMinimizedToolTip" xml:space="preserve">
     <value>Opens the main window in a minimized state.</value>
+  </data>
+  <data name="SettingsNotificationArea" xml:space="preserve">
+    <value>Notification area</value>
+  </data>
+  <data name="SettingsShowTrayIcon" xml:space="preserve">
+    <value>Show tray icon</value>
+  </data>
+  <data name="SettingsShowTrayIconToolTip" xml:space="preserve">
+    <value>Use the tray icon to hide or show the main window.</value>
   </data>
   <data name="SettingsAppearanceAndUnits" xml:space="preserve">
     <value>Appearance and units</value>

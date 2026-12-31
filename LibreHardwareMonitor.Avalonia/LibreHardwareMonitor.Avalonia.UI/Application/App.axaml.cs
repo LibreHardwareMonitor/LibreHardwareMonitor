@@ -3,8 +3,10 @@
 using System.Collections;
 using System.Diagnostics;
 using System.Globalization;
+using Avalonia;
 using Avalonia.Controls;
 using Avalonia.Controls.ApplicationLifetimes;
+using Avalonia.Input;
 using Avalonia.Markup.Xaml;
 using Avalonia.Styling;
 using Avalonia.Threading;
@@ -24,7 +26,11 @@ namespace LibreHardwareMonitor.Avalonia.UI.Application;
 /// <summary>
 /// Creates the main window and starts sensor monitoring for the desktop application.
 /// </summary>
-public sealed partial class App : AvaloniaApplication, ISettingsDialogService, IAppSettingsService
+public sealed partial class App : AvaloniaApplication,
+    ISettingsDialogService,
+    IAppSettingsService,
+    IAppExitService,
+    IWindowVisibilityService
 {
     /// <summary>
     /// The JSON store for application settings.
@@ -72,6 +78,11 @@ public sealed partial class App : AvaloniaApplication, ISettingsDialogService, I
     private SettingsWindowViewModel _settingsViewModel;
 
     /// <summary>
+    /// The stopwatch timestamp of the first tray click in a potential double-click.
+    /// </summary>
+    private long? _firstTrayClickTimestamp;
+
+    /// <summary>
     /// The timer that schedules a deferred write of tree expansion states.
     /// </summary>
     private DispatcherTimer _expansionSaveTimer;
@@ -115,7 +126,7 @@ public sealed partial class App : AvaloniaApplication, ISettingsDialogService, I
         {
             LinuxStartupProcessPriority.Apply(desktop.Args);
 
-            _viewModel = new MainWindowViewModel(_settings, this);
+            _viewModel = new MainWindowViewModel(_settings, this, this, this);
 
             bool minimizeAfterOpening = _settings.StartMinimized && OperatingSystem.IsLinux();
 
@@ -129,6 +140,8 @@ public sealed partial class App : AvaloniaApplication, ISettingsDialogService, I
                 _mainWindow.Opened += MinimizeOpenedWindow;
 
             desktop.MainWindow = _mainWindow;
+
+            InitializeTrayIcon();
 
             // Schedule a settings write when a tree node changes expansion state.
             _expansionSaveTimer = new DispatcherTimer { Interval = TimeSpan.FromMilliseconds(400) };
@@ -145,6 +158,63 @@ public sealed partial class App : AvaloniaApplication, ISettingsDialogService, I
         }
 
         base.OnFrameworkInitializationCompleted();
+    }
+
+    /// <summary>
+    /// Initializes the tray icon.
+    /// </summary>
+    private void InitializeTrayIcon()
+    {
+        ((NativeMenuItem)Resources["SettingsTrayItem"]).Command = _viewModel.OpenSettingsCommand;
+        ((NativeMenuItem)Resources["HideShowTrayItem"]).Command = _viewModel.ToggleWindowVisibilityCommand;
+        ((NativeMenuItem)Resources["ExitTrayItem"]).Command = _viewModel.ExitCommand;
+
+        _mainWindow.PropertyChanged += OnMainWindowPropertyChanged;
+        UpdateTrayWindowHeader();
+
+        TrayIcon.GetIcons(this)[0].IsVisible = _settings.ShowTrayIcon;
+    }
+
+    /// <summary>
+    /// Updates the tray menu when the main window visibility changes.
+    /// </summary>
+    /// <param name="sender">The main window.</param>
+    /// <param name="e">The changed property and its values.</param>
+    private void OnMainWindowPropertyChanged(object sender, AvaloniaPropertyChangedEventArgs e)
+    {
+        if (e.Property == Visual.IsVisibleProperty)
+        {
+            UpdateTrayWindowHeader();
+        }
+    }
+
+    /// <summary>
+    /// Sets the localized tray action for the current main window visibility.
+    /// </summary>
+    private void UpdateTrayWindowHeader()
+    {
+        var item = (NativeMenuItem)Resources["HideShowTrayItem"];
+        item.Header = _mainWindow.IsVisible ? LanguageResources.TrayHide : LanguageResources.TrayShow;
+    }
+
+    /// <summary>
+    /// Shows the main window when two tray clicks occur within the system double-click interval.
+    /// </summary>
+    /// <param name="sender">The clicked tray icon.</param>
+    /// <param name="e">The click event data.</param>
+    private void OnTrayIconClicked(object sender, EventArgs e)
+    {
+        var timestamp = Stopwatch.GetTimestamp();
+        var interval = PlatformSettings.GetDoubleTapTime(PointerType.Mouse);
+
+        if (_firstTrayClickTimestamp is not long firstClick || Stopwatch.GetElapsedTime(firstClick, timestamp) > interval)
+        {
+            _firstTrayClickTimestamp = timestamp;
+            return;
+        }
+
+        _firstTrayClickTimestamp = null;
+        ShowMainWindow();
     }
 
     /// <summary>
@@ -166,6 +236,10 @@ public sealed partial class App : AvaloniaApplication, ISettingsDialogService, I
     /// <param name="e">The desktop exit event data.</param>
     private void OnDesktopExit(object sender, ControlledApplicationLifetimeExitEventArgs e)
     {
+        _mainWindow.PropertyChanged -= OnMainWindowPropertyChanged;
+
+        TrayIcon.SetIcons(this, null);
+
         try
         {
             _monitor.DisposeAsync().AsTask().GetAwaiter().GetResult();
@@ -176,6 +250,46 @@ public sealed partial class App : AvaloniaApplication, ISettingsDialogService, I
         }
 
         SaveExpansionState();
+    }
+
+    /// <inheritdoc/>
+    void IAppExitService.Exit()
+    {
+        if (ApplicationLifetime is IClassicDesktopStyleApplicationLifetime desktop)
+        {
+            desktop.TryShutdown();
+        }
+    }
+
+    /// <inheritdoc/>
+    void IWindowVisibilityService.ToggleWindowVisibility()
+    {
+        if (_mainWindow.IsVisible)
+        {
+            _mainWindow.Hide();
+        }
+        else
+        {
+            ShowMainWindow();
+        }
+    }
+
+    /// <summary>
+    /// Restores a minimized main window. Shows the window if hidden and activates it.
+    /// </summary>
+    private void ShowMainWindow()
+    {
+        if (_mainWindow.WindowState == WindowState.Minimized)
+        {
+            _mainWindow.WindowState = WindowState.Normal;
+        }
+
+        if (!_mainWindow.IsVisible)
+        {
+            _mainWindow.Show();
+        }
+
+        _mainWindow.Activate();
     }
 
     /// <inheritdoc/>
@@ -206,6 +320,8 @@ public sealed partial class App : AvaloniaApplication, ISettingsDialogService, I
 
         try
         {
+            ShowMainWindow();
+
             await new SettingsWindow(_settingsViewModel).ShowDialog(_mainWindow);
         }
         finally
@@ -284,6 +400,9 @@ public sealed partial class App : AvaloniaApplication, ISettingsDialogService, I
         ApplyLanguage(_settings.Language);
         ApplyAppearance(_settings);
         _viewModel.ApplySettings(_settings);
+
+        _firstTrayClickTimestamp = null;
+        TrayIcon.GetIcons(this)[0].IsVisible = _settings.ShowTrayIcon;
     }
 
     /// <summary>
@@ -301,6 +420,11 @@ public sealed partial class App : AvaloniaApplication, ISettingsDialogService, I
         AppCulture.SetCurrent(cultureName);
         UpdateLocalizedResources(cultureName);
         _currentCultureName = cultureName;
+
+        if (_mainWindow != null)
+        {
+            UpdateTrayWindowHeader();
+        }
 
         _viewModel?.RefreshLocalization();
         _settingsViewModel?.RefreshLocalization();
