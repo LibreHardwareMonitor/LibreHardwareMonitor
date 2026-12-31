@@ -686,9 +686,7 @@ internal sealed class SuperIOHardware : Hardware
                 switch (model)
                 {
                     case Model.B650_TOMAHAWK_WIFI:
-                    case Model.X870E_TOMAHAWK_WIFI:
                     case Model.X870E_TOMAHAWK_MAX_WIFI_PZ:
-                    case Model.X870E_EDGE_TI_WIFI:
                         v.Add(new Voltage("+12V", 0));
                         v.Add(new Voltage("+5V", 1));
                         v.Add(new Voltage("CPU Northbridge/SoC", 2));
@@ -705,6 +703,27 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CMOS Battery", 13));
 
                         t.Add(new Temperature("CPU Socket", 4));
+
+                        break;
+
+                    case Model.X870E_TOMAHAWK_WIFI:
+                    case Model.X870E_EDGE_TI_WIFI:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                        v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
+                        v.Add(new Voltage("Vcore", 4, -1, 2));
+                        v.Add(new Voltage("Chipset", 5));
+                        v.Add(new Voltage("CPU System Agent", 6));
+                        //v.Add(new Voltage("Unknown_4", 7)); //"Voltage #2"
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("VREF", 9));
+                        v.Add(new Voltage("+1.8V", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("Chipset #2", 4));
 
                         break;
 
@@ -753,7 +772,6 @@ internal sealed class SuperIOHardware : Hardware
 
                         t.Add(new Temperature("Chipset B", 5));
                         t.Add(new Temperature("Thermistor Sensor #1", 6));
-                        t.Add(new Temperature("Thermistor Sensor #2", 4));
 
                         break;
 
@@ -761,6 +779,13 @@ internal sealed class SuperIOHardware : Hardware
                     case Model.Z890_TOMAHAWK_WIFI:
                     case Model.Z890_ACE:
                     case Model.Z890_UNIFY_X:
+                    case Model.Z890_EDGE_TI_WIFI:
+                    case Model.Z890I_EDGE_TI_WIFI:
+                    case Model.Z890P_PRO_WIFI:
+                    case Model.Z890A_PRO_WIFI:
+                    case Model.Z890S_PRO_WIFI:
+                    case Model.Z890_GAMING_PLUS_WIFI:
+                    case Model.Z890S_PRO_WIFI_PROJECT_ZERO:
                         v.Add(new Voltage("+12V", 0));
                         v.Add(new Voltage("+5V", 1));
                         v.Add(new Voltage("Vcore", 2));
@@ -777,32 +802,12 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CMOS Battery", 13));
 
                         t.Add(new Temperature("CPU Socket", 4));
-                        t.Add(new Temperature("PCIe x1", 5));
-                        t.Add(new Temperature("M2 #1", 6));
 
-                        break;
+                        if (model is Model.Z890_CARBON_WIFI or Model.Z890_ACE or Model.Z890_UNIFY_X or Model.Z890_EDGE_TI_WIFI or Model.Z890I_EDGE_TI_WIFI)
+                            t.Add(new Temperature("Thermistor Sensor #1", 5));
 
-                    case Model.Z890_EDGE_TI_WIFI:
-                    case Model.Z890I_EDGE_TI_WIFI:
-                    case Model.Z890P_PRO_WIFI:
-                    case Model.Z890A_PRO_WIFI:
-                    case Model.Z890S_PRO_WIFI:
-                    case Model.Z890_GAMING_PLUS_WIFI:
-                    case Model.Z890S_PRO_WIFI_PROJECT_ZERO:
-                        v.Add(new Voltage("+12V", 0));
-                        v.Add(new Voltage("+5V", 1));
-                        v.Add(new Voltage("Vcore", 2));
-                        v.Add(new Voltage("Voltage #5", 3));
-                        v.Add(new Voltage("VDIMM", 4));
-                        v.Add(new Voltage("Chipset", 5));
-                        //v.Add(new Voltage("CPU System Agent", 6));
-                        v.Add(new Voltage("Unknown_3", 7));
-                        v.Add(new Voltage("+3.3V", 8));
-                        v.Add(new Voltage("VTT", 9));
-                        v.Add(new Voltage("+1.8V", 10));
-                        v.Add(new Voltage("+3V Standby", 11));
-                        v.Add(new Voltage("AVSB", 12));
-                        v.Add(new Voltage("CMOS Battery", 13));
+                        if (model is Model.Z890_ACE or Model.Z890_UNIFY_X)
+                            t.Add(new Temperature("Thermistor Sensor #2", 6));
 
                         break;
 
