@@ -54,6 +54,25 @@ internal class NzxtGroup : IGroup
                         _hardware.Add(krakenV3);
 
                     break;
+                case 0x2006: // Smart Device V2
+                case 0x200D:
+                case 0x200F:
+                case 0x2009: // RGB & Fan Controller
+                case 0x200E:
+                case 0x2010:
+                case 0x2011: // RGB & Fan Controller (six RGB channels)
+                case 0x2019:
+                case 0x201F:
+                case 0x2020:
+                    var controller = new SmartDeviceV2(dev, settings);
+                    _report.AppendLine($"Device name: {productName}");
+                    _report.AppendLine($"Fan controller initialized: {controller.IsValid}");
+                    _report.AppendLine();
+
+                    if (controller.IsValid)
+                        _hardware.Add(controller);
+
+                    break;
                 case 0x1711:
                     var gridv3 = new GridV3(dev, settings);
                     _report.AppendLine($"Device name: {productName}");
