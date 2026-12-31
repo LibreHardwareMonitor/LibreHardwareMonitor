@@ -1834,6 +1834,58 @@ internal class Identification
                 return Model.X870_PRO_RS;
             case var _ when name.Equals("X870 Pro RS WiFi", StringComparison.OrdinalIgnoreCase):
                 return Model.X870_PRO_RS_WIFI;
+            case var _ when name.Equals("TRX40 Taichi", StringComparison.OrdinalIgnoreCase):
+                return Model.TRX40_TAICHI;
+            case var _ when name.Equals("TRX50 WS", StringComparison.OrdinalIgnoreCase):
+                return Model.TRX50_WS;
+            case var _ when name.Equals("X99E-ITX/ac", StringComparison.OrdinalIgnoreCase):
+                return Model.X99E_ITX_AC;
+            case var _ when name.Equals("X99M Extreme4", StringComparison.OrdinalIgnoreCase):
+                return Model.X99M_EXTREME4;
+            case var _ when name.Equals("X99X Killer", StringComparison.OrdinalIgnoreCase):
+                return Model.X99X_KILLER;
+            case var _ when name.Equals("X99 Extreme3", StringComparison.OrdinalIgnoreCase):
+                return Model.X99_EXTREME3;
+            case var _ when name.Equals("X99 Extreme4", StringComparison.OrdinalIgnoreCase):
+                return Model.X99_EXTREME4;
+            case var _ when name.Equals("X99 Extreme4/3.1", StringComparison.OrdinalIgnoreCase):
+                return Model.X99_EXTREME4_3_1;
+            case var _ when name.Equals("X99 Extreme6", StringComparison.OrdinalIgnoreCase):
+                return Model.X99_EXTREME6;
+            case var _ when name.Equals("X99 Extreme6/ac", StringComparison.OrdinalIgnoreCase):
+                return Model.X99_EXTREME6_AC;
+            case var _ when name.Equals("X99 Extreme11", StringComparison.OrdinalIgnoreCase):
+                return Model.X99_EXTREME11;
+            case var _ when name.Equals("X99 OC Formula", StringComparison.OrdinalIgnoreCase):
+                return Model.X99_OC_FORMULA;
+            case var _ when name.Equals("X99 Professional Gaming i7", StringComparison.OrdinalIgnoreCase):
+                return Model.X99_PROFESSIONAL_GAMING_I7;
+            case var _ when name.Equals("X99 Taichi", StringComparison.OrdinalIgnoreCase):
+                return Model.X99_TAICHI;
+            case var _ when name.Equals("X99 WS", StringComparison.OrdinalIgnoreCase):
+                return Model.X99_WS;
+            case var _ when name.Equals("X299M Extreme4", StringComparison.OrdinalIgnoreCase):
+                return Model.X299M_EXTREME4;
+            case var _ when name.Equals("X299 Extreme4", StringComparison.OrdinalIgnoreCase):
+                return Model.X299_EXTREME4;
+            case var _ when name.Equals("X299 Gaming K6", StringComparison.OrdinalIgnoreCase):
+                return Model.X299_GAMING_K6;
+            case var _ when name.Equals("X299 Professional Gaming i9", StringComparison.OrdinalIgnoreCase):
+                return Model.X299_PROFESSIONAL_GAMING_I9;
+            case var _ when name.Equals("X299 Steel Legend", StringComparison.OrdinalIgnoreCase):
+                return Model.X299_STEEL_LEGEND;
+            case var _ when name.Equals("X299 Taichi", StringComparison.OrdinalIgnoreCase):
+                return Model.X299_TAICHI;
+            case var _ when name.Equals("X299 Taichi CLX", StringComparison.OrdinalIgnoreCase):
+                return Model.X299_TAICHI_CLX;
+            case var _ when name.Equals("X299 Taichi XE", StringComparison.OrdinalIgnoreCase):
+                return Model.X299_TAICHI_XE;
+            case var _ when name.Equals("X399M Taichi", StringComparison.OrdinalIgnoreCase):
+                return Model.X399M_TAICHI;
+            case var _ when name.Equals("X399 Professional Gaming", StringComparison.OrdinalIgnoreCase):
+                return Model.X399_PROFESSIONAL_GAMING;
+            case var _ when name.Equals("X399 Taichi", StringComparison.OrdinalIgnoreCase):
+                return Model.X399_TAICHI;
             case var _ when name.StartsWith("B650M-HDV/M.2", StringComparison.OrdinalIgnoreCase):
                 return Model.B650M_HDV_M_2;
             case var _ when name.Equals("X670 AORUS ELITE AX", StringComparison.OrdinalIgnoreCase):
