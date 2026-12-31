@@ -3865,6 +3865,421 @@ internal sealed class SuperIOHardware : Hardware
 
                 break;
 
+            case Chip.NCT6687DR when model is Model.B650E_GAMING_WIFI
+                                      or Model.B840P_PRO_WIFI
+                                      or Model.PRO_B840_VC_WIFI
+                                      or Model.B850P_PRO_WIFI
+                                      or Model.PRO_B850_VC_WIFI6E
+                                      or Model.PRO_B850_VC_WIFI:
+                v.Add(new Voltage("+12V", 0));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
+                v.Add(new Voltage("Vcore", 4, -1, 2));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("VRef", 10));
+                v.Add(new Voltage("+3V Standby", 11));
+                v.Add(new Voltage("AVSB", 12));
+                v.Add(new Voltage("CMOS Battery", 13));
+
+                t.Add(new Temperature("CPU Core", 0));
+                t.Add(new Temperature("System", 1));
+                t.Add(new Temperature("VRM MOS", 2));
+                t.Add(new Temperature("Chipset", 3));
+
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("Pump Fan", 1));
+                f.Add(new Fan("System Fan #1", 10));
+                f.Add(new Fan("System Fan #2", 11));
+                f.Add(new Fan("System Fan #3", 12));
+                f.Add(new Fan("System Fan #4", 13));
+
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("Pump Fan", 1));
+                c.Add(new Control("System Fan #1", 10));
+                c.Add(new Control("System Fan #2", 11));
+                c.Add(new Control("System Fan #3", 12));
+                c.Add(new Control("System Fan #4", 13));
+
+                break;
+
+            case Chip.NCT6687DR when model is Model.B840_GAMING_PLUS_WIFI
+                                      or Model.B850_GAMING_PLUS_WIFI6E
+                                      or Model.B850_GAMING_PLUS_WIFI
+                                      or Model.B850_GAMING_PLUS_WIFI_PZ
+                                      or Model.B850_GAMING_PRO_WIFI6E
+                                      or Model.B850MPOWER
+                                      or Model.B850M_MORTAR
+                                      or Model.MAG_B850M_MORTAR_MAX
+                                      or Model.MAG_B850M_MORTAR_MAX_WIFI
+                                      or Model.B850M_MORTAR_WIFI
+                                      or Model.MPG_B850M_EDGE_TI_MAX_WIFI:
+                v.Add(new Voltage("+12V", 0));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
+                v.Add(new Voltage("Vcore", 4, -1, 2));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("VRef", 10));
+                v.Add(new Voltage("+3V Standby", 11));
+                v.Add(new Voltage("AVSB", 12));
+                v.Add(new Voltage("CMOS Battery", 13));
+
+                t.Add(new Temperature("CPU Core", 0));
+                t.Add(new Temperature("System", 1));
+                t.Add(new Temperature("VRM MOS", 2));
+                t.Add(new Temperature("Chipset", 3));
+
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("Pump Fan", 1));
+                f.Add(new Fan("EZ-Connect Fan", 3));
+                f.Add(new Fan("System Fan #1", 10));
+                f.Add(new Fan("System Fan #2", 11));
+                f.Add(new Fan("System Fan #3", 12));
+                f.Add(new Fan("System Fan #4", 13));
+
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("Pump Fan", 1));
+                c.Add(new Control("EZ-Connect Fan", 3));
+                c.Add(new Control("System Fan #1", 10));
+                c.Add(new Control("System Fan #2", 11));
+                c.Add(new Control("System Fan #3", 12));
+                c.Add(new Control("System Fan #4", 13));
+
+                break;
+
+            case Chip.NCT6687DR when model is Model.B840M_GAMING_PLUS_WIFI6E
+                                      or Model.B850M_GAMING_PLUS_WIFI6E
+                                      or Model.B850M_GAMING_PLUS_WIFI
+                                      or Model.B850M_GAMING_PRO_WIFI6E
+                                      or Model.B850M_GAMING_WIFI6E
+                                      or Model.MAG_B850M_GAMING_PRO_MAX_WIFI:
+                v.Add(new Voltage("+12V", 0));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
+                v.Add(new Voltage("Vcore", 4, -1, 2));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("VRef", 10));
+                v.Add(new Voltage("+3V Standby", 11));
+                v.Add(new Voltage("AVSB", 12));
+                v.Add(new Voltage("CMOS Battery", 13));
+
+                t.Add(new Temperature("CPU Core", 0));
+                t.Add(new Temperature("System", 1));
+                t.Add(new Temperature("VRM MOS", 2));
+                t.Add(new Temperature("Chipset", 3));
+
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("Pump Fan", 1));
+                f.Add(new Fan("EZ-Connect Fan", 3));
+                f.Add(new Fan("System Fan #1", 10));
+                f.Add(new Fan("System Fan #2", 11));
+                f.Add(new Fan("System Fan #3", 12));
+
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("Pump Fan", 1));
+                c.Add(new Control("EZ-Connect Fan", 3));
+                c.Add(new Control("System Fan #1", 10));
+                c.Add(new Control("System Fan #2", 11));
+                c.Add(new Control("System Fan #3", 12));
+
+                break;
+
+            case Chip.NCT6687DR when model is Model.B840M_GAMING_WIFI6E
+                                      or Model.PRO_B840M_B
+                                      or Model.PRO_B840M_B_WIFI6E:
+                v.Add(new Voltage("+12V", 0));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
+                v.Add(new Voltage("Vcore", 4, -1, 2));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("VRef", 10));
+                v.Add(new Voltage("+3V Standby", 11));
+                v.Add(new Voltage("AVSB", 12));
+                v.Add(new Voltage("CMOS Battery", 13));
+
+                t.Add(new Temperature("CPU Core", 0));
+                t.Add(new Temperature("System", 1));
+                t.Add(new Temperature("VRM MOS", 2));
+                t.Add(new Temperature("Chipset", 3));
+
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("System Fan #1", 10));
+                f.Add(new Fan("System Fan #2", 11));
+
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("System Fan #1", 10));
+                c.Add(new Control("System Fan #2", 11));
+
+                break;
+
+            case Chip.NCT6687DR when model is Model.B850M_GAMING_WIFI:
+                v.Add(new Voltage("+12V", 0));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
+                v.Add(new Voltage("Vcore", 4, -1, 2));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("VRef", 10));
+                v.Add(new Voltage("+3V Standby", 11));
+                v.Add(new Voltage("AVSB", 12));
+                v.Add(new Voltage("CMOS Battery", 13));
+
+                t.Add(new Temperature("CPU Core", 0));
+                t.Add(new Temperature("System", 1));
+                t.Add(new Temperature("VRM MOS", 2));
+                t.Add(new Temperature("Chipset", 3));
+
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("Pump Fan", 1));
+                f.Add(new Fan("System Fan #1", 10));
+                f.Add(new Fan("System Fan #2", 11));
+
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("Pump Fan", 1));
+                c.Add(new Control("System Fan #1", 10));
+                c.Add(new Control("System Fan #2", 11));
+
+                break;
+
+            case Chip.NCT6687DR when model is Model.B850_TOMAHAWK_MAX_WIFI
+                                      or Model.MAG_B850_TOMAHAWK_MAX_WIFI_II
+                                      or Model.B850_TOMAHAWK_WIFI
+                                      or Model.X870_TOMAHAWK_WIFI
+                                      or Model.B850_EDGE_TI_WIFI
+                                      or Model.X870P_PRO_WIFI
+                                      or Model.X870_GAMING_PLUS_WIFI:
+                v.Add(new Voltage("+12V", 0));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
+                v.Add(new Voltage("Vcore", 4, -1, 2));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("VRef", 10));
+                v.Add(new Voltage("+3V Standby", 11));
+                v.Add(new Voltage("AVSB", 12));
+                v.Add(new Voltage("CMOS Battery", 13));
+
+                t.Add(new Temperature("CPU Core", 0));
+                t.Add(new Temperature("System", 1));
+                t.Add(new Temperature("VRM MOS", 2));
+                t.Add(new Temperature("Chipset", 3));
+
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("Pump Fan", 1));
+                f.Add(new Fan("EZ-Connect Fan", 3));
+                f.Add(new Fan("System Fan #1", 10));
+                f.Add(new Fan("System Fan #2", 11));
+                f.Add(new Fan("System Fan #3", 12));
+                f.Add(new Fan("System Fan #4", 13));
+                f.Add(new Fan("System Fan #5", 14));
+                f.Add(new Fan("System Fan #6", 15));
+
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("Pump Fan", 1));
+                c.Add(new Control("EZ-Connect Fan", 3));
+                c.Add(new Control("System Fan #1", 10));
+                c.Add(new Control("System Fan #2", 11));
+                c.Add(new Control("System Fan #3", 12));
+                c.Add(new Control("System Fan #4", 13));
+                c.Add(new Control("System Fan #5", 14));
+                c.Add(new Control("System Fan #6", 15));
+
+                break;
+
+            case Chip.NCT6687DR when model is Model.MAG_X870E_TOMAHAWK_MAX_WIFI
+                                      or Model.X870EP_PRO_WIFI
+                                      or Model.PRO_X870E_S_EVO_WIFI
+                                      or Model.PRO_X870E_X_EVO
+                                      or Model.X870E_GAMING_PLUS_WIFI:
+                v.Add(new Voltage("+12V", 0));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
+                v.Add(new Voltage("Vcore", 4, -1, 2));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("VRef", 10));
+                v.Add(new Voltage("+3V Standby", 11));
+                v.Add(new Voltage("AVSB", 12));
+                v.Add(new Voltage("CMOS Battery", 13));
+
+                t.Add(new Temperature("CPU Core", 0));
+                t.Add(new Temperature("System", 1));
+                t.Add(new Temperature("VRM MOS", 2));
+                t.Add(new Temperature("Chipset #1", 3));
+                t.Add(new Temperature("Chipset #2", 4));
+
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("Pump Fan", 1));
+                f.Add(new Fan("EZ-Connect Fan", 3));
+                f.Add(new Fan("System Fan #1", 10));
+                f.Add(new Fan("System Fan #2", 11));
+                f.Add(new Fan("System Fan #3", 12));
+                f.Add(new Fan("System Fan #4", 13));
+                f.Add(new Fan("System Fan #5", 14));
+                f.Add(new Fan("System Fan #6", 15));
+
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("Pump Fan", 1));
+                c.Add(new Control("EZ-Connect Fan", 3));
+                c.Add(new Control("System Fan #1", 10));
+                c.Add(new Control("System Fan #2", 11));
+                c.Add(new Control("System Fan #3", 12));
+                c.Add(new Control("System Fan #4", 13));
+                c.Add(new Control("System Fan #5", 14));
+                c.Add(new Control("System Fan #6", 15));
+
+                break;
+
+            case Chip.NCT6687DR when model is Model.MPG_X870E_CARBON_MAX_PTT_EDITION
+                                      or Model.MPG_X870E_CARBON_MAX_WIFI:
+                v.Add(new Voltage("+12V", 0));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
+                v.Add(new Voltage("Vcore", 4, -1, 2));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("VRef", 10));
+                v.Add(new Voltage("+3V Standby", 11));
+                v.Add(new Voltage("AVSB", 12));
+                v.Add(new Voltage("CMOS Battery", 13));
+
+                t.Add(new Temperature("CPU Core", 0));
+                t.Add(new Temperature("System", 1));
+                t.Add(new Temperature("VRM MOS", 2));
+                t.Add(new Temperature("Chipset #1", 3));
+                t.Add(new Temperature("Chipset #2", 5));
+                t.Add(new Temperature("Thermistor Sensor #1", 6));
+
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("Pump Fan", 1));
+                f.Add(new Fan("EZ-Connect Fan", 3));
+                f.Add(new Fan("System Fan #1", 10));
+                f.Add(new Fan("System Fan #2", 11));
+                f.Add(new Fan("System Fan #3", 12));
+                f.Add(new Fan("System Fan #4", 13));
+                f.Add(new Fan("System Fan #5", 14));
+
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("Pump Fan", 1));
+                c.Add(new Control("EZ-Connect Fan", 3));
+                c.Add(new Control("System Fan #1", 10));
+                c.Add(new Control("System Fan #2", 11));
+                c.Add(new Control("System Fan #3", 12));
+                c.Add(new Control("System Fan #4", 13));
+                c.Add(new Control("System Fan #5", 14));
+
+                break;
+
+            case Chip.NCT6687DR when model is Model.MPG_X870I_EDGE_TI_EVO_WIFI:
+                v.Add(new Voltage("+12V", 0));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
+                v.Add(new Voltage("Vcore", 4, -1, 2));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("VRef", 10));
+                v.Add(new Voltage("+3V Standby", 11));
+                v.Add(new Voltage("AVSB", 12));
+                v.Add(new Voltage("CMOS Battery", 13));
+
+                t.Add(new Temperature("CPU Core", 0));
+                t.Add(new Temperature("System", 1));
+                t.Add(new Temperature("VRM MOS", 2));
+                t.Add(new Temperature("Chipset", 3));
+
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("Pump Fan", 1));
+                f.Add(new Fan("VRM MOS Fan", 2));
+                f.Add(new Fan("EZ-Connect Fan", 3));
+                f.Add(new Fan("System Fan #1", 10));
+
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("Pump Fan", 1));
+                c.Add(new Control("VRM MOS Fan", 2));
+                c.Add(new Control("EZ-Connect Fan", 3));
+                c.Add(new Control("System Fan #1", 10));
+
+                break;
+
+            case Chip.NCT6687DR when model is Model.PRO_B850M_A
+                                      or Model.B850MA_PRO_WIFI
+                                      or Model.B850MA_PRO_WIFI_PZ
+                                      or Model.PRO_B850M_P
+                                      or Model.B850MP_PRO_WIFI
+                                      or Model.PRO_B850M_VC_WIFI6E:
+                v.Add(new Voltage("+12V", 0));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
+                v.Add(new Voltage("Vcore", 4, -1, 2));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("VRef", 10));
+                v.Add(new Voltage("+3V Standby", 11));
+                v.Add(new Voltage("AVSB", 12));
+                v.Add(new Voltage("CMOS Battery", 13));
+
+                t.Add(new Temperature("CPU Core", 0));
+                t.Add(new Temperature("System", 1));
+                t.Add(new Temperature("VRM MOS", 2));
+                t.Add(new Temperature("Chipset", 3));
+
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("Pump Fan", 1));
+                f.Add(new Fan("System Fan #1", 10));
+                f.Add(new Fan("System Fan #2", 11));
+                f.Add(new Fan("System Fan #3", 12));
+
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("Pump Fan", 1));
+                c.Add(new Control("System Fan #1", 10));
+                c.Add(new Control("System Fan #2", 11));
+                c.Add(new Control("System Fan #3", 12));
+
+                break;
+
             case Chip.NCT6687DR:
 
                 // Universal Sensor and Control defaults
