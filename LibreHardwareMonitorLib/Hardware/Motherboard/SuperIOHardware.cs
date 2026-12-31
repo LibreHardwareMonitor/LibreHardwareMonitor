@@ -8908,17 +8908,24 @@ internal sealed class SuperIOHardware : Hardware
                         break;
 
                     case Model.B850M_STEEL_LEGEND_WIFI: // NCT6799D
-                        v.Add(new Voltage("Vcore", 0, 10, 10));
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+12V", 1, 56, 10));
                         v.Add(new Voltage("AVCC", 2, 34, 34));
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+5V", 4, 20, 10));
+                        v.Add(new Voltage("+1.05V Standby", 5));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
-                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU Termination", 9, 1, 1));
+                        v.Add(new Voltage("CPU SoC", 10, 1, 1));
+                        v.Add(new Voltage("VDD Misc", 11, 1, 1));
+                        v.Add(new Voltage("+1.8V", 13, 1, 1));
+                        v.Add(new Voltage("DIMM", 14));
 
                         t.Add(new Temperature("CPU Core", 0));
-                        t.Add(new Temperature("CPU", 1));
+                        t.Add(new Temperature("CPU Socket", 1));
                         t.Add(new Temperature("Motherboard", 2));
-                        t.Add(new Temperature("PCH TS10", 9));
+                        t.Add(new Temperature("CPU", 9));
                         t.Add(new Temperature("Thermistor Sensor", 24));
 
                         f.Add(new Fan("CPU Fan #1", 1)); // CPU_FAN1
