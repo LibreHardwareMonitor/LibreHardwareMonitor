@@ -9474,7 +9474,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("AVSB", 2, 34, 34));
                         v.Add(new Voltage("3VCC", 3, 34, 34));
                         v.Add(new Voltage("+12V", 4, 6, 1));
-                        v.Add(new Voltage("VCCIO Mem OC", 5));
+                        v.Add(new Voltage("VCCIO Memory OC", 5));
                         v.Add(new Voltage("Voltage #7", 6));
                         v.Add(new Voltage("3VSB", 7, 34, 34));
                         v.Add(new Voltage("VBat", 8, 34, 34));
