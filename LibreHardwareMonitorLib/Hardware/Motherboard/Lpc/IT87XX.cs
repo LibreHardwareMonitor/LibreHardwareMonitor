@@ -323,6 +323,13 @@ internal class IT87XX : ISuperIO
 
         try
         {
+            if (!value.HasValue && !_restoreDefaultFanPwmControlRequired[index])
+                return;
+
+            // SetControl can run independently of Update, including when restoring defaults.
+            if (SupportsMultipleBanks && !RestoreBankZero())
+                return;
+
             if (!value.HasValue)
             {
                 RestoreDefaultFanPwmControl(index);
@@ -389,16 +396,32 @@ internal class IT87XX : ISuperIO
         if (!Mutexes.WaitIsaBus(100))
             return r.ToString();
 
-        if (_requiresBankSelect)
-            SelectBank(0);
+        try
+        {
+            try
+            {
+                AppendRegisters(r);
+            }
+            finally
+            {
+                if (SupportsMultipleBanks)
+                    RestoreBankZero();
+            }
+        }
+        finally
+        {
+            Mutexes.ReleaseIsaBus();
+        }
 
-        // dump memory of all banks if supported by chip
+        return r.ToString();
+    }
+
+    private void AppendRegisters(StringBuilder r)
+    {
         for (byte b = 0; b < _bankCount; b++)
         {
-            if (SupportsMultipleBanks && b > 0)
-            {
-                SelectBank(b);
-            }
+            if ((_requiresBankSelect || b > 0) && !SelectBank(b))
+                continue;
 
             r.AppendLine($"Environment Controller Registers Bank {b}");
             r.AppendLine();
@@ -422,11 +445,6 @@ internal class IT87XX : ISuperIO
             r.AppendLine();
         }
 
-        if (SupportsMultipleBanks)
-        {
-            SelectBank(0);
-        }
-
         r.AppendLine();
 
         r.AppendLine("GPIO Registers");
@@ -439,8 +457,6 @@ internal class IT87XX : ISuperIO
 
         r.AppendLine();
         r.AppendLine();
-        Mutexes.ReleaseIsaBus();
-        return r.ToString();
     }
 
     public void Update()
@@ -448,15 +464,26 @@ internal class IT87XX : ISuperIO
         if (!Mutexes.WaitIsaBus(10))
             return;
 
-        // Is this needed on every update?  Yes, until a way to detect resume from sleep/hibernation is added, as that invalidates the bank select.
-        if (_requiresBankSelect && !SelectBank(0))
+        try
+        {
+            // Resuming from sleep or hibernation can invalidate the bank selection.
+            if (_requiresBankSelect && !SelectBank(0))
+                return;
+
+            int voltageLowBits = 0;
+            if (_hasVoltageLowBits && !TryReadVoltageLowBits(out voltageLowBits))
+                return;
+
+            UpdateSensors(voltageLowBits);
+        }
+        finally
         {
             Mutexes.ReleaseIsaBus();
-            return;
         }
+    }
 
-        int voltageLowBits = _hasVoltageLowBits ? ReadVoltageLowBits() : 0;
-
+    private void UpdateSensors(int voltageLowBits)
+    {
         for (int i = 0; i < Voltages.Length; i++)
         {
             float value = _voltageGain * ReadByte(IT87_REG_VIN[i], out bool valid);
@@ -558,8 +585,6 @@ internal class IT87XX : ISuperIO
                 }
             }
         }
-
-        Mutexes.ReleaseIsaBus();
     }
 
     public void Close()
@@ -590,30 +615,54 @@ internal class IT87XX : ISuperIO
         if (!valid)
             return false;
 
-        value &= 0x9F;
-        value |= (byte)(bankIndex << 5);
-        WriteByte(BANK_REGISTER, value);
+        int bankBits = bankIndex << 5;
+        if (SupportsMultipleBanks && (value & 0x60) == bankBits)
+            return true;
 
-        return true;
+        WriteByte(BANK_REGISTER, (byte)((value & 0x9F) | bankBits));
+        if (!SupportsMultipleBanks)
+            return true;
+
+        // WriteRegister has no return status. Check only the two bank bits.
+        byte selected = ReadByte(BANK_REGISTER, out valid);
+        return valid && (selected & 0x60) == bankBits;
+    }
+
+    private bool RestoreBankZero()
+    {
+        for (int i = 0; i < 5; i++)
+        {
+            if (SelectBank(0))
+                return true;
+        }
+
+        return false;
     }
 
     /// <summary>
     /// Reads the two lowest bits of voltages 0-6 and 8 from bank 2 and selects bank 0 again.
     /// </summary>
-    /// <returns>Two bits per voltage, voltage 0 lowest. 0 if they can't be read.</returns>
-    private int ReadVoltageLowBits()
+    /// <returns>False if bank 0 could not be restored. Missing low bits alone reduce precision.</returns>
+    private bool TryReadVoltageLowBits(out int bits)
     {
-        if (!SelectBank(2))
-            return 0;
+        bits = 0;
+        bool restored;
+        try
+        {
+            if (SelectBank(2))
+            {
+                byte low = ReadByte(VOLTAGE_LOW_BITS_REG, out bool lowValid);
+                byte high = ReadByte(VOLTAGE_LOW_BITS_REG + 1, out bool highValid);
+                if (lowValid && highValid)
+                    bits = low | (high << 8);
+            }
+        }
+        finally
+        {
+            restored = RestoreBankZero();
+        }
 
-        byte low = ReadByte(VOLTAGE_LOW_BITS_REG, out bool lowValid);
-        byte high = ReadByte(VOLTAGE_LOW_BITS_REG + 1, out bool highValid);
-
-        // Everything else needs bank 0.
-        for (int i = 0; i < 5 && !SelectBank(0); i++)
-        { }
-
-        return lowValid && highValid ? low | (high << 8) : 0;
+        return restored;
     }
 
     private byte ReadByte(byte register, out bool valid)
