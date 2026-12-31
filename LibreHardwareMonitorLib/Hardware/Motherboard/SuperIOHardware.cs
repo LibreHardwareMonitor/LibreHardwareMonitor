@@ -9057,18 +9057,18 @@ internal sealed class SuperIOHardware : Hardware
                         t.Add(new Temperature("CPU (PECI)", 9)); // CPU (PECI)
                         t.Add(new Temperature("Virtual", 10)); // VIRTUAL_TEMP
 
-                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("Fan #1", 0));
                         f.Add(new Fan("CPU Fan #1", 1)); // CPU1
-                        f.Add(new Fan("CPU Fan #2", 2));
-                        f.Add(new Fan("AIO Pump", 3));
+                        f.Add(new Fan("Fan #3", 2));
+                        f.Add(new Fan("Chassis Fan #1", 3));
                         f.Add(new Fan("Chassis Fan #2", 4)); // Chassis2
                         f.Add(new Fan("Fan #6", 5));
                         f.Add(new Fan("Chassis Fan #3", 6));
 
-                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("Fan #1", 0));
                         c.Add(new Control("CPU Fan #1", 1));
-                        c.Add(new Control("CPU Fan #2", 2));
-                        c.Add(new Control("AIO Pump", 3));
+                        c.Add(new Control("Fan #3", 2));
+                        c.Add(new Control("Chassis Fan #1", 3));
                         c.Add(new Control("Chassis Fan #2", 4));
                         c.Add(new Control("Fan #6", 5));
                         c.Add(new Control("Chassis Fan #3", 6));
