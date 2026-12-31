@@ -5,10 +5,12 @@
 // All Rights Reserved.
 
 using System;
+using System.Diagnostics;
 using System.Globalization;
 using System.Linq;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Threading.Tasks;
 using LibreHardwareMonitor.Interop;
 using Windows.Win32;
 
@@ -28,6 +30,7 @@ internal sealed class AmdGpu : GenericGpu
     private readonly Sensor _coreVoltage;
     private readonly int _currentOverdriveApiLevel;
     private readonly string _d3dDeviceId;
+    private readonly object _d3dLock = new();
     private readonly uint _device;
     private readonly Sensor _fan;
     private readonly Control _fanControl;
@@ -66,6 +69,7 @@ internal sealed class AmdGpu : GenericGpu
     private readonly ushort _pmLogSampleRate = 1000;
 
     private AtiAdlxx.ADLPMLogStartInput _adlPMLogStartInput;
+    private Task<D3DDisplayDevice.D3DDeviceInfo?> _d3dQuery;
     private bool _overdrive8LogExists;
     private IntPtr _pmLogAddress;   // non-zero once PMLog has been started
     private DateTime _pmLogNextRestart;
@@ -130,6 +134,7 @@ internal sealed class AmdGpu : GenericGpu
                         D3DDisplayDevice.GetDeviceInfoByIdentifier(deviceId, out D3DDisplayDevice.D3DDeviceInfo deviceInfo))
                     {
                         _d3dDeviceId = deviceId;
+                        _d3dQuery = Task.FromResult<D3DDisplayDevice.D3DDeviceInfo?>(deviceInfo);
 
                         int nodeSensorIndex = 2;
                         int memorySensorIndex = 3;
@@ -320,9 +325,39 @@ internal sealed class AmdGpu : GenericGpu
         AtiAdlxx.ADL2_Overdrive5_FanSpeedToDefault_Set(_context, _adapterInfo.AdapterIndex, 0);
     }
 
+    private bool TryGetD3DInfo(out D3DDisplayDevice.D3DDeviceInfo deviceInfo)
+    {
+        deviceInfo = default;
+        Task<D3DDisplayDevice.D3DDeviceInfo?> completed;
+        lock (_d3dLock)
+        {
+            if (_d3dQuery == null || !_d3dQuery.IsCompleted)
+                return false;
+
+            // Consume the previous sample without waiting for the driver. The worker only
+            // needs the device path, never the ADL context or the sensors owned by this GPU.
+            completed = _d3dQuery;
+            string deviceId = _d3dDeviceId;
+            _d3dQuery = Task.Run<D3DDisplayDevice.D3DDeviceInfo?>(() =>
+                D3DDisplayDevice.GetDeviceInfoByIdentifier(deviceId, out var next) ? next : null);
+        }
+
+        if (completed.IsFaulted)
+        {
+            Trace.TraceError("AMD D3D query failed: {0}", completed.Exception);
+            return false;
+        }
+
+        if (completed.IsCanceled || completed.Result is not { } sample)
+            return false;
+
+        deviceInfo = sample;
+        return true;
+    }
+
     public override void Update()
     {
-        if (_d3dDeviceId != null && D3DDisplayDevice.GetDeviceInfoByIdentifier(_d3dDeviceId, out D3DDisplayDevice.D3DDeviceInfo deviceInfo))
+        if (TryGetD3DInfo(out D3DDisplayDevice.D3DDeviceInfo deviceInfo))
         {
             _gpuDedicatedMemoryTotal.Value = 1f * deviceInfo.GpuVideoMemoryLimit;
             _gpuDedicatedMemoryUsage.Value = 1f * deviceInfo.GpuDedicatedUsed;
@@ -339,10 +374,14 @@ internal sealed class AmdGpu : GenericGpu
 
             foreach (D3DDisplayDevice.D3DDeviceNodeInfo node in deviceInfo.Nodes)
             {
+                if (node.Id >= (ulong)_gpuNodeUsage.Length)
+                    continue;
+
                 long runningTimeDiff = node.RunningTime - _gpuNodeUsagePrevValue[node.Id];
                 long timeDiff = node.QueryTime.Ticks - _gpuNodeUsagePrevTick[node.Id].Ticks;
 
-                _gpuNodeUsage[node.Id].Value = 100f * runningTimeDiff / timeDiff;
+                // The initial sample also supplies the baseline for the first interval.
+                _gpuNodeUsage[node.Id].Value = timeDiff > 0 && runningTimeDiff >= 0 ? 100f * runningTimeDiff / timeDiff : null;
                 _gpuNodeUsagePrevValue[node.Id] = node.RunningTime;
                 _gpuNodeUsagePrevTick[node.Id] = node.QueryTime;
                 ActivateSensor(_gpuNodeUsage[node.Id]);
