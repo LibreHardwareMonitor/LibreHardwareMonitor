@@ -1645,6 +1645,195 @@ internal class Identification
                 return Model.X570_STEEL_LEGEND_WIFI_AX;
             case var _ when name.Equals("X570 Taichi Razer Edition", StringComparison.OrdinalIgnoreCase):
                 return Model.X570_TAICHI_RAZER_EDITION;
+            case var _ when name.Equals("A620AM-H2", StringComparison.OrdinalIgnoreCase):
+                return Model.A620AM_H2;
+            case var _ when name.Equals("A620AM-H2/M.2", StringComparison.OrdinalIgnoreCase):
+                return Model.A620AM_H2_M_2;
+            case var _ when name.Equals("A620AM-HD", StringComparison.OrdinalIgnoreCase):
+                return Model.A620AM_HD;
+            case var _ when name.Equals("A620AM-HVS", StringComparison.OrdinalIgnoreCase):
+                return Model.A620AM_HVS;
+            case var _ when name.Equals("A620AM-H/M.2+", StringComparison.OrdinalIgnoreCase):
+                return Model.A620AM_H_M_2;
+            case var _ when name.Equals("A620AM-P", StringComparison.OrdinalIgnoreCase):
+                return Model.A620AM_P;
+            case var _ when name.Equals("A620AM Pro", StringComparison.OrdinalIgnoreCase):
+                return Model.A620AM_PRO;
+            case var _ when name.Equals("A620AM Pro-A", StringComparison.OrdinalIgnoreCase):
+                return Model.A620AM_PRO_A;
+            case var _ when name.Equals("A620AM Pro-A WiFi", StringComparison.OrdinalIgnoreCase):
+                return Model.A620AM_PRO_A_WIFI;
+            case var _ when name.Equals("A620AM Pro RS", StringComparison.OrdinalIgnoreCase):
+                return Model.A620AM_PRO_RS;
+            case var _ when name.Equals("A620AM Pro RS WiFi", StringComparison.OrdinalIgnoreCase):
+                return Model.A620AM_PRO_RS_WIFI;
+            case var _ when name.Equals("A620AM Pro WiFi", StringComparison.OrdinalIgnoreCase):
+                return Model.A620AM_PRO_WIFI;
+            case var _ when name.Equals("A620AM-P WiFi", StringComparison.OrdinalIgnoreCase):
+                return Model.A620AM_P_WIFI;
+            case var _ when name.Equals("A620AM TW", StringComparison.OrdinalIgnoreCase):
+                return Model.A620AM_TW;
+            case var _ when name.Equals("A620AM-X", StringComparison.OrdinalIgnoreCase):
+                return Model.A620AM_X;
+            case var _ when name.Equals("A620AM-X WiFi", StringComparison.OrdinalIgnoreCase):
+                return Model.A620AM_X_WIFI;
+            case var _ when name.Equals("A620M-C", StringComparison.OrdinalIgnoreCase):
+                return Model.A620M_C;
+            case var _ when name.Equals("A620M-C R2.0", StringComparison.OrdinalIgnoreCase):
+                return Model.A620M_C_R2_0;
+            case var _ when name.Equals("A620M-HDVP", StringComparison.OrdinalIgnoreCase):
+                return Model.A620M_HDVP;
+            case var _ when name.Equals("A620M-HDV/M.2", StringComparison.OrdinalIgnoreCase):
+            case var _ when name.Equals("A620M-HDV/M.2+", StringComparison.OrdinalIgnoreCase):
+                return Model.A620M_HDV_M_2;
+            case var _ when name.Equals("A620M Pro RS", StringComparison.OrdinalIgnoreCase):
+                return Model.A620M_PRO_RS;
+            case var _ when name.Equals("A620M Pro RS WiFi", StringComparison.OrdinalIgnoreCase):
+                return Model.A620M_PRO_RS_WIFI;
+            case var _ when name.Equals("A620M TW", StringComparison.OrdinalIgnoreCase):
+                return Model.A620M_TW;
+            case var _ when name.Equals("B650E PG Riptide", StringComparison.OrdinalIgnoreCase):
+                return Model.B650E_PG_RIPTIDE;
+            case var _ when name.Equals("B650E PG Riptide WiFi", StringComparison.OrdinalIgnoreCase):
+                return Model.B650E_PG_RIPTIDE_WIFI;
+            case var _ when name.Equals("B650E Taichi", StringComparison.OrdinalIgnoreCase):
+                return Model.B650E_TAICHI;
+            case var _ when name.Equals("B650E Taichi Lite", StringComparison.OrdinalIgnoreCase):
+                return Model.B650E_TAICHI_LITE;
+            case var _ when name.Equals("B650M-CX R2.0", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_CX_R2_0;
+            case var _ when name.Equals("B650M-C R2.0", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_C_R2_0;
+            case var _ when name.Equals("B650M-H/M.2+", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_H_M_2;
+            case var _ when name.Equals("B650M-H/M.2+ WiFi", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_H_M_2_WIFI;
+            case var _ when name.Equals("B650M PG Lightning", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_PG_LIGHTNING;
+            case var _ when name.Equals("B650M PG Lightning WiFi", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_PG_LIGHTNING_WIFI;
+            case var _ when name.Equals("B650M PG Riptide", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_PG_RIPTIDE;
+            case var _ when name.Equals("B650M PG Riptide WiFi", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_PG_RIPTIDE_WIFI;
+            case var _ when name.Equals("B650M PG Riptide WiFi White", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_PG_RIPTIDE_WIFI_WHITE;
+            case var _ when name.Equals("B650M Pro-A Gen5", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_PRO_A_GEN5;
+            case var _ when name.Equals("B650M Pro-A Gen5 WiFi 6E", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_PRO_A_GEN5_WIFI_6E;
+            case var _ when name.Equals("B650M Pro RS", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_PRO_RS;
+            case var _ when name.Equals("B650M Pro RS WiFi", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_PRO_RS_WIFI;
+            case var _ when name.Equals("B650M Pro X3D", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_PRO_X3D;
+            case var _ when name.Equals("B650M Pro X3D WiFi", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_PRO_X3D_WIFI;
+            case var _ when name.Equals("B650-C", StringComparison.OrdinalIgnoreCase):
+                return Model.B650_C;
+            case var _ when name.Equals("B650 PG Lightning", StringComparison.OrdinalIgnoreCase):
+                return Model.B650_PG_LIGHTNING;
+            case var _ when name.Equals("B650 PG Lightning WiFi", StringComparison.OrdinalIgnoreCase):
+                return Model.B650_PG_LIGHTNING_WIFI;
+            case var _ when name.Equals("B650 Pro RS", StringComparison.OrdinalIgnoreCase):
+                return Model.B650_PRO_RS;
+            case var _ when name.Equals("B650 Pro RS WiFi", StringComparison.OrdinalIgnoreCase):
+                return Model.B650_PRO_RS_WIFI;
+            case var _ when name.Equals("B650 Rock WiFi 7", StringComparison.OrdinalIgnoreCase):
+                return Model.B650_ROCK_WIFI_7;
+            case var _ when name.Equals("B650 TW", StringComparison.OrdinalIgnoreCase):
+                return Model.B650_TW;
+            case var _ when name.Equals("B840M-HVS", StringComparison.OrdinalIgnoreCase):
+                return Model.B840M_HVS;
+            case var _ when name.Equals("B840M Pro-A", StringComparison.OrdinalIgnoreCase):
+                return Model.B840M_PRO_A;
+            case var _ when name.Equals("B840M Pro-A WiFi", StringComparison.OrdinalIgnoreCase):
+                return Model.B840M_PRO_A_WIFI;
+            case var _ when name.Equals("B840M Pro RS", StringComparison.OrdinalIgnoreCase):
+                return Model.B840M_PRO_RS;
+            case var _ when name.Equals("B840M Pro RS WiFi", StringComparison.OrdinalIgnoreCase):
+                return Model.B840M_PRO_RS_WIFI;
+            case var _ when name.Equals("B840M-X", StringComparison.OrdinalIgnoreCase):
+                return Model.B840M_X;
+            case var _ when name.Equals("B840M-X WiFi", StringComparison.OrdinalIgnoreCase):
+                return Model.B840M_X_WIFI;
+            case var _ when name.Equals("B850M-A", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_A;
+            case var _ when name.Equals("B850M Challenger", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_CHALLENGER;
+            case var _ when name.Equals("B850M Challenger WiFi", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_CHALLENGER_WIFI;
+            case var _ when name.Equals("B850M Challenger WiFi White", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_CHALLENGER_WIFI_WHITE;
+            case var _ when name.Equals("B850M-CW", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_CW;
+            case var _ when name.Equals("B850M Pro-A", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_PRO_A;
+            case var _ when name.Equals("B850M Pro-A WiFi", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_PRO_A_WIFI;
+            case var _ when name.Equals("B850M Pro Plus WiFi", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_PRO_PLUS_WIFI;
+            case var _ when name.Equals("B850M Pro RS", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_PRO_RS;
+            case var _ when name.Equals("B850M Pro RS WiFi", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_PRO_RS_WIFI;
+            case var _ when name.Equals("B850M Pro RS WiFi White", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_PRO_RS_WIFI_WHITE;
+            case var _ when name.Equals("B850M Riptide WiFi", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_RIPTIDE_WIFI;
+            case var _ when name.Equals("B850M Rock WiFi", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_ROCK_WIFI;
+            case var _ when name.Equals("B850M-X", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_X;
+            case var _ when name.Equals("B850M-X R2.0", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_X_R2_0;
+            case var _ when name.Equals("B850M-X WiFi", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_X_WIFI;
+            case var _ when name.Equals("B850M-X WiFi R2.0", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_X_WIFI_R2_0;
+            case var _ when name.Equals("B850 Challenger WiFi", StringComparison.OrdinalIgnoreCase):
+                return Model.B850_CHALLENGER_WIFI;
+            case var _ when name.Equals("B850 Challenger WiFi White", StringComparison.OrdinalIgnoreCase):
+                return Model.B850_CHALLENGER_WIFI_WHITE;
+            case var _ when name.Equals("B850 Pro-A", StringComparison.OrdinalIgnoreCase):
+                return Model.B850_PRO_A;
+            case var _ when name.Equals("B850 Pro-A WiFi", StringComparison.OrdinalIgnoreCase):
+                return Model.B850_PRO_A_WIFI;
+            case var _ when name.Equals("B850 Pro RS", StringComparison.OrdinalIgnoreCase):
+                return Model.B850_PRO_RS;
+            case var _ when name.Equals("B850 Pro RS WiFi", StringComparison.OrdinalIgnoreCase):
+                return Model.B850_PRO_RS_WIFI;
+            case var _ when name.Equals("B850 Rock WiFi 7", StringComparison.OrdinalIgnoreCase):
+                return Model.B850_ROCK_WIFI_7;
+            case var _ when name.Equals("B850 TW", StringComparison.OrdinalIgnoreCase):
+                return Model.B850_TW;
+            case var _ when name.Equals("X670E PG Lightning", StringComparison.OrdinalIgnoreCase):
+                return Model.X670E_PG_LIGHTNING;
+            case var _ when name.Equals("X670E Pro RS", StringComparison.OrdinalIgnoreCase):
+                return Model.X670E_PRO_RS;
+            case var _ when name.Equals("X670E Taichi", StringComparison.OrdinalIgnoreCase):
+                return Model.X670E_TAICHI;
+            case var _ when name.Equals("X670E Taichi Carrara", StringComparison.OrdinalIgnoreCase):
+                return Model.X670E_TAICHI_CARRARA;
+            case var _ when name.Equals("X870E Challenger WiFi", StringComparison.OrdinalIgnoreCase):
+                return Model.X870E_CHALLENGER_WIFI;
+            case var _ when name.Equals("X870E Challenger WiFi White", StringComparison.OrdinalIgnoreCase):
+                return Model.X870E_CHALLENGER_WIFI_WHITE;
+            case var _ when name.Equals("X870E Taichi White", StringComparison.OrdinalIgnoreCase):
+                return Model.X870E_TAICHI_WHITE;
+            case var _ when name.Equals("X870 Challenger WiFi", StringComparison.OrdinalIgnoreCase):
+                return Model.X870_CHALLENGER_WIFI;
+            case var _ when name.Equals("X870 Challenger WiFi White", StringComparison.OrdinalIgnoreCase):
+                return Model.X870_CHALLENGER_WIFI_WHITE;
+            case var _ when name.Equals("X870 Nova WiFi", StringComparison.OrdinalIgnoreCase):
+                return Model.X870_NOVA_WIFI;
+            case var _ when name.Equals("X870 Pro-A WiFi", StringComparison.OrdinalIgnoreCase):
+                return Model.X870_PRO_A_WIFI;
+            case var _ when name.Equals("X870 Pro RS", StringComparison.OrdinalIgnoreCase):
+                return Model.X870_PRO_RS;
+            case var _ when name.Equals("X870 Pro RS WiFi", StringComparison.OrdinalIgnoreCase):
+                return Model.X870_PRO_RS_WIFI;
             case var _ when name.StartsWith("B650M-HDV/M.2", StringComparison.OrdinalIgnoreCase):
                 return Model.B650M_HDV_M_2;
             case var _ when name.Equals("X670 AORUS ELITE AX", StringComparison.OrdinalIgnoreCase):
@@ -3143,6 +3332,7 @@ internal class Identification
             case var _ when name.Equals("X570S UD", StringComparison.OrdinalIgnoreCase):
                 return Model.X570S_UD;
             case var _ when name.Equals("A620AM C", StringComparison.OrdinalIgnoreCase):
+            case var _ when name.Equals("A620AM-C", StringComparison.OrdinalIgnoreCase):
                 return Model.A620AM_C;
             case var _ when name.Equals("A620M C-Y1", StringComparison.OrdinalIgnoreCase):
                 return Model.A620M_C_Y1;
@@ -3311,6 +3501,7 @@ internal class Identification
             case var _ when name.Equals("B850M AORUS STEALTH ICE", StringComparison.OrdinalIgnoreCase):
                 return Model.B850M_AORUS_STEALTH_ICE;
             case var _ when name.Equals("B850M C", StringComparison.OrdinalIgnoreCase):
+            case var _ when name.Equals("B850M-C", StringComparison.OrdinalIgnoreCase):
                 return Model.B850M_C;
             case var _ when name.Equals("B850M D2HX SI", StringComparison.OrdinalIgnoreCase):
                 return Model.B850M_D2HX_SI;
