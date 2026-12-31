@@ -8722,7 +8722,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CPU Termination", 9, 1, 1));
                         v.Add(new Voltage("CPU 1.05V", 10, 1, 1));
                         v.Add(new Voltage("Chipset 0.82V", 11, 1, 1));
-                        v.Add(new Voltage("Chipset 1.0V", 12));
+                        v.Add(new Voltage("Chipset 1.05V", 12, 5, 100));
                         v.Add(new Voltage("CPU System Agent", 13, 1, 1));
                         v.Add(new Voltage("+5V Standby", 14, 2.35f, 1));
 
