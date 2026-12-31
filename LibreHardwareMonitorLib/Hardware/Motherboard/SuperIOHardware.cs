@@ -10857,6 +10857,9 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
                         v.Add(new Voltage("CPU Termination", 9));
                         v.Add(new Voltage("+5V", 1, ri: 4, rf: 1));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("PCH", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
 
                         t.Add(new Temperature("System", 2));
                         t.Add(new Temperature("MOS", 1));
