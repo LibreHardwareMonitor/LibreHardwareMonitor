@@ -9265,11 +9265,11 @@ internal sealed class SuperIOHardware : Hardware
 
                         break;
                     case Model.TUF_GAMING_B550M_PLUS_WIFI: //NCT6798D
-                        v.Add(new Voltage("Vcore", 0));
-                        v.Add(new Voltage("Voltage #2", 1, true));
+                        v.Add(new Voltage("Vcore", 0, 1, 1));
+                        v.Add(new Voltage("+5V", 1, 4.02f, 1));
                         v.Add(new Voltage("AVCC", 2, 34, 34));
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
-                        v.Add(new Voltage("Voltage #5", 4, true));
+                        v.Add(new Voltage("+12V", 4, 10.98f, 1));
                         v.Add(new Voltage("Voltage #6", 5, true));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
@@ -9452,21 +9452,21 @@ internal sealed class SuperIOHardware : Hardware
                         break;
 
                     case Model.ROG_MAXIMUS_XII_Z490_FORMULA: //NCT6798D
-                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("Vcore", 0, 0.11f, 1));
                         v.Add(new Voltage("+5V", 1, 4, 1));
                         v.Add(new Voltage("AVSB", 2, 34, 34));
                         v.Add(new Voltage("3VCC", 3, 34, 34));
-                        v.Add(new Voltage("+12V", 4, 11, 1));
-                        v.Add(new Voltage("IVR Atom L2 Cluster #1", 5));
+                        v.Add(new Voltage("+12V", 4, 6, 1));
+                        v.Add(new Voltage("VCCIO Mem OC", 5));
                         v.Add(new Voltage("Voltage #7", 6));
                         v.Add(new Voltage("3VSB", 7, 34, 34));
                         v.Add(new Voltage("VBat", 8, 34, 34));
                         v.Add(new Voltage("VTT", 9, 1, 1));
-                        v.Add(new Voltage("Voltage #11", 10));
-                        v.Add(new Voltage("IVR Atom L2 Cluster #0", 11, 1, 1));
+                        v.Add(new Voltage("DIMM", 10, 1.238f, 1));
+                        v.Add(new Voltage("CPU VCCIO", 11, 1, 1));
                         v.Add(new Voltage("PCH", 12));
                         v.Add(new Voltage("Voltage #14", 13));
-                        v.Add(new Voltage("Voltage #15", 14));
+                        v.Add(new Voltage("CPU System Agent", 14, 1, 1));
 
                         t.Add(new Temperature("Temperature #1", 0));
                         t.Add(new Temperature("CPU", 1));
@@ -9529,7 +9529,7 @@ internal sealed class SuperIOHardware : Hardware
                         break;
 
                     case Model.ROG_MAXIMUS_Z690_FORMULA: //NCT6798D
-                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("Vcore", 0, 0.11f, 1));
                         v.Add(new Voltage("+5V", 1, 4, 1));
                         v.Add(new Voltage("AVSB", 2, 34, 34));
                         v.Add(new Voltage("3VCC", 3, 34, 34));
@@ -9539,7 +9539,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
                         v.Add(new Voltage("CPU Termination", 9, 1, 1));
-                        v.Add(new Voltage("Voltage #10", 10));
+                        v.Add(new Voltage("CPU Memory Controller", 10, 1.22f, 1));
                         v.Add(new Voltage("IVR Atom L2 Cluster #0", 11, 1, 1));
                         v.Add(new Voltage("PCH", 12));
                         v.Add(new Voltage("Voltage #14", 13));
@@ -9572,7 +9572,7 @@ internal sealed class SuperIOHardware : Hardware
                         break;
 
                     case Model.ROG_MAXIMUS_Z690_HERO: //NCT6798D
-                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("Vcore", 0, 0.11f, 1));
                         v.Add(new Voltage("+5V", 1, 4, 1));
                         v.Add(new Voltage("AVSB", 2, 34, 34));
                         v.Add(new Voltage("3VCC", 3, 34, 34));
@@ -9582,7 +9582,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
                         v.Add(new Voltage("CPU Termination", 9, 1, 1));
-                        v.Add(new Voltage("Voltage #11", 10));
+                        v.Add(new Voltage("CPU Memory Controller", 10, 1.22f, 1));
                         v.Add(new Voltage("IVR Atom L2 Cluster #0", 11, 1, 1));
                         v.Add(new Voltage("PCH", 12));
                         v.Add(new Voltage("Voltage #14 ", 13));
@@ -9617,7 +9617,7 @@ internal sealed class SuperIOHardware : Hardware
                         break;
 
                     case Model.ROG_MAXIMUS_Z690_EXTREME_GLACIAL: //NCT6798D
-                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("Vcore", 0, 0.11f, 1));
                         v.Add(new Voltage("+5V", 1, 4, 1));
                         v.Add(new Voltage("AVSB", 2, 34, 34));
                         v.Add(new Voltage("3VCC", 3, 34, 34));
@@ -9627,7 +9627,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
                         v.Add(new Voltage("CPU Termination", 9, 1, 1));
-                        v.Add(new Voltage("Voltage #11", 10));
+                        v.Add(new Voltage("CPU Memory Controller", 10, 1.22f, 1));
                         v.Add(new Voltage("IVR Atom L2 Cluster #0", 11, 1, 1));
                         v.Add(new Voltage("PCH", 12));
                         v.Add(new Voltage("Voltage #14", 13));
@@ -9735,7 +9735,7 @@ internal sealed class SuperIOHardware : Hardware
 
                     case Model.ROG_STRIX_B760_I_GAMING_WIFI: //NCT6798D
 
-                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("Vcore", 0, 0.11f, 1));
                         v.Add(new Voltage("+5V", 1, 4, 1));
                         v.Add(new Voltage("AVSB", 2, 34, 34));
                         v.Add(new Voltage("3VCC", 3, 34, 34));
@@ -9771,6 +9771,15 @@ internal sealed class SuperIOHardware : Hardware
                         break;
 
                     case Model.ROG_STRIX_Z790_E_GAMING_WIFI_II: //NCT6798D
+
+                        v.Add(new Voltage("Vcore", 0, 0.11f, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Memory Controller", 10, 1.22f, 1));
 
                         t.Add(new Temperature("CPU Package", 0));
                         t.Add(new Temperature("Motherboard", 2));
@@ -10006,7 +10015,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
                         v.Add(new Voltage("Voltage #10", 9, true));
-                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("CPU VDDIO Memory", 10, 1, 1));
                         v.Add(new Voltage("Voltage #12", 11, true));
                         v.Add(new Voltage("Voltage #13", 12, true));
                         v.Add(new Voltage("Voltage #14", 13, true));
@@ -10107,7 +10116,7 @@ internal sealed class SuperIOHardware : Hardware
                     case Model.ROG_STRIX_X670E_A_GAMING_WIFI: // NCT6799D
                     case Model.ROG_STRIX_X670E_E_GAMING_WIFI: // NCT6799D
                     case Model.ROG_STRIX_X670E_F_GAMING_WIFI: // NCT6799D
-                        v.Add(new Voltage("Vcore", 0, 2, 2)); // This is wrong
+                        v.Add(new Voltage("Vcore", 0, 0.11f, 1));
                         v.Add(new Voltage("+5V", 1, 4, 1));
                         v.Add(new Voltage("AVCC", 2, 34, 34));
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
@@ -10116,11 +10125,11 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
-                        v.Add(new Voltage("CPU Termination", 9)); // This is wrong
+                        v.Add(new Voltage("VTT", 9, 34, 34));
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("Voltage #12", 11, true));
                         v.Add(new Voltage("Voltage #13", 12, true));
-                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("CPU VDDIO Memory", 13, 0.11f, 1));
                         v.Add(new Voltage("Voltage #15", 14, true));
                         t.Add(new Temperature("CPU Core", 0));
                         t.Add(new Temperature("VRM", 1)); // Aligned with BIOS value ROG_STRIX_X670E_E_GAMING_WIFI
@@ -10140,7 +10149,7 @@ internal sealed class SuperIOHardware : Hardware
                         break;
 
                     case Model.ROG_STRIX_X870E_E_GAMING_WIFI: // NCT6701D
-                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("Vcore", 0, 0.11f, 1));
                         v.Add(new Voltage("+5V", 1, 4, 1));
                         v.Add(new Voltage("AVSB", 2, 34, 34));
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
@@ -10149,8 +10158,9 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
-                        v.Add(new Voltage("CPU Termination", 9, true)); // Value does not match any in hwmonnitor
-                        v.Add(new Voltage("CPU VDDIO Memory", 10, 1, 1));
+                        v.Add(new Voltage("VTT", 9, 34, 34));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("CPU VDDIO Memory", 13, 0.11f, 1));
 
                         t.Add(new Temperature("Motherboard", 2));
                         t.Add(new Temperature("CPU", 22));
@@ -10169,14 +10179,14 @@ internal sealed class SuperIOHardware : Hardware
                         break;
 
                     case Model.PROART_X670E_CREATOR_WIFI: // NCT6799D
-                        v.Add(new Voltage("Vcore", 0)); // This is wrong
+                        v.Add(new Voltage("Vcore", 0, 0.11f, 1));
                         v.Add(new Voltage("+5V", 1, 4, 1));
                         v.Add(new Voltage("AVCC", 2, 34, 34));
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
                         v.Add(new Voltage("+12V", 4, 11, 1));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
-                        //v.Add(new Voltage("CPU Termination", 9)); // This is wrong
+                        v.Add(new Voltage("CPU VDDIO Memory", 13, 0.11f, 1));
                         t.Add(new Temperature("CPU", 22));
                         t.Add(new Temperature("Motherboard", 2));
                         t.Add(new Temperature("Thermistor Sensor", 24)); // Aligned with Armoury Crate
@@ -10310,7 +10320,7 @@ internal sealed class SuperIOHardware : Hardware
                         break;
 
                     case Model.ROG_CROSSHAIR_X870E_HERO: // NCT6701D
-                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("Vcore", 0, 0.11f, 1));
                         v.Add(new Voltage("+5V", 1, 4, 1));
                         v.Add(new Voltage("AVSB", 2, 34, 34));
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
@@ -10320,7 +10330,9 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
                         v.Add(new Voltage("CPU Termination", 9, true)); // Value does not match any in hwmonitor
-                        v.Add(new Voltage("CPU VDDIO Memory", 10, 1, 1));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Chipset Standby", 12));
+                        v.Add(new Voltage("CPU VDDIO Memory", 13, 0.11f, 1));
 
                         t.Add(new Temperature("CPU Package", 0));
                         t.Add(new Temperature("Motherboard", 2));
@@ -10375,11 +10387,11 @@ internal sealed class SuperIOHardware : Hardware
                         break;
 
                     case Model.PROART_X870E_CREATOR_WIFI: // NCT6701D
-                        v.Add(new Voltage("Vcore", 0));
-                        v.Add(new Voltage("Voltage #2", 1, true));
+                        v.Add(new Voltage("Vcore", 0, 0.11f, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
                         v.Add(new Voltage("AVCC", 2, 34, 34));
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
-                        v.Add(new Voltage("Voltage #5", 4, true));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
                         v.Add(new Voltage("Voltage #6", 5, true));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
@@ -10388,7 +10400,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("Voltage #12", 11, true));
                         v.Add(new Voltage("Voltage #13", 12, true));
-                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("CPU VDDIO Memory", 13, 0.11f, 1));
                         v.Add(new Voltage("Voltage #15", 14, true));
 
                         t.Add(new Temperature("Motherboard", 2));
@@ -10403,7 +10415,7 @@ internal sealed class SuperIOHardware : Hardware
                         break;
 
                     case Model.PROART_B760_CREATOR_D4: // NCT6798D
-                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("Vcore", 0, 0.11f, 1));
                         v.Add(new Voltage("+5V", 1, 4, 1));
                         v.Add(new Voltage("AVSB", 2, 34, 34));
                         v.Add(new Voltage("3VCC", 3, 34, 34));
