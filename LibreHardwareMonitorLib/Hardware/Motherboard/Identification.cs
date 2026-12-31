@@ -3163,6 +3163,248 @@ internal class Identification
                 return Model.WS_Z390_PRO;
             case var _ when name.Equals("Z370-DRAGON", StringComparison.OrdinalIgnoreCase):
                 return Model.Z370_DRAGON;
+            case var _ when name.Equals("B460M-BASALT", StringComparison.OrdinalIgnoreCase):
+                return Model.B460M_BASALT;
+            case var _ when name.Equals("B460M-KYLIN", StringComparison.OrdinalIgnoreCase):
+                return Model.B460M_KYLIN;
+            case var _ when name.Equals("B460M-N", StringComparison.OrdinalIgnoreCase):
+                return Model.B460M_N;
+            case var _ when name.Equals("B460M-P", StringComparison.OrdinalIgnoreCase):
+                return Model.B460M_P;
+            case var _ when name.Equals("B560M-N", StringComparison.OrdinalIgnoreCase):
+                return Model.B560M_N;
+            case var _ when name.Equals("B560M-P", StringComparison.OrdinalIgnoreCase):
+                return Model.B560M_P;
+            case var _ when name.Equals("B560M-T", StringComparison.OrdinalIgnoreCase):
+                return Model.B560M_T;
+            case var _ when name.Equals("EX-B460M-V5", StringComparison.OrdinalIgnoreCase):
+                return Model.EX_B460M_V5;
+            case var _ when name.Equals("EX-B560M-V5", StringComparison.OrdinalIgnoreCase):
+                return Model.EX_B560M_V5;
+            case var _ when name.Equals("EX-H410M-V3", StringComparison.OrdinalIgnoreCase):
+                return Model.EX_H410M_V3;
+            case var _ when name.Equals("EX-H510M-V3", StringComparison.OrdinalIgnoreCase):
+                return Model.EX_H510M_V3;
+            case var _ when name.Equals("PRIME B460I-PLUS", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_B460I_PLUS;
+            case var _ when name.Equals("PRIME B460M-A", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_B460M_A;
+            case var _ when name.Equals("PRIME B460M-AJ", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_B460M_AJ;
+            case var _ when name.Equals("PRIME B460M-A R2.0", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_B460M_A_R2_0;
+            case var _ when name.Equals("PRIME B460M-K", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_B460M_K;
+            case var _ when name.Equals("PRIME B460-PLUS", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_B460_PLUS;
+            case var _ when name.Equals("PRIME B560M-A", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_B560M_A;
+            case var _ when name.Equals("PRIME B560M-A AC", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_B560M_A_AC;
+            case var _ when name.Equals("PRIME B560M-K", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_B560M_K;
+            case var _ when name.Equals("PRIME B560-PLUS", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_B560_PLUS;
+            case var _ when name.Equals("PRIME B560-PLUS AC-HES", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_B560_PLUS_AC_HES;
+            case var _ when name.Equals("PRIME H410I-PLUS", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_H410I_PLUS;
+            case var _ when name.Equals("PRIME H410M-A", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_H410M_A;
+            case var _ when name.Equals("PRIME H410M-CS", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_H410M_CS;
+            case var _ when name.Equals("PRIME H410M-D", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_H410M_D;
+            case var _ when name.Equals("PRIME H410M-E", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_H410M_E;
+            case var _ when name.Equals("PRIME H410M-F", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_H410M_F;
+            case var _ when name.Equals("PRIME H410M-K", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_H410M_K;
+            case var _ when name.Equals("PRIME H410M-K R2.0", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_H410M_K_R2_0;
+            case var _ when name.Equals("PRIME H410M-K R3.0", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_H410M_K_R3_0;
+            case var _ when name.Equals("PRIME H410M-R", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_H410M_R;
+            case var _ when name.Equals("PRIME H470M-PLUS", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_H470M_PLUS;
+            case var _ when name.Equals("PRIME H470-PLUS", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_H470_PLUS;
+            case var _ when name.Equals("PRIME H510M-A", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_H510M_A;
+            case var _ when name.Equals("PRIME H510M-A R2.0", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_H510M_A_R2_0;
+            case var _ when name.Equals("PRIME H510M-A WIFI", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_H510M_A_WIFI;
+            case var _ when name.Equals("PRIME H510M-C/PS", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_H510M_C_PS;
+            case var _ when name.Equals("PRIME H510M-D", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_H510M_D;
+            case var _ when name.Equals("PRIME H510M-E", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_H510M_E;
+            case var _ when name.Equals("PRIME H510M-E R2.0", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_H510M_E_R2_0;
+            case var _ when name.Equals("PRIME H510M-F", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_H510M_F;
+            case var _ when name.Equals("PRIME H510M-F R2.0", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_H510M_F_R2_0;
+            case var _ when name.Equals("PRIME H510M-F R3.0", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_H510M_F_R3_0;
+            case var _ when name.Equals("PRIME H510M-K", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_H510M_K;
+            case var _ when name.Equals("PRIME H510M-K R2.0", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_H510M_K_R2_0;
+            case var _ when name.Equals("PRIME H510M-R", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_H510M_R;
+            case var _ when name.Equals("PRIME H510M-R R2.0", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_H510M_R_R2_0;
+            case var _ when name.Equals("PRIME H510T2/CSM", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_H510T2_CSM;
+            case var _ when name.Equals("PRIME H570M-PLUS", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_H570M_PLUS;
+            case var _ when name.Equals("PRIME H570-PLUS", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_H570_PLUS;
+            case var _ when name.Equals("PRIME Z490M-PLUS", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_Z490M_PLUS;
+            case var _ when name.Equals("PRIME Z490-A", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_Z490_A;
+            case var _ when name.Equals("PRIME Z490-P", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_Z490_P;
+            case var _ when name.Equals("PRIME Z490-V", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_Z490_V;
+            case var _ when name.Equals("PRIME Z590M-PLUS", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_Z590M_PLUS;
+            case var _ when name.Equals("PRIME Z590-A", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_Z590_A;
+            case var _ when name.Equals("PRIME Z590-P", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_Z590_P;
+            case var _ when name.Equals("PRIME Z590-P WIFI", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_Z590_P_WIFI;
+            case var _ when name.Equals("PRIME Z590-V", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_Z590_V;
+            case var _ when name.Equals("ProArt Z490-CREATOR 10G", StringComparison.OrdinalIgnoreCase):
+                return Model.PROART_Z490_CREATOR_10G;
+            case var _ when name.Equals("PRO B460M-C", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B460M_C;
+            case var _ when name.Equals("Pro B560M-C", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B560M_C;
+            case var _ when name.Equals("Pro B560M-CT", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B560M_CT;
+            case var _ when name.Equals("PRO H410M-C", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_H410M_C;
+            case var _ when name.Equals("PRO H410M-C2", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_H410M_C2;
+            case var _ when name.Equals("PRO H410T", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_H410T;
+            case var _ when name.Equals("Pro H510M-C", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_H510M_C;
+            case var _ when name.Equals("Pro H510M-CT", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_H510M_CT;
+            case var _ when name.Equals("PRO Q470M-C", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_Q470M_C;
+            case var _ when name.Equals("Pro Q570M-C", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_Q570M_C;
+            case var _ when name.Equals("Pro WS W480-ACE", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_WS_W480_ACE;
+            case var _ when name.Equals("ROG MAXIMUS XIII APEX", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_MAXIMUS_XIII_APEX;
+            case var _ when name.Equals("ROG MAXIMUS XIII EXTREME", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_MAXIMUS_XIII_EXTREME;
+            case var _ when name.Equals("ROG MAXIMUS XIII EXTREME GLACIAL", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_MAXIMUS_XIII_EXTREME_GLACIAL;
+            case var _ when name.Equals("ROG MAXIMUS XIII HERO", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_MAXIMUS_XIII_HERO;
+            case var _ when name.Equals("ROG MAXIMUS XII APEX", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_MAXIMUS_XII_APEX;
+            case var _ when name.Equals("ROG MAXIMUS XII EXTREME", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_MAXIMUS_XII_EXTREME;
+            case var _ when name.Equals("ROG MAXIMUS XII EXTREME GUNDAM", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_MAXIMUS_XII_EXTREME_GUNDAM;
+            case var _ when name.Equals("ROG STRIX B460-F GAMING", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_B460_F_GAMING;
+            case var _ when name.Equals("ROG STRIX B460-G GAMING", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_B460_G_GAMING;
+            case var _ when name.Equals("ROG STRIX B460-H GAMING", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_B460_H_GAMING;
+            case var _ when name.Equals("ROG STRIX B460-I GAMING", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_B460_I_GAMING;
+            case var _ when name.Equals("ROG STRIX B560-A GAMING WIFI", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_B560_A_GAMING_WIFI;
+            case var _ when name.Equals("ROG STRIX B560-E GAMING WIFI", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_B560_E_GAMING_WIFI;
+            case var _ when name.Equals("ROG STRIX B560-F GAMING WIFI", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_B560_F_GAMING_WIFI;
+            case var _ when name.Equals("ROG STRIX B560-G GAMING WIFI", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_B560_G_GAMING_WIFI;
+            case var _ when name.Equals("ROG STRIX B560-I GAMING WIFI", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_B560_I_GAMING_WIFI;
+            case var _ when name.Equals("ROG STRIX H470-I GAMING", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_H470_I_GAMING;
+            case var _ when name.Equals("ROG STRIX Z490-A GAMING", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_Z490_A_GAMING;
+            case var _ when name.Equals("ROG STRIX Z490-E GAMING", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_Z490_E_GAMING;
+            case var _ when name.Equals("ROG STRIX Z490-F GAMING", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_Z490_F_GAMING;
+            case var _ when name.Equals("ROG STRIX Z490-G GAMING", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_Z490_G_GAMING;
+            case var _ when name.Equals("ROG STRIX Z490-G GAMING (WI-FI)", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_Z490_G_GAMING_WIFI;
+            case var _ when name.Equals("ROG STRIX Z490-H GAMING", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_Z490_H_GAMING;
+            case var _ when name.Equals("ROG STRIX Z490-I GAMING", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_Z490_I_GAMING;
+            case var _ when name.Equals("ROG STRIX Z590-A GAMING WIFI", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_Z590_A_GAMING_WIFI;
+            case var _ when name.Equals("ROG STRIX Z590-A GAMING WIFI II", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_Z590_A_GAMING_WIFI_II;
+            case var _ when name.Equals("ROG STRIX Z590-E GAMING WIFI", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_Z590_E_GAMING_WIFI;
+            case var _ when name.Equals("ROG STRIX Z590-F GAMING WIFI", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_Z590_F_GAMING_WIFI;
+            case var _ when name.Equals("ROG STRIX Z590-I GAMING WIFI", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_Z590_I_GAMING_WIFI;
+            case var _ when name.Equals("TUF GAMING B460M-PLUS", StringComparison.OrdinalIgnoreCase):
+                return Model.TUF_GAMING_B460M_PLUS;
+            case var _ when name.Equals("TUF GAMING B460M-PLUS (WI-FI)", StringComparison.OrdinalIgnoreCase):
+                return Model.TUF_GAMING_B460M_PLUS_WIFI;
+            case var _ when name.Equals("TUF GAMING B460M-PRO", StringComparison.OrdinalIgnoreCase):
+                return Model.TUF_GAMING_B460M_PRO;
+            case var _ when name.Equals("TUF GAMING B460-PLUS", StringComparison.OrdinalIgnoreCase):
+                return Model.TUF_GAMING_B460_PLUS;
+            case var _ when name.Equals("TUF GAMING B460-PRO (WI-FI)", StringComparison.OrdinalIgnoreCase):
+                return Model.TUF_GAMING_B460_PRO_WIFI;
+            case var _ when name.Equals("TUF GAMING B560M-E", StringComparison.OrdinalIgnoreCase):
+                return Model.TUF_GAMING_B560M_E;
+            case var _ when name.Equals("TUF GAMING B560M-PLUS", StringComparison.OrdinalIgnoreCase):
+                return Model.TUF_GAMING_B560M_PLUS;
+            case var _ when name.Equals("TUF GAMING B560M-PLUS WIFI", StringComparison.OrdinalIgnoreCase):
+                return Model.TUF_GAMING_B560M_PLUS_WIFI;
+            case var _ when name.Equals("TUF GAMING B560-KIMETSU NO YAIBA", StringComparison.OrdinalIgnoreCase):
+                return Model.TUF_GAMING_B560_KIMETSU_NO_YAIBA;
+            case var _ when name.Equals("TUF GAMING B560-PLUS WIFI", StringComparison.OrdinalIgnoreCase):
+                return Model.TUF_GAMING_B560_PLUS_WIFI;
+            case var _ when name.Equals("TUF GAMING H470-PRO", StringComparison.OrdinalIgnoreCase):
+                return Model.TUF_GAMING_H470_PRO;
+            case var _ when name.Equals("TUF GAMING H470-PRO (WI-FI)", StringComparison.OrdinalIgnoreCase):
+                return Model.TUF_GAMING_H470_PRO_WIFI;
+            case var _ when name.Equals("TUF GAMING H570-PRO", StringComparison.OrdinalIgnoreCase):
+                return Model.TUF_GAMING_H570_PRO;
+            case var _ when name.Equals("TUF GAMING H570-PRO WIFI", StringComparison.OrdinalIgnoreCase):
+                return Model.TUF_GAMING_H570_PRO_WIFI;
+            case var _ when name.Equals("TUF GAMING Z490-PLUS", StringComparison.OrdinalIgnoreCase):
+                return Model.TUF_GAMING_Z490_PLUS;
+            case var _ when name.Equals("TUF GAMING Z490-PLUS (WI-FI)", StringComparison.OrdinalIgnoreCase):
+                return Model.TUF_GAMING_Z490_PLUS_WIFI;
+            case var _ when name.Equals("TUF GAMING Z590-PLUS", StringComparison.OrdinalIgnoreCase):
+                return Model.TUF_GAMING_Z590_PLUS;
+            case var _ when name.Equals("TUF GAMING Z590-PLUS WIFI", StringComparison.OrdinalIgnoreCase):
+                return Model.TUF_GAMING_Z590_PLUS_WIFI;
+            case var _ when name.Equals("Z490-GUNDAM (WI-FI)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z490_GUNDAM_WIFI;
+            case var _ when name.Equals("Z590 WIFI GUNDAM EDITION", StringComparison.OrdinalIgnoreCase):
+                return Model.Z590_WIFI_GUNDAM_EDITION;
             case var _ when name.Equals("FRANBMCP03", StringComparison.OrdinalIgnoreCase):
                 return Model.FRANBMCP03;
             case var _ when name.Equals("FRANBMCP06", StringComparison.OrdinalIgnoreCase):
