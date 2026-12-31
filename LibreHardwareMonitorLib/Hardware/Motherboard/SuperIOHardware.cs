@@ -9434,17 +9434,17 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("+5V", 1, 4, 1));
                         v.Add(new Voltage("AVSB", 2, 34, 34));
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
-                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("+12V", 4, 6, 1));
                         v.Add(new Voltage("Voltage #8", 5));
                         v.Add(new Voltage("CPU Graphics", 6));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
                         v.Add(new Voltage("CPU Termination", 9, 1, 1));
-                        v.Add(new Voltage("DIMM", 10));
+                        v.Add(new Voltage("DIMM", 10, 1.238f, 1));
                         v.Add(new Voltage("CPU VCCIO", 11, 1, 1));
                         v.Add(new Voltage("PCH Core", 12));
-                        v.Add(new Voltage("Phase Locked Loop", 13));
-                        v.Add(new Voltage("CPU System Agent", 14));
+                        v.Add(new Voltage("Phase Locked Loop", 13, 1, 1));
+                        v.Add(new Voltage("CPU System Agent", 14, 1, 1));
 
                         t.Add(new Temperature("Motherboard", 0));
                         t.Add(new Temperature("CPU", 1));
