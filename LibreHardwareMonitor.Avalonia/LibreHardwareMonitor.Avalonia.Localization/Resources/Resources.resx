@@ -277,8 +277,11 @@
   <data name="OptionsMenuHeader" xml:space="preserve">
     <value>Options</value>
   </data>
-  <data name="TrayHideShow" xml:space="preserve">
-    <value>Hide/Show</value>
+  <data name="TrayHide" xml:space="preserve">
+    <value>Hide</value>
+  </data>
+  <data name="TrayShow" xml:space="preserve">
+    <value>Show</value>
   </data>
   <data name="TrayExit" xml:space="preserve">
     <value>Exit</value>
