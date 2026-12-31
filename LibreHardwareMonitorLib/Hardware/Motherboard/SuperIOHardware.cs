@@ -713,12 +713,12 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CPU Northbridge/SoC", 2));
                         v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
                         v.Add(new Voltage("Vcore", 4, -1, 2));
-                        v.Add(new Voltage("Chipset", 5));
-                        v.Add(new Voltage("CPU System Agent", 6));
-                        //v.Add(new Voltage("Unknown_4", 7)); //"Voltage #2"
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
                         v.Add(new Voltage("+3.3V", 8));
-                        v.Add(new Voltage("VREF", 9));
-                        v.Add(new Voltage("+1.8V", 10));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("VRef", 10));
                         v.Add(new Voltage("+3V Standby", 11));
                         v.Add(new Voltage("AVSB", 12));
                         v.Add(new Voltage("CMOS Battery", 13));
@@ -758,14 +758,14 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("+12V", 0));
                         v.Add(new Voltage("+5V", 1));
                         v.Add(new Voltage("CPU Northbridge/SoC", 2));
-                        v.Add(new Voltage("DIMM", 3, 1, 1));
+                        v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
                         v.Add(new Voltage("Vcore", 4, -1, 2));
-                        v.Add(new Voltage("Chipset", 5));
-                        v.Add(new Voltage("CPU System Agent", 6));
-                        //v.Add(new Voltage("Unknown_4", 7)); //"Voltage #2"
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
                         v.Add(new Voltage("+3.3V", 8));
-                        v.Add(new Voltage("VREF", 9));
-                        v.Add(new Voltage("+1.8V", 10));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("VRef", 10));
                         v.Add(new Voltage("+3V Standby", 11));
                         v.Add(new Voltage("AVSB", 12));
                         v.Add(new Voltage("CMOS Battery", 13));
@@ -789,14 +789,19 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("+12V", 0));
                         v.Add(new Voltage("+5V", 1));
                         v.Add(new Voltage("Vcore", 2));
-                        v.Add(new Voltage("Voltage #5", 3));
-                        v.Add(new Voltage("VDIMM", 4));
-                        v.Add(new Voltage("Chipset", 5));
-                        //v.Add(new Voltage("CPU System Agent", 6));
-                        v.Add(new Voltage("Voltage #7", 7));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("CPU VDD2", 4));
+
+                        if (model is Model.Z890S_PRO_WIFI or Model.Z890S_PRO_WIFI_PROJECT_ZERO)
+                            v.Add(new Voltage("CPU System Agent", 5));
+                        else
+                            v.Add(new Voltage("Voltage #6", 5, true));
+
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
                         v.Add(new Voltage("+3.3V", 8));
                         v.Add(new Voltage("VTT", 9));
-                        v.Add(new Voltage("+1.8V", 10));
+                        v.Add(new Voltage("VRef", 10));
                         v.Add(new Voltage("+3V Standby", 11));
                         v.Add(new Voltage("AVSB", 12));
                         v.Add(new Voltage("CMOS Battery", 13));
