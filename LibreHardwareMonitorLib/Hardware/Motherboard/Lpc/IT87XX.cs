@@ -323,52 +323,60 @@ internal class IT87XX : ISuperIO
 
         try
         {
-            if (!value.HasValue && !_restoreDefaultFanPwmControlRequired[index])
-                return;
-
-            // SetControl can run independently of Update, including when restoring defaults.
-            if (SupportsMultipleBanks && !RestoreBankZero())
-                return;
-
             if (!value.HasValue)
             {
-                RestoreDefaultFanPwmControl(index);
-                return;
-            }
-
-            byte fanMainControl = 0;
-            bool needsFanMainControl = index < 3 &&
-                (!_restoreDefaultFanPwmControlRequired[index] || !_initialFanOutputModeEnabled[index]);
-
-            if (needsFanMainControl && !_register.TryReadRegister(FAN_MAIN_CTRL_REG, out fanMainControl))
-                return;
-
-            if (!TrySaveDefaultFanPwmControl(index, fanMainControl))
-                return;
-
-            // Disable the controller when setting values to prevent it from overriding them
-            if (_gigabyteController != null)
-                _gigabyteController.Enable(false);
-
-            if (index < 3 && !_initialFanOutputModeEnabled[index])
-                WriteByte(FAN_MAIN_CTRL_REG, (byte)(fanMainControl | (1 << index)));
-
-            if (_hasExtReg)
-            {
-                if (Chip == Chip.IT8689E)
+                if (_restoreDefaultFanPwmControlRequired[index])
                 {
-                    WriteByte(FAN_PWM_CTRL_REG[index], 0x7F);
-                }
-                else
-                {
-                    WriteByte(FAN_PWM_CTRL_REG[index], (byte)(_initialFanPwmControl[index] & 0x7F));
+                    // SetControl can run independently of Update, including when restoring defaults.
+                    if (SupportsMultipleBanks && !RestoreBankZero())
+                        return;
+
+                    RestoreDefaultFanPwmControl(index);
                 }
 
-                WriteByte(FAN_PWM_CTRL_EXT_REG[index], value.Value);
+                // Do not return here. A controller-specific restore path can follow this block
+                // and does not use _restoreDefaultFanPwmControlRequired.
             }
             else
             {
-                WriteByte(FAN_PWM_CTRL_REG[index], (byte)(value.Value >> 1));
+                // SetControl can run independently of Update, including when restoring defaults.
+                if (SupportsMultipleBanks && !RestoreBankZero())
+                    return;
+
+                byte fanMainControl = 0;
+                bool needsFanMainControl = index < 3 &&
+                    (!_restoreDefaultFanPwmControlRequired[index] || !_initialFanOutputModeEnabled[index]);
+
+                if (needsFanMainControl && !_register.TryReadRegister(FAN_MAIN_CTRL_REG, out fanMainControl))
+                    return;
+
+                if (!TrySaveDefaultFanPwmControl(index, fanMainControl))
+                    return;
+
+                // Disable the controller when setting values to prevent it from overriding them
+                if (_gigabyteController != null)
+                    _gigabyteController.Enable(false);
+
+                if (index < 3 && !_initialFanOutputModeEnabled[index])
+                    WriteByte(FAN_MAIN_CTRL_REG, (byte)(fanMainControl | (1 << index)));
+
+                if (_hasExtReg)
+                {
+                    if (Chip == Chip.IT8689E)
+                    {
+                        WriteByte(FAN_PWM_CTRL_REG[index], 0x7F);
+                    }
+                    else
+                    {
+                        WriteByte(FAN_PWM_CTRL_REG[index], (byte)(_initialFanPwmControl[index] & 0x7F));
+                    }
+
+                    WriteByte(FAN_PWM_CTRL_EXT_REG[index], value.Value);
+                }
+                else
+                {
+                    WriteByte(FAN_PWM_CTRL_REG[index], (byte)(value.Value >> 1));
+                }
             }
         }
         finally
