@@ -416,8 +416,10 @@ internal class LpcIO
                 {
                     case 0x92:
                         // MSI AM5/LGA1851 800 Series Motherboard Compatibility (Nuvoton NCT6687DR)
+                        // The B650E GAMING WIFI (MS-7E97) has their fan registers too
                         if (motherboard.Manufacturer == Manufacturer.MSI &&
-                            (motherboard.SMBios.Board.ProductName.Contains("B840", StringComparison.OrdinalIgnoreCase) ||
+                            (motherboard.SMBios.Board.ProductName.Contains("B650E GAMING WIFI", StringComparison.OrdinalIgnoreCase) ||
+                             motherboard.SMBios.Board.ProductName.Contains("B840", StringComparison.OrdinalIgnoreCase) ||
                              motherboard.SMBios.Board.ProductName.Contains("B850", StringComparison.OrdinalIgnoreCase) ||
                              motherboard.SMBios.Board.ProductName.Contains("B860", StringComparison.OrdinalIgnoreCase) ||
                              motherboard.SMBios.Board.ProductName.Contains("X870", StringComparison.OrdinalIgnoreCase) ||
