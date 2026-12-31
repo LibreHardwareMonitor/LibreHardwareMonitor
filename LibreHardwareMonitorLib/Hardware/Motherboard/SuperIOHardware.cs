@@ -8566,20 +8566,20 @@ internal sealed class SuperIOHardware : Hardware
 
                     case Model.X570_Taichi:
                         v.Add(new Voltage("Vcore", 0, 10, 10));
-                        v.Add(new Voltage("Voltage #2", 1, true));
+                        v.Add(new Voltage("+5V", 1, 20, 10));
                         v.Add(new Voltage("AVCC", 2, 34, 34));
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
-                        v.Add(new Voltage("Voltage #5", 4, true));
-                        v.Add(new Voltage("Voltage #6", 5, true));
-                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+12V", 4, 56, 10));
+                        v.Add(new Voltage("CPU SoC", 5));
+                        v.Add(new Voltage("DIMM", 6));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
                         v.Add(new Voltage("CPU Termination", 9));
                         v.Add(new Voltage("Voltage #11", 10, true));
-                        v.Add(new Voltage("Voltage #12", 11, true));
-                        v.Add(new Voltage("Voltage #13", 12, true));
-                        v.Add(new Voltage("Voltage #14", 13, true));
-                        v.Add(new Voltage("Voltage #15", 14, true));
+                        v.Add(new Voltage("VPPM", 11, 3, 1));
+                        v.Add(new Voltage("CPU SoC (PREM_VDDCR_SOC)", 12));
+                        v.Add(new Voltage("CPU VDDP", 13));
+                        v.Add(new Voltage("CPU VDD 1.8V", 14, 1, 1));
 
                         t.Add(new Temperature("Motherboard", 2));
                         t.Add(new Temperature("CPU", 8));
