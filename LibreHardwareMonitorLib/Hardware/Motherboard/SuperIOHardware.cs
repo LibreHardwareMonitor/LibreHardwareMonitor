@@ -11594,6 +11594,1063 @@ internal sealed class SuperIOHardware : Hardware
 
                         break;
 
+                    case Model.B360M_BASALT:
+                    case Model.B360M_DRAGON:
+                    case Model.B360M_DRAGON_S:
+                    case Model.B360M_KYLIN:
+                    case Model.B360M_PIXIU:
+                    case Model.B360M_PIXIU_V2:
+                    case Model.B365M_BASALT:
+                    case Model.B365M_KYLIN:
+                    case Model.B365M_PIXIU:
+                    case Model.CSM_PRO_E1:
+                    case Model.CSM_PRO_E1_R2_0:
+                    case Model.CSM_PRO_E3:
+                    case Model.EX_B360M_V:
+                    case Model.EX_B360M_V3:
+                    case Model.EX_B360M_V5:
+                    case Model.EX_B365M_V:
+                    case Model.EX_B365M_V5:
+                    case Model.EX_H310M_V3:
+                    case Model.EX_H310M_V3_R2_0:
+                    case Model.H310A_EM_A:
+                    case Model.H310I_IM_A_R2_0:
+                    case Model.H310M_IM_A:
+                    case Model.PRIME_B360M_D:
+                    case Model.PRIME_B360M_K:
+                    case Model.PRIME_B365M_K:
+                    case Model.PRIME_H310M_A:
+                    case Model.PRIME_H310M_A_R2_0:
+                    case Model.PRIME_H310M_C:
+                    case Model.PRIME_H310M_C_R2_0:
+                    case Model.PRIME_H310M_C_PS_R2_0:
+                    case Model.PRIME_H310M_CS_R2_0:
+                    case Model.PRIME_H310M_D:
+                    case Model.PRIME_H310M_D_R2_0:
+                    case Model.PRIME_H310M_DASH:
+                    case Model.PRIME_H310M_DASH_R2_0:
+                    case Model.PRIME_H310M_E:
+                    case Model.PRIME_H310M_E_R2_0:
+                    case Model.PRIME_H310M_E_R2_0_BR:
+                    case Model.PRIME_H310M_E_BR:
+                    case Model.PRIME_H310M_F:
+                    case Model.PRIME_H310M_F_R2_0:
+                    case Model.PRIME_H310M_K:
+                    case Model.PRIME_H310M_K_R2_0:
+                    case Model.PRIME_H310M_R_R2_0:
+                    case Model.PRIME_H310M2_R2_0:
+                    case Model.PRIME_H310M2_R2_0_FPT_II:
+                    case Model.PRIME_H310T:
+                    case Model.PRIME_H310T_R2_0:
+                    case Model.PRO_H310M_R_R2_0_WIFI:
+                    case Model.TUF_B360M_E_GAMING:
+                    case Model.TUF_H310M_PLUS_GAMING:
+                    case Model.TUF_H310M_PLUS_GAMING_R2_0:
+                    case Model.TUF_H310M_PLUS_GAMING_BR:
+                        v.Add(new Voltage("Vcore", 0, 1, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
+                        t.Add(new Temperature("Motherboard", 2));
+                        f.Add(new Fan("Chassis Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        c.Add(new Control("Chassis Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+
+                        break;
+
+                    case Model.B365M_A_FPT:
+                    case Model.PRIME_B360_PLUS:
+                    case Model.PRIME_B360M_A:
+                    case Model.PRIME_B365M_A:
+                    case Model.PRIME_H310_PLUS:
+                    case Model.PRIME_H310_PLUS_R2_0:
+                    case Model.PRIME_H310I_PLUS:
+                    case Model.PRIME_H310I_PLUS_R2_0:
+                    case Model.TUF_B360M_PLUS_GAMING:
+                    case Model.TUF_B360M_PLUS_GAMING_S:
+                    case Model.TUF_B360M_PLUS_GAMING_BR:
+                    case Model.TUF_B365M_PLUS_GAMING:
+                    case Model.TUF_H310_PLUS_GAMING:
+                        v.Add(new Voltage("Vcore", 0, 1, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
+                        t.Add(new Temperature("Motherboard", 2));
+                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("Chassis Fan #2", 4));
+                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("Chassis Fan #2", 4));
+
+                        break;
+
+                    case Model.CSM_PRO_E3_R2_0:
+                    case Model.PRIME_B360M_C:
+                    case Model.PRIME_B365M_C:
+                    case Model.PRIME_Q370M_C:
+                    case Model.Q370M_IM_A:
+                        v.Add(new Voltage("Vcore", 0, 1, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
+                        t.Add(new Temperature("Motherboard", 2));
+                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("Chassis Fan #2", 2));
+                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("Chassis Fan #2", 2));
+
+                        break;
+
+                    case Model.H370_MINING_MASTER:
+                        v.Add(new Voltage("Vcore", 0, 1, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
+                        t.Add(new Temperature("Motherboard", 2));
+                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("Chassis Fan #3", 3));
+                        f.Add(new Fan("Chassis Fan #2", 4));
+                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("Chassis Fan #3", 3));
+                        c.Add(new Control("Chassis Fan #2", 4));
+
+                        break;
+
+                    case Model.PRIME_B365_PLUS:
+                    case Model.PRIME_H370_A:
+                    case Model.PRIME_H370_PLUS:
+                        v.Add(new Voltage("Vcore", 0, 1, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
+                        t.Add(new Temperature("Motherboard", 2));
+                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("Chassis Fan #2", 4));
+                        f.Add(new Fan("Chassis Fan #3", 5));
+                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("Chassis Fan #2", 4));
+                        c.Add(new Control("Chassis Fan #3", 5));
+
+                        break;
+
+                    case Model.PRIME_H370M_PLUS:
+                    case Model.ROG_STRIX_B360_G_GAMING:
+                    case Model.ROG_STRIX_B365_G_GAMING:
+                    case Model.TUF_B360_PLUS_GAMING:
+                    case Model.TUF_B360_PLUS_GAMING_S:
+                    case Model.TUF_B360_PRO_GAMING:
+                    case Model.TUF_B360_PRO_GAMING_WIFI:
+                    case Model.TUF_B365_PLUS_GAMING:
+                    case Model.TUF_H370_PRO_GAMING:
+                    case Model.TUF_H370_PRO_GAMING_WIFI:
+                        v.Add(new Voltage("Vcore", 0, 1, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
+                        t.Add(new Temperature("Motherboard", 2));
+                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("Chassis Fan #2", 4));
+                        f.Add(new Fan("AIO Pump", 5));
+                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("Chassis Fan #2", 4));
+                        c.Add(new Control("AIO Pump", 5));
+
+                        break;
+
+                    case Model.PRIME_J4005I_C:
+                    case Model.PRIME_J4005I_C_BR:
+                    case Model.PRIME_N4000T:
+                        v.Add(new Voltage("Vcore", 0, 1, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        t.Add(new Temperature("CPU", 1));
+                        t.Add(new Temperature("Motherboard", 2));
+                        f.Add(new Fan("Chassis Fan", 0));
+                        c.Add(new Control("Chassis Fan", 0));
+
+                        break;
+
+                    case Model.PRIME_Z370_A:
+                    case Model.PRIME_Z370_A_II:
+                    case Model.ROG_STRIX_Z370_E_GAMING:
+                    case Model.ROG_STRIX_Z370_F_GAMING:
+                        v.Add(new Voltage("Vcore", 0, 1, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU Graphics", 6, 1, 1));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("DIMM", 10, 1, 1));
+                        v.Add(new Voltage("CPU System Agent", 11));
+                        v.Add(new Voltage("PCH Core", 12));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("CPU VCCIO", 14));
+                        t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
+                        t.Add(new Temperature("Motherboard", 2));
+                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("M.2 Fan", 2));
+                        f.Add(new Fan("AIO Pump", 4));
+                        f.Add(new Fan("Chassis Fan #2", 5));
+                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("M.2 Fan", 2));
+                        c.Add(new Control("AIO Pump", 4));
+                        c.Add(new Control("Chassis Fan #2", 5));
+
+                        break;
+
+                    case Model.PRIME_Z370_P:
+                    case Model.PRIME_Z370_P_II:
+                    case Model.Z370_DRAGON:
+                        v.Add(new Voltage("Vcore", 0, 1, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
+                        t.Add(new Temperature("Motherboard", 3));
+                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("Chassis Fan #2", 2));
+                        f.Add(new Fan("AIO Pump", 4));
+                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("Chassis Fan #2", 2));
+                        c.Add(new Control("AIO Pump", 4));
+
+                        break;
+
+                    case Model.PRIME_Z370M_PLUS_II:
+                        v.Add(new Voltage("Vcore", 0, 1, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
+                        t.Add(new Temperature("Motherboard", 3));
+                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("Chassis Fan #2", 2));
+                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("Chassis Fan #2", 2));
+
+                        break;
+
+                    case Model.PRIME_Z390_A:
+                    case Model.PRIME_Z390_A_H10:
+                    case Model.ROG_STRIX_Z390_E_GAMING:
+                    case Model.ROG_STRIX_Z390_F_GAMING:
+                        v.Add(new Voltage("Vcore", 0, 0.11f, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 10.98f, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU Graphics", 6, 0.11f, 1));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("DIMM", 10, 1.22f, 1));
+                        v.Add(new Voltage("CPU VCCIO", 11, 1, 1));
+                        v.Add(new Voltage("PCH Core", 12));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("CPU System Agent", 14, 1, 1));
+                        t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
+                        t.Add(new Temperature("Motherboard", 2));
+                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("Chassis Fan #2", 2));
+                        f.Add(new Fan("M.2 Fan", 3));
+                        f.Add(new Fan("Water Pump", 5));
+                        f.Add(new Fan("AIO Pump", 6));
+                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("Chassis Fan #2", 2));
+                        c.Add(new Control("M.2 Fan", 3));
+                        c.Add(new Control("Water Pump", 5));
+                        c.Add(new Control("AIO Pump", 6));
+
+                        break;
+
+                    case Model.PRIME_Z390_P:
+                    case Model.PRIME_Z390M_PLUS:
+                        v.Add(new Voltage("Vcore", 0, 0.11f, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
+                        t.Add(new Temperature("Motherboard", 2));
+                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("Chassis Fan #2", 2));
+                        f.Add(new Fan("AIO Pump", 4));
+                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("Chassis Fan #2", 2));
+                        c.Add(new Control("AIO Pump", 4));
+
+                        break;
+
+                    case Model.PRO_WS_C246_ACE:
+                        v.Add(new Voltage("Vcore", 0, 0.11f, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 10.98f, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU Graphics", 6, 0.11f, 1));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("DIMM", 10, 1.22f, 1));
+                        v.Add(new Voltage("CPU VCCIO", 11, 1, 1));
+                        v.Add(new Voltage("PCH Core", 12));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("CPU System Agent", 14, 1, 1));
+                        t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
+                        t.Add(new Temperature("Motherboard", 2));
+                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("Chassis Fan #2", 2));
+                        f.Add(new Fan("Chassis Fan #3", 3));
+                        f.Add(new Fan("AIO Pump", 6));
+                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("Chassis Fan #2", 2));
+                        c.Add(new Control("Chassis Fan #3", 3));
+                        c.Add(new Control("AIO Pump", 6));
+
+                        break;
+
+                    case Model.ROG_MAXIMUS_X_CODE:
+                    case Model.ROG_MAXIMUS_X_FORMULA:
+                    case Model.ROG_MAXIMUS_X_HERO:
+                        v.Add(new Voltage("Vcore", 0, 1, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
+                        t.Add(new Temperature("Motherboard", 2));
+                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("Chassis Fan #2", 2));
+                        f.Add(new Fan("Chassis Fan #3", 3));
+                        f.Add(new Fan("AIO Pump", 4));
+                        f.Add(new Fan("High Amp Fan", 5));
+                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("Chassis Fan #2", 2));
+                        c.Add(new Control("Chassis Fan #3", 3));
+                        c.Add(new Control("AIO Pump", 4));
+                        c.Add(new Control("High Amp Fan", 5));
+
+                        break;
+
+                    case Model.ROG_MAXIMUS_XI_APEX:
+                    case Model.ROG_MAXIMUS_XI_CODE:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("Voltage #2", 1, true));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("Voltage #5", 4, true));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
+                        t.Add(new Temperature("Motherboard", 2));
+                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("Chassis Fan #2", 2));
+                        f.Add(new Fan("Chassis Fan #3", 3));
+                        f.Add(new Fan("High Amp Fan", 4));
+                        f.Add(new Fan("Water Pump", 5));
+                        f.Add(new Fan("AIO Pump", 6));
+                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("Chassis Fan #2", 2));
+                        c.Add(new Control("Chassis Fan #3", 3));
+                        c.Add(new Control("High Amp Fan", 4));
+                        c.Add(new Control("Water Pump", 5));
+                        c.Add(new Control("AIO Pump", 6));
+
+                        break;
+
+                    case Model.ROG_MAXIMUS_XI_EXTREME:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("Voltage #2", 1, true));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("Voltage #5", 4, true));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
+                        t.Add(new Temperature("Motherboard", 2));
+                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("Chassis Fan #2", 2));
+                        f.Add(new Fan("Radiator Fan #1", 3));
+                        f.Add(new Fan("Radiator Fan #2", 4));
+                        f.Add(new Fan("Water Pump #1", 5));
+                        f.Add(new Fan("Water Pump #2", 6));
+                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("Chassis Fan #2", 2));
+                        c.Add(new Control("Radiator Fan #1", 3));
+                        c.Add(new Control("Radiator Fan #2", 4));
+                        c.Add(new Control("Water Pump #1", 5));
+                        c.Add(new Control("Water Pump #2", 6));
+
+                        break;
+
+                    case Model.ROG_MAXIMUS_XI_GENE:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("Voltage #2", 1, true));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("Voltage #5", 4, true));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
+                        t.Add(new Temperature("Motherboard", 2));
+                        f.Add(new Fan("Chassis Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("Water Pump", 5));
+                        f.Add(new Fan("AIO Pump", 6));
+                        c.Add(new Control("Chassis Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("Water Pump", 5));
+                        c.Add(new Control("AIO Pump", 6));
+
+                        break;
+
+                    case Model.ROG_STRIX_B360_F_GAMING:
+                    case Model.ROG_STRIX_H370_F_GAMING:
+                        v.Add(new Voltage("Vcore", 0, 1, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU Graphics", 6, 1, 1));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("DIMM", 10, 1, 1));
+                        v.Add(new Voltage("CPU System Agent / VCCIO", 11, 1, 1));
+                        v.Add(new Voltage("PCH Core", 12));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
+                        t.Add(new Temperature("Motherboard", 2));
+                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("CPU Optional Fan", 2));
+                        f.Add(new Fan("M.2 Fan", 3));
+                        f.Add(new Fan("Chassis Fan #2", 4));
+                        f.Add(new Fan("AIO Pump", 5));
+                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("M.2 Fan", 3));
+                        c.Add(new Control("Chassis Fan #2", 4));
+                        c.Add(new Control("AIO Pump", 5));
+
+                        break;
+
+                    case Model.ROG_STRIX_B360_H_GAMING:
+                    case Model.ROG_STRIX_B360_H_GAMING_OPTANE:
+                        v.Add(new Voltage("Vcore", 0, 1, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
+                        t.Add(new Temperature("Motherboard", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("T_Sensor", 4));
+                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("CPU Optional Fan", 2));
+                        f.Add(new Fan("Chassis Fan #2", 4));
+                        f.Add(new Fan("AIO Pump", 5));
+                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("Chassis Fan #2", 4));
+                        c.Add(new Control("AIO Pump", 5));
+
+                        break;
+
+                    case Model.ROG_STRIX_B360_I_GAMING:
+                    case Model.ROG_STRIX_H370_I_GAMING:
+                        v.Add(new Voltage("Vcore", 0, 1, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
+                        t.Add(new Temperature("Motherboard", 2));
+                        t.Add(new Temperature("T_Sensor", 4));
+                        f.Add(new Fan("Chassis Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("AIO Pump", 5));
+                        c.Add(new Control("Chassis Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("AIO Pump", 5));
+
+                        break;
+
+                    case Model.ROG_STRIX_B365_F_GAMING:
+                        v.Add(new Voltage("Vcore", 0, 1, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU Graphics", 6, 1, 1));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("DIMM", 10, 1, 1));
+                        v.Add(new Voltage("CPU System Agent", 11, 1, 1));
+                        v.Add(new Voltage("PCH Core", 12));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
+                        t.Add(new Temperature("Motherboard", 2));
+                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("CPU Optional Fan", 2));
+                        f.Add(new Fan("M.2 Fan", 3));
+                        f.Add(new Fan("Chassis Fan #2", 4));
+                        f.Add(new Fan("AIO Pump", 5));
+                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("M.2 Fan", 3));
+                        c.Add(new Control("Chassis Fan #2", 4));
+                        c.Add(new Control("AIO Pump", 5));
+
+                        break;
+
+                    case Model.ROG_STRIX_Z370_G_GAMING:
+                    case Model.ROG_STRIX_Z370_G_GAMING_WIFI_AC:
+                        v.Add(new Voltage("Vcore", 0, 1, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU Graphics", 6, 1, 1));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("DIMM", 10, 1, 1));
+                        v.Add(new Voltage("CPU System Agent", 11));
+                        v.Add(new Voltage("PCH Core", 12));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("CPU VCCIO", 14));
+                        t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
+                        t.Add(new Temperature("Motherboard", 2));
+                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("Chassis Fan #2", 2));
+                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("Chassis Fan #2", 2));
+
+                        break;
+
+                    case Model.ROG_STRIX_Z370_H_GAMING:
+                    case Model.TUF_Z370_PRO_GAMING:
+                        v.Add(new Voltage("Vcore", 0, 1, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
+                        t.Add(new Temperature("Motherboard", 2));
+                        t.Add(new Temperature("PCH", 4));
+                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("Chassis Fan #2", 2));
+                        f.Add(new Fan("AIO Pump", 4));
+                        f.Add(new Fan("CPU Optional Fan", 5));
+                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("Chassis Fan #2", 2));
+                        c.Add(new Control("AIO Pump", 4));
+
+                        break;
+
+                    case Model.ROG_STRIX_Z370_I_GAMING:
+                        v.Add(new Voltage("Vcore", 0, 1, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("DIMM", 10, 1, 1));
+                        v.Add(new Voltage("CPU System Agent", 11));
+                        v.Add(new Voltage("PCH Core", 12));
+                        v.Add(new Voltage("CPU Graphics", 13, 1, 1));
+                        v.Add(new Voltage("CPU VCCIO", 14));
+                        t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
+                        t.Add(new Temperature("Motherboard", 3));
+                        f.Add(new Fan("Chassis Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("AIO Pump", 4));
+                        c.Add(new Control("Chassis Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("AIO Pump", 4));
+
+                        break;
+
+                    case Model.ROG_STRIX_Z390_H_GAMING:
+                        v.Add(new Voltage("Vcore", 0, 0.11f, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
+                        t.Add(new Temperature("Motherboard", 2));
+                        t.Add(new Temperature("T_Sensor", 3));
+                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("Chassis Fan #2", 2));
+                        f.Add(new Fan("AIO Pump", 4));
+                        f.Add(new Fan("CPU Optional Fan", 5));
+                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("Chassis Fan #2", 2));
+                        c.Add(new Control("AIO Pump", 4));
+
+                        break;
+
+                    case Model.ROG_STRIX_Z390_I_GAMING:
+                        v.Add(new Voltage("Vcore", 0, 0.11f, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU Graphics", 6, 1, 1));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("DIMM", 10, 1, 1));
+                        v.Add(new Voltage("CPU VCCIO", 11, 1, 1));
+                        v.Add(new Voltage("PCH Core", 12));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("CPU System Agent", 14));
+                        t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
+                        t.Add(new Temperature("Motherboard", 2));
+                        f.Add(new Fan("Chassis Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("AIO Pump", 4));
+                        c.Add(new Control("Chassis Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("AIO Pump", 4));
+
+                        break;
+
+                    case Model.TUF_Z370_PLUS_GAMING:
+                        v.Add(new Voltage("Vcore", 0, 1, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
+                        t.Add(new Temperature("Motherboard", 3));
+                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("Chassis Fan #2", 2));
+                        f.Add(new Fan("Water Pump", 4));
+                        f.Add(new Fan("AIO Pump", 5));
+                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("Chassis Fan #2", 2));
+                        c.Add(new Control("Water Pump", 4));
+                        c.Add(new Control("AIO Pump", 5));
+
+                        break;
+
+                    case Model.TUF_Z370_PLUS_GAMING_II:
+                        v.Add(new Voltage("Vcore", 0, 1, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
+                        t.Add(new Temperature("Motherboard", 3));
+                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("Chassis Fan #2", 2));
+                        f.Add(new Fan("CPU Optional Fan", 4));
+                        f.Add(new Fan("AIO Pump", 5));
+                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("Chassis Fan #2", 2));
+                        c.Add(new Control("AIO Pump", 5));
+
+                        break;
+
+                    case Model.TUF_Z390_PLUS_GAMING:
+                    case Model.TUF_Z390_PLUS_GAMING_WIFI:
+                    case Model.TUF_Z390M_PRO_GAMING:
+                    case Model.TUF_Z390M_PRO_GAMING_WIFI:
+                        v.Add(new Voltage("Vcore", 0, 0.11f, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
+                        t.Add(new Temperature("Motherboard", 2));
+                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("Chassis Fan #2", 2));
+                        f.Add(new Fan("AIO Pump", 4));
+                        f.Add(new Fan("CPU Optional Fan", 5));
+                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("Chassis Fan #2", 2));
+                        c.Add(new Control("AIO Pump", 4));
+
+                        break;
+
+                    case Model.TUF_Z390_PRO_GAMING:
+                        v.Add(new Voltage("Vcore", 0, 0.11f, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
+                        t.Add(new Temperature("Motherboard", 2));
+                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("Chassis Fan #2", 2));
+                        f.Add(new Fan("Chassis Fan #3", 3));
+                        f.Add(new Fan("AIO Pump", 4));
+                        f.Add(new Fan("CPU Optional Fan", 5));
+                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("Chassis Fan #2", 2));
+                        c.Add(new Control("Chassis Fan #3", 3));
+                        c.Add(new Control("AIO Pump", 4));
+
+                        break;
+
+                    case Model.WS_C246_PRO:
+                        v.Add(new Voltage("Vcore", 0, 1, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
+                        t.Add(new Temperature("Motherboard", 2));
+                        f.Add(new Fan("Chassis Fan #2", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("CPU Optional Fan", 2));
+                        f.Add(new Fan("Chassis Fan #1", 3));
+                        f.Add(new Fan("Chassis Fan #4", 4));
+                        f.Add(new Fan("Chassis Fan #3", 6));
+                        c.Add(new Control("Chassis Fan #2", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("Chassis Fan #1", 3));
+                        c.Add(new Control("Chassis Fan #4", 4));
+                        c.Add(new Control("Chassis Fan #3", 6));
+
+                        break;
+
+                    case Model.WS_Z390_PRO:
+                        v.Add(new Voltage("Vcore", 0, 0.11f, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVSB", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 6, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU Graphics", 6, 0.11f, 1));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("DIMM", 10, 1.22f, 1));
+                        v.Add(new Voltage("CPU VCCIO", 11, 1, 1));
+                        v.Add(new Voltage("PCH Core", 12));
+                        v.Add(new Voltage("Core PLL", 13, 1, 1));
+                        v.Add(new Voltage("CPU System Agent", 14, 1, 1));
+                        t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
+                        t.Add(new Temperature("Motherboard", 2));
+                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("Chassis Fan #2", 2));
+                        f.Add(new Fan("Chassis Fan #3", 3));
+                        f.Add(new Fan("High Amp Fan", 4));
+                        f.Add(new Fan("Water Pump", 6));
+                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("Chassis Fan #2", 2));
+                        c.Add(new Control("Chassis Fan #3", 3));
+                        c.Add(new Control("High Amp Fan", 4));
+                        c.Add(new Control("Water Pump", 6));
+
+                        break;
+
                     default:
                         v.Add(new Voltage("Vcore", 0));
                         v.Add(new Voltage("Voltage #2", 1, true));
