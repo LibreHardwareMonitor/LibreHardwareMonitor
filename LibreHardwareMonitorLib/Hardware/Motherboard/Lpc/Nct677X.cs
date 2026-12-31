@@ -999,7 +999,7 @@ internal class Nct677X : ISuperIO
                     if (!_register.TryReadRegister(ts.SourceRegister, out byte rawTemperatureSource))
                         break;
 
-                    source = (SourceNct67Xxd)rawTemperatureSource;
+                    source = (SourceNct67Xxd)(rawTemperatureSource & 0x1F);
                     temperatureSourceMask |= 1L << (byte)source;
 
                     temperature = 0.5f * value;
