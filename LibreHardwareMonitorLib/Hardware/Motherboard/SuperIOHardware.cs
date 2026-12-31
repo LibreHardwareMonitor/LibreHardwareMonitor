@@ -10480,7 +10480,7 @@ internal sealed class SuperIOHardware : Hardware
                             t.Add(new Temperature("VRM", 1));
                             t.Add(new Temperature("T_Sensor", 24));
 
-                            fanControlNames = ["CPU Fan", "CPU Optional Fan", "Chassis Fan #1", "Chassis Fan #2", "Chassis Fan #3", "Chassis Fan #4", "AIO Pump"];
+                            fanControlNames = ["Chassis Fan #1", "CPU Fan", "Chassis Fan #2", "Chassis Fan #3", "CPU Optional Fan", "Chassis Fan #4", "AIO Pump"];
                         }
 
                         System.Diagnostics.Debug.Assert(fanControlNames.Length == superIO.Fans.Length, $"Expected {fanControlNames.Length} fan register in the SuperIO chip");
