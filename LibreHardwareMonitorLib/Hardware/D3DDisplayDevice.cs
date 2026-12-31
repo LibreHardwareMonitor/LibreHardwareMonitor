@@ -65,7 +65,22 @@ internal static class D3DDisplayDevice
         if (status != NTSTATUS.STATUS_SUCCESS)
             return false;
 
-        GetAdapterType(out status, adapter, out D3DKMT_ADAPTERTYPE adapterType);
+        bool success;
+        try
+        {
+            success = QueryDeviceInfo(adapter, ref deviceInfo);
+        }
+        finally
+        {
+            CloseAdapter(out status, adapter);
+        }
+
+        return success && status == NTSTATUS.STATUS_SUCCESS;
+    }
+
+    private static bool QueryDeviceInfo(D3DKMT_OPENADAPTERFROMDEVICENAME adapter, ref D3DDeviceInfo deviceInfo)
+    {
+        GetAdapterType(out NTSTATUS status, adapter, out D3DKMT_ADAPTERTYPE adapterType);
         if (status != NTSTATUS.STATUS_SUCCESS)
             return false;
 
@@ -135,8 +150,7 @@ internal static class D3DDisplayDevice
             }
         }
 
-        CloseAdapter(out status, adapter);
-        return status == NTSTATUS.STATUS_SUCCESS;
+        return true;
     }
 
     private static string GetNodeEngineTypeString(D3DKMT_NODEMETADATA nodeMetaData)
