@@ -622,6 +622,9 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("AVSB", 12));
                         v.Add(new Voltage("CMOS Battery", 13));
 
+                        for (int i = 14; i < superIO.Voltages.Length; i++)
+                            v.Add(new Voltage("Voltage #" + (i + 1), i, true));
+
                         t.Add(new Temperature("CPU", 0));
                         t.Add(new Temperature("System", 1));
                         t.Add(new Temperature("VRM MOS", 2));
