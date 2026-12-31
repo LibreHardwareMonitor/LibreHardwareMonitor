@@ -3896,6 +3896,82 @@ internal class Identification
                 return Model.Z890_AYW_GAMING_WIFI_W;
             case var _ when name.Equals("Z890 MAX GAMING WIFI7", StringComparison.OrdinalIgnoreCase):
                 return Model.Z890_MAX_GAMING_WIFI7;
+            case var _ when name.Equals("PRIME TRX40-PRO", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_TRX40_PRO;
+            case var _ when name.Equals("PRIME TRX40-PRO S", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_TRX40_PRO_S;
+            case var _ when name.Equals("PRIME X299-A", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_X299_A;
+            case var _ when name.Equals("PRIME X299-A II", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_X299_A_II;
+            case var _ when name.Equals("PRIME X299-DELUXE", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_X299_DELUXE;
+            case var _ when name.Equals("PRIME X299-DELUXE II", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_X299_DELUXE_II;
+            case var _ when name.Equals("PRIME X299 EDITION 30", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_X299_EDITION_30;
+            case var _ when name.Equals("PRIME X399-A", StringComparison.OrdinalIgnoreCase):
+                return Model.PRIME_X399_A;
+            case var _ when name.Equals("Pro WS C422-ACE", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_WS_C422_ACE;
+            case var _ when name.Equals("Pro WS TRX50-SAGE WIFI", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_WS_TRX50_SAGE_WIFI;
+            case var _ when name.Equals("Pro WS TRX50-SAGE WIFI A", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_WS_TRX50_SAGE_WIFI_A;
+            case var _ when name.Equals("Pro WS W790E-SAGE SE", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_WS_W790E_SAGE_SE;
+            case var _ when name.Equals("Pro WS W790-ACE", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_WS_W790_ACE;
+            case var _ when name.Equals("Pro WS W890E-SAGE SE", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_WS_W890E_SAGE_SE;
+            case var _ when name.Equals("Pro WS W890-SAGE", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_WS_W890_SAGE;
+            case var _ when name.Equals("Pro WS WRX90E-SAGE SE", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_WS_WRX90E_SAGE_SE;
+            case var _ when name.Equals("Pro WS X299 SAGE II", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_WS_X299_SAGE_II;
+            case var _ when name.Equals("ROG DOMINUS EXTREME", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_DOMINUS_EXTREME;
+            case var _ when name.Equals("ROG RAMPAGE VI APEX", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_RAMPAGE_VI_APEX;
+            case var _ when name.Equals("ROG RAMPAGE VI EXTREME", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_RAMPAGE_VI_EXTREME;
+            case var _ when name.Equals("ROG RAMPAGE VI EXTREME ENCORE", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_RAMPAGE_VI_EXTREME_ENCORE;
+            case var _ when name.Equals("ROG RAMPAGE VI EXTREME OMEGA", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_RAMPAGE_VI_EXTREME_OMEGA;
+            case var _ when name.Equals("ROG STRIX TRX40-E GAMING", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_TRX40_E_GAMING;
+            case var _ when name.Equals("ROG STRIX TRX40-XE GAMING", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_TRX40_XE_GAMING;
+            case var _ when name.Equals("ROG STRIX X299-E GAMING", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_X299_E_GAMING;
+            case var _ when name.Equals("ROG STRIX X299-E GAMING II", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_X299_E_GAMING_II;
+            case var _ when name.Equals("ROG STRIX X299-XE GAMING", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_X299_XE_GAMING;
+            case var _ when name.Equals("ROG STRIX X399-E GAMING", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_STRIX_X399_E_GAMING;
+            case var _ when name.Equals("ROG ZENITH EXTREME ALPHA", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_ZENITH_EXTREME_ALPHA;
+            case var _ when name.Equals("ROG ZENITH II EXTREME ALPHA", StringComparison.OrdinalIgnoreCase):
+                return Model.ROG_ZENITH_II_EXTREME_ALPHA;
+            case var _ when name.Equals("TUF X299 MARK 1", StringComparison.OrdinalIgnoreCase):
+                return Model.TUF_X299_MARK_1;
+            case var _ when name.Equals("TUF X299 MARK 2", StringComparison.OrdinalIgnoreCase):
+                return Model.TUF_X299_MARK_2;
+            case var _ when name.Equals("WS C422 DC", StringComparison.OrdinalIgnoreCase):
+                return Model.WS_C422_DC;
+            case var _ when name.Equals("WS C422 PRO/SE", StringComparison.OrdinalIgnoreCase):
+                return Model.WS_C422_PRO_SE;
+            case var _ when name.Equals("WS C422 SAGE/10G", StringComparison.OrdinalIgnoreCase):
+                return Model.WS_C422_SAGE_10G;
+            case var _ when name.Equals("WS X299 PRO", StringComparison.OrdinalIgnoreCase):
+                return Model.WS_X299_PRO;
+            case var _ when name.Equals("WS X299 SAGE", StringComparison.OrdinalIgnoreCase):
+                return Model.WS_X299_SAGE;
+            case var _ when name.Equals("WS X299 SAGE/10G", StringComparison.OrdinalIgnoreCase):
+                return Model.WS_X299_SAGE_10G;
             case var _ when name.Equals("FRANBMCP03", StringComparison.OrdinalIgnoreCase):
                 return Model.FRANBMCP03;
             case var _ when name.Equals("FRANBMCP06", StringComparison.OrdinalIgnoreCase):
