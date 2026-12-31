@@ -13598,7 +13598,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("AVSB", 2, 34, 34));
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
                         v.Add(new Voltage("+12V", 4, 11, 1));
-                        v.Add(new Voltage("VCCIO Mem OC", 5));
+                        v.Add(new Voltage("VCCIO Memory OC", 5));
                         v.Add(new Voltage("CPU Graphics", 6, 0.11f, 1));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
@@ -13633,7 +13633,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("AVSB", 2, 34, 34));
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
                         v.Add(new Voltage("+12V", 4, 11, 1));
-                        v.Add(new Voltage("VCCIO Mem OC", 5, 1, 1));
+                        v.Add(new Voltage("VCCIO Memory OC", 5, 1, 1));
                         v.Add(new Voltage("CPU Graphics", 6, 0.11f, 1));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
@@ -13853,7 +13853,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("AVSB", 2, 34, 34));
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
                         v.Add(new Voltage("+12V", 4, 11, 1));
-                        v.Add(new Voltage("VCCIO Mem OC", 5));
+                        v.Add(new Voltage("VCCIO Memory OC", 5));
                         v.Add(new Voltage("CPU Graphics", 6, 0.11f, 1));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
@@ -13885,7 +13885,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("AVSB", 2, 34, 34));
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
                         v.Add(new Voltage("+12V", 4, 6, 1));
-                        v.Add(new Voltage("VCCIO Mem OC", 5));
+                        v.Add(new Voltage("VCCIO Memory OC", 5));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
@@ -13920,7 +13920,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("AVSB", 2, 34, 34));
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
                         v.Add(new Voltage("+12V", 4, 6, 1));
-                        v.Add(new Voltage("VCCIO Mem OC", 5));
+                        v.Add(new Voltage("VCCIO Memory OC", 5));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
@@ -13956,7 +13956,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("AVSB", 2, 34, 34));
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
                         v.Add(new Voltage("+12V", 4, 6, 1));
-                        v.Add(new Voltage("VCCIO Mem OC", 5));
+                        v.Add(new Voltage("VCCIO Memory OC", 5));
                         v.Add(new Voltage("CPU Graphics", 6, 0.11f, 1));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
@@ -13993,7 +13993,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("AVSB", 2, 34, 34));
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
                         v.Add(new Voltage("+12V", 4, 11, 1));
-                        v.Add(new Voltage("VCCIO Mem OC", 5));
+                        v.Add(new Voltage("VCCIO Memory OC", 5));
                         v.Add(new Voltage("CPU Graphics", 6, 0.11f, 1));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
@@ -14029,7 +14029,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("AVSB", 2, 34, 34));
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
                         v.Add(new Voltage("+12V", 4, 11, 1));
-                        v.Add(new Voltage("VCCIO Mem OC", 5));
+                        v.Add(new Voltage("VCCIO Memory OC", 5));
                         v.Add(new Voltage("CPU Graphics", 6, 0.11f, 1));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
@@ -14066,7 +14066,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("AVSB", 2, 34, 34));
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
                         v.Add(new Voltage("+12V", 4, 11, 1));
-                        v.Add(new Voltage("VCCIO Mem OC", 5));
+                        v.Add(new Voltage("VCCIO Memory OC", 5));
                         v.Add(new Voltage("CPU Graphics", 6, 0.11f, 1));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
@@ -14284,7 +14284,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CPU VCCIO", 11, 1, 1));
                         v.Add(new Voltage("Voltage #13", 12, true));
                         v.Add(new Voltage("Voltage #14", 13, true));
-                        v.Add(new Voltage("VCCIO Mem OC", 14, 1, 1));
+                        v.Add(new Voltage("VCCIO Memory OC", 14, 1, 1));
                         t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
                         t.Add(new Temperature("CPU Package", 0));
                         t.Add(new Temperature("Motherboard", 2));
@@ -14335,7 +14335,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("AVSB", 2, 34, 34));
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
                         v.Add(new Voltage("+12V", 4, 11, 1));
-                        v.Add(new Voltage("VCCIO Mem OC", 5));
+                        v.Add(new Voltage("VCCIO Memory OC", 5));
                         v.Add(new Voltage("CPU Graphics", 6, 0.11f, 1));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
@@ -14368,7 +14368,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("AVSB", 2, 34, 34));
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
                         v.Add(new Voltage("+12V", 4, 11, 1));
-                        v.Add(new Voltage("VCCIO Mem OC", 5));
+                        v.Add(new Voltage("VCCIO Memory OC", 5));
                         v.Add(new Voltage("CPU Graphics", 6, 0.11f, 1));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
@@ -14398,7 +14398,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("AVSB", 2, 34, 34));
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
                         v.Add(new Voltage("+12V", 4, 11, 1));
-                        v.Add(new Voltage("VCCIO Mem OC", 5));
+                        v.Add(new Voltage("VCCIO Memory OC", 5));
                         v.Add(new Voltage("CPU Graphics", 6, 0.11f, 1));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
@@ -14427,7 +14427,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("AVSB", 2, 34, 34));
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
                         v.Add(new Voltage("+12V", 4, 11, 1));
-                        v.Add(new Voltage("VCCIO Mem OC", 5, 1, 1));
+                        v.Add(new Voltage("VCCIO Memory OC", 5, 1, 1));
                         v.Add(new Voltage("CPU Graphics", 6, 0.11f, 1));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
@@ -14462,7 +14462,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("AVSB", 2, 34, 34));
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
                         v.Add(new Voltage("+12V", 4, 11, 1));
-                        v.Add(new Voltage("VCCIO Mem OC", 5));
+                        v.Add(new Voltage("VCCIO Memory OC", 5));
                         v.Add(new Voltage("CPU Graphics", 6, 0.11f, 1));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
