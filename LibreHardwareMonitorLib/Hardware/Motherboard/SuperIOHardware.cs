@@ -404,6 +404,9 @@ internal sealed class SuperIOHardware : Hardware
 
                 break;
 
+            case Chip.NCT6683D or Chip.NCT6686D when manufacturer == Manufacturer.ASRock && TryGetASRockNct668XConfiguration(model, v, t, f, c):
+                break;
+
             case Chip.NCT6779D:
             case Chip.NCT6791D:
             case Chip.NCT6792D:
@@ -8497,6 +8500,1445 @@ internal sealed class SuperIOHardware : Hardware
 
         if (index >= 0)
             t.Add(new Temperature(name, index));
+    }
+
+    /// <summary>
+    /// ASRock boards with an NCT6683D or NCT6686D. On some of them it is a second chip next to an NCT679x, which has its own settings in <see cref="GetNuvotonConfigurationD" />.
+    /// </summary>
+    /// <returns><see langword="true" /> if the board is known.</returns>
+    private static bool TryGetASRockNct668XConfiguration(Model model, ICollection<Voltage> v, ICollection<Temperature> t, ICollection<Fan> f, ICollection<Control> c)
+    {
+        switch (model)
+        {
+            case Model.A320D4_P1:
+                v.Add(new Voltage("Vcore", 0, -5, 6));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("+12V", 2, 11, 1));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("DIMM", 4, -1, 2));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("Motherboard", 0));
+                f.Add(new Fan("CPU Fan #1", 0));
+                c.Add(new Control("CPU Fan #1", 0));
+
+                break;
+
+            case Model.A520M_HDVP:
+                v.Add(new Voltage("Vcore", 0, -5, 6));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("+12V", 2, 11, 1));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("DIMM", 4, -1, 2));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("CPU SoC", 6));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("Motherboard", 0));
+                t.Add(new Temperature("CPU", 1));
+                f.Add(new Fan("CPU Fan #1", 1));
+                f.Add(new Fan("Chassis Fan #2", 2));
+                f.Add(new Fan("Chassis Fan #1", 6));
+                c.Add(new Control("CPU Fan #1", 1));
+                c.Add(new Control("Chassis Fan #2", 2));
+                c.Add(new Control("Chassis Fan #1", 6));
+
+                break;
+
+            case Model.A520M_HDVP_DASH:
+                v.Add(new Voltage("Vcore", 0, -5, 6));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("+12V", 2, 11, 1));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("DIMM", 4, -1, 2));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("CPU SoC", 6));
+                v.Add(new Voltage("VPPM", 7, 1, 1));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("Motherboard", 0));
+                t.Add(new Temperature("CPU", 1));
+                f.Add(new Fan("CPU Fan #1", 1));
+                f.Add(new Fan("Chassis Fan #2", 2));
+                f.Add(new Fan("Chassis Fan #1", 6));
+                c.Add(new Control("CPU Fan #1", 1));
+                c.Add(new Control("Chassis Fan #2", 2));
+                c.Add(new Control("Chassis Fan #1", 6));
+
+                break;
+
+            case Model.A620AI_WIFI:
+            case Model.B840AI_WIFI:
+                v.Add(new Voltage("Voltage #1", 0, true));
+                v.Add(new Voltage("Voltage #2", 1, true));
+                v.Add(new Voltage("Voltage #3", 2, true));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("Voltage #5", 4, true));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("Motherboard", 1));
+                t.Add(new Temperature("CPU", 3));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("AIO Pump", 1));
+                f.Add(new Fan("Chassis Fan #1", 3));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("AIO Pump", 1));
+                c.Add(new Control("Chassis Fan #1", 3));
+
+                break;
+
+            case Model.A620I_LIGHTNING_WIFI:
+            case Model.B650E_ITX:
+            case Model.B650E_PG_ITX_WIFI:
+            case Model.B650E_PG_ITX_AX:
+            case Model.B650I_LIGHTNING_WIFI:
+                v.Add(new Voltage("Voltage #1", 0, true));
+                v.Add(new Voltage("Voltage #2", 1, true));
+                v.Add(new Voltage("Voltage #3", 2, true));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("Voltage #5", 4, true));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("Motherboard", 1));
+                t.Add(new Temperature("CPU", 3));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("CPU Fan #2", 1));
+                f.Add(new Fan("Chassis Fan #1", 3));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("CPU Fan #2", 1));
+                c.Add(new Control("Chassis Fan #1", 3));
+
+                break;
+
+            case Model.B150M_PRO4S_D3:
+                v.Add(new Voltage("Vcore", 0, -5, 6));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("+12V", 2, 11, 1));
+                v.Add(new Voltage("CPU System Agent", 3));
+                v.Add(new Voltage("DIMM", 4, -1, 2));
+                v.Add(new Voltage("Chipset 1.0V", 5));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("CPU VCCIO", 7));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("Temperature #1", 0));
+                t.Add(new Temperature("Temperature #2", 1));
+                t.Add(new Temperature("Temperature #3", 2));
+                t.Add(new Temperature("Temperature #4", 3));
+                t.Add(new Temperature("Temperature #5", 4));
+                t.Add(new Temperature("Temperature #6", 5));
+                t.Add(new Temperature("Temperature #7", 6));
+                f.Add(new Fan("Chassis Fan #1", 0));
+                f.Add(new Fan("CPU Fan #1", 1));
+                f.Add(new Fan("Chassis Fan #2", 2));
+                c.Add(new Control("Chassis Fan #1", 0));
+                c.Add(new Control("CPU Fan #1", 1));
+                c.Add(new Control("Chassis Fan #2", 2));
+
+                break;
+
+            case Model.B250M_PERFORMANCE:
+            case Model.B250M_PRO4:
+            case Model.H270M_PRO4:
+            case Model.Z270M_PRO4:
+            case Model.Z370M_PRO4:
+                v.Add(new Voltage("Vcore", 0, -5, 6));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("+12V", 2, 11, 1));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("DIMM", 4, -1, 2));
+                v.Add(new Voltage("Chipset 1.0V", 5));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("Temperature #1", 0));
+                t.Add(new Temperature("Temperature #2", 1));
+                t.Add(new Temperature("Temperature #3", 2));
+                t.Add(new Temperature("Temperature #4", 3));
+                t.Add(new Temperature("Temperature #5", 4));
+                t.Add(new Temperature("Temperature #6", 5));
+                t.Add(new Temperature("Temperature #7", 6));
+                f.Add(new Fan("Chassis Fan #1", 0));
+                f.Add(new Fan("CPU Fan #1", 1));
+                f.Add(new Fan("CPU Fan #2", 2));
+                f.Add(new Fan("Chassis Fan #2", 3));
+                c.Add(new Control("Chassis Fan #1", 0));
+                c.Add(new Control("CPU Fan #1", 1));
+                c.Add(new Control("CPU Fan #2", 2));
+                c.Add(new Control("Chassis Fan #2", 3));
+
+                break;
+
+            case Model.B550_TAICHI:
+            case Model.B550_TAICHI_RAZER_EDITION:
+                v.Add(new Voltage("Voltage #1", 0, true));
+                v.Add(new Voltage("Voltage #2", 1, true));
+                v.Add(new Voltage("Voltage #3", 2, true));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("Voltage #5", 4, true));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("Motherboard", 0));
+                t.Add(new Temperature("CPU", 1));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("Chassis Fan #3", 1));
+                f.Add(new Fan("CPU Fan #2", 2));
+                f.Add(new Fan("Chassis Fan #1", 3));
+                f.Add(new Fan("Chassis Fan #2", 4));
+                f.Add(new Fan("Chassis Fan #4", 5));
+                f.Add(new Fan("Chassis Fan #5", 6));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("Chassis Fan #3", 1));
+                c.Add(new Control("CPU Fan #2", 2));
+                c.Add(new Control("Chassis Fan #1", 3));
+                c.Add(new Control("Chassis Fan #2", 4));
+                c.Add(new Control("Chassis Fan #4", 5));
+                c.Add(new Control("Chassis Fan #5", 6));
+
+                break;
+
+            case Model.B650_LIVEMIXER:
+            case Model.B650_STEEL_LEGEND_WIFI:
+            case Model.B650E_STEEL_LEGEND_WIFI:
+            case Model.X670E_STEEL_LEGEND:
+                v.Add(new Voltage("Voltage #1", 0, true));
+                v.Add(new Voltage("Voltage #2", 1, true));
+                v.Add(new Voltage("Voltage #3", 2, true));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("Voltage #5", 4, true));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("Motherboard", 1));
+                t.Add(new Temperature("CPU", 3));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("CPU Fan #2", 1));
+                f.Add(new Fan("Chassis Fan #4", 2));
+                f.Add(new Fan("Chassis Fan #1", 3));
+                f.Add(new Fan("Chassis Fan #2", 4));
+                f.Add(new Fan("Chassis Fan #3", 5));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("CPU Fan #2", 1));
+                c.Add(new Control("Chassis Fan #4", 2));
+                c.Add(new Control("Chassis Fan #1", 3));
+                c.Add(new Control("Chassis Fan #2", 4));
+                c.Add(new Control("Chassis Fan #3", 5));
+
+                break;
+
+            case Model.B650E_TAICHI:
+            case Model.X670E_TAICHI:
+            case Model.X670E_TAICHI_CARRARA:
+                v.Add(new Voltage("Voltage #1", 0, true));
+                v.Add(new Voltage("Voltage #2", 1, true));
+                v.Add(new Voltage("Voltage #3", 2, true));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("Voltage #5", 4, true));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("MOS", 2));
+                f.Add(new Fan("Chassis Fan #4", 0));
+                f.Add(new Fan("Chassis Fan #5", 1));
+                f.Add(new Fan("Chassis Fan #6", 2));
+                f.Add(new Fan("MOS Fan", 3));
+                c.Add(new Control("Chassis Fan #4", 0));
+                c.Add(new Control("Chassis Fan #5", 1));
+                c.Add(new Control("Chassis Fan #6", 2));
+                c.Add(new Control("MOS Fan", 3));
+
+                break;
+
+            case Model.B650E_TAICHI_LITE:
+                v.Add(new Voltage("Voltage #1", 0, true));
+                v.Add(new Voltage("Voltage #2", 1, true));
+                v.Add(new Voltage("Voltage #3", 2, true));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("Voltage #5", 4, true));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("MOS", 2));
+                f.Add(new Fan("Chassis Fan #4", 0));
+                f.Add(new Fan("Chassis Fan #5", 1));
+                f.Add(new Fan("Chassis Fan #6", 2));
+                c.Add(new Control("Chassis Fan #4", 0));
+                c.Add(new Control("Chassis Fan #5", 1));
+                c.Add(new Control("Chassis Fan #6", 2));
+
+                break;
+
+            case Model.B660M_STX:
+            case Model.B760M_STX:
+                v.Add(new Voltage("Voltage #1", 0, true));
+                v.Add(new Voltage("Voltage #2", 1, true));
+                v.Add(new Voltage("Voltage #3", 2, true));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("Voltage #5", 4, true));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("Temperature #1", 0));
+                t.Add(new Temperature("Temperature #2", 1));
+                t.Add(new Temperature("Temperature #3", 2));
+                t.Add(new Temperature("Temperature #4", 3));
+                t.Add(new Temperature("Temperature #5", 4));
+                t.Add(new Temperature("Temperature #6", 5));
+                t.Add(new Temperature("Temperature #7", 6));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("CPU Fan #2", 1));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("CPU Fan #2", 1));
+
+                break;
+
+            case Model.B850_LIVEMIXER_WIFI:
+            case Model.B850_RIPTIDE_WIFI:
+            case Model.B850_STEEL_LEGEND_WIFI:
+            case Model.X870_LIVEMIXER_WIFI:
+            case Model.X870_RIPTIDE_WIFI:
+            case Model.X870_STEEL_LEGEND_WIFI:
+                v.Add(new Voltage("Voltage #1", 0, true));
+                v.Add(new Voltage("Voltage #2", 1, true));
+                v.Add(new Voltage("Voltage #3", 2, true));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("Voltage #5", 4, true));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("T_Sensor #1", 0));
+                t.Add(new Temperature("Motherboard", 1));
+                t.Add(new Temperature("CPU", 3));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("CPU Fan #2", 1));
+                f.Add(new Fan("AIO Pump", 2));
+                f.Add(new Fan("Chassis Fan #3", 3));
+                f.Add(new Fan("Chassis Fan #2", 4));
+                f.Add(new Fan("Chassis Fan #1", 5));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("CPU Fan #2", 1));
+                c.Add(new Control("AIO Pump", 2));
+                c.Add(new Control("Chassis Fan #3", 3));
+                c.Add(new Control("Chassis Fan #2", 4));
+                c.Add(new Control("Chassis Fan #1", 5));
+
+                break;
+
+            case Model.B860_LIGHTNING_WIFI:
+            case Model.B860_LIVEMIXER_WIFI:
+            case Model.B860_STEEL_LEGEND_WIFI:
+            case Model.Z890_LIGHTNING_WIFI:
+            case Model.Z890_LIVEMIXER:
+            case Model.Z890_LIVEMIXER_WIFI:
+            case Model.Z890_STEEL_LEGEND_WIFI:
+                v.Add(new Voltage("Voltage #1", 0, true));
+                v.Add(new Voltage("Voltage #2", 1, true));
+                v.Add(new Voltage("Voltage #3", 2, true));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("Voltage #5", 4, true));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("CPU", 0));
+                t.Add(new Temperature("Motherboard", 1));
+                t.Add(new Temperature("MOS", 2));
+                t.Add(new Temperature("T_Sensor #1", 3));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("Chassis Fan #3", 1));
+                f.Add(new Fan("CPU Fan #2", 2));
+                f.Add(new Fan("Chassis Fan #1", 3));
+                f.Add(new Fan("Chassis Fan #2", 4));
+                f.Add(new Fan("Chassis Fan #4", 5));
+                f.Add(new Fan("Chassis Fan #5", 6));
+                f.Add(new Fan("AIO Pump", 7));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("Chassis Fan #3", 1));
+                c.Add(new Control("CPU Fan #2", 2));
+                c.Add(new Control("Chassis Fan #1", 3));
+                c.Add(new Control("Chassis Fan #2", 4));
+                c.Add(new Control("Chassis Fan #4", 5));
+                c.Add(new Control("Chassis Fan #5", 6));
+                c.Add(new Control("AIO Pump", 7));
+
+                break;
+
+            case Model.B860I_LIGHTNING_WIFI:
+                v.Add(new Voltage("Voltage #1", 0, true));
+                v.Add(new Voltage("Voltage #2", 1, true));
+                v.Add(new Voltage("Voltage #3", 2, true));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("Voltage #5", 4, true));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("CPU", 0));
+                t.Add(new Temperature("Motherboard", 1));
+                t.Add(new Temperature("PWM", 2));
+                t.Add(new Temperature("T_Sensor #1", 3));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("PWM Fan", 1));
+                f.Add(new Fan("Chassis Fan #1", 3));
+                f.Add(new Fan("AIO Pump", 7));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("PWM Fan", 1));
+                c.Add(new Control("Chassis Fan #1", 3));
+                c.Add(new Control("AIO Pump", 7));
+
+                break;
+
+            case Model.B860M_LIGHTNING_WIFI:
+            case Model.B860M_STEEL_LEGEND_WIFI:
+                v.Add(new Voltage("Voltage #1", 0, true));
+                v.Add(new Voltage("Voltage #2", 1, true));
+                v.Add(new Voltage("Voltage #3", 2, true));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("Voltage #5", 4, true));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("CPU", 0));
+                t.Add(new Temperature("Motherboard", 1));
+                t.Add(new Temperature("MOS", 2));
+                t.Add(new Temperature("T_Sensor #1", 3));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("Chassis Fan #3", 1));
+                f.Add(new Fan("CPU Fan #2", 2));
+                f.Add(new Fan("Chassis Fan #1", 3));
+                f.Add(new Fan("Chassis Fan #2", 4));
+                f.Add(new Fan("Chassis Fan #4", 5));
+                f.Add(new Fan("AIO Pump", 7));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("Chassis Fan #3", 1));
+                c.Add(new Control("CPU Fan #2", 2));
+                c.Add(new Control("Chassis Fan #1", 3));
+                c.Add(new Control("Chassis Fan #2", 4));
+                c.Add(new Control("Chassis Fan #4", 5));
+                c.Add(new Control("AIO Pump", 7));
+
+                break;
+
+            case Model.B860M_LIVEMIXER_WIFI:
+                v.Add(new Voltage("Voltage #1", 0, true));
+                v.Add(new Voltage("Voltage #2", 1, true));
+                v.Add(new Voltage("Voltage #3", 2, true));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("Voltage #5", 4, true));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("CPU", 0));
+                t.Add(new Temperature("Motherboard", 1));
+                t.Add(new Temperature("MOS", 2));
+                t.Add(new Temperature("T_Sensor #1", 3));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("Chassis Fan #3", 1));
+                f.Add(new Fan("CPU Fan #2", 2));
+                f.Add(new Fan("Chassis Fan #1", 3));
+                f.Add(new Fan("Chassis Fan #2", 4));
+                f.Add(new Fan("AIO Pump", 7));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("Chassis Fan #3", 1));
+                c.Add(new Control("CPU Fan #2", 2));
+                c.Add(new Control("Chassis Fan #1", 3));
+                c.Add(new Control("Chassis Fan #2", 4));
+                c.Add(new Control("AIO Pump", 7));
+
+                break;
+
+            case Model.B860M_C:
+            case Model.B860M_CW:
+                v.Add(new Voltage("Voltage #1", 0, true));
+                v.Add(new Voltage("Voltage #2", 1, true));
+                v.Add(new Voltage("Voltage #3", 2, true));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("Voltage #5", 4, true));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("CPU", 0));
+                t.Add(new Temperature("Motherboard", 1));
+                t.Add(new Temperature("MOS", 2));
+                t.Add(new Temperature("T_Sensor #1", 3));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("Chassis Fan #3", 1));
+                f.Add(new Fan("Chassis Fan #1", 3));
+                f.Add(new Fan("Chassis Fan #2", 4));
+                f.Add(new Fan("Chassis Fan #4", 5));
+                f.Add(new Fan("AIO Pump", 7));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("Chassis Fan #3", 1));
+                c.Add(new Control("Chassis Fan #1", 3));
+                c.Add(new Control("Chassis Fan #2", 4));
+                c.Add(new Control("Chassis Fan #4", 5));
+                c.Add(new Control("AIO Pump", 7));
+
+                break;
+
+            case Model.H410M_HDVP:
+            case Model.H410M_HDVP2:
+                v.Add(new Voltage("Vcore", 0, -5, 6));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("+12V", 2, 11, 1));
+                v.Add(new Voltage("CPU System Agent", 3));
+                v.Add(new Voltage("DIMM", 4, -1, 2));
+                v.Add(new Voltage("Chipset", 5));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("Motherboard", 0));
+                t.Add(new Temperature("CPU", 2));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("Chassis Fan #1", 1));
+                f.Add(new Fan("Chassis Fan #2", 2));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("Chassis Fan #1", 1));
+                c.Add(new Control("Chassis Fan #2", 2));
+
+                break;
+
+            case Model.H470M_STX:
+                v.Add(new Voltage("Vcore", 0, -5, 6));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("+12V", 2, 11, 1));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("DIMM", 4, -1, 2));
+                v.Add(new Voltage("Chipset", 5));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("Motherboard", 2));
+                t.Add(new Temperature("CPU", 4));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("CPU Fan #2", 1));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("CPU Fan #2", 1));
+
+                break;
+
+            case Model.TRX40_CREATOR:
+                v.Add(new Voltage("Vcore", 0, -11, 12));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("+12V", 2, 11, 1));
+                v.Add(new Voltage("DIMM", 3));
+                v.Add(new Voltage("CPU SoC (PREM_VDDCR_SOC)", 4, -1, 2));
+                v.Add(new Voltage("CPU SoC", 5));
+                v.Add(new Voltage("VPPM", 6, 1, 1));
+                v.Add(new Voltage("+3.3V", 7));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("VRM", 0));
+                t.Add(new Temperature("Motherboard", 1));
+                t.Add(new Temperature("CPU", 3));
+                t.Add(new Temperature("Chipset", 4));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("MOS Fan", 1));
+                f.Add(new Fan("CPU Fan #2", 2));
+                f.Add(new Fan("Chassis Fan #1", 3));
+                f.Add(new Fan("Chassis Fan #2", 4));
+                f.Add(new Fan("Chipset Fan", 5));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("MOS Fan", 1));
+                c.Add(new Control("CPU Fan #2", 2));
+                c.Add(new Control("Chassis Fan #1", 3));
+                c.Add(new Control("Chassis Fan #2", 4));
+                c.Add(new Control("Chipset Fan", 5));
+
+                break;
+
+            case Model.W480_CREATOR:
+            case Model.Z490_AQUA:
+                v.Add(new Voltage("Vcore", 0, -11, 12));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("+12V", 2, 11, 1));
+                v.Add(new Voltage("DIMM", 3));
+                v.Add(new Voltage("Voltage #5", 4, true));
+                v.Add(new Voltage("CPU System Agent", 5));
+                v.Add(new Voltage("VPPM", 6, 1, 1));
+                v.Add(new Voltage("CPU PLL", 7));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("Motherboard", 1));
+                t.Add(new Temperature("CPU", 3));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("Chassis Fan #3", 1));
+                f.Add(new Fan("CPU Fan #2", 2));
+                f.Add(new Fan("Chassis Fan #1", 3));
+                f.Add(new Fan("Chassis Fan #2", 4));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("Chassis Fan #3", 1));
+                c.Add(new Control("CPU Fan #2", 2));
+                c.Add(new Control("Chassis Fan #1", 3));
+                c.Add(new Control("Chassis Fan #2", 4));
+
+                break;
+
+            case Model.W790_WS:
+                v.Add(new Voltage("Voltage #1", 0, true));
+                v.Add(new Voltage("Voltage #2", 1, true));
+                v.Add(new Voltage("Voltage #3", 2, true));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("Voltage #5", 4, true));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("CPU", 0));
+                t.Add(new Temperature("Motherboard", 1));
+                t.Add(new Temperature("MOS", 2));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("Chassis Fan #1", 1));
+                f.Add(new Fan("CPU Fan #2", 2));
+                f.Add(new Fan("Chassis Fan #3", 3));
+                f.Add(new Fan("Chassis Fan #2", 4));
+                f.Add(new Fan("MOS Fan", 5));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("Chassis Fan #1", 1));
+                c.Add(new Control("CPU Fan #2", 2));
+                c.Add(new Control("Chassis Fan #3", 3));
+                c.Add(new Control("Chassis Fan #2", 4));
+                c.Add(new Control("MOS Fan", 5));
+
+                break;
+
+            case Model.W790_WS_R2_0:
+                v.Add(new Voltage("Voltage #1", 0, true));
+                v.Add(new Voltage("Voltage #2", 1, true));
+                v.Add(new Voltage("Voltage #3", 2, true));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("Voltage #5", 4, true));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("CPU", 0));
+                t.Add(new Temperature("Motherboard", 1));
+                t.Add(new Temperature("MOS", 2));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("Chassis Fan #1", 1));
+                f.Add(new Fan("CPU Fan #2", 2));
+                f.Add(new Fan("Chassis Fan #3", 3));
+                f.Add(new Fan("Chassis Fan #2", 4));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("Chassis Fan #1", 1));
+                c.Add(new Control("CPU Fan #2", 2));
+                c.Add(new Control("Chassis Fan #3", 3));
+                c.Add(new Control("Chassis Fan #2", 4));
+
+                break;
+
+            case Model.X570_AQUA:
+                v.Add(new Voltage("Vcore", 0, -5, 6));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("+12V", 2, 11, 1));
+                v.Add(new Voltage("DIMM", 3));
+                v.Add(new Voltage("CPU SoC (PREM_VDDCR_SOC)", 4, -1, 2));
+                v.Add(new Voltage("CPU SoC", 5));
+                v.Add(new Voltage("VPPM", 6, 1, 1));
+                v.Add(new Voltage("+3.3V", 7));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("Motherboard", 1));
+                t.Add(new Temperature("CPU", 3));
+                t.Add(new Temperature("Chipset", 4));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("Chassis Fan #3", 1));
+                f.Add(new Fan("CPU Fan #2", 2));
+                f.Add(new Fan("Chassis Fan #1", 3));
+                f.Add(new Fan("Chassis Fan #2", 4));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("Chassis Fan #3", 1));
+                c.Add(new Control("CPU Fan #2", 2));
+                c.Add(new Control("Chassis Fan #1", 3));
+                c.Add(new Control("Chassis Fan #2", 4));
+
+                break;
+
+            case Model.X570_CREATOR:
+                v.Add(new Voltage("Vcore", 0, -5, 6));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("+12V", 2, 11, 1));
+                v.Add(new Voltage("DIMM", 3));
+                v.Add(new Voltage("CPU SoC (PREM_VDDCR_SOC)", 4, -1, 2));
+                v.Add(new Voltage("CPU SoC", 5));
+                v.Add(new Voltage("VPPM", 6, 1, 1));
+                v.Add(new Voltage("+3.3V", 7));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("Motherboard", 1));
+                t.Add(new Temperature("CPU", 3));
+                t.Add(new Temperature("Chipset", 4));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("Chassis Fan #3", 1));
+                f.Add(new Fan("CPU Fan #2", 2));
+                f.Add(new Fan("Chassis Fan #1", 3));
+                f.Add(new Fan("Chassis Fan #2", 4));
+                f.Add(new Fan("Chipset Fan", 5));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("Chassis Fan #3", 1));
+                c.Add(new Control("CPU Fan #2", 2));
+                c.Add(new Control("Chassis Fan #1", 3));
+                c.Add(new Control("Chassis Fan #2", 4));
+                c.Add(new Control("Chipset Fan", 5));
+
+                break;
+
+            case Model.X870_TAICHI_CREATOR:
+                v.Add(new Voltage("Voltage #1", 0, true));
+                v.Add(new Voltage("Voltage #2", 1, true));
+                v.Add(new Voltage("Voltage #3", 2, true));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("Voltage #5", 4, true));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("Motherboard", 1));
+                t.Add(new Temperature("CPU", 3));
+                t.Add(new Temperature("T_Sensor #1", 4));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("Chassis Fan #1", 1));
+                f.Add(new Fan("CPU Fan #2", 2));
+                f.Add(new Fan("AIO Pump", 3));
+                f.Add(new Fan("Chassis Fan #2", 4));
+                f.Add(new Fan("Chassis Fan #3", 5));
+                f.Add(new Fan("Chassis Fan #4", 6));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("Chassis Fan #1", 1));
+                c.Add(new Control("CPU Fan #2", 2));
+                c.Add(new Control("AIO Pump", 3));
+                c.Add(new Control("Chassis Fan #2", 4));
+                c.Add(new Control("Chassis Fan #3", 5));
+                c.Add(new Control("Chassis Fan #4", 6));
+
+                break;
+
+            case Model.X870E_TAICHI_WHITE:
+                v.Add(new Voltage("Voltage #1", 0, true));
+                v.Add(new Voltage("Voltage #2", 1, true));
+                v.Add(new Voltage("Voltage #3", 2, true));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("Voltage #5", 4, true));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("MOS", 2));
+                f.Add(new Fan("Water Pump", 0));
+                f.Add(new Fan("Chassis Fan #3", 1));
+                f.Add(new Fan("Chassis Fan #4", 2));
+                f.Add(new Fan("MOS Fan", 3));
+                c.Add(new Control("Water Pump", 0));
+                c.Add(new Control("Chassis Fan #3", 1));
+                c.Add(new Control("Chassis Fan #4", 2));
+                c.Add(new Control("MOS Fan", 3));
+
+                break;
+
+            case Model.Z490_PHANTOM_GAMING_ITX_TB3:
+                v.Add(new Voltage("Vcore", 0, -11, 12));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("+12V", 2, 11, 1));
+                v.Add(new Voltage("CPU System Agent", 3));
+                v.Add(new Voltage("DIMM", 4, -1, 2));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("CPU VCCIO", 6));
+                v.Add(new Voltage("Chipset", 7));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("CPU", 1));
+                t.Add(new Temperature("Motherboard", 2));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("Chassis Fan #1", 1));
+                f.Add(new Fan("CPU Optional Fan", 2));
+                f.Add(new Fan("VRM Fan", 3));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("Chassis Fan #1", 1));
+                c.Add(new Control("CPU Optional Fan", 2));
+                c.Add(new Control("VRM Fan", 3));
+
+                break;
+
+            case Model.Z590_OC_FORMULA:
+                v.Add(new Voltage("Vcore", 0, -11, 12));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("+12V", 2, 11, 1));
+                v.Add(new Voltage("CPU System Agent", 3));
+                v.Add(new Voltage("DIMM", 4, -1, 2));
+                v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("VPPM", 7, 1, 1));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("Motherboard", 0));
+                t.Add(new Temperature("CPU", 2));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("Chassis Fan #3", 1));
+                f.Add(new Fan("CPU Fan #2", 2));
+                f.Add(new Fan("Chassis Fan #1", 3));
+                f.Add(new Fan("Chassis Fan #2", 4));
+                f.Add(new Fan("Chassis Fan #4", 5));
+                f.Add(new Fan("Chassis Fan #5", 6));
+                f.Add(new Fan("Chassis Fan #6", 7));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("Chassis Fan #3", 1));
+                c.Add(new Control("CPU Fan #2", 2));
+                c.Add(new Control("Chassis Fan #1", 3));
+                c.Add(new Control("Chassis Fan #2", 4));
+                c.Add(new Control("Chassis Fan #4", 5));
+                c.Add(new Control("Chassis Fan #5", 6));
+                c.Add(new Control("Chassis Fan #6", 7));
+
+                break;
+
+            case Model.Z590_PHANTOM_GAMING_ITX_TB4:
+                v.Add(new Voltage("Vcore", 0, -11, 12));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("+12V", 2, 11, 1));
+                v.Add(new Voltage("CPU System Agent", 3));
+                v.Add(new Voltage("DIMM", 4, -1, 2));
+                v.Add(new Voltage("Chipset 1.0V", 5));
+                v.Add(new Voltage("CPU VCCIO Memory", 6));
+                v.Add(new Voltage("CPU VCCIO", 7));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("Motherboard", 0));
+                t.Add(new Temperature("CPU", 2));
+                f.Add(new Fan("CPU Fan #1", 1));
+                f.Add(new Fan("Chassis Fan #1", 2));
+                f.Add(new Fan("CPU Optional Fan", 4));
+                f.Add(new Fan("MOS Fan", 6));
+                c.Add(new Control("CPU Fan #1", 1));
+                c.Add(new Control("Chassis Fan #1", 2));
+                c.Add(new Control("CPU Optional Fan", 4));
+                c.Add(new Control("MOS Fan", 6));
+
+                break;
+
+            case Model.Z590_TAICHI:
+                v.Add(new Voltage("Voltage #1", 0, true));
+                v.Add(new Voltage("Voltage #2", 1, true));
+                v.Add(new Voltage("Voltage #3", 2, true));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("Voltage #5", 4, true));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("CPU", 0));
+                t.Add(new Temperature("Motherboard", 1));
+                t.Add(new Temperature("VRM", 2));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("Chassis Fan #3", 1));
+                f.Add(new Fan("CPU Fan #2", 2));
+                f.Add(new Fan("Chassis Fan #1", 3));
+                f.Add(new Fan("Chassis Fan #2", 4));
+                f.Add(new Fan("MOS Fan", 5));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("Chassis Fan #3", 1));
+                c.Add(new Control("CPU Fan #2", 2));
+                c.Add(new Control("Chassis Fan #1", 3));
+                c.Add(new Control("Chassis Fan #2", 4));
+                c.Add(new Control("MOS Fan", 5));
+
+                break;
+
+            case Model.Z690_AQUA:
+            case Model.Z690_AQUA_OC:
+                v.Add(new Voltage("Voltage #1", 0, true));
+                v.Add(new Voltage("Voltage #2", 1, true));
+                v.Add(new Voltage("Voltage #3", 2, true));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("Voltage #5", 4, true));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("Motherboard", 0));
+                t.Add(new Temperature("MOS", 1));
+                t.Add(new Temperature("CPU", 2));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("Chassis Fan #3", 1));
+                f.Add(new Fan("CPU Fan #2", 2));
+                f.Add(new Fan("Chassis Fan #1", 3));
+                f.Add(new Fan("Chassis Fan #2", 4));
+                f.Add(new Fan("Chassis Fan #4", 5));
+                f.Add(new Fan("Chassis Fan #5", 6));
+                f.Add(new Fan("Chassis Fan #6", 7));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("Chassis Fan #3", 1));
+                c.Add(new Control("CPU Fan #2", 2));
+                c.Add(new Control("Chassis Fan #1", 3));
+                c.Add(new Control("Chassis Fan #2", 4));
+                c.Add(new Control("Chassis Fan #4", 5));
+                c.Add(new Control("Chassis Fan #5", 6));
+                c.Add(new Control("Chassis Fan #6", 7));
+
+                break;
+
+            case Model.Z690_PHANTOM_GAMING_ITX_TB4:
+                v.Add(new Voltage("Vcore", 0, -11, 12));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("+12V", 2, 11, 1));
+                v.Add(new Voltage("CPU 1.05V", 3));
+                v.Add(new Voltage("CPU VDD", 4, -1, 2));
+                v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Chipset 1.05V", 7));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("Motherboard", 0));
+                t.Add(new Temperature("MOS", 1));
+                t.Add(new Temperature("CPU", 2));
+                f.Add(new Fan("CPU Fan #1", 1));
+                f.Add(new Fan("Chassis Fan #1", 2));
+                f.Add(new Fan("CPU Fan #2", 4));
+                f.Add(new Fan("MOS Fan", 6));
+                c.Add(new Control("CPU Fan #1", 1));
+                c.Add(new Control("Chassis Fan #1", 2));
+                c.Add(new Control("CPU Fan #2", 4));
+                c.Add(new Control("MOS Fan", 6));
+
+                break;
+
+            case Model.Z690_TAICHI:
+            case Model.Z690_TAICHI_RAZER_EDITION:
+                v.Add(new Voltage("Voltage #1", 0, true));
+                v.Add(new Voltage("Voltage #2", 1, true));
+                v.Add(new Voltage("Voltage #3", 2, true));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("Voltage #5", 4, true));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("CPU", 0));
+                t.Add(new Temperature("Motherboard", 1));
+                t.Add(new Temperature("MOS", 2));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("Chassis Fan #1", 1));
+                f.Add(new Fan("CPU Fan #2", 2));
+                f.Add(new Fan("VRM Fan", 3));
+                f.Add(new Fan("CPU Fan #3", 4));
+                f.Add(new Fan("MOS Fan", 5));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("Chassis Fan #1", 1));
+                c.Add(new Control("CPU Fan #2", 2));
+                c.Add(new Control("VRM Fan", 3));
+                c.Add(new Control("CPU Fan #3", 4));
+                c.Add(new Control("MOS Fan", 5));
+
+                break;
+
+            case Model.Z790_PG_ITX_TB4:
+                v.Add(new Voltage("Vcore", 0, -11, 12));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("+12V", 2, 11, 1));
+                v.Add(new Voltage("CPU 1.05V", 3));
+                v.Add(new Voltage("CPU VDD", 4, -1, 2));
+                v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Chipset 1.05V", 7));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("Motherboard", 0));
+                t.Add(new Temperature("CPU", 2));
+                f.Add(new Fan("CPU Fan #1", 1));
+                f.Add(new Fan("Chassis Fan #1", 2));
+                f.Add(new Fan("CPU Fan #2", 4));
+                f.Add(new Fan("MOS Fan", 6));
+                c.Add(new Control("CPU Fan #1", 1));
+                c.Add(new Control("Chassis Fan #1", 2));
+                c.Add(new Control("CPU Fan #2", 4));
+                c.Add(new Control("MOS Fan", 6));
+
+                break;
+
+            case Model.Z790_TAICHI_LITE:
+                v.Add(new Voltage("Voltage #1", 0, true));
+                v.Add(new Voltage("Voltage #2", 1, true));
+                v.Add(new Voltage("Voltage #3", 2, true));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("Voltage #5", 4, true));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("CPU", 0));
+                t.Add(new Temperature("Motherboard", 1));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("Chassis Fan #4", 1));
+                f.Add(new Fan("CPU Fan #2", 2));
+                f.Add(new Fan("Chassis Fan #2", 3));
+                f.Add(new Fan("Chassis Fan #1", 4));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("Chassis Fan #4", 1));
+                c.Add(new Control("CPU Fan #2", 2));
+                c.Add(new Control("Chassis Fan #2", 3));
+                c.Add(new Control("Chassis Fan #1", 4));
+
+                break;
+
+            case Model.Z890_NOVA_WIFI:
+            case Model.Z890_TAICHI:
+            case Model.Z890_TAICHI_LITE:
+                v.Add(new Voltage("Voltage #1", 0, true));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("+12V", 2, 11, 1));
+                v.Add(new Voltage("+5V Standby", 3, 2.32f, 1));
+                v.Add(new Voltage("CPU VDD2", 4, -1, 2));
+                v.Add(new Voltage("+3.3V", 5));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("CPU", 0));
+                t.Add(new Temperature("Motherboard", 1));
+                t.Add(new Temperature("MOS", 2));
+                t.Add(new Temperature("T_Sensor #1", 3));
+                t.Add(new Temperature("T_Sensor #2", 4));
+                t.Add(new Temperature("T_Sensor #3", 5));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("Chassis Fan #2", 1));
+                f.Add(new Fan("CPU Fan #2", 2));
+                f.Add(new Fan("Water Pump", 3));
+                f.Add(new Fan("Chassis Fan #1", 4));
+                f.Add(new Fan("Chassis Fan #3", 5));
+                f.Add(new Fan("Chassis Fan #4", 6));
+                f.Add(new Fan("AIO Pump", 7));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("Chassis Fan #2", 1));
+                c.Add(new Control("CPU Fan #2", 2));
+                c.Add(new Control("Water Pump", 3));
+                c.Add(new Control("Chassis Fan #1", 4));
+                c.Add(new Control("Chassis Fan #3", 5));
+                c.Add(new Control("Chassis Fan #4", 6));
+                c.Add(new Control("AIO Pump", 7));
+
+                break;
+
+            case Model.Z890_PRO_RS:
+            case Model.Z890_PRO_RS_WIFI:
+            case Model.Z890_PRO_RS_WIFI_WHITE:
+            case Model.Z890_PRO_A:
+            case Model.Z890_PRO_A_WIFI:
+            case Model.Z890_C:
+            case Model.Z890_CW:
+            case Model.Z890_PLUS:
+                v.Add(new Voltage("Voltage #1", 0, true));
+                v.Add(new Voltage("Voltage #2", 1, true));
+                v.Add(new Voltage("Voltage #3", 2, true));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("Voltage #5", 4, true));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("CPU", 0));
+                t.Add(new Temperature("Motherboard", 1));
+                t.Add(new Temperature("MOS", 2));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("Chassis Fan #3", 1));
+                f.Add(new Fan("CPU Fan #2", 2));
+                f.Add(new Fan("Chassis Fan #1", 3));
+                f.Add(new Fan("Chassis Fan #2", 4));
+                f.Add(new Fan("Chassis Fan #4", 5));
+                f.Add(new Fan("Chassis Fan #5", 6));
+                f.Add(new Fan("AIO Pump", 7));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("Chassis Fan #3", 1));
+                c.Add(new Control("CPU Fan #2", 2));
+                c.Add(new Control("Chassis Fan #1", 3));
+                c.Add(new Control("Chassis Fan #2", 4));
+                c.Add(new Control("Chassis Fan #4", 5));
+                c.Add(new Control("Chassis Fan #5", 6));
+                c.Add(new Control("AIO Pump", 7));
+
+                break;
+
+            case Model.Z890_RIPTIDE_WIFI:
+                v.Add(new Voltage("Voltage #1", 0, true));
+                v.Add(new Voltage("Voltage #2", 1, true));
+                v.Add(new Voltage("Voltage #3", 2, true));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("Voltage #5", 4, true));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("CPU", 0));
+                t.Add(new Temperature("Motherboard", 1));
+                t.Add(new Temperature("MOS", 2));
+                t.Add(new Temperature("T_Sensor #1", 3));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("Chassis Fan #3", 1));
+                f.Add(new Fan("CPU Fan #2", 2));
+                f.Add(new Fan("Chassis Fan #1", 3));
+                f.Add(new Fan("Chassis Fan #2", 4));
+                f.Add(new Fan("Chassis Fan #4", 5));
+                f.Add(new Fan("Water Pump", 6));
+                f.Add(new Fan("AIO Pump", 7));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("Chassis Fan #3", 1));
+                c.Add(new Control("CPU Fan #2", 2));
+                c.Add(new Control("Chassis Fan #1", 3));
+                c.Add(new Control("Chassis Fan #2", 4));
+                c.Add(new Control("Chassis Fan #4", 5));
+                c.Add(new Control("Water Pump", 6));
+                c.Add(new Control("AIO Pump", 7));
+
+                break;
+
+            case Model.Z890_TAICHI_AQUA:
+                v.Add(new Voltage("Vcore", 0, -11, 12));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("+12V", 2, 11, 1));
+                v.Add(new Voltage("+5V Standby", 3, 2.3206f, 1));
+                v.Add(new Voltage("DIMM", 4, -1, 2));
+                v.Add(new Voltage("+3.3V", 5));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("CPU", 0));
+                t.Add(new Temperature("Motherboard", 1));
+                t.Add(new Temperature("MOS", 2));
+                t.Add(new Temperature("T_Sensor #1", 3));
+                t.Add(new Temperature("T_Sensor #2", 4));
+                t.Add(new Temperature("T_Sensor #3", 5));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("Chassis Fan #3", 1));
+                f.Add(new Fan("CPU Fan #2", 2));
+                f.Add(new Fan("Chassis Fan #1", 3));
+                f.Add(new Fan("Chassis Fan #2", 4));
+                f.Add(new Fan("Chassis Fan #4", 5));
+                f.Add(new Fan("Water Pump", 6));
+                f.Add(new Fan("AIO Pump", 7));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("Chassis Fan #3", 1));
+                c.Add(new Control("CPU Fan #2", 2));
+                c.Add(new Control("Chassis Fan #1", 3));
+                c.Add(new Control("Chassis Fan #2", 4));
+                c.Add(new Control("Chassis Fan #4", 5));
+                c.Add(new Control("Water Pump", 6));
+                c.Add(new Control("AIO Pump", 7));
+
+                break;
+
+            case Model.Z890_TAICHI_OCF:
+                v.Add(new Voltage("Vcore", 0, -11, 12));
+                v.Add(new Voltage("CPU Atom #0", 1, -4, 5));
+                v.Add(new Voltage("CPU Ring", 2));
+                v.Add(new Voltage("+5V Standby", 3, 2.32f, 1));
+                v.Add(new Voltage("CPU VDD2", 4, -1, 2));
+                v.Add(new Voltage("+3.3V", 5));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("CPU", 0));
+                t.Add(new Temperature("Motherboard", 1));
+                t.Add(new Temperature("MOS", 2));
+                t.Add(new Temperature("T_Sensor #1", 3));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("Chassis Fan #3", 1));
+                f.Add(new Fan("Chassis Fan #1", 3));
+                f.Add(new Fan("Chassis Fan #2", 4));
+                f.Add(new Fan("Chassis Fan #4", 5));
+                f.Add(new Fan("AIO Pump", 7));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("Chassis Fan #3", 1));
+                c.Add(new Control("Chassis Fan #1", 3));
+                c.Add(new Control("Chassis Fan #2", 4));
+                c.Add(new Control("Chassis Fan #4", 5));
+                c.Add(new Control("AIO Pump", 7));
+
+                break;
+
+            case Model.Z890I_NOVA_WIFI:
+                v.Add(new Voltage("Voltage #1", 0, true));
+                v.Add(new Voltage("Voltage #2", 1, true));
+                v.Add(new Voltage("Voltage #3", 2, true));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("Voltage #5", 4, true));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("CPU", 0));
+                t.Add(new Temperature("Motherboard", 1));
+                t.Add(new Temperature("MOS", 2));
+                t.Add(new Temperature("T_Sensor #1", 3));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("PWM Fan", 1));
+                f.Add(new Fan("Chassis Fan #1", 3));
+                f.Add(new Fan("AIO Pump", 7));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("PWM Fan", 1));
+                c.Add(new Control("Chassis Fan #1", 3));
+                c.Add(new Control("AIO Pump", 7));
+
+                break;
+
+            case Model.Z890M_RIPTIDE_WIFI:
+                v.Add(new Voltage("Voltage #1", 0, true));
+                v.Add(new Voltage("Voltage #2", 1, true));
+                v.Add(new Voltage("Voltage #3", 2, true));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("Voltage #5", 4, true));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("Voltage #9", 8, true));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                t.Add(new Temperature("CPU", 0));
+                t.Add(new Temperature("Motherboard", 1));
+                t.Add(new Temperature("MOS", 2));
+                t.Add(new Temperature("T_Sensor #1", 3));
+                f.Add(new Fan("CPU Fan #1", 0));
+                f.Add(new Fan("Chassis Fan #3", 1));
+                f.Add(new Fan("CPU Fan #2", 2));
+                f.Add(new Fan("Chassis Fan #1", 3));
+                f.Add(new Fan("Chassis Fan #2", 4));
+                f.Add(new Fan("Water Pump", 6));
+                f.Add(new Fan("AIO Pump", 7));
+                c.Add(new Control("CPU Fan #1", 0));
+                c.Add(new Control("Chassis Fan #3", 1));
+                c.Add(new Control("CPU Fan #2", 2));
+                c.Add(new Control("Chassis Fan #1", 3));
+                c.Add(new Control("Chassis Fan #2", 4));
+                c.Add(new Control("Water Pump", 6));
+                c.Add(new Control("AIO Pump", 7));
+
+                break;
+
+            default:
+                return false;
+        }
+
+        return true;
     }
 
     private static void GetNuvotonConfigurationD(ISuperIO superIO, Manufacturer manufacturer, Model model, int index, IList<Voltage> v, IList<Temperature> t, IList<Fan> f, IList<Control> c)
