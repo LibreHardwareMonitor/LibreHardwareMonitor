@@ -11180,6 +11180,1177 @@ internal sealed class SuperIOHardware : Hardware
 
                         break;
 
+                    case Model.B660_PRO_RS:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 2, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("CPU 1.05V", 10, 1, 1));
+                        v.Add(new Voltage("Chipset 0.82V", 11, 1, 1));
+                        v.Add(new Voltage("Chipset 1.05V", 12, 0.05f, 1));
+                        v.Add(new Voltage("CPU System Agent", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        AddNuvotonTemperature(superIO, t, "MOS", NuvotonTemperature.CPUTIN);
+                        f.Add(new Fan("Chassis Fan #3", 0));
+                        f.Add(new Fan("CPU Fan #1", 1));
+                        f.Add(new Fan("CPU Fan #2", 2));
+                        f.Add(new Fan("Chassis Fan #1", 3));
+                        f.Add(new Fan("Chassis Fan #2", 4));
+                        f.Add(new Fan("Chassis Fan #4", 5));
+                        f.Add(new Fan("Chassis Fan #5", 6));
+                        c.Add(new Control("Chassis Fan #3", 0));
+                        c.Add(new Control("CPU Fan #1", 1));
+                        c.Add(new Control("CPU Fan #2", 2));
+                        c.Add(new Control("Chassis Fan #1", 3));
+                        c.Add(new Control("Chassis Fan #2", 4));
+                        c.Add(new Control("Chassis Fan #4", 5));
+                        c.Add(new Control("Chassis Fan #5", 6));
+
+                        break;
+
+                    case Model.B660_PRO_C_AX:
+                    case Model.B660_STEEL_LEGEND:
+                    case Model.B760_PRO_RS_D4:
+                    case Model.B760_PRO_RS_D4_WIFI:
+                    case Model.B760_PRO_RS_D4_WIFI_WHITE:
+                    case Model.B760_TW_D4:
+                    case Model.Z790_PRO_RS_D4:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 2, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("CPU 1.05V", 10, 1, 1));
+                        v.Add(new Voltage("Chipset 0.82V", 11, 1, 1));
+                        v.Add(new Voltage("Chipset 1.05V", 12, 0.05f, 1));
+                        v.Add(new Voltage("CPU System Agent", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        f.Add(new Fan("Chassis Fan #3", 0));
+                        f.Add(new Fan("CPU Fan #1", 1));
+                        f.Add(new Fan("CPU Fan #2", 2));
+                        f.Add(new Fan("Chassis Fan #1", 3));
+                        f.Add(new Fan("Chassis Fan #2", 4));
+                        f.Add(new Fan("Chassis Fan #4", 5));
+                        f.Add(new Fan("Chassis Fan #5", 6));
+                        c.Add(new Control("Chassis Fan #3", 0));
+                        c.Add(new Control("CPU Fan #1", 1));
+                        c.Add(new Control("CPU Fan #2", 2));
+                        c.Add(new Control("Chassis Fan #1", 3));
+                        c.Add(new Control("Chassis Fan #2", 4));
+                        c.Add(new Control("Chassis Fan #4", 5));
+                        c.Add(new Control("Chassis Fan #5", 6));
+
+                        break;
+
+                    case Model.B660_ITX:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Chipset 1.05V", 12));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.CPUTIN);
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("CPU Fan #1", 1));
+                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("CPU Fan #1", 1));
+
+                        break;
+
+                    case Model.B660M:
+                    case Model.B660M_HDV:
+                    case Model.B760M_HDV_M_2_D4:
+                    case Model.H610M_HDV_M_2:
+                    case Model.H610M_AC:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 2, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("CPU 1.05V", 10, 1, 1));
+                        v.Add(new Voltage("Chipset 0.82V", 11, 1, 1));
+                        v.Add(new Voltage("Chipset 1.05V", 12, 0.05f, 1));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        f.Add(new Fan("CPU Fan #2", 0));
+                        f.Add(new Fan("CPU Fan #1", 1));
+                        f.Add(new Fan("Chassis Fan #1", 2));
+                        f.Add(new Fan("Chassis Fan #2", 3));
+                        c.Add(new Control("CPU Fan #2", 0));
+                        c.Add(new Control("CPU Fan #1", 1));
+                        c.Add(new Control("Chassis Fan #1", 2));
+                        c.Add(new Control("Chassis Fan #2", 3));
+
+                        break;
+
+                    case Model.B660M_PG_RIPTIDE:
+                    case Model.B660M_PHANTOM_GAMING_4:
+                    case Model.B660M_PRO_RS_AX:
+                    case Model.B760M_C_D4:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 2, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("CPU 1.05V", 10, 1, 1));
+                        v.Add(new Voltage("Chipset 0.82V", 11, 1, 1));
+                        v.Add(new Voltage("Chipset 1.05V", 12, 0.05f, 1));
+                        v.Add(new Voltage("CPU System Agent", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        f.Add(new Fan("CPU Fan #2", 0));
+                        f.Add(new Fan("CPU Fan #1", 1));
+                        f.Add(new Fan("Chassis Fan #1", 2));
+                        f.Add(new Fan("Chassis Fan #2", 3));
+                        f.Add(new Fan("Chassis Fan #3", 6));
+                        c.Add(new Control("CPU Fan #2", 0));
+                        c.Add(new Control("CPU Fan #1", 1));
+                        c.Add(new Control("Chassis Fan #1", 2));
+                        c.Add(new Control("Chassis Fan #2", 3));
+                        c.Add(new Control("Chassis Fan #3", 6));
+
+                        break;
+
+                    case Model.B660M_PRO_RS:
+                    case Model.B660M_STEEL_LEGEND:
+                    case Model.B660M_C:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 2, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("CPU 1.05V", 10, 1, 1));
+                        v.Add(new Voltage("Chipset 0.82V", 11, 1, 1));
+                        v.Add(new Voltage("Chipset 1.05V", 12, 0.05f, 1));
+                        v.Add(new Voltage("CPU System Agent", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        AddNuvotonTemperature(superIO, t, "MOS", NuvotonTemperature.CPUTIN);
+                        f.Add(new Fan("CPU Fan #2", 0));
+                        f.Add(new Fan("CPU Fan #1", 1));
+                        f.Add(new Fan("Chassis Fan #1", 2));
+                        f.Add(new Fan("Chassis Fan #2", 3));
+                        f.Add(new Fan("Chassis Fan #3", 6));
+                        c.Add(new Control("CPU Fan #2", 0));
+                        c.Add(new Control("CPU Fan #1", 1));
+                        c.Add(new Control("Chassis Fan #1", 2));
+                        c.Add(new Control("Chassis Fan #2", 3));
+                        c.Add(new Control("Chassis Fan #3", 6));
+
+                        break;
+
+                    case Model.B660M_PRO_RS_D5:
+                    case Model.B760M_PG_RIPTIDE:
+                    case Model.B760M_PG_RIPTIDE_WIFI:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 2, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                        v.Add(new Voltage("CPU VDD", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("CPU 1.05V", 10, 1, 1));
+                        v.Add(new Voltage("Chipset 0.82V", 11, 1, 1));
+                        v.Add(new Voltage("Chipset 1.05V", 12, 0.05f, 1));
+                        v.Add(new Voltage("CPU System Agent", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        f.Add(new Fan("CPU Fan #2", 0));
+                        f.Add(new Fan("CPU Fan #1", 1));
+                        f.Add(new Fan("Chassis Fan #1", 2));
+                        f.Add(new Fan("Chassis Fan #2", 3));
+                        f.Add(new Fan("Chassis Fan #3", 6));
+                        c.Add(new Control("CPU Fan #2", 0));
+                        c.Add(new Control("CPU Fan #1", 1));
+                        c.Add(new Control("Chassis Fan #1", 2));
+                        c.Add(new Control("Chassis Fan #2", 3));
+                        c.Add(new Control("Chassis Fan #3", 6));
+
+                        break;
+
+                    case Model.B660M_HDVP_D5:
+                    case Model.B660M_HDVP_D5_R2_0:
+                    case Model.B760M:
+                    case Model.B760M_HDVP:
+                    case Model.H610M_HDVP_D5:
+                    case Model.H610M_HDVP_D5_R2_0:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 2, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                        v.Add(new Voltage("CPU VDD", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("CPU 1.05V", 10, 1, 1));
+                        v.Add(new Voltage("Chipset 0.82V", 11, 1, 1));
+                        v.Add(new Voltage("Chipset 1.05V", 12, 0.05f, 1));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("CPU Fan #1", 1));
+                        f.Add(new Fan("Chassis Fan #2", 2));
+                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("CPU Fan #1", 1));
+                        c.Add(new Control("Chassis Fan #2", 2));
+
+                        break;
+
+                    case Model.B660M_ITX:
+                    case Model.B660M_ITX_AC:
+                    case Model.H610M_ITX_AC:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Chipset 1.05V", 12));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.CPUTIN);
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("CPU Fan #1", 1));
+                        f.Add(new Fan("Chassis Fan #2", 6));
+                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("CPU Fan #1", 1));
+                        c.Add(new Control("Chassis Fan #2", 6));
+
+                        break;
+
+                    case Model.B760_PRO_RS:
+                    case Model.B760_PRO_RS_WIFI:
+                    case Model.B760_PRO_RS_WIFI_WHITE:
+                    case Model.B760_TW:
+                    case Model.B760_TW_R1_03:
+                    case Model.Z690_STEEL_LEGEND_WIFI_6E_D5:
+                    case Model.Z690_STEEL_LEGEND_D5:
+                    case Model.Z790_LIVEMIXER:
+                    case Model.Z790_STEEL_LEGEND_WIFI:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 2, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                        v.Add(new Voltage("CPU VDD", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("CPU 1.05V", 10, 1, 1));
+                        v.Add(new Voltage("Chipset 0.82V", 11, 1, 1));
+                        v.Add(new Voltage("Chipset 1.05V", 12, 0.05f, 1));
+                        v.Add(new Voltage("CPU System Agent", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        f.Add(new Fan("Chassis Fan #3", 0));
+                        f.Add(new Fan("CPU Fan #1", 1));
+                        f.Add(new Fan("CPU Fan #2", 2));
+                        f.Add(new Fan("Chassis Fan #1", 3));
+                        f.Add(new Fan("Chassis Fan #2", 4));
+                        f.Add(new Fan("Chassis Fan #4", 5));
+                        f.Add(new Fan("Chassis Fan #5", 6));
+                        c.Add(new Control("Chassis Fan #3", 0));
+                        c.Add(new Control("CPU Fan #1", 1));
+                        c.Add(new Control("CPU Fan #2", 2));
+                        c.Add(new Control("Chassis Fan #1", 3));
+                        c.Add(new Control("Chassis Fan #2", 4));
+                        c.Add(new Control("Chassis Fan #4", 5));
+                        c.Add(new Control("Chassis Fan #5", 6));
+
+                        break;
+
+                    case Model.B760I_LIGHTNING_WIFI:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 2, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                        v.Add(new Voltage("CPU VDD", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Chipset 0.82V", 11, 1, 1));
+                        v.Add(new Voltage("Chipset 1.05V", 12, 0.05f, 1));
+                        v.Add(new Voltage("CPU System Agent", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        AddNuvotonTemperature(superIO, t, "T_Sensor #1", NuvotonTemperature.AUXTIN1);
+                        f.Add(new Fan("MOS Fan", 0));
+                        f.Add(new Fan("CPU Fan #1", 1));
+                        f.Add(new Fan("Chassis Fan #1", 3));
+                        f.Add(new Fan("Chassis Fan #2", 4));
+                        c.Add(new Control("MOS Fan", 0));
+                        c.Add(new Control("CPU Fan #1", 1));
+                        c.Add(new Control("Chassis Fan #1", 3));
+                        c.Add(new Control("Chassis Fan #2", 4));
+
+                        break;
+
+                    case Model.B760M_PG_LIGHTNING:
+                    case Model.B760M_PRO_RS:
+                    case Model.B760M_C:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 2, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                        v.Add(new Voltage("CPU VDD", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("CPU 1.05V", 10, 1, 1));
+                        v.Add(new Voltage("Chipset 0.82V", 11, 1, 1));
+                        v.Add(new Voltage("Chipset 1.05V", 12, 0.05f, 1));
+                        v.Add(new Voltage("CPU System Agent", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        AddNuvotonTemperature(superIO, t, "MOS", NuvotonTemperature.CPUTIN);
+                        f.Add(new Fan("CPU Fan #2", 0));
+                        f.Add(new Fan("CPU Fan #1", 1));
+                        f.Add(new Fan("Chassis Fan #1", 2));
+                        f.Add(new Fan("Chassis Fan #2", 3));
+                        f.Add(new Fan("Chassis Fan #4", 5));
+                        f.Add(new Fan("Chassis Fan #3", 6));
+                        c.Add(new Control("CPU Fan #2", 0));
+                        c.Add(new Control("CPU Fan #1", 1));
+                        c.Add(new Control("Chassis Fan #1", 2));
+                        c.Add(new Control("Chassis Fan #2", 3));
+                        c.Add(new Control("Chassis Fan #4", 5));
+                        c.Add(new Control("Chassis Fan #3", 6));
+
+                        break;
+
+                    case Model.B760M_PG_LIGHTNING_WIFI:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 2, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                        v.Add(new Voltage("CPU VDD", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("CPU 1.05V", 10, 1, 1));
+                        v.Add(new Voltage("Chipset 0.82V", 11, 1, 1));
+                        v.Add(new Voltage("Chipset 1.05V", 12, 0.05f, 1));
+                        v.Add(new Voltage("CPU System Agent", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        f.Add(new Fan("CPU Fan #2", 0));
+                        f.Add(new Fan("CPU Fan #1", 1));
+                        f.Add(new Fan("Chassis Fan #1", 2));
+                        f.Add(new Fan("Chassis Fan #2", 3));
+                        f.Add(new Fan("Chassis Fan #4", 5));
+                        f.Add(new Fan("Chassis Fan #3", 6));
+                        c.Add(new Control("CPU Fan #2", 0));
+                        c.Add(new Control("CPU Fan #1", 1));
+                        c.Add(new Control("Chassis Fan #1", 2));
+                        c.Add(new Control("Chassis Fan #2", 3));
+                        c.Add(new Control("Chassis Fan #4", 5));
+                        c.Add(new Control("Chassis Fan #3", 6));
+
+                        break;
+
+                    case Model.B760M_PG_LIGHTNING_D4:
+                    case Model.B760M_PRO_RS_D4:
+                    case Model.B760M_PRO_RS_D4_WIFI:
+                    case Model.B760M_PRO_A_D4:
+                    case Model.B760M_PRO_A_D4_WIFI:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 2, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("CPU 1.05V", 10, 1, 1));
+                        v.Add(new Voltage("Chipset 0.82V", 11, 1, 1));
+                        v.Add(new Voltage("Chipset 1.05V", 12, 0.05f, 1));
+                        v.Add(new Voltage("CPU System Agent", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        f.Add(new Fan("CPU Fan #2", 0));
+                        f.Add(new Fan("CPU Fan #1", 1));
+                        f.Add(new Fan("Chassis Fan #1", 2));
+                        f.Add(new Fan("Chassis Fan #2", 3));
+                        f.Add(new Fan("Chassis Fan #4", 5));
+                        f.Add(new Fan("Chassis Fan #3", 6));
+                        c.Add(new Control("CPU Fan #2", 0));
+                        c.Add(new Control("CPU Fan #1", 1));
+                        c.Add(new Control("Chassis Fan #1", 2));
+                        c.Add(new Control("Chassis Fan #2", 3));
+                        c.Add(new Control("Chassis Fan #4", 5));
+                        c.Add(new Control("Chassis Fan #3", 6));
+
+                        break;
+
+                    case Model.B760M_PG_SONIC_WIFI:
+                    case Model.B760M_STEEL_LEGEND_WIFI:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 2, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                        v.Add(new Voltage("CPU VDD", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("CPU 1.05V", 10, 1, 1));
+                        v.Add(new Voltage("Chipset 0.82V", 11, 1, 1));
+                        v.Add(new Voltage("Chipset 1.05V", 12, 0.05f, 1));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        f.Add(new Fan("CPU Fan #2", 0));
+                        f.Add(new Fan("CPU Fan #1", 1));
+                        f.Add(new Fan("Chassis Fan #1", 2));
+                        f.Add(new Fan("Chassis Fan #2", 3));
+                        f.Add(new Fan("Chassis Fan #3", 6));
+                        c.Add(new Control("CPU Fan #2", 0));
+                        c.Add(new Control("CPU Fan #1", 1));
+                        c.Add(new Control("Chassis Fan #1", 2));
+                        c.Add(new Control("Chassis Fan #2", 3));
+                        c.Add(new Control("Chassis Fan #3", 6));
+
+                        break;
+
+                    case Model.B760M_PRO_RS_WIFI:
+                    case Model.B760M_PRO_RS_WIFI_WHITE:
+                    case Model.B760M_PRO_A:
+                    case Model.B760M_PRO_A_WIFI:
+                    case Model.B760M_C_R2_0:
+                    case Model.B760M_CW:
+                    case Model.B760M_CX:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 2, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                        v.Add(new Voltage("CPU VDD", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("CPU 1.05V", 10, 1, 1));
+                        v.Add(new Voltage("Chipset 0.82V", 11, 1, 1));
+                        v.Add(new Voltage("Chipset 1.05V", 12, 0.05f, 1));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        f.Add(new Fan("CPU Fan #2", 0));
+                        f.Add(new Fan("CPU Fan #1", 1));
+                        f.Add(new Fan("Chassis Fan #1", 2));
+                        f.Add(new Fan("Chassis Fan #2", 3));
+                        f.Add(new Fan("Chassis Fan #4", 5));
+                        f.Add(new Fan("Chassis Fan #3", 6));
+                        c.Add(new Control("CPU Fan #2", 0));
+                        c.Add(new Control("CPU Fan #1", 1));
+                        c.Add(new Control("Chassis Fan #1", 2));
+                        c.Add(new Control("Chassis Fan #2", 3));
+                        c.Add(new Control("Chassis Fan #4", 5));
+                        c.Add(new Control("Chassis Fan #3", 6));
+
+                        break;
+
+                    case Model.B760M_H_M_2:
+                    case Model.B760M_H2_M_2:
+                    case Model.B760M_HDV_M_2:
+                    case Model.Q670M_VPRO:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 2, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                        v.Add(new Voltage("CPU VDD", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("CPU 1.05V", 10, 1, 1));
+                        v.Add(new Voltage("Chipset 0.82V", 11, 1, 1));
+                        v.Add(new Voltage("Chipset 1.05V", 12, 0.05f, 1));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        f.Add(new Fan("CPU Fan #2", 0));
+                        f.Add(new Fan("CPU Fan #1", 1));
+                        f.Add(new Fan("Chassis Fan #1", 2));
+                        f.Add(new Fan("Chassis Fan #2", 3));
+                        c.Add(new Control("CPU Fan #2", 0));
+                        c.Add(new Control("CPU Fan #1", 1));
+                        c.Add(new Control("Chassis Fan #1", 2));
+                        c.Add(new Control("Chassis Fan #2", 3));
+
+                        break;
+
+                    case Model.B760M_ITX_D4_WIFI:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Chipset 1.05V", 12, 0.05f, 1));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.CPUTIN);
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("CPU Fan #1", 1));
+                        f.Add(new Fan("Chassis Fan #2", 6));
+                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("CPU Fan #1", 1));
+                        c.Add(new Control("Chassis Fan #2", 6));
+
+                        break;
+
+                    case Model.H610M_H2_M_2:
+                    case Model.H610M_H2_M_2_D5:
+                    case Model.H610M_HDV:
+                    case Model.H610M_HDV_M_2_D5:
+                    case Model.H610M_HDV_M_2_R2_0:
+                    case Model.H610M_HVS:
+                    case Model.H610M_HVS_M_2_R2_0:
+                    case Model.H610M_X_D5:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.CPUTIN);
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("CPU Fan #1", 1));
+                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("CPU Fan #1", 1));
+
+                        break;
+
+                    case Model.H670_PG_RIPTIDE:
+                    case Model.Z690_PHANTOM_GAMING_4_D5:
+                    case Model.Z690_C_D5:
+                    case Model.Z690_C_AC:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 2, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("CPU 1.05V", 10, 1, 1));
+                        v.Add(new Voltage("Chipset 0.82V", 11, 1, 1));
+                        v.Add(new Voltage("Chipset 1.05V", 12, 0.05f, 1));
+                        v.Add(new Voltage("CPU System Agent", 13, 1, 1));
+                        v.Add(new Voltage("+5V Standby", 14, 2.35f, 1));
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        t.Add(new Temperature("Temperature #1", 1));
+                        t.Add(new Temperature("Temperature #2", 2));
+                        t.Add(new Temperature("Temperature #3", 3));
+                        t.Add(new Temperature("Temperature #4", 4));
+                        t.Add(new Temperature("Temperature #5", 5));
+                        t.Add(new Temperature("Temperature #6", 6));
+                        f.Add(new Fan("Chassis Fan #3", 0));
+                        f.Add(new Fan("CPU Fan #1", 1));
+                        f.Add(new Fan("CPU Fan #2", 2));
+                        f.Add(new Fan("Chassis Fan #1", 3));
+                        f.Add(new Fan("Chassis Fan #2", 4));
+                        f.Add(new Fan("Chassis Fan #4", 5));
+                        c.Add(new Control("Chassis Fan #3", 0));
+                        c.Add(new Control("CPU Fan #1", 1));
+                        c.Add(new Control("CPU Fan #2", 2));
+                        c.Add(new Control("Chassis Fan #1", 3));
+                        c.Add(new Control("Chassis Fan #2", 4));
+                        c.Add(new Control("Chassis Fan #4", 5));
+
+                        break;
+
+                    case Model.H670_STEEL_LEGEND:
+                    case Model.Z690_PHANTOM_GAMING_4:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 2, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("CPU 1.05V", 10, 1, 1));
+                        v.Add(new Voltage("Chipset 0.82V", 11, 1, 1));
+                        v.Add(new Voltage("Chipset 1.05V", 12, 0.05f, 1));
+                        v.Add(new Voltage("CPU System Agent", 13, 1, 1));
+                        v.Add(new Voltage("+5V Standby", 14, 2.35f, 1));
+                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        f.Add(new Fan("Chassis Fan #3", 0));
+                        f.Add(new Fan("CPU Fan #1", 1));
+                        f.Add(new Fan("CPU Fan #2", 2));
+                        f.Add(new Fan("Chassis Fan #1", 3));
+                        f.Add(new Fan("Chassis Fan #2", 4));
+                        f.Add(new Fan("Chassis Fan #4", 5));
+                        c.Add(new Control("Chassis Fan #3", 0));
+                        c.Add(new Control("CPU Fan #1", 1));
+                        c.Add(new Control("CPU Fan #2", 2));
+                        c.Add(new Control("Chassis Fan #1", 3));
+                        c.Add(new Control("Chassis Fan #2", 4));
+                        c.Add(new Control("Chassis Fan #4", 5));
+
+                        break;
+
+                    case Model.H670M_PRO_RS:
+                    case Model.Z690_PRO_RS:
+                    case Model.Z690M_PHANTOM_GAMING_4:
+                    case Model.Z790M_PG_LIGHTNING_D4:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 2, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("CPU 1.05V", 10, 1, 1));
+                        v.Add(new Voltage("Chipset 0.82V", 11, 1, 1));
+                        v.Add(new Voltage("Chipset 1.05V", 12, 0.05f, 1));
+                        v.Add(new Voltage("CPU System Agent", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        f.Add(new Fan("Chassis Fan #3", 0));
+                        f.Add(new Fan("CPU Fan #1", 1));
+                        f.Add(new Fan("CPU Fan #2", 2));
+                        f.Add(new Fan("Chassis Fan #1", 3));
+                        f.Add(new Fan("Chassis Fan #2", 4));
+                        f.Add(new Fan("Chassis Fan #4", 5));
+                        c.Add(new Control("Chassis Fan #3", 0));
+                        c.Add(new Control("CPU Fan #1", 1));
+                        c.Add(new Control("CPU Fan #2", 2));
+                        c.Add(new Control("Chassis Fan #1", 3));
+                        c.Add(new Control("Chassis Fan #2", 4));
+                        c.Add(new Control("Chassis Fan #4", 5));
+
+                        break;
+
+                    case Model.H670M_ITX_AX:
+                    case Model.H670M_ITX_AX_R2_0:
+                    case Model.Z690M_ITX_AX:
+                    case Model.Z790M_ITX_WIFI:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.CPUTIN);
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("CPU Fan #1", 1));
+                        f.Add(new Fan("Chassis Fan #2", 6));
+                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("CPU Fan #1", 1));
+                        c.Add(new Control("Chassis Fan #2", 6));
+
+                        break;
+
+                    case Model.Z690_PG_RIPTIDE:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 2, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("CPU 1.05V", 10, 1, 1));
+                        v.Add(new Voltage("Chipset 0.82V", 11, 1, 1));
+                        v.Add(new Voltage("Chipset 1.05V", 12));
+                        v.Add(new Voltage("CPU System Agent", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        f.Add(new Fan("Chassis Fan #3", 0));
+                        f.Add(new Fan("CPU Fan #1", 1));
+                        f.Add(new Fan("CPU Fan #2", 2));
+                        f.Add(new Fan("Chassis Fan #1", 3));
+                        f.Add(new Fan("Chassis Fan #2", 4));
+                        f.Add(new Fan("Chassis Fan #4", 5));
+                        c.Add(new Control("Chassis Fan #3", 0));
+                        c.Add(new Control("CPU Fan #1", 1));
+                        c.Add(new Control("CPU Fan #2", 2));
+                        c.Add(new Control("Chassis Fan #1", 3));
+                        c.Add(new Control("Chassis Fan #2", 4));
+                        c.Add(new Control("Chassis Fan #4", 5));
+
+                        break;
+
+                    case Model.Z690_PG_VELOCITA:
+                        if (index != 0) // second chip
+                        {
+                            v.Add(new Voltage("CPU 1.8V", 0, 1, 1));
+                            v.Add(new Voltage("+1.8V Standby", 4));
+                            f.Add(new Fan("VRM Fan", 0));
+                            f.Add(new Fan("MOS Fan", 1));
+                            c.Add(new Control("VRM Fan", 0));
+                            c.Add(new Control("MOS Fan", 1));
+
+                            break;
+                        }
+
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 2, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                        v.Add(new Voltage("CPU VDD", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("CPU 1.05V", 10, 1, 1));
+                        v.Add(new Voltage("Chipset 0.82V", 11, 1, 1));
+                        v.Add(new Voltage("Chipset 1.05V", 12, 0.05f, 1));
+                        v.Add(new Voltage("CPU System Agent", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        f.Add(new Fan("Chassis Fan #3", 0));
+                        f.Add(new Fan("CPU Fan #1", 1));
+                        f.Add(new Fan("CPU Fan #2", 2));
+                        f.Add(new Fan("Chassis Fan #1", 3));
+                        f.Add(new Fan("Chassis Fan #2", 4));
+                        f.Add(new Fan("Chassis Fan #4", 5));
+                        f.Add(new Fan("Chassis Fan #5", 6));
+                        c.Add(new Control("Chassis Fan #3", 0));
+                        c.Add(new Control("CPU Fan #1", 1));
+                        c.Add(new Control("CPU Fan #2", 2));
+                        c.Add(new Control("Chassis Fan #1", 3));
+                        c.Add(new Control("Chassis Fan #2", 4));
+                        c.Add(new Control("Chassis Fan #4", 5));
+                        c.Add(new Control("Chassis Fan #5", 6));
+
+                        break;
+
+                    case Model.Z690_TAICHI:
+                    case Model.Z690_TAICHI_RAZER_EDITION:
+                        v.Add(new Voltage("CPU 1.8V", 0));
+                        v.Add(new Voltage("Chipset 0.82V", 1));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("CPU 1.05V", 4));
+                        v.Add(new Voltage("Chipset 1.05V", 12, 0.05f, 1));
+                        f.Add(new Fan("Chassis Fan #3", 0));
+                        f.Add(new Fan("Chassis Fan #4", 1));
+                        f.Add(new Fan("Chassis Fan #2", 6));
+                        c.Add(new Control("Chassis Fan #3", 0));
+                        c.Add(new Control("Chassis Fan #4", 1));
+                        c.Add(new Control("Chassis Fan #2", 6));
+
+                        break;
+
+                    case Model.Z690M_PG_RIPTIDE_D5:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 2, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                        v.Add(new Voltage("CPU VDD", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("CPU 1.05V", 10, 1, 1));
+                        v.Add(new Voltage("Chipset 0.82V", 11, 1, 1));
+                        v.Add(new Voltage("Chipset 1.05V", 12, 0.05f, 1));
+                        v.Add(new Voltage("CPU System Agent", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        f.Add(new Fan("Chassis Fan #3", 0));
+                        f.Add(new Fan("CPU Fan #1", 1));
+                        f.Add(new Fan("CPU Fan #2", 2));
+                        f.Add(new Fan("Chassis Fan #1", 3));
+                        f.Add(new Fan("Chassis Fan #2", 4));
+                        f.Add(new Fan("Chassis Fan #4", 5));
+                        c.Add(new Control("Chassis Fan #3", 0));
+                        c.Add(new Control("CPU Fan #1", 1));
+                        c.Add(new Control("CPU Fan #2", 2));
+                        c.Add(new Control("Chassis Fan #1", 3));
+                        c.Add(new Control("Chassis Fan #2", 4));
+                        c.Add(new Control("Chassis Fan #4", 5));
+
+                        break;
+
+                    case Model.Z790_LIGHTNING_WIFI:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 2, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                        v.Add(new Voltage("CPU VDD", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Chipset 0.82V", 11, 1, 1));
+                        v.Add(new Voltage("Chipset 1.05V", 12, 0.05f, 1));
+                        v.Add(new Voltage("CPU System Agent", 13, 1, 1));
+                        v.Add(new Voltage("+5V Standby", 14, 2.35f, 1));
+                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        AddNuvotonTemperature(superIO, t, "T_Sensor #1", NuvotonTemperature.AUXTIN1);
+                        f.Add(new Fan("Chassis Fan #3", 0));
+                        f.Add(new Fan("CPU Fan #1", 1));
+                        f.Add(new Fan("CPU Fan #2", 2));
+                        f.Add(new Fan("Chassis Fan #1", 3));
+                        f.Add(new Fan("Chassis Fan #2", 4));
+                        f.Add(new Fan("Chassis Fan #4", 5));
+                        f.Add(new Fan("Chassis Fan #5", 6));
+                        c.Add(new Control("Chassis Fan #3", 0));
+                        c.Add(new Control("CPU Fan #1", 1));
+                        c.Add(new Control("CPU Fan #2", 2));
+                        c.Add(new Control("Chassis Fan #1", 3));
+                        c.Add(new Control("Chassis Fan #2", 4));
+                        c.Add(new Control("Chassis Fan #4", 5));
+                        c.Add(new Control("Chassis Fan #5", 6));
+
+                        break;
+
+                    case Model.Z790_PG_LIGHTNING:
+                    case Model.Z790_PG_LIGHTNING_D4:
+                    case Model.Z790_C:
+                    case Model.Z790_C_D4:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 2, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                        v.Add(new Voltage("DIMM", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("CPU 1.05V", 10, 1, 1));
+                        v.Add(new Voltage("Chipset 0.82V", 11, 1, 1));
+                        v.Add(new Voltage("Chipset 1.05V", 12, 0.05f, 1));
+                        v.Add(new Voltage("CPU System Agent", 13, 1, 1));
+                        v.Add(new Voltage("+5V Standby", 14, 2.35f, 1));
+                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        f.Add(new Fan("Chassis Fan #3", 0));
+                        f.Add(new Fan("CPU Fan #1", 1));
+                        f.Add(new Fan("CPU Fan #2", 2));
+                        f.Add(new Fan("Chassis Fan #1", 3));
+                        f.Add(new Fan("Chassis Fan #2", 4));
+                        f.Add(new Fan("Chassis Fan #4", 5));
+                        f.Add(new Fan("Chassis Fan #5", 6));
+                        c.Add(new Control("Chassis Fan #3", 0));
+                        c.Add(new Control("CPU Fan #1", 1));
+                        c.Add(new Control("CPU Fan #2", 2));
+                        c.Add(new Control("Chassis Fan #1", 3));
+                        c.Add(new Control("Chassis Fan #2", 4));
+                        c.Add(new Control("Chassis Fan #4", 5));
+                        c.Add(new Control("Chassis Fan #5", 6));
+
+                        break;
+
+                    case Model.Z790_PG_LIGHTNING_SE:
+                    case Model.Z790_CW:
+                    case Model.Z790_CX:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 2, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                        v.Add(new Voltage("CPU VDD", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("CPU 1.05V", 10, 1, 1));
+                        v.Add(new Voltage("Chipset 0.82V", 11, 1, 1));
+                        v.Add(new Voltage("Chipset 1.05V", 12, 0.05f, 1));
+                        v.Add(new Voltage("CPU System Agent", 13, 1, 1));
+                        v.Add(new Voltage("+5V Standby", 14, 2.35f, 1));
+                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        f.Add(new Fan("Chassis Fan #3", 0));
+                        f.Add(new Fan("CPU Fan #1", 1));
+                        f.Add(new Fan("CPU Fan #2", 2));
+                        f.Add(new Fan("Chassis Fan #1", 3));
+                        f.Add(new Fan("Chassis Fan #2", 4));
+                        f.Add(new Fan("Chassis Fan #4", 5));
+                        f.Add(new Fan("Chassis Fan #5", 6));
+                        c.Add(new Control("Chassis Fan #3", 0));
+                        c.Add(new Control("CPU Fan #1", 1));
+                        c.Add(new Control("CPU Fan #2", 2));
+                        c.Add(new Control("Chassis Fan #1", 3));
+                        c.Add(new Control("Chassis Fan #2", 4));
+                        c.Add(new Control("Chassis Fan #4", 5));
+                        c.Add(new Control("Chassis Fan #5", 6));
+
+                        break;
+
+                    case Model.Z790_PG_RIPTIDE:
+                    case Model.Z790_PG_SONIC:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 2, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                        v.Add(new Voltage("CPU VDD", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("CPU 1.05V", 10, 1, 1));
+                        v.Add(new Voltage("Chipset 0.82V", 11, 1, 1));
+                        v.Add(new Voltage("Chipset 1.05V", 12));
+                        v.Add(new Voltage("CPU System Agent", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        f.Add(new Fan("Chassis Fan #3", 0));
+                        f.Add(new Fan("CPU Fan #1", 1));
+                        f.Add(new Fan("CPU Fan #2", 2));
+                        f.Add(new Fan("Chassis Fan #1", 3));
+                        f.Add(new Fan("Chassis Fan #2", 4));
+                        f.Add(new Fan("Chassis Fan #4", 5));
+                        f.Add(new Fan("Chassis Fan #5", 6));
+                        c.Add(new Control("Chassis Fan #3", 0));
+                        c.Add(new Control("CPU Fan #1", 1));
+                        c.Add(new Control("CPU Fan #2", 2));
+                        c.Add(new Control("Chassis Fan #1", 3));
+                        c.Add(new Control("Chassis Fan #2", 4));
+                        c.Add(new Control("Chassis Fan #4", 5));
+                        c.Add(new Control("Chassis Fan #5", 6));
+
+                        break;
+
+                    case Model.Z790_RIPTIDE_WIFI:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 2, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                        v.Add(new Voltage("CPU VDD", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Chipset 0.82V", 11, 1, 1));
+                        v.Add(new Voltage("Chipset 1.05V", 12));
+                        v.Add(new Voltage("CPU System Agent", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        AddNuvotonTemperature(superIO, t, "T_Sensor #1", NuvotonTemperature.AUXTIN1);
+                        f.Add(new Fan("Chassis Fan #3", 0));
+                        f.Add(new Fan("CPU Fan #1", 1));
+                        f.Add(new Fan("CPU Fan #2", 2));
+                        f.Add(new Fan("Chassis Fan #1", 3));
+                        f.Add(new Fan("Chassis Fan #2", 4));
+                        f.Add(new Fan("Chassis Fan #4", 5));
+                        f.Add(new Fan("Chassis Fan #5", 6));
+                        c.Add(new Control("Chassis Fan #3", 0));
+                        c.Add(new Control("CPU Fan #1", 1));
+                        c.Add(new Control("CPU Fan #2", 2));
+                        c.Add(new Control("Chassis Fan #1", 3));
+                        c.Add(new Control("Chassis Fan #2", 4));
+                        c.Add(new Control("Chassis Fan #4", 5));
+                        c.Add(new Control("Chassis Fan #5", 6));
+
+                        break;
+
+                    case Model.Z790_RIPTIDE_WIFI7:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 2, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                        v.Add(new Voltage("CPU VDD", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Chipset 0.82V", 11, 1, 1));
+                        v.Add(new Voltage("Chipset 1.05V", 12, 0.05f, 1));
+                        v.Add(new Voltage("CPU System Agent", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        AddNuvotonTemperature(superIO, t, "T_Sensor #1", NuvotonTemperature.AUXTIN1);
+                        f.Add(new Fan("Chassis Fan #3", 0));
+                        f.Add(new Fan("CPU Fan #1", 1));
+                        f.Add(new Fan("CPU Fan #2", 2));
+                        f.Add(new Fan("Chassis Fan #1", 3));
+                        f.Add(new Fan("Chassis Fan #2", 4));
+                        f.Add(new Fan("Chassis Fan #4", 5));
+                        f.Add(new Fan("Chassis Fan #5", 6));
+                        c.Add(new Control("Chassis Fan #3", 0));
+                        c.Add(new Control("CPU Fan #1", 1));
+                        c.Add(new Control("CPU Fan #2", 2));
+                        c.Add(new Control("Chassis Fan #1", 3));
+                        c.Add(new Control("Chassis Fan #2", 4));
+                        c.Add(new Control("Chassis Fan #4", 5));
+                        c.Add(new Control("Chassis Fan #5", 6));
+
+                        break;
+
+                    case Model.Z790_TAICHI_LITE:
+                        v.Add(new Voltage("CPU 1.8V", 0));
+                        v.Add(new Voltage("Chipset 0.82V", 1));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("CPU 1.05V", 4));
+                        v.Add(new Voltage("Chipset 1.05V", 12, 0.05f, 1));
+                        f.Add(new Fan("Chassis Fan #5", 0));
+                        f.Add(new Fan("Chassis Fan #6", 1));
+                        f.Add(new Fan("Chassis Fan #3", 6));
+                        c.Add(new Control("Chassis Fan #5", 0));
+                        c.Add(new Control("Chassis Fan #6", 1));
+                        c.Add(new Control("Chassis Fan #3", 6));
+
+                        break;
+
+                    case Model.Z790I_LIGHTNING_WIFI:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 2, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                        v.Add(new Voltage("CPU VDD", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("Voltage #10", 9, true));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Chipset 0.82V", 11, 1, 1));
+                        v.Add(new Voltage("Chipset 1.05V", 12));
+                        v.Add(new Voltage("CPU System Agent", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                        f.Add(new Fan("MOS Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("Chassis Fan #1", 3));
+                        f.Add(new Fan("Chassis Fan #2", 4));
+                        c.Add(new Control("MOS Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("Chassis Fan #1", 3));
+                        c.Add(new Control("Chassis Fan #2", 4));
+
+                        break;
+
                     default:
                         v.Add(new Voltage("Vcore", 0, 10, 10));
                         v.Add(new Voltage("Voltage #2", 1, true));
