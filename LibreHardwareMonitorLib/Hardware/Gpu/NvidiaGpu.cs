@@ -38,6 +38,7 @@ internal sealed class NvidiaGpu : GenericGpu
     private readonly Sensor _hotSpotTemperature;
     private readonly Sensor[] _loads;
     private readonly Sensor _memoryFree;
+    private readonly int _memoryJunctionIndex;
     private readonly Sensor _memoryJunctionTemperature;
     private readonly Sensor[] _memoryTemperatures;
     private readonly float?[] _memoryTemperatureValues;
@@ -111,6 +112,9 @@ internal sealed class NvidiaGpu : GenericGpu
         _adapterIndex = adapterIndex;
         _isBlackwell = _name.StartsWith("NVIDIA GeForce RTX 50", StringComparison.OrdinalIgnoreCase) ||
                        _name.IndexOf("Blackwell", StringComparison.OrdinalIgnoreCase) != -1;
+        _memoryJunctionIndex = _isBlackwell
+            ? 2
+            : _name.StartsWith("NVIDIA GeForce RTX 40", StringComparison.OrdinalIgnoreCase) ? 7 : 9;
         _handle = handle;
         _displayHandle = displayHandle;
 
@@ -667,56 +671,40 @@ internal sealed class NvidiaGpu : GenericGpu
                 }
             }
 
+            float? nvApiHotSpot = null;
+            float? memoryJunction = null;
             if (_thermalSensorsMask > 0)
             {
                 NvApi.NvThermalSensors thermalSensors = GetThermalSensors(_thermalSensorsMask, out status);
 
                 if (status == NvApi.NvStatus.OK)
                 {
-                    float hotSpotTemperature;
-
-                    // RTX 50xx series and RTX PRO Blackwell
+                    // Channel 1 reports core temperature on Blackwell, not a hot spot.
+                    int channel1 = thermalSensors.Temperatures[1];
                     if (_isBlackwell)
                     {
-                        hotSpotTemperature = 0;
-                        if (thermalSensors.Temperatures[1] > 0)
-                            coreTemperature = thermalSensors.Temperatures[1] / 256.0f;
-                        _memoryJunctionTemperature.Value = thermalSensors.Temperatures[2] / 256.0f;
+                        if (channel1 > 0)
+                            coreTemperature = channel1 / 256.0f;
                     }
-                    // RTX 40xx series
-                    else if (Name.StartsWith("NVIDIA GeForce RTX 40", StringComparison.OrdinalIgnoreCase))
+                    else if (channel1 != 0)
                     {
-                        hotSpotTemperature = thermalSensors.Temperatures[1] / 256.0f;
-                        _memoryJunctionTemperature.Value = thermalSensors.Temperatures[7] / 256.0f;
-                    }
-                    else
-                    {
-                        hotSpotTemperature = thermalSensors.Temperatures[1] / 256.0f;
-                        _memoryJunctionTemperature.Value = thermalSensors.Temperatures[9] / 256.0f;
+                        nvApiHotSpot = channel1 / 256.0f;
                     }
 
-                    if (!_driverHotSpotMaximumActive)
-                        _hotSpotTemperature.Value = hotSpotTemperature;
+                    int rawMemory = thermalSensors.Temperatures[_memoryJunctionIndex];
+                    if (rawMemory != 0)
+                        memoryJunction = rawMemory / 256.0f;
                 }
-
-                if (_hotSpotTemperature.Value != 0)
-                    ActivateSensor(_hotSpotTemperature);
-
-                if (_memoryJunctionTemperature.Value != 0)
-                    ActivateSensor(_memoryJunctionTemperature);
-            }
-            else
-            {
-                if (!_driverHotSpotMaximumActive)
-                    _hotSpotTemperature.Value = null;
-
-                _memoryJunctionTemperature.Value = null;
             }
 
             if (_isBlackwell && _temperatures is { Length: > 0 })
                 _temperatures[0].Value = coreTemperature;
 
-            UpdateHotSpotTemperatures();
+            _memoryJunctionTemperature.Value = memoryJunction;
+            if (memoryJunction.HasValue)
+                ActivateSensor(_memoryJunctionTemperature);
+
+            UpdateHotSpotTemperatures(nvApiHotSpot);
             UpdateMemoryTemperatures();
 
             if (_clocks is { Length: > 0 })
@@ -928,18 +916,28 @@ internal sealed class NvidiaGpu : GenericGpu
         }
     }
 
-    private void UpdateHotSpotTemperatures()
+    private void UpdateHotSpotTemperatures(float? nvApiHotSpot)
     {
-        if (_nvidia == null || _hotSpotTemperatures == null)
+        float? maximum = null;
+        if (_nvidia != null && _hotSpotTemperatures != null)
         {
-            return;
+            NvidiaReadStatus status = _nvidia.ReadThermalChannels(_pciBusId, _pciDeviceId, 0, _hotSpotTemperatureValues);
+            if (status == NvidiaReadStatus.Busy && _driverHotSpotMaximumActive)
+                return;
+
+            if (status != NvidiaReadStatus.Busy)
+                maximum = UpdateHotSpotChannels(status == NvidiaReadStatus.Success);
         }
 
-        var status = _nvidia.ReadThermalChannels(_pciBusId, _pciDeviceId, 0, _hotSpotTemperatureValues);
-        if (status == NvidiaReadStatus.Busy)
-            return;
+        // Each assignment contributes to Min/Max and history. Publish only the final sample.
+        _driverHotSpotMaximumActive = maximum.HasValue;
+        _hotSpotTemperature.Value = maximum ?? nvApiHotSpot;
+        if (_hotSpotTemperature.Value.HasValue)
+            ActivateSensor(_hotSpotTemperature);
+    }
 
-        bool hasValidTemperatures = status == NvidiaReadStatus.Success;
+    private float? UpdateHotSpotChannels(bool hasValidTemperatures)
+    {
         float? maximum = null;
 
         for (int i = 0; i < _hotSpotTemperatures.Length; i++)
@@ -955,19 +953,7 @@ internal sealed class NvidiaGpu : GenericGpu
             }
         }
 
-        if (maximum.HasValue)
-        {
-            _hotSpotTemperature.Value = maximum.Value;
-
-            ActivateSensor(_hotSpotTemperature);
-
-            _driverHotSpotMaximumActive = true;
-        }
-        else if (_driverHotSpotMaximumActive)
-        {
-            _hotSpotTemperature.Value = null;
-            _driverHotSpotMaximumActive = false;
-        }
+        return maximum;
     }
 
     private void UpdateMemoryTemperatures()
