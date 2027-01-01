@@ -10790,44 +10790,6 @@ internal sealed class SuperIOHardware : Hardware
 
                         break;
 
-                    case Model.B250_GAMING_K4:
-                    case Model.B250_PRO4:
-                    case Model.H270_PERFORMANCE:
-                    case Model.H270_PRO4:
-                    case Model.Z270_EXTREME4:
-                    case Model.Z270_GAMING_K4:
-                    case Model.Z270_GAMING_K6:
-                    case Model.Z270_GAMING_ITX_AC:
-                    case Model.Z270_KILLER_SLI:
-                    case Model.Z270_KILLER_SLI_AC:
-                    case Model.Z270_PRO4:
-                    case Model.Z270M_EXTREME4:
-                        v.Add(new Voltage("Vcore", 0, 1, 1));
-                        v.Add(new Voltage("+5V", 1, 2, 1));
-                        v.Add(new Voltage("AVCC", 2, 34, 34));
-                        v.Add(new Voltage("+3.3V", 3, 34, 34));
-                        v.Add(new Voltage("+12V", 4, 11, 1));
-                        v.Add(new Voltage("CPU VCCST", 5));
-                        v.Add(new Voltage("Chipset 1.0V", 6));
-                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
-                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
-                        v.Add(new Voltage("Voltage #10", 9, true));
-                        v.Add(new Voltage("Voltage #11", 10, true));
-                        v.Add(new Voltage("CPU VCCIO", 11));
-                        v.Add(new Voltage("DIMM", 12));
-                        v.Add(new Voltage("DIMM VPP", 13, 1, 1));
-                        v.Add(new Voltage("CPU System Agent", 14));
-                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
-                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
-
-                        for (int i = 0; i < superIO.Fans.Length; i++)
-                            f.Add(new Fan("Fan #" + (i + 1), i));
-
-                        for (int i = 0; i < superIO.Controls.Length; i++)
-                            c.Add(new Control("Fan #" + (i + 1), i));
-
-                        break;
-
                     case Model.B250M_HDV:
                     case Model.H110M_G_M_2:
                         v.Add(new Voltage("Vcore", 0, 1, 1));
@@ -10893,8 +10855,16 @@ internal sealed class SuperIOHardware : Hardware
 
                         break;
 
+                    case Model.B250_GAMING_K4:
+                    case Model.B250_PRO4:
                     case Model.B360_PRO4:
+                    case Model.H270_PERFORMANCE:
+                    case Model.H270_PRO4:
                     case Model.H370_PRO4:
+                    case Model.Z270_GAMING_K4:
+                    case Model.Z270_KILLER_SLI:
+                    case Model.Z270_KILLER_SLI_AC:
+                    case Model.Z270_PRO4:
                     case Model.Z370_KILLER_SLI:
                     case Model.Z370_KILLER_SLI_AC:
                     case Model.Z370_PRO4:
@@ -11359,32 +11329,6 @@ internal sealed class SuperIOHardware : Hardware
                         break;
 
                     case Model.Z270_PROFESSIONAL_GAMING_I7:
-                        v.Add(new Voltage("Vcore", 0, 1, 1));
-                        v.Add(new Voltage("+5V", 1, 2, 1));
-                        v.Add(new Voltage("AVCC", 2, 34, 34));
-                        v.Add(new Voltage("+3.3V", 3, 34, 34));
-                        v.Add(new Voltage("+12V", 4, 11, 1));
-                        v.Add(new Voltage("CPU PLL", 5));
-                        v.Add(new Voltage("Chipset 1.0V", 6));
-                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
-                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
-                        v.Add(new Voltage("Voltage #10", 9, true));
-                        v.Add(new Voltage("Voltage #11", 10, true));
-                        v.Add(new Voltage("CPU VCCIO", 11));
-                        v.Add(new Voltage("DIMM", 12));
-                        v.Add(new Voltage("DIMM VPP", 13, 1, 1));
-                        v.Add(new Voltage("CPU System Agent", 14));
-                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
-                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
-
-                        for (int i = 0; i < superIO.Fans.Length; i++)
-                            f.Add(new Fan("Fan #" + (i + 1), i));
-
-                        for (int i = 0; i < superIO.Controls.Length; i++)
-                            c.Add(new Control("Fan #" + (i + 1), i));
-
-                        break;
-
                     case Model.Z270_TAICHI:
                         v.Add(new Voltage("Vcore", 0, 1, 1));
                         v.Add(new Voltage("+5V", 1, 2, 1));
@@ -11416,6 +11360,9 @@ internal sealed class SuperIOHardware : Hardware
 
                         break;
 
+                    case Model.Z270_EXTREME4:
+                    case Model.Z270_GAMING_K6:
+                    case Model.Z270M_EXTREME4:
                     case Model.Z370_EXTREME4:
                     case Model.Z370_GAMING_K6:
                     case Model.Z370_PROFESSIONAL_GAMING_I7:
@@ -11450,6 +11397,7 @@ internal sealed class SuperIOHardware : Hardware
 
                         break;
 
+                    case Model.Z270_GAMING_ITX_AC:
                     case Model.Z370_GAMING_ITX_AC:
                         v.Add(new Voltage("Vcore", 0, 1, 1));
                         v.Add(new Voltage("+5V", 1, 2, 1));
@@ -15896,6 +15844,10 @@ internal sealed class SuperIOHardware : Hardware
                         break;
 
                     case Model.X299_EXTREME4:
+                    case Model.X299_GAMING_K6:
+                    case Model.X299_PROFESSIONAL_GAMING_I9:
+                    case Model.X299_TAICHI:
+                    case Model.X299_TAICHI_XE:
                     case Model.X299M_EXTREME4:
                         v.Add(new Voltage("CPU Input", 0, 1, 1));
                         v.Add(new Voltage("+5V", 1, 2, 1));
@@ -15924,36 +15876,6 @@ internal sealed class SuperIOHardware : Hardware
                         c.Add(new Control("CPU Optional Fan", 2));
                         c.Add(new Control("Chassis Fan #2", 3));
                         c.Add(new Control("Chassis Fan #1", 4));
-
-                        break;
-
-                    case Model.X299_GAMING_K6:
-                    case Model.X299_PROFESSIONAL_GAMING_I9:
-                    case Model.X299_TAICHI:
-                    case Model.X299_TAICHI_XE:
-                        v.Add(new Voltage("CPU Input", 0, 1, 1));
-                        v.Add(new Voltage("+5V", 1, 2, 1));
-                        v.Add(new Voltage("AVCC", 2, 34, 34));
-                        v.Add(new Voltage("+3.3V", 3, 34, 34));
-                        v.Add(new Voltage("+12V", 4, 11, 1));
-                        v.Add(new Voltage("Cold Bug Killer", 5));
-                        v.Add(new Voltage("Chipset 1.0V", 6));
-                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
-                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
-                        v.Add(new Voltage("Voltage #10", 9, true));
-                        v.Add(new Voltage("Vcore", 10, 1, 1));
-                        v.Add(new Voltage("CPU VCCIO", 11));
-                        v.Add(new Voltage("DIMM A/B", 12));
-                        v.Add(new Voltage("DIMM C/D", 13));
-                        v.Add(new Voltage("CPU System Agent", 14));
-                        AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
-                        AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
-
-                        for (int i = 0; i < superIO.Fans.Length; i++)
-                            f.Add(new Fan("Fan #" + (i + 1), i));
-
-                        for (int i = 0; i < superIO.Controls.Length; i++)
-                            c.Add(new Control("Fan #" + (i + 1), i));
 
                         break;
 
