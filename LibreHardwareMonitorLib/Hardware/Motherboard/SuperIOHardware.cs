@@ -11050,6 +11050,11 @@ internal sealed class SuperIOHardware : Hardware
 
             case Manufacturer.Sapphire when model is
                 Model.SAPPHIRE_B650M_E or
+                Model.SAPPHIRE_NITRO_PLUS_B650A_WIFI or
+                Model.SAPPHIRE_NITRO_PLUS_B650M_WIFI or
+                Model.SAPPHIRE_NITRO_PLUS_B850A_WIFI or
+                Model.SAPPHIRE_NITRO_PLUS_B850A_WIFI_7 or
+                Model.SAPPHIRE_NITRO_PLUS_B850M_WIFI or
                 Model.SAPPHIRE_PULSE_A620AM or
                 Model.SAPPHIRE_PULSE_A620AM_WIFI or
                 Model.SAPPHIRE_PULSE_B650A_WIFI or
@@ -11057,7 +11062,11 @@ internal sealed class SuperIOHardware : Hardware
                 Model.SAPPHIRE_PULSE_B650M_WIFI or
                 Model.SAPPHIRE_PULSE_B650MP_WIFI or
                 Model.SAPPHIRE_PULSE_B850M_WIFI or
-                Model.SAPPHIRE_PULSE_B850MP_WIFI:
+                Model.SAPPHIRE_PULSE_B850MP_WIFI or
+                Model.SAPPHIRE_PURE_B650M_WIFI or
+                Model.SAPPHIRE_PURE_B850A_WIFI or
+                Model.SAPPHIRE_PURE_B850A_WIFI_7 or
+                Model.SAPPHIRE_PURE_B850M_WIFI:
                 v.Add(new Voltage("Vcore", 0));
                 v.Add(new Voltage("+5V", 1, 4, 1));
                 v.Add(new Voltage("AVCC", 2, 34, 34));
@@ -11082,13 +11091,13 @@ internal sealed class SuperIOHardware : Hardware
                 t.Add(new Temperature("Temperature #6", 6));
                 f.Add(new Fan("Chassis Fan #1", 0));
                 f.Add(new Fan("CPU Fan", 1));
-                f.Add(new Fan("Chassis Fan #2", 2));
-                f.Add(new Fan("CPU Fan #3", 5));
+                f.Add(new Fan("Chassis Fan #3", 2));
+                f.Add(new Fan("Chassis Fan #2", 5));
                 f.Add(new Fan("AIO Pump", 6));
                 c.Add(new Control("Chassis Fan #1", 0));
                 c.Add(new Control("CPU Fan", 1));
-                c.Add(new Control("Chassis Fan #2", 2));
-                c.Add(new Control("CPU Fan #3", 5));
+                c.Add(new Control("Chassis Fan #3", 2));
+                c.Add(new Control("Chassis Fan #2", 5));
                 c.Add(new Control("AIO Pump", 6));
 
                 break;
@@ -11134,17 +11143,7 @@ internal sealed class SuperIOHardware : Hardware
 
                 break;
 
-            case Manufacturer.Sapphire when model is
-                Model.SAPPHIRE_NITRO_PLUS_B650A_WIFI or
-                Model.SAPPHIRE_NITRO_PLUS_B650M_WIFI or
-                Model.SAPPHIRE_NITRO_PLUS_B850A_WIFI or
-                Model.SAPPHIRE_NITRO_PLUS_B850A_WIFI_7 or
-                Model.SAPPHIRE_NITRO_PLUS_B850M_WIFI or
-                Model.SAPPHIRE_PURE_B650M_WIFI or
-                Model.SAPPHIRE_PURE_B850A_WIFI or
-                Model.SAPPHIRE_PURE_B850A_WIFI_7 or
-                Model.SAPPHIRE_PURE_B850M_WIFI or
-                Model.SAPPHIRE_PURE_X870A_WIFI_7:
+            case Manufacturer.Sapphire when model is Model.SAPPHIRE_PURE_X870A_WIFI_7:
                 v.Add(new Voltage("Vcore", 0));
                 v.Add(new Voltage("+5V", 1, 4, 1));
                 v.Add(new Voltage("AVCC", 2, 34, 34));
@@ -11168,14 +11167,14 @@ internal sealed class SuperIOHardware : Hardware
                 t.Add(new Temperature("Temperature #5", 5));
                 t.Add(new Temperature("Temperature #6", 6));
                 f.Add(new Fan("Chassis Fan #1", 0));
-                f.Add(new Fan("CPU Fan", 1));
+                f.Add(new Fan("Chassis Fan #3", 1));
                 f.Add(new Fan("Chassis Fan #2", 2));
-                f.Add(new Fan("Fan #6", 5));
+                f.Add(new Fan("CPU Fan", 5));
                 f.Add(new Fan("AIO Pump", 6));
                 c.Add(new Control("Chassis Fan #1", 0));
-                c.Add(new Control("CPU Fan", 1));
+                c.Add(new Control("Chassis Fan #3", 1));
                 c.Add(new Control("Chassis Fan #2", 2));
-                c.Add(new Control("Fan #6", 5));
+                c.Add(new Control("CPU Fan", 5));
                 c.Add(new Control("AIO Pump", 6));
 
                 break;
