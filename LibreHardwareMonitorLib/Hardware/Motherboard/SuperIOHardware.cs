@@ -8393,9 +8393,9 @@ internal sealed class SuperIOHardware : Hardware
                         f.Add(new Fan("Chassis Fan #2", 2));
                         f.Add(new Fan("Chassis Fan #3", 3));
                         f.Add(new Fan("Power Fan", 4));
-                        c.Add(new Control("Fan #1", 0));
+                        c.Add(new Control("Chassis Fan #1", 0));
                         c.Add(new Control("CPU Fan #1", 1));
-                        c.Add(new Control("Fan #3", 2));
+                        c.Add(new Control("Chassis Fan #2", 2));
 
                         break;
 
@@ -8703,8 +8703,7 @@ internal sealed class SuperIOHardware : Hardware
                 f.Add(new Fan("Chassis Fan #2", 3));
                 c.Add(new Control("Chassis Fan #1", 0));
                 c.Add(new Control("CPU Fan #1", 1));
-                c.Add(new Control("CPU Fan #2", 2));
-                c.Add(new Control("Chassis Fan #2", 3));
+                c.Add(new Control("Chassis Fan #2", 2));
 
                 break;
 
@@ -11428,8 +11427,17 @@ internal sealed class SuperIOHardware : Hardware
                     case Model.Z390_PHANTOM_GAMING_9:
                     case Model.Z390_TAICHI:
                     case Model.Z390_TAICHI_ULTIMATE:
-                        if (index != 0) // second chip
-                            goto default;
+                        if (superIO.Chip == Chip.NCT6793D) // second chip, an NCT5567D
+                        {
+                            f.Add(new Fan("Chassis Fan #5", 0));
+                            f.Add(new Fan("Chassis Fan #6", 1));
+                            f.Add(new Fan("Chassis Fan #4", 4));
+                            c.Add(new Control("Chassis Fan #5", 0));
+                            c.Add(new Control("Chassis Fan #6", 1));
+                            c.Add(new Control("Chassis Fan #4", 4));
+
+                            break;
+                        }
 
                         v.Add(new Voltage("Vcore", 0, 1, 1));
                         v.Add(new Voltage("+5V", 1, 2, 1));
@@ -16014,10 +16022,9 @@ internal sealed class SuperIOHardware : Hardware
                         f.Add(new Fan("Chipset Fan", 5));
                         c.Add(new Control("Chassis Fan #1", 0));
                         c.Add(new Control("CPU Fan #1", 1));
-                        c.Add(new Control("Chassis Fan #3", 2));
+                        c.Add(new Control("Chipset Fan", 2));
                         c.Add(new Control("Chassis Fan #2", 3));
-                        c.Add(new Control("Power Fan", 4));
-                        c.Add(new Control("Chipset Fan", 5));
+                        c.Add(new Control("Chassis Fan #3", 4));
 
                         break;
 
@@ -16052,10 +16059,9 @@ internal sealed class SuperIOHardware : Hardware
                         f.Add(new Fan("CPU Fan #2", 5));
                         c.Add(new Control("Chassis Fan #1", 0));
                         c.Add(new Control("CPU Fan #1", 1));
-                        c.Add(new Control("Chassis Fan #3", 2));
+                        c.Add(new Control("CPU Fan #2", 2));
                         c.Add(new Control("Chassis Fan #2", 3));
-                        c.Add(new Control("Power Fan", 4));
-                        c.Add(new Control("CPU Fan #2", 5));
+                        c.Add(new Control("Chassis Fan #3", 4));
 
                         break;
 
@@ -16087,10 +16093,9 @@ internal sealed class SuperIOHardware : Hardware
                         f.Add(new Fan("CPU Fan #2", 5));
                         c.Add(new Control("Chassis Fan #1", 0));
                         c.Add(new Control("CPU Fan #1", 1));
-                        c.Add(new Control("Chassis Fan #3", 2));
+                        c.Add(new Control("CPU Fan #2", 2));
                         c.Add(new Control("Chassis Fan #2", 3));
-                        c.Add(new Control("Power Fan", 4));
-                        c.Add(new Control("CPU Fan #2", 5));
+                        c.Add(new Control("Chassis Fan #3", 4));
 
                         break;
 
@@ -16120,9 +16125,9 @@ internal sealed class SuperIOHardware : Hardware
                         f.Add(new Fan("CPU Optional Fan/Water Pump", 4));
                         c.Add(new Control("Chassis Fan #3", 0));
                         c.Add(new Control("CPU Fan #1", 1));
-                        c.Add(new Control("Chassis Fan #1", 2));
+                        c.Add(new Control("Fan #3", 2));
                         c.Add(new Control("Chassis Fan #2", 3));
-                        c.Add(new Control("CPU Optional Fan/Water Pump", 4));
+                        c.Add(new Control("Chassis Fan #1", 4));
 
                         break;
 
@@ -16178,9 +16183,8 @@ internal sealed class SuperIOHardware : Hardware
                         f.Add(new Fan("CPU Fan #2", 5));
                         c.Add(new Control("Chassis Fan #1", 0));
                         c.Add(new Control("CPU Fan #1", 1));
+                        c.Add(new Control("CPU Fan #2", 2));
                         c.Add(new Control("Chassis Fan #2", 3));
-                        c.Add(new Control("Power Fan", 4));
-                        c.Add(new Control("CPU Fan #2", 5));
 
                         break;
 
