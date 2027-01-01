@@ -17,6 +17,9 @@ public class TreeModel : ITreeModel
 {
     private readonly Node _root;
     private bool _forceVisible;
+    internal event Action<bool> NodesChanging;
+
+    internal void NotifyNodesChanging(bool changing) => NodesChanging?.Invoke(changing);
 
     public TreeModel()
     {

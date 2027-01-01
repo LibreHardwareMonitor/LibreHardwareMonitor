@@ -136,10 +136,18 @@ public class Node
             if (item._parent != _owner)
             {
                 item._parent?._nodes.Remove(item);
-                item._parent = _owner;
-                base.InsertItem(index, item);
-
                 TreeModel model = _owner.RootTreeModel();
+                model?.NotifyNodesChanging(true);
+                try
+                {
+                    item._parent = _owner;
+                    base.InsertItem(index, item);
+                }
+                finally
+                {
+                    model?.NotifyNodesChanging(false);
+                }
+
                 model?.OnStructureChanged(_owner);
                 _owner.NodeAdded?.Invoke(item);
             }
@@ -148,10 +156,18 @@ public class Node
         protected override void RemoveItem(int index)
         {
             Node item = this[index];
-            item._parent = null;
-            base.RemoveItem(index);
-
             TreeModel model = _owner.RootTreeModel();
+            model?.NotifyNodesChanging(true);
+            try
+            {
+                item._parent = null;
+                base.RemoveItem(index);
+            }
+            finally
+            {
+                model?.NotifyNodesChanging(false);
+            }
+
             model?.OnStructureChanged(_owner);
             _owner.NodeRemoved?.Invoke(item);
         }
