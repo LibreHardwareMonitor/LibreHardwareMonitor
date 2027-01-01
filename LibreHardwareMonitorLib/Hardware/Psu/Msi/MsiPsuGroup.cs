@@ -3,38 +3,62 @@
 // Copyright (C) LibreHardwareMonitor and Contributors.
 // All Rights Reserved.
 
+using System;
 using System.Collections.Generic;
-using System.Linq;
+using System.Globalization;
+using System.IO;
 using System.Text;
+using BlackSharp.Core.Extensions;
 using HidSharp;
 
 namespace LibreHardwareMonitor.Hardware.Psu.Msi;
 
+/// <summary>
+/// Discovers the supported MSI PSU HID endpoints.
+/// </summary>
 public class MsiPsuGroup : IGroup
 {
-    private static readonly int[] _productIds =
-    {
-        0x56d4, // MEG Ai1300P
-    };
+    /// <summary>
+    /// Contains the successfully initialized MSI power supplies.
+    /// </summary>
+    private readonly List<IHardware> _hardware = new();
 
-    private static readonly ushort _vendorId = 0x0db0;
-    private readonly List<IHardware> _hardware;
-    private readonly StringBuilder _report;
+    /// <summary>
+    /// Contains device identities and initialization failures from discovery.
+    /// </summary>
+    private readonly StringBuilder _report = new();
 
+    /// <summary>
+    /// Enumerates supported MSI power supplies and records their model information.
+    /// </summary>
+    /// <param name="settings">The sensor settings store.</param>
     public MsiPsuGroup(ISettings settings)
     {
-        _report = new StringBuilder();
         _report.AppendLine("MSI Ai series PSU Hardware");
         _report.AppendLine();
 
-        _hardware = new List<IHardware>();
-        foreach (HidDevice dev in DeviceList.Local.GetHidDevices(_vendorId))
+        // Create hardware for each supported MSI PSU endpoint.
+        foreach (HidDevice device in DeviceList.Local.GetHidDevices(MsiPsuCatalogue.VendorID))
         {
-            if (_productIds.Contains(dev.ProductID))
+            if (!MsiPsuCatalogue.IsSupported(device.ProductID))
             {
-                var device = new MsiPsu(dev, settings, _hardware.Count);
-                _hardware.Add(device);
-                _report.AppendLine($"Device name: {device.Name}");
+                continue;
+            }
+
+            try
+            {
+                MsiPsu hardware = new(device, settings, _hardware.Count);
+                _hardware.Add(hardware);
+
+                _report.Append(hardware.GetReport());
+            }
+            catch (Exception exception) when (exception is IOException or UnauthorizedAccessException or TimeoutException or NotSupportedException)
+            {
+                _report.AppendLine("MSI PSU initialization failed.");
+                _report.AppendLine("USB PID: 0x" + device.ProductID.ToString("X4", CultureInfo.InvariantCulture));
+                _report.AppendLine("Device path: " + device.DevicePath);
+
+                _report.AppendLine(exception.FullExceptionString());
                 _report.AppendLine();
             }
         }
@@ -46,17 +70,23 @@ public class MsiPsuGroup : IGroup
         }
     }
 
+    /// <inheritdoc />
     public IReadOnlyList<IHardware> Hardware => _hardware;
 
+    /// <inheritdoc />
     public void Close()
     {
-        foreach (IHardware iHardware in _hardware)
+        // Close each initialized hardware instance in this group.
+        foreach (IHardware item in _hardware)
         {
-            if (iHardware is Hardware hardware)
+            if (item is Hardware hardware)
+            {
                 hardware.Close();
+            }
         }
     }
 
+    /// <inheritdoc />
     public string GetReport()
     {
         return _report.ToString();
