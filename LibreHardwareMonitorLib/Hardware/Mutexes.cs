@@ -22,7 +22,8 @@ internal static class Mutexes
         _isaBusMutex = CreateOrOpenExistingMutex("Global\\Access_ISABUS.HTP.Method");
         _pciBusMutex = CreateOrOpenExistingMutex("Global\\Access_PCI");
         _ecMutex = CreateOrOpenExistingMutex("Global\\Access_EC");
-        _gigabyteEcioMutex = CreateOrOpenExistingMutex("ECIOPortMutex"); // The name that Gigabyte Control Center uses, without the Global prefix.
+        // Gigabyte Control Center creates it without the prefix, but in its Windows service, where that is the global namespace.
+        _gigabyteEcioMutex = CreateOrOpenExistingMutex("Global\\ECIOPortMutex");
         _razerMutex = CreateOrOpenExistingMutex("Global\\RazerReadWriteGuardMutex");
         _usbSensors = CreateOrOpenExistingMutex("Global\\Access_USB_Sensors");
 
