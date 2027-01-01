@@ -9136,7 +9136,7 @@ internal sealed class SuperIOHardware : Hardware
                 v.Add(new Voltage("+5V", 1));
                 v.Add(new Voltage("+12V", 2, 11, 1));
                 v.Add(new Voltage("DIMM", 3));
-                v.Add(new Voltage("CPU SoC (PREM_VDDCR_SOC)", 4, -1, 2));
+                v.Add(new Voltage("Auxiliary SoC", 4, -1, 2));
                 v.Add(new Voltage("CPU SoC", 5));
                 v.Add(new Voltage("VPPM", 6, 1, 1));
                 v.Add(new Voltage("+3.3V", 7));
@@ -9265,7 +9265,7 @@ internal sealed class SuperIOHardware : Hardware
                 v.Add(new Voltage("+5V", 1));
                 v.Add(new Voltage("+12V", 2, 11, 1));
                 v.Add(new Voltage("DIMM", 3));
-                v.Add(new Voltage("CPU SoC (PREM_VDDCR_SOC)", 4, -1, 2));
+                v.Add(new Voltage("Auxiliary SoC", 4, -1, 2));
                 v.Add(new Voltage("CPU SoC", 5));
                 v.Add(new Voltage("VPPM", 6, 1, 1));
                 v.Add(new Voltage("+3.3V", 7));
@@ -9296,7 +9296,7 @@ internal sealed class SuperIOHardware : Hardware
                 v.Add(new Voltage("+5V", 1));
                 v.Add(new Voltage("+12V", 2, 11, 1));
                 v.Add(new Voltage("DIMM", 3));
-                v.Add(new Voltage("CPU SoC (PREM_VDDCR_SOC)", 4, -1, 2));
+                v.Add(new Voltage("Auxiliary SoC", 4, -1, 2));
                 v.Add(new Voltage("CPU SoC", 5));
                 v.Add(new Voltage("VPPM", 6, 1, 1));
                 v.Add(new Voltage("+3.3V", 7));
@@ -14966,7 +14966,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #10", 9, true));
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("VPPM", 11, 3, 1));
-                        v.Add(new Voltage("CPU SoC (PREM_VDDCR_SOC)", 12));
+                        v.Add(new Voltage("Auxiliary SoC", 12));
                         v.Add(new Voltage("CPU VDDP", 13));
                         v.Add(new Voltage("CPU VDD 1.8V", 14, 1, 1));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
@@ -15004,7 +15004,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #10", 9, true));
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("VPPM", 11, 3, 1));
-                        v.Add(new Voltage("CPU SoC (PREM_VDDCR_SOC)", 12));
+                        v.Add(new Voltage("Auxiliary SoC", 12));
                         v.Add(new Voltage("CPU VDDP", 13));
                         v.Add(new Voltage("CPU VDD 1.8V", 14, 1, 1));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
@@ -15037,7 +15037,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #10", 9, true));
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("VPPM", 11, 3, 1));
-                        v.Add(new Voltage("CPU SoC (PREM_VDDCR_SOC)", 12));
+                        v.Add(new Voltage("Auxiliary SoC", 12));
                         v.Add(new Voltage("CPU VDDP", 13));
                         v.Add(new Voltage("CPU VDD 1.8V", 14, 1, 1));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
@@ -15834,7 +15834,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #10", 9, true));
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("VPPM", 11, 3, 1));
-                        v.Add(new Voltage("CPU SoC (PREM_VDDCR_SOC)", 12));
+                        v.Add(new Voltage("Auxiliary SoC", 12));
                         v.Add(new Voltage("Voltage #14", 13, true));
                         v.Add(new Voltage("CPU VDD 1.8V", 14, 1, 1));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
