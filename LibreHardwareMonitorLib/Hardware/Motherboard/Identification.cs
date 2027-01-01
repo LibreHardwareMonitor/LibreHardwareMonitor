@@ -2657,6 +2657,8 @@ internal class Identification
                 return Model.SAPPHIRE_B650M_E;
             case var _ when name.Equals("SAPPHIRE NITRO+ B650A WIFI", StringComparison.OrdinalIgnoreCase):
                 return Model.SAPPHIRE_NITRO_PLUS_B650A_WIFI;
+            case var _ when name.Equals("7D771", StringComparison.OrdinalIgnoreCase): // The board's name in the BIOS
+                return Model.SAPPHIRE_NITRO_PLUS_B650I_WIFI;
             case var _ when name.Equals("SAPPHIRE NITRO+ B650M WIFI", StringComparison.OrdinalIgnoreCase):
                 return Model.SAPPHIRE_NITRO_PLUS_B650M_WIFI;
             case var _ when name.Equals("SAPPHIRE NITRO+ B850A WIFI", StringComparison.OrdinalIgnoreCase):
