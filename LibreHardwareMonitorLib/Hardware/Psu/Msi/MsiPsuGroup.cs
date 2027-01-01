@@ -15,6 +15,7 @@ public class MsiPsuGroup : IGroup
     private static readonly int[] _productIds =
     {
         0x56d4, // MEG Ai1300P
+        0xaa6f, // MPG Ai1300TS PCIE5
     };
 
     private static readonly ushort _vendorId = 0x0db0;

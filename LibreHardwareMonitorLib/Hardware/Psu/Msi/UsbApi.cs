@@ -39,6 +39,32 @@ internal static class UsbApi
         RUNTIME = 20
     }
 
+    public enum Ai1600TsIndexInfo
+    {
+        CURRENT_12 = 0,
+        CURRENT_5 = 1,
+        CURRENT_3V3 = 2,
+        CONNECTOR_1_PIN_1 = 3,
+        CONNECTOR_1_PIN_2 = 4,
+        CONNECTOR_1_PIN_3 = 5,
+        CONNECTOR_1_PIN_4 = 6,
+        CONNECTOR_1_PIN_5 = 7,
+        CONNECTOR_1_PIN_6 = 8,
+        CONNECTOR_2_PIN_1 = 9,
+        CONNECTOR_2_PIN_2 = 10,
+        CONNECTOR_2_PIN_3 = 11,
+        CONNECTOR_2_PIN_4 = 12,
+        CONNECTOR_2_PIN_5 = 13,
+        CONNECTOR_2_PIN_6 = 14,
+        PSU_OUT = 15,
+        EFFICIENCY = 16,
+        TEMP = 17,
+        FAN_RPM = 18,
+        VOLTS_12 = 19,
+        VOLTS_5 = 20,
+        VOLTS_3V3 = 21
+    }
+
     public static FirmwareInfo FwInfo(HidStream stream)
     {
         if (!Request(stream, new byte[2] { 0xFA, 0x51 }, out byte[] productArr, 1))
@@ -66,8 +92,16 @@ internal static class UsbApi
         stream.Write(buffer);
 
         byte[] reply = stream.Read();
-        response = new byte[42];
-        Array.Copy(reply, 2 + offset, response, 0, 42);
+        if (reply.Length < 2)
+        {
+            response = Array.Empty<byte>();
+            return false;
+        }
+
+        int responseOffset = 2 + offset;
+        int responseLength = Math.Min(48, Math.Max(0, reply.Length - responseOffset));
+        response = new byte[responseLength];
+        Array.Copy(reply, responseOffset, response, 0, responseLength);
 
         return reply[0] == buffer[0] && reply[1] == buffer[1];
     }
@@ -93,6 +127,60 @@ internal static class UsbApi
         info[(int)IndexInfo.RUNTIME] = BitConverter.ToInt32(runtime, 0) / 100;
 
         return info;
+    }
+
+    public static float[] InfoListAi1600Ts(HidStream stream)
+    {
+        // Skip the HID report ID and the two echoed command bytes.
+        if (!Request(stream, new byte[2] { 0x51, 0xE0 }, out byte[] data, 1) || data.Length < 44)
+            throw new ProtocolError(stream.Device, "Can't read AI1600TS info");
+
+        return ParseAi1600Ts(data);
+    }
+
+    // Payload layout shared with BlackSharp.Hardware.PSU MSIPSUDevice.
+    internal static float[] ParseAi1600Ts(byte[] data)
+    {
+        if (data == null)
+            throw new ArgumentNullException(nameof(data));
+
+        if (data.Length < 44)
+            throw new ArgumentException("The AI1600TS telemetry packet is too short.", nameof(data));
+
+        float[] info = new float[Enum.GetNames(typeof(Ai1600TsIndexInfo)).Length];
+        info[(int)Ai1600TsIndexInfo.CURRENT_12] = DecodeUnsignedMantissaLinear11(ReadUInt16LittleEndian(data, 0));
+        info[(int)Ai1600TsIndexInfo.CURRENT_5] = DecodeUnsignedMantissaLinear11(ReadUInt16LittleEndian(data, 2));
+        info[(int)Ai1600TsIndexInfo.CURRENT_3V3] = DecodeUnsignedMantissaLinear11(ReadUInt16LittleEndian(data, 4));
+
+        for (int pin = 0; pin < 6; pin++)
+        {
+            info[(int)Ai1600TsIndexInfo.CONNECTOR_1_PIN_1 + pin] = DecodeUnsignedMantissaLinear11(ReadUInt16LittleEndian(data, 6 + pin * 2));
+            info[(int)Ai1600TsIndexInfo.CONNECTOR_2_PIN_1 + pin] = DecodeUnsignedMantissaLinear11(ReadUInt16LittleEndian(data, 18 + pin * 2));
+        }
+
+        info[(int)Ai1600TsIndexInfo.PSU_OUT] = DecodeUnsignedMantissaLinear11(ReadUInt16LittleEndian(data, 30));
+        info[(int)Ai1600TsIndexInfo.EFFICIENCY] = DecodeUnsignedMantissaLinear11(ReadUInt16LittleEndian(data, 32));
+        info[(int)Ai1600TsIndexInfo.TEMP] = DecodeUnsignedMantissaLinear11(ReadUInt16LittleEndian(data, 34));
+        info[(int)Ai1600TsIndexInfo.FAN_RPM] = DecodeUnsignedMantissaLinear11(ReadUInt16LittleEndian(data, 36));
+        info[(int)Ai1600TsIndexInfo.VOLTS_12] = DecodeUnsignedMantissaLinear11(ReadUInt16LittleEndian(data, 38));
+        info[(int)Ai1600TsIndexInfo.VOLTS_5] = DecodeUnsignedMantissaLinear11(ReadUInt16LittleEndian(data, 40));
+        info[(int)Ai1600TsIndexInfo.VOLTS_3V3] = DecodeUnsignedMantissaLinear11(ReadUInt16LittleEndian(data, 42));
+        return info;
+    }
+
+    private static ushort ReadUInt16LittleEndian(byte[] data, int offset)
+    {
+        return (ushort)(data[offset] | (data[offset + 1] << 8));
+    }
+
+    private static float DecodeUnsignedMantissaLinear11(ushort value)
+    {
+        int exponent = value >> 11;
+        if ((exponent & 0x10) != 0)
+            exponent -= 0x20;
+
+        int mantissa = value & 0x07FF;
+        return mantissa * (float)Math.Pow(2, exponent);
     }
 
     public struct FirmwareInfo
