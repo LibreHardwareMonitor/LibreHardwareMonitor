@@ -2652,9 +2652,15 @@ internal class Identification
                 return Model.FRANMGCP09;
             case var _ when name.Equals("EM_APX938_V2.0", StringComparison.OrdinalIgnoreCase):
                 return Model.EM_APX938_V2_0;
+            case var _ when name.Equals("SAPPHIRE A520M-E", StringComparison.OrdinalIgnoreCase):
+                return Model.SAPPHIRE_A520M_E;
+            case var _ when name.Equals("SAPPHIRE B450M-E", StringComparison.OrdinalIgnoreCase):
+                return Model.SAPPHIRE_B450M_E;
             case var _ when name.Equals("SAPPHIRE B650M E", StringComparison.OrdinalIgnoreCase):
             case var _ when name.Equals("SAPPHIRE B650M-E", StringComparison.OrdinalIgnoreCase):
                 return Model.SAPPHIRE_B650M_E;
+            case var _ when name.Equals("7D752", StringComparison.OrdinalIgnoreCase):
+                return Model.SAPPHIRE_NITRO_PLUS_B550I;
             case var _ when name.Equals("SAPPHIRE NITRO+ B650A WIFI", StringComparison.OrdinalIgnoreCase):
                 return Model.SAPPHIRE_NITRO_PLUS_B650A_WIFI;
             case var _ when name.Equals("7D771", StringComparison.OrdinalIgnoreCase): // The board's name in the BIOS
@@ -2667,10 +2673,16 @@ internal class Identification
                 return Model.SAPPHIRE_NITRO_PLUS_B850A_WIFI_7;
             case var _ when name.Equals("SAPPHIRE NITRO+ B850M WIFI", StringComparison.OrdinalIgnoreCase):
                 return Model.SAPPHIRE_NITRO_PLUS_B850M_WIFI;
+            case var _ when name.Equals("SAPPHIRE NITRO+ X870EA PhantomLink", StringComparison.OrdinalIgnoreCase):
+                return Model.SAPPHIRE_NITRO_PLUS_X870EA_PHANTOMLINK;
+            case var _ when name.Equals("SAPPHIRE NITRO+ X870EA PhantomLink PE", StringComparison.OrdinalIgnoreCase):
+                return Model.SAPPHIRE_NITRO_PLUS_X870EA_PHANTOMLINK_PE;
             case var _ when name.Equals("SAPPHIRE PULSE A620AM", StringComparison.OrdinalIgnoreCase):
                 return Model.SAPPHIRE_PULSE_A620AM;
             case var _ when name.Equals("SAPPHIRE PULSE A620AM WIFI", StringComparison.OrdinalIgnoreCase):
                 return Model.SAPPHIRE_PULSE_A620AM_WIFI;
+            case var _ when name.Equals("SAPPHIRE PULSE B550M", StringComparison.OrdinalIgnoreCase):
+                return Model.SAPPHIRE_PULSE_B550M;
             case var _ when name.Equals("SAPPHIRE PULSE B650A WIFI", StringComparison.OrdinalIgnoreCase):
                 return Model.SAPPHIRE_PULSE_B650A_WIFI;
             case var _ when name.Equals("SAPPHIRE PULSE B650M", StringComparison.OrdinalIgnoreCase):
