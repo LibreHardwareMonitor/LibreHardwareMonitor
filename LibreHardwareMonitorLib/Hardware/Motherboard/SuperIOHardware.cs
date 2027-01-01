@@ -426,6 +426,14 @@ internal sealed class SuperIOHardware : Hardware
                 switch (manufacturer)
                 {
                     case Manufacturer.ASRock when model == Model.Z790_Taichi:
+                        v.Add(new Voltage("CPU Graphics", 17));
+                        v.Add(new Voltage("Vcore", 18));
+                        v.Add(new Voltage("+5V", 19, 4.02f, 1));
+                        v.Add(new Voltage("+12V", 20, 11, 1));
+                        v.Add(new Voltage("CPU System Agent", 22));
+                        v.Add(new Voltage("CPU Input Auxiliary", 23, 1, 1));
+                        v.Add(new Voltage("CPU VDD", 24));
+
                         t.Add(new Temperature("CPU", 0));
                         t.Add(new Temperature("Motherboard", 1));
                         t.Add(new Temperature("MOS", 2));
@@ -445,6 +453,9 @@ internal sealed class SuperIOHardware : Hardware
                         c.Add(new Control("MOS Fan #1", 5));
                         break;
                     case Manufacturer.ASRock when model == Model.X870E_TAICHI:
+                        v.Add(new Voltage("VDD Misc", 22));
+                        v.Add(new Voltage("DIMM", 23));
+
                         t.Add(new Temperature("CPU", 0));
                         t.Add(new Temperature("VRM MOS", 2));
 
@@ -459,12 +470,13 @@ internal sealed class SuperIOHardware : Hardware
                         c.Add(new Control("MOS Fan", 3)); // MOS_FAN1
                         break;
                     case Manufacturer.ASRock when model == Model.B850I_LIGHTNING_WIFI:
-                        v.Add(new Voltage("+12V", 0));
-                        v.Add(new Voltage("+5V", 1));
-                        v.Add(new Voltage("VCore", 2));
-                        v.Add(new Voltage("Super I/O", 3));
-                        v.Add(new Voltage("DRAM", 4));
-                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("VCore", 18));
+                        v.Add(new Voltage("+5V", 19, 4.02f, 1));
+                        v.Add(new Voltage("+12V", 20, 11, 1));
+                        v.Add(new Voltage("CPU SoC", 22));
+                        v.Add(new Voltage("VDD Misc", 23));
+                        v.Add(new Voltage("DRAM", 24));
+                        v.Add(new Voltage("+3.3V", 25));
                         v.Add(new Voltage("Voltage Termination", 9));
                         v.Add(new Voltage("+3.3V Standby", 11));
                         v.Add(new Voltage("Battery", 13));
@@ -621,6 +633,9 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("VSB", 11));
                         v.Add(new Voltage("AVSB", 12));
                         v.Add(new Voltage("CMOS Battery", 13));
+
+                        for (int i = 14; i < superIO.Voltages.Length; i++)
+                            v.Add(new Voltage("Voltage #" + (i + 1), i, true));
 
                         t.Add(new Temperature("CPU", 0));
                         t.Add(new Temperature("System", 1));
