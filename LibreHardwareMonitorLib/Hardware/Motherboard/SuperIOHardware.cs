@@ -8577,7 +8577,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CPU Termination", 9));
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("VPPM", 11, 3, 1));
-                        v.Add(new Voltage("CPU SoC (PREM_VDDCR_SOC)", 12));
+                        v.Add(new Voltage("Auxiliary SoC", 12));
                         v.Add(new Voltage("CPU VDDP", 13));
                         v.Add(new Voltage("CPU VDD 1.8V", 14, 1, 1));
 
@@ -8769,7 +8769,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("DIMM Termination", 9));
                         //v.Add(new Voltage("Voltage #11", 10, true)); // unknown. VIN5 pin
                         v.Add(new Voltage("VPPM", 11, 3, 1));
-                        v.Add(new Voltage("PREM CPU SoC", 12));
+                        v.Add(new Voltage("Auxiliary SoC", 12));
                         v.Add(new Voltage("CPU VDDP", 13));
                         v.Add(new Voltage("+1.8V", 14, 1, 1));
                         //v.Add(new Voltage("Voltage #16", 15, true)); // unknown. VIN9 pin
