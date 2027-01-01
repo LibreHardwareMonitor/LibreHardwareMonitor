@@ -44,6 +44,7 @@ internal class Nct677X : ISuperIO
     private readonly ushort _port;
     private readonly byte _revision;
     private readonly bool _isNuvotonVendor;
+    private readonly byte _fanConfigComplete;
 
     // Fan registers (chip-specific, initialized in constructor)
     // ReSharper disable InconsistentNaming
@@ -73,13 +74,19 @@ internal class Nct677X : ISuperIO
     private readonly byte[] _initialFanPwmCommand = new byte[7];
     private readonly bool[] _restoreDefaultFanControlRequired = new bool[7];
 
-    public Nct677X(LpcPort lpcPort, Chip chip, byte revision, ushort port, ISuperIoRegister register)
+    public Nct677X(LpcPort lpcPort, Chip chip, byte revision, ushort port, ISuperIoRegister register, Manufacturer manufacturer)
     {
         Chip = chip;
         _revision = revision;
         _port = port;
         _lpcPort = lpcPort;
         _register = register;
+
+        // Some Lenovo NCT6686D firmware applies the configuration only when this
+        // register is cleared. Keep the usual value for every other board.
+        _fanConfigComplete = chip == Chip.NCT6686D && manufacturer == Manufacturer.Lenovo
+            ? (byte)0
+            : NCT668X_FAN_CFG_COMPLETE;
 
         if (chip == Chip.NCT610XD)
         {
@@ -748,7 +755,7 @@ internal class Nct677X : ISuperIO
 
                 WriteByte(FAN_PWM_COMMAND_REG[index], value.Value);
 
-                WriteByte(FAN_PWM_REQUEST_REG[index], NCT668X_FAN_CFG_COMPLETE);
+                WriteByte(FAN_PWM_REQUEST_REG[index], _fanConfigComplete);
                 Thread.Sleep(50);
             }
         }
@@ -1510,7 +1517,7 @@ internal class Nct677X : ISuperIO
 
                 WriteByte(FAN_PWM_COMMAND_REG[index], _initialFanPwmCommand[index]);
 
-                WriteByte(FAN_PWM_REQUEST_REG[index], NCT668X_FAN_CFG_COMPLETE);
+                WriteByte(FAN_PWM_REQUEST_REG[index], _fanConfigComplete);
                 Thread.Sleep(50);
             }
 

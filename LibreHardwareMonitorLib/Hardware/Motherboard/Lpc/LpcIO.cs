@@ -572,7 +572,8 @@ internal class LpcIO
                                               chip,
                                               revision,
                                               address,
-                                              CreateWinbondNuvotonRegister(port, id, revision, logicalDeviceNumber, address, chip)));
+                                              CreateWinbondNuvotonRegister(port, id, revision, logicalDeviceNumber, address, chip),
+                                              motherboard.Manufacturer));
 
                     break;
 
