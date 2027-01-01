@@ -327,7 +327,9 @@ internal class IT87XX : ISuperIO
         if (index < 0 || index >= Controls.Length)
             throw new ArgumentOutOfRangeException(nameof(index));
 
-        if (!Mutexes.WaitIsaBus(10))
+        // At exit a fan is handed back only once, so wait longer then. Another program can hold the bus for over 500 ms, when it switches
+        // the Gigabyte controller.
+        if (!Mutexes.WaitIsaBus(value.HasValue ? 10 : 1000))
             return;
 
         try

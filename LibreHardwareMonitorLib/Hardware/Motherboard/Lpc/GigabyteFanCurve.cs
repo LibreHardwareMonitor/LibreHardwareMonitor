@@ -61,6 +61,8 @@ internal class GigabyteFanCurve
             if (!_controller.Read(_address, curve))
                 return;
 
+            // If a program was killed while it held the fan, this is the flat curve it left. The BIOS curve comes back with the next start
+            // of the PC.
             _initialCurve = curve;
             _isFlat = false;
             _controller.Enable(true);
