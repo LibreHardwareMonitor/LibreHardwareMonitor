@@ -82,6 +82,8 @@ internal class Identification
             case var _ when name.StartsWith("NEC ", StringComparison.OrdinalIgnoreCase):
             case var _ when name.Equals("NEC", StringComparison.OrdinalIgnoreCase):
                 return Manufacturer.NEC;
+            case var _ when name.Equals("NZXT", StringComparison.OrdinalIgnoreCase):
+                return Manufacturer.NZXT;
             case var _ when name.StartsWith("Pegatron", StringComparison.OrdinalIgnoreCase):
                 return Manufacturer.Pegatron;
             case var _ when name.StartsWith("Samsung", StringComparison.OrdinalIgnoreCase):
@@ -5713,6 +5715,28 @@ internal class Identification
                 return Model.SAPPHIRE_PURE_B850M_WIFI;
             case var _ when name.Equals("SAPPHIRE PURE X870A WIFI 7", StringComparison.OrdinalIgnoreCase):
                 return Model.SAPPHIRE_PURE_X870A_WIFI_7;
+            case var _ when name.Equals("N5 Z690", StringComparison.OrdinalIgnoreCase):
+                return Model.N5_Z690;
+            case var _ when name.Equals("N7 B550", StringComparison.OrdinalIgnoreCase):
+                return Model.N7_B550;
+            case var _ when name.Equals("N7 B650E", StringComparison.OrdinalIgnoreCase):
+                return Model.N7_B650E;
+            case var _ when name.Equals("N7 B850", StringComparison.OrdinalIgnoreCase):
+                return Model.N7_B850;
+            case var _ when name.Equals("N7 Z490", StringComparison.OrdinalIgnoreCase):
+                return Model.N7_Z490;
+            case var _ when name.Equals("N7 Z590", StringComparison.OrdinalIgnoreCase):
+                return Model.N7_Z590;
+            case var _ when name.Equals("N7 Z690", StringComparison.OrdinalIgnoreCase):
+                return Model.N7_Z690;
+            case var _ when name.Equals("N7 Z790", StringComparison.OrdinalIgnoreCase):
+                return Model.N7_Z790;
+            case var _ when name.Equals("N7 Z890", StringComparison.OrdinalIgnoreCase):
+                return Model.N7_Z890;
+            case var _ when name.Equals("N9 X870E", StringComparison.OrdinalIgnoreCase):
+                return Model.N9_X870E;
+            case var _ when name.Equals("N9 Z890", StringComparison.OrdinalIgnoreCase):
+                return Model.N9_Z890;
             case var _ when name.Equals("Base Board Product Name", StringComparison.OrdinalIgnoreCase):
             case var _ when name.Equals("To be filled by O.E.M.", StringComparison.OrdinalIgnoreCase):
                 return Model.Unknown;

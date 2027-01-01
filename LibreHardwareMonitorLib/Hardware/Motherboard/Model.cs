@@ -2803,6 +2803,19 @@ public enum Model
     SAPPHIRE_PURE_B850M_WIFI,
     SAPPHIRE_PURE_X870A_WIFI_7,
 
+    // NZXT
+    N5_Z690,
+    N7_B550,
+    N7_B650E,
+    N7_B850,
+    N7_Z490,
+    N7_Z590,
+    N7_Z690,
+    N7_Z790,
+    N7_Z890,
+    N9_X870E,
+    N9_Z890,
+
     // Unknown
     Unknown
 }

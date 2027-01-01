@@ -44,6 +44,7 @@ public enum Manufacturer
     Microsoft,
     MSI,
     NEC,
+    NZXT,
     Pegatron,
     Samsung,
     Sapphire,
