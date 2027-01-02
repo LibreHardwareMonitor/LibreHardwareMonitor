@@ -741,14 +741,20 @@ internal class LpcIO
                 return false;
             }
 
+            IT5701 it5701 = IT5701.TryCreate(gigabyteController);
+
             _superIOs.Add(new IT87XX(port,
                                      chip,
                                      address,
                                      gpioAddress,
                                      (byte)(revision & 0x0F),
                                      gigabyteController,
+                                     it5701 != null,
                                      CreateIteEnvironmentRegister(port, chipId, revision, address, chip),
                                      CreateIteGpioRegister(port, chipId, revision, gpioAddress, chip)));
+
+            if (it5701 != null)
+                _superIOs.Add(it5701);
 
             return true;
         }

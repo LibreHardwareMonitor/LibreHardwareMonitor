@@ -13,4 +13,11 @@ internal interface IGigabyteController: IDisposable
     bool Enable(bool enabled);
 
     void Restore();
+
+    /// <summary>
+    /// Reads consecutive bytes of EC memory, starting at <paramref name="offset" />.
+    /// </summary>
+    bool Read(ushort offset, byte[] buffer);
+
+    bool Write(ushort offset, byte value);
 }

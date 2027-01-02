@@ -20,28 +20,43 @@ internal class IT879xEcioPort
 
     public bool Read(ushort offset, out byte value)
     {
-        if (!Init(0xB0, offset))
+        value = 0;
+
+        if (!Mutexes.WaitGigabyteEcio(MUTEX_TIMEOUT))
         {
-            value = 0;
             return false;
         }
 
-        return ReadFromValue(out value);
+        try
+        {
+            return Init(0xB0, offset) && ReadFromValue(out value);
+        }
+        finally
+        {
+            Mutexes.ReleaseGigabyteEcio();
+        }
     }
 
     public bool Write(ushort offset, byte value)
     {
-        if (!Init(0xB1, offset))
+        if (!Mutexes.WaitGigabyteEcio(MUTEX_TIMEOUT))
         {
             return false;
         }
 
-        return WriteToValue(value);
+        try
+        {
+            return Init(0xB1, offset) && WriteToValue(value);
+        }
+        finally
+        {
+            Mutexes.ReleaseGigabyteEcio();
+        }
     }
 
     private bool Init(byte command, ushort offset)
     {
-        if (!WriteToRegister(command))
+        if (!DiscardOldAnswer() || !WriteToRegister(command))
         {
             return false;
         }
@@ -54,6 +69,25 @@ internal class IT879xEcioPort
         if (!WriteToValue((byte)(offset & 0xFF)))
         {
             return false;
+        }
+
+        return true;
+    }
+
+    /// <summary>
+    /// A program that is stopped in the middle of a read leaves the answer behind. The next read would take it for its own,
+    /// and all reads after that would be one answer late.
+    /// </summary>
+    private bool DiscardOldAnswer()
+    {
+        if (!WaitIBE())
+        {
+            return false;
+        }
+
+        if ((_lpcPort.ReadIoPort(EcioRegisterPort) & 1) != 0)
+        {
+            _lpcPort.ReadIoPort(EcioValuePort);
         }
 
         return true;
@@ -122,6 +156,7 @@ internal class IT879xEcioPort
         return true;
     }
 
+    private const int MUTEX_TIMEOUT = 100;
     private const long WAIT_TIMEOUT = 1000L;
     private readonly LpcPort _lpcPort;
 }

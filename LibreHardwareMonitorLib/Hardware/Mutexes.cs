@@ -8,6 +8,7 @@ namespace LibreHardwareMonitor.Hardware;
 internal static class Mutexes
 {
     private static Mutex _ecMutex;
+    private static Mutex _gigabyteEcioMutex;
     private static Mutex _isaBusMutex;
     private static Mutex _pciBusMutex;
     private static Mutex _razerMutex;
@@ -21,6 +22,8 @@ internal static class Mutexes
         _isaBusMutex = CreateOrOpenExistingMutex("Global\\Access_ISABUS.HTP.Method");
         _pciBusMutex = CreateOrOpenExistingMutex("Global\\Access_PCI");
         _ecMutex = CreateOrOpenExistingMutex("Global\\Access_EC");
+        // Gigabyte Control Center creates it without the prefix, but in its Windows service, where that is the global namespace.
+        _gigabyteEcioMutex = CreateOrOpenExistingMutex("Global\\ECIOPortMutex");
         _razerMutex = CreateOrOpenExistingMutex("Global\\RazerReadWriteGuardMutex");
         _usbSensors = CreateOrOpenExistingMutex("Global\\Access_USB_Sensors");
 
@@ -68,6 +71,9 @@ internal static class Mutexes
         _ecMutex?.Close();
         _ecMutex = null;
 
+        _gigabyteEcioMutex?.Close();
+        _gigabyteEcioMutex = null;
+
         _razerMutex?.Close();
         _razerMutex = null;
 
@@ -103,6 +109,16 @@ internal static class Mutexes
     public static void ReleaseEc()
     {
         _ecMutex?.ReleaseMutex();
+    }
+
+    public static bool WaitGigabyteEcio(int millisecondsTimeout)
+    {
+        return WaitMutex(_gigabyteEcioMutex, millisecondsTimeout);
+    }
+
+    public static void ReleaseGigabyteEcio()
+    {
+        _gigabyteEcioMutex?.ReleaseMutex();
     }
 
     public static bool WaitRazer(int millisecondsTimeout)

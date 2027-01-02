@@ -37,6 +37,7 @@ internal class IT87XX : ISuperIO
     private readonly byte _version;
     private readonly float _voltageGain;
     private readonly IGigabyteController _gigabyteController;
+    private readonly GigabyteFanCurve[] _gigabyteFanCurves; // Only if the fans have to be controlled through the EC.
 
     public IT87XX
     (
@@ -46,6 +47,7 @@ internal class IT87XX : ISuperIO
         ushort gpioAddress,
         byte version,
         IGigabyteController gigabyteController,
+        bool keepGigabyteControllerEnabled,
         ISuperIoRegister register,
         ISuperIoRegister gpioRegister)
     {
@@ -238,6 +240,13 @@ internal class IT87XX : ISuperIO
 
         _fansDisabled = new bool[Fans.Length];
 
+        if (keepGigabyteControllerEnabled)
+        {
+            _gigabyteFanCurves = new GigabyteFanCurve[Controls.Length];
+            for (int i = 0; i < _gigabyteFanCurves.Length; i++)
+                _gigabyteFanCurves[i] = new GigabyteFanCurve(gigabyteController, (ushort)(GigabyteFanCurve.IT879xAddress + GigabyteFanCurve.Stride * i));
+        }
+
         // Voltage gain varies by model.
         // Conflicting reports on IT8792E: either 0.0109 in linux drivers or 0.011 comparing with Gigabyte board & SIV SW.
         _voltageGain = chip switch
@@ -318,11 +327,24 @@ internal class IT87XX : ISuperIO
         if (index < 0 || index >= Controls.Length)
             throw new ArgumentOutOfRangeException(nameof(index));
 
-        if (!Mutexes.WaitIsaBus(10))
+        // At exit a fan is handed back only once, so wait longer then. Another program can hold the bus for over 500 ms, when it switches
+        // the Gigabyte controller.
+        if (!Mutexes.WaitIsaBus(value.HasValue ? 10 : 1000))
             return;
 
         try
         {
+            // An IT5701 on the same EC only works while the controller is enabled, so drive the fan through its EC curve instead.
+            if (_gigabyteFanCurves != null)
+            {
+                if (value.HasValue)
+                    _gigabyteFanCurves[index].SetDuty(value.Value);
+                else
+                    _gigabyteFanCurves[index].Restore();
+
+                return;
+            }
+
             if (!value.HasValue)
             {
                 RestoreDefaultFanPwmControl(index);
