@@ -25,6 +25,7 @@ using LibreHardwareMonitor.Hardware.Memory;
 using LibreHardwareMonitor.Hardware.Motherboard;
 using LibreHardwareMonitor.Hardware.Network;
 using LibreHardwareMonitor.Hardware.PowerMonitor;
+using LibreHardwareMonitor.Hardware.PresentMon;
 using LibreHardwareMonitor.Hardware.Psu.Corsair;
 using LibreHardwareMonitor.Hardware.Psu.Msi;
 using LibreHardwareMonitor.Hardware.Storage;
@@ -49,6 +50,7 @@ public class Computer : IComputer
     private readonly HardwareCategory _motherboard = new(HardwareCategoryKind.Motherboard);
     private readonly HardwareCategory _network = new(HardwareCategoryKind.Network);
     private readonly HardwareCategory _powerMonitor = new(HardwareCategoryKind.PowerMonitor);
+    private readonly HardwareCategory _presentMon = new(HardwareCategoryKind.PresentMon);
     private readonly HardwareCategory _psu = new(HardwareCategoryKind.Psu);
     private readonly HardwareCategory _storage = new(HardwareCategoryKind.Storage);
 
@@ -70,7 +72,7 @@ public class Computer : IComputer
     public Computer(ISettings settings)
     {
         _settings = settings ?? new Settings();
-        _categories = [_motherboard, _cpu, _memory, _gpu, _powerMonitor, _controller, _storage, _network, _psu, _battery];
+        _categories = [_motherboard, _cpu, _memory, _gpu, _powerMonitor, _controller, _storage, _network, _psu, _battery, _presentMon];
     }
 
     /// <inheritdoc />
@@ -94,6 +96,16 @@ public class Computer : IComputer
                 return list;
             }
         }
+    }
+
+    /// <summary>
+    /// Enables FPS sensors for the foreground application using the installed PresentMon service on Windows x64.
+    /// The service is contacted only when this option is enabled.
+    /// </summary>
+    public bool IsPresentMonEnabled
+    {
+        get => _presentMon.Enabled;
+        set => SetGroupEnabled(_presentMon, value);
     }
 
     /// <inheritdoc />
@@ -545,6 +557,9 @@ public class Computer : IComputer
                 yield return new CorsairPsuGroup(_settings);
                 yield return new MsiPsuGroup(_settings);
                 break;
+            case HardwareCategoryKind.PresentMon:
+                yield return new PresentMonGroup(_settings);
+                break;
             case HardwareCategoryKind.Battery:
                 yield return new BatteryGroup(_settings);
                 break;
@@ -827,7 +842,8 @@ public class Computer : IComputer
         Storage,
         Network,
         Psu,
-        Battery
+        Battery,
+        PresentMon
     }
 
     private sealed class HardwareCategory(HardwareCategoryKind kind)
