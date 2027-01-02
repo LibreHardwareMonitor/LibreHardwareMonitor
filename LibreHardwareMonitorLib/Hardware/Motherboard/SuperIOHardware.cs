@@ -11450,15 +11450,15 @@ internal sealed class SuperIOHardware : Hardware
                         t.Add(new Temperature("CPU", GetNuvotonPeciIndex(superIO)));
                         t.Add(new Temperature("Motherboard", 2));
                         f.Add(new Fan("Chassis Fan #1", 0));
-                        f.Add(new Fan("Radiator Fan #1A", 1));
+                        f.Add(new Fan("Radiator Fan #1", 1));
                         f.Add(new Fan("Chassis Fan #2", 2));
-                        f.Add(new Fan("Radiator Fan #2A", 3));
+                        f.Add(new Fan("Radiator Fan #2", 3));
                         f.Add(new Fan("Water Pump #1", 4));
                         f.Add(new Fan("Water Pump #2", 5));
                         c.Add(new Control("Chassis Fan #1", 0));
-                        c.Add(new Control("Radiator Fan #1A", 1));
+                        c.Add(new Control("Radiator Fan #1", 1));
                         c.Add(new Control("Chassis Fan #2", 2));
-                        c.Add(new Control("Radiator Fan #2A", 3));
+                        c.Add(new Control("Radiator Fan #2", 3));
                         c.Add(new Control("Water Pump #1", 4));
                         c.Add(new Control("Water Pump #2", 5));
 
@@ -17175,7 +17175,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
                         v.Add(new Voltage("Voltage #10", 9, true));
                         v.Add(new Voltage("Chipset #1 1.0V", 10, 1, 1));
-                        v.Add(new Voltage("VDD 1.1V S3 / MC", 11, 1.22f, 1));
+                        v.Add(new Voltage("VDD 1.1V S3 / Memory Controller", 11, 1.22f, 1));
                         v.Add(new Voltage("Voltage #13", 12, true));
                         v.Add(new Voltage("CPU SoC", 13, 0.11f, 1));
                         v.Add(new Voltage("1.8V", 14, 0.11f, 1));
@@ -17286,7 +17286,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #12", 11, true));
                         v.Add(new Voltage("Voltage #13", 12, true));
                         v.Add(new Voltage("Voltage #14", 13, true));
-                        v.Add(new Voltage("VCCD HV1", 14, 0.11f, 1));
+                        v.Add(new Voltage("VCCD High Voltage #1", 14, 0.11f, 1));
                         t.Add(new Temperature("Motherboard", 2));
                         f.Add(new Fan("Chassis Fan #1", 0));
                         f.Add(new Fan("CPU Fan", 1));
@@ -17317,7 +17317,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
                         v.Add(new Voltage("Voltage #10", 9, true));
                         v.Add(new Voltage("Chipset #1 1.0V", 10, 1, 1));
-                        v.Add(new Voltage("VDD 1.1V S3 / MC", 11, 1, 1));
+                        v.Add(new Voltage("VDD 1.1V S3 / Memory Controller", 11, 1, 1));
                         v.Add(new Voltage("Voltage #13", 12, true));
                         v.Add(new Voltage("CPU SoC", 13, 0.11f, 1));
                         v.Add(new Voltage("1.8V", 14, 0.321f, 1));
