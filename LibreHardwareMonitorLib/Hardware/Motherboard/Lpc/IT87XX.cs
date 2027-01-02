@@ -267,7 +267,7 @@ internal class IT87XX : ISuperIO
 
             if (Fans.Length >= 6)
             {
-                if (chip == Chip.IT8665E)
+                if (chip is Chip.IT8665E or Chip.IT8625E)
                 {
                     modes = ReadByte(FAN_TACHOMETER_16BIT_REGISTER_ALT, out valid);
                     if (valid)
