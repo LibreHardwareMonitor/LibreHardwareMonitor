@@ -1176,7 +1176,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("+12V", 0));
                         v.Add(new Voltage("+5V", 1));
                         v.Add(new Voltage("Vcore", 2));
-                        v.Add(new Voltage("CPU VTT", 3));
+                        v.Add(new Voltage("CPU Termination #2", 3));
                         v.Add(new Voltage("DIMM", 4));
                         v.Add(new Voltage("CPU I/O", 5));
                         v.Add(new Voltage("CPU System Agent", 6));
@@ -1379,7 +1379,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VDD2", 4));
                         v.Add(new Voltage("CPU System Agent", 5));
-                        v.Add(new Voltage("CPU AUX", 6, 1, 1));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
                         v.Add(new Voltage("Voltage #8", 7, true));
                         v.Add(new Voltage("+3.3V", 8));
                         v.Add(new Voltage("CPU Termination", 9));
@@ -1424,7 +1424,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VDD2", 4));
                         v.Add(new Voltage("CPU System Agent", 5));
-                        v.Add(new Voltage("CPU AUX", 6, 1, 1));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
                         v.Add(new Voltage("Voltage #8", 7, true));
                         v.Add(new Voltage("+3.3V", 8));
                         v.Add(new Voltage("CPU Termination", 9));
@@ -1462,7 +1462,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("DIMM", 4));
                         v.Add(new Voltage("CPU System Agent", 5));
-                        v.Add(new Voltage("CPU AUX", 6, 1, 1));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
                         v.Add(new Voltage("Voltage #8", 7, true));
                         v.Add(new Voltage("+3.3V", 8));
                         v.Add(new Voltage("CPU Termination", 9));
@@ -1499,7 +1499,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VDD2", 4));
                         v.Add(new Voltage("CPU System Agent", 5));
-                        v.Add(new Voltage("CPU AUX", 6, 1, 1));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
                         v.Add(new Voltage("Voltage #8", 7, true));
                         v.Add(new Voltage("+3.3V", 8));
                         v.Add(new Voltage("CPU Termination", 9));
@@ -1544,7 +1544,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("DIMM", 4));
                         v.Add(new Voltage("CPU System Agent", 5));
-                        v.Add(new Voltage("CPU AUX", 6, 1, 1));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
                         v.Add(new Voltage("Voltage #8", 7, true));
                         v.Add(new Voltage("+3.3V", 8));
                         v.Add(new Voltage("CPU Termination", 9));
@@ -1582,7 +1582,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("DIMM", 4));
                         v.Add(new Voltage("CPU System Agent", 5));
-                        v.Add(new Voltage("CPU AUX", 6, 1, 1));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
                         v.Add(new Voltage("Voltage #8", 7, true));
                         v.Add(new Voltage("+3.3V", 8));
                         v.Add(new Voltage("CPU Termination", 9));
@@ -1625,7 +1625,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("DIMM", 4));
                         v.Add(new Voltage("CPU System Agent", 5));
-                        v.Add(new Voltage("CPU AUX", 6, 1, 1));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
                         v.Add(new Voltage("Voltage #8", 7, true));
                         v.Add(new Voltage("+3.3V", 8));
                         v.Add(new Voltage("CPU Termination", 9));
@@ -1663,7 +1663,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("DIMM", 4));
                         v.Add(new Voltage("CPU System Agent", 5));
-                        v.Add(new Voltage("CPU AUX", 6, 1, 1));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
                         v.Add(new Voltage("Voltage #8", 7, true));
                         v.Add(new Voltage("Voltage #9", 8, true));
                         v.Add(new Voltage("CPU Termination", 9));
@@ -1713,7 +1713,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VDD2", 4));
                         v.Add(new Voltage("CPU System Agent", 5));
-                        v.Add(new Voltage("CPU AUX", 6, 1, 1));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
                         v.Add(new Voltage("Voltage #8", 7, true));
                         v.Add(new Voltage("+3.3V", 8));
                         v.Add(new Voltage("CPU Termination", 9));
@@ -1755,7 +1755,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CPU Socket", 3));
                         v.Add(new Voltage("DIMM", 4));
                         v.Add(new Voltage("Voltage #6", 5, true));
-                        v.Add(new Voltage("CPU AUX", 6, 1, 1));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
                         v.Add(new Voltage("Voltage #8", 7, true));
                         v.Add(new Voltage("+3.3V", 8));
                         v.Add(new Voltage("CPU Termination", 9));
@@ -1810,7 +1810,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VDD2", 4));
                         v.Add(new Voltage("CPU System Agent", 5));
-                        v.Add(new Voltage("CPU AUX", 6, 1, 1));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
                         v.Add(new Voltage("Voltage #8", 7, true));
                         v.Add(new Voltage("+3.3V", 8));
                         v.Add(new Voltage("CPU Termination", 9));
@@ -1859,7 +1859,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("DIMM", 4));
                         v.Add(new Voltage("CPU System Agent", 5));
-                        v.Add(new Voltage("CPU AUX", 6, 1, 1));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
                         v.Add(new Voltage("Voltage #8", 7, true));
                         v.Add(new Voltage("+3.3V", 8));
                         v.Add(new Voltage("CPU Termination", 9));
@@ -1947,7 +1947,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VDD2", 4));
                         v.Add(new Voltage("CPU System Agent", 5));
-                        v.Add(new Voltage("CPU AUX", 6, 1, 1));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
                         v.Add(new Voltage("Voltage #8", 7, true));
                         v.Add(new Voltage("+3.3V", 8));
                         v.Add(new Voltage("CPU Termination", 9));
@@ -2113,7 +2113,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("DIMM", 4));
                         v.Add(new Voltage("CPU System Agent", 5));
-                        v.Add(new Voltage("CPU AUX", 6, 1, 1));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
                         v.Add(new Voltage("Voltage #8", 7, true));
                         v.Add(new Voltage("+3.3V", 8));
                         v.Add(new Voltage("CPU Termination", 9));
@@ -2146,7 +2146,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VDD2", 4));
                         v.Add(new Voltage("CPU System Agent", 5));
-                        v.Add(new Voltage("CPU AUX", 6, 1, 1));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
                         v.Add(new Voltage("Voltage #8", 7, true));
                         v.Add(new Voltage("+3.3V", 8));
                         v.Add(new Voltage("CPU Termination", 9));
@@ -2187,7 +2187,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VDD2", 4));
                         v.Add(new Voltage("Voltage #6", 5, true));
-                        v.Add(new Voltage("CPU AUX", 6, 1, 1));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
                         v.Add(new Voltage("Voltage #8", 7, true));
                         v.Add(new Voltage("+3.3V", 8));
                         v.Add(new Voltage("CPU Termination", 9));
@@ -2229,7 +2229,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VDD2", 4));
                         v.Add(new Voltage("CPU System Agent", 5));
-                        v.Add(new Voltage("CPU AUX", 6, 1, 1));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
                         v.Add(new Voltage("Voltage #8", 7, true));
                         v.Add(new Voltage("+3.3V", 8));
                         v.Add(new Voltage("CPU Termination", 9));
@@ -2274,7 +2274,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("DIMM", 4));
                         v.Add(new Voltage("CPU System Agent", 5));
-                        v.Add(new Voltage("CPU AUX", 6, 1, 1));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
                         v.Add(new Voltage("Voltage #8", 7, true));
                         v.Add(new Voltage("+3.3V", 8));
                         v.Add(new Voltage("CPU Termination", 9));
@@ -3131,7 +3131,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
                         v.Add(new Voltage("Vcore", 4, -1, 2));
                         v.Add(new Voltage("CPU 1.8V", 5, 1, 1));
-                        v.Add(new Voltage("CPU VDD MISC", 6));
+                        v.Add(new Voltage("CPU VDD Misc", 6));
                         v.Add(new Voltage("Voltage #8", 7, true));
                         v.Add(new Voltage("+3.3V", 8));
                         v.Add(new Voltage("CPU Termination", 9));
