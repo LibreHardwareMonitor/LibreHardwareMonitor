@@ -6913,11 +6913,11 @@ internal sealed class SuperIOHardware : Hardware
                         break;
 
                     case Model.W790_AI_TOP: // ITE IT8696E
-                        v.Add(new Voltage("VCCIN", 0));
+                        v.Add(new Voltage("CPU Input", 0));
                         v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
                         v.Add(new Voltage("+12V", 2, 5f, 1));
                         v.Add(new Voltage("+5V", 3, 1.5f, 1));
-                        v.Add(new Voltage("VCCVNN", 4));
+                        v.Add(new Voltage("CPU GPIO", 4));
                         v.Add(new Voltage("PCH +0.82V", 5));
                         v.Add(new Voltage("PCH +1.8V", 6));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
@@ -8306,11 +8306,11 @@ internal sealed class SuperIOHardware : Hardware
 
                     case Model.W790_AI_TOP: // ITE IT87952E
                         v.Add(new Voltage("Voltage #1", 0, true));
-                        v.Add(new Voltage("VCCDHV", 1));
-                        v.Add(new Voltage("VCCINFAON", 2));
+                        v.Add(new Voltage("VCCD High Voltage", 1));
+                        v.Add(new Voltage("CPU Always-On Infrastructure", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
-                        v.Add(new Voltage("VCCFAEHV", 4));
-                        v.Add(new Voltage("VCCFAFIVRA", 5));
+                        v.Add(new Voltage("CPU PCIe/UPI I/O", 4));
+                        v.Add(new Voltage("CPU Analog I/O", 5));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
