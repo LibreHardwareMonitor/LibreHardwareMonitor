@@ -244,8 +244,13 @@ internal class Nct677X : ISuperIO
                 // min value that could be transferred to 16-bit RPM registers
                 _minFanCount = 0x15;
 
-                Voltages = new float?[16];
                 _voltageRegisters = [0x480, 0x481, 0x482, 0x483, 0x484, 0x485, 0x486, 0x487, 0x488, 0x489, 0x48A, 0x48B, 0x48C, 0x48D, 0x48E, 0x48F];
+
+                // These chips have two more inputs: VHIF and VIN10.
+                if (chip is Chip.NCT6796DS or Chip.NCT6799D or Chip.NCT6701D)
+                    _voltageRegisters = [.. _voltageRegisters, 0x470, 0x471];
+
+                Voltages = new float?[_voltageRegisters.Length];
                 _voltageVBatRegister = 0x488;
                 var temperaturesSources = new List<TemperatureSourceData>();
 
@@ -1210,6 +1215,7 @@ internal class Nct677X : ISuperIO
             0x440,
             0x450,
             0x460,
+            0x470,
             0x480,
             0x490,
             0x4B0,
