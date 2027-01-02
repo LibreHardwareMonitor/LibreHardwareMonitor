@@ -928,6 +928,10 @@ internal class Nct677X : ISuperIO
 
                     break;
 
+                case Chip.NCT6791D:
+                case Chip.NCT6792D:
+                case Chip.NCT6793D:
+                case Chip.NCT6795D:
                 case Chip.NCT6796D:
                 case Chip.NCT6796DR:
                 case Chip.NCT6796DS:
@@ -1016,7 +1020,7 @@ internal class Nct677X : ISuperIO
                     if (!_register.TryReadRegister(ts.SourceRegister, out byte rawTemperatureSource))
                         break;
 
-                    source = (SourceNct67Xxd)rawTemperatureSource;
+                    source = (SourceNct67Xxd)(rawTemperatureSource & 0x1F);
                     temperatureSourceMask |= 1L << (byte)source;
 
                     temperature = 0.5f * value;
