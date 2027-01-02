@@ -8479,17 +8479,25 @@ internal sealed class SuperIOHardware : Hardware
                         t.Add(new Temperature("Auxiliary Index #2", 5));
                         //t.Add(new Temperature("Temperature #6", 6));
 
+                        string[] fanNames = model switch
+                        {
+                            Model.AB350_Pro4 or Model.Fatal1ty_AB350_Gaming_K4 or Model.B450_Pro4 or Model.B450_Steel_Legend => ["Chassis #3", "CPU Pump", "Chassis #1", "Chassis #2"],
+                            Model.B450M_Pro4 or Model.B450M_Steel_Legend => ["Chassis #1", "Chassis #2", "CPU Pump", "Chassis #3"],
+                            Model.AB350M_HDV => ["Chassis #1", "Chassis #2", "Fan #4", "Fan #5"],
+                            _ => ["Chassis #1", "CPU Pump", "Chassis #2", "Chassis #3"]
+                        };
+
                         f.Add(new Fan("CPU Fan", 1));
                         c.Add(new Control("CPU Fan", 1));
-                        f.Add(new Fan("CPU Pump", 2));
-                        c.Add(new Control("CPU Pump", 2));
+                        f.Add(new Fan(fanNames[1], 2));
+                        c.Add(new Control(fanNames[1], 2));
 
-                        f.Add(new Fan("Chassis #1", 0));
-                        c.Add(new Control("Chassis #1", 0));
-                        f.Add(new Fan("Chassis #2", 3));
-                        c.Add(new Control("Chassis #2", 3));
-                        f.Add(new Fan("Chassis #3", 4));
-                        c.Add(new Control("Chassis #3", 4));
+                        f.Add(new Fan(fanNames[0], 0));
+                        c.Add(new Control(fanNames[0], 0));
+                        f.Add(new Fan(fanNames[2], 3));
+                        c.Add(new Control(fanNames[2], 3));
+                        f.Add(new Fan(fanNames[3], 4));
+                        c.Add(new Control(fanNames[3], 4));
 
                         break;
 
@@ -8591,20 +8599,20 @@ internal sealed class SuperIOHardware : Hardware
 
                     case Model.X570_Taichi:
                         v.Add(new Voltage("Vcore", 0, 10, 10));
-                        v.Add(new Voltage("Voltage #2", 1, true));
+                        v.Add(new Voltage("+5V", 1, 20, 10));
                         v.Add(new Voltage("AVCC", 2, 34, 34));
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
-                        v.Add(new Voltage("Voltage #5", 4, true));
-                        v.Add(new Voltage("Voltage #6", 5, true));
-                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+12V", 4, 56, 10));
+                        v.Add(new Voltage("CPU SoC", 5));
+                        v.Add(new Voltage("DIMM", 6));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
                         v.Add(new Voltage("CPU Termination", 9));
                         v.Add(new Voltage("Voltage #11", 10, true));
-                        v.Add(new Voltage("Voltage #12", 11, true));
-                        v.Add(new Voltage("Voltage #13", 12, true));
-                        v.Add(new Voltage("Voltage #14", 13, true));
-                        v.Add(new Voltage("Voltage #15", 14, true));
+                        v.Add(new Voltage("VPPM", 11, 3, 1));
+                        v.Add(new Voltage("Auxiliary SoC", 12));
+                        v.Add(new Voltage("CPU VDDP", 13));
+                        v.Add(new Voltage("CPU VDD 1.8V", 14, 1, 1));
 
                         t.Add(new Temperature("Motherboard", 2));
                         t.Add(new Temperature("CPU", 8));
@@ -8628,15 +8636,15 @@ internal sealed class SuperIOHardware : Hardware
 
                         break;
 
-                    case Model.X570_Phantom_Gaming_ITX:
-                        v.Add(new Voltage("+12V", 0));
+                    case Model.X570_Phantom_Gaming_ITX: // NCT6683D: Nct677X multiplies inputs 0, 1 and 4 by 12, 5 and 2, the factors here take that into account
+                        v.Add(new Voltage("Vcore", 0, -20, 24));
                         v.Add(new Voltage("+5V", 1));
-                        v.Add(new Voltage("Vcore", 2));
-                        v.Add(new Voltage("Voltage #1", 3));
-                        v.Add(new Voltage("DIMM", 4));
-                        v.Add(new Voltage("CPU I/O", 5));
-                        v.Add(new Voltage("CPU System Agent", 6));
-                        v.Add(new Voltage("Voltage #2", 7));
+                        v.Add(new Voltage("+12V", 2, 11, 1));
+                        v.Add(new Voltage("CPU VDD 1.8V", 3, 1, 1));
+                        v.Add(new Voltage("DIMM", 4, -12, 24));
+                        v.Add(new Voltage("CPU SoC", 5));
+                        v.Add(new Voltage("VPPM", 6, 1, 1));
+                        v.Add(new Voltage("+3.3V", 7));
                         v.Add(new Voltage("AVCC3", 8));
                         v.Add(new Voltage("CPU Termination", 9));
                         v.Add(new Voltage("VRef", 10));
@@ -8747,7 +8755,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CPU Termination", 9, 1, 1));
                         v.Add(new Voltage("CPU 1.05V", 10, 1, 1));
                         v.Add(new Voltage("Chipset 0.82V", 11, 1, 1));
-                        v.Add(new Voltage("Chipset 1.0V", 12));
+                        v.Add(new Voltage("Chipset 1.05V", 12, 5, 100));
                         v.Add(new Voltage("CPU System Agent", 13, 1, 1));
                         v.Add(new Voltage("+5V Standby", 14, 2.35f, 1));
 
@@ -8794,8 +8802,8 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("DIMM Termination", 9));
                         //v.Add(new Voltage("Voltage #11", 10, true)); // unknown. VIN5 pin
                         v.Add(new Voltage("VPPM", 11, 3, 1));
-                        v.Add(new Voltage("PREM CPU SoC", 12));
-                        v.Add(new Voltage("DIMM Write", 13));
+                        v.Add(new Voltage("Auxiliary SoC", 12));
+                        v.Add(new Voltage("CPU VDDP", 13));
                         v.Add(new Voltage("+1.8V", 14, 1, 1));
                         //v.Add(new Voltage("Voltage #16", 15, true)); // unknown. VIN9 pin
 
@@ -8941,17 +8949,24 @@ internal sealed class SuperIOHardware : Hardware
                         break;
 
                     case Model.B850M_STEEL_LEGEND_WIFI: // NCT6799D
-                        v.Add(new Voltage("Vcore", 0, 10, 10));
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+12V", 1, 56, 10));
                         v.Add(new Voltage("AVCC", 2, 34, 34));
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+5V", 4, 20, 10));
+                        v.Add(new Voltage("+1.05V Standby", 5));
                         v.Add(new Voltage("+3V Standby", 7, 34, 34));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
-                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU Termination", 9, 1, 1));
+                        v.Add(new Voltage("CPU SoC", 10, 1, 1));
+                        v.Add(new Voltage("VDD Misc", 11, 1, 1));
+                        v.Add(new Voltage("+1.8V", 13, 1, 1));
+                        v.Add(new Voltage("DIMM", 14));
 
                         t.Add(new Temperature("CPU Core", 0));
-                        t.Add(new Temperature("CPU", 1));
+                        t.Add(new Temperature("CPU Socket", 1));
                         t.Add(new Temperature("Motherboard", 2));
-                        t.Add(new Temperature("PCH TS10", 9));
+                        t.Add(new Temperature("CPU", 9));
                         t.Add(new Temperature("Thermistor Sensor", 24));
 
                         f.Add(new Fan("CPU Fan #1", 1)); // CPU_FAN1
@@ -8983,7 +8998,7 @@ internal sealed class SuperIOHardware : Hardware
 
                         t.Add(new Temperature("Thermistor Sensor #1", 5)); // Thermistor Sensor 1
                         t.Add(new Temperature("Thermistor Sensor #2", 6)); // Thermistor Sensor 2
-                        t.Add(new Temperature("Thermistor Sensor #3", 8)); // Thermistor Sensor 3
+                        t.Add(new Temperature("Thermistor Sensor #3", 24)); // Thermistor Sensor 3 (0x4A2), TSENSOR in the list is AUXTIN4
 
                         f.Add(new Fan("CPU Fan #1", 1)); // CPU_FAN1
                         f.Add(new Fan("CPU Fan #2", 2)); // CPU_FAN2
@@ -9083,18 +9098,18 @@ internal sealed class SuperIOHardware : Hardware
                         t.Add(new Temperature("CPU (PECI)", 9)); // CPU (PECI)
                         t.Add(new Temperature("Virtual", 10)); // VIRTUAL_TEMP
 
-                        f.Add(new Fan("Chassis Fan #1", 0));
+                        f.Add(new Fan("Fan #1", 0));
                         f.Add(new Fan("CPU Fan #1", 1)); // CPU1
-                        f.Add(new Fan("CPU Fan #2", 2));
-                        f.Add(new Fan("AIO Pump", 3));
+                        f.Add(new Fan("Fan #3", 2));
+                        f.Add(new Fan("Chassis Fan #1", 3));
                         f.Add(new Fan("Chassis Fan #2", 4)); // Chassis2
                         f.Add(new Fan("Fan #6", 5));
                         f.Add(new Fan("Chassis Fan #3", 6));
 
-                        c.Add(new Control("Chassis Fan #1", 0));
+                        c.Add(new Control("Fan #1", 0));
                         c.Add(new Control("CPU Fan #1", 1));
-                        c.Add(new Control("CPU Fan #2", 2));
-                        c.Add(new Control("AIO Pump", 3));
+                        c.Add(new Control("Fan #3", 2));
+                        c.Add(new Control("Chassis Fan #1", 3));
                         c.Add(new Control("Chassis Fan #2", 4));
                         c.Add(new Control("Fan #6", 5));
                         c.Add(new Control("Chassis Fan #3", 6));
