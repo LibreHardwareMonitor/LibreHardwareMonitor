@@ -74,7 +74,7 @@ internal class Nct677X : ISuperIO
     private readonly byte[] _initialFanPwmCommand = new byte[7];
     private readonly bool[] _restoreDefaultFanControlRequired = new bool[7];
 
-    public Nct677X(LpcPort lpcPort, Chip chip, byte revision, ushort port, ISuperIoRegister register, Manufacturer manufacturer)
+    public Nct677X(LpcPort lpcPort, Chip chip, byte revision, ushort port, ISuperIoRegister register, Manufacturer manufacturer, string boardProduct)
     {
         Chip = chip;
         _revision = revision;
@@ -82,9 +82,8 @@ internal class Nct677X : ISuperIO
         _lpcPort = lpcPort;
         _register = register;
 
-        // Some Lenovo NCT6686D firmware applies the configuration only when this
-        // register is cleared. Keep the usual value for every other board.
-        _fanConfigComplete = chip == Chip.NCT6686D && manufacturer == Manufacturer.Lenovo
+        // The ThinkCentre M920x Tiny (board 3135) applies fan settings only when this register is cleared (#2704).
+        _fanConfigComplete = chip == Chip.NCT6686D && manufacturer == Manufacturer.Lenovo && boardProduct == "3135"
             ? (byte)0
             : NCT668X_FAN_CFG_COMPLETE;
 
