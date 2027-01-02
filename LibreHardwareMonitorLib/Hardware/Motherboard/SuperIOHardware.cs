@@ -5256,7 +5256,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("+12V", 2, 5f, 1));
                         v.Add(new Voltage("+5V", 3, 1.5f, 1));
                         v.Add(new Voltage("iGPU VAXG", 4));
-                        v.Add(new Voltage("CPU VNNAON", 5));
+                        v.Add(new Voltage("CPU Always-On Voltage Rail", 5));
                         v.Add(new Voltage("CPU System Agent", 6));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -5293,7 +5293,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("+12V", 2, 5f, 1));
                         v.Add(new Voltage("+5V", 3, 1.5f, 1));
                         v.Add(new Voltage("iGPU VAXG", 4));
-                        v.Add(new Voltage("CPU VNNAON", 5));
+                        v.Add(new Voltage("CPU Always-On Voltage Rail", 5));
                         v.Add(new Voltage("CPU System Agent", 6));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -5324,7 +5324,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("+12V", 2, 5f, 1));
                         v.Add(new Voltage("+5V", 3, 1.5f, 1));
                         v.Add(new Voltage("iGPU VAXG", 4));
-                        v.Add(new Voltage("CPU VNNAON", 5));
+                        v.Add(new Voltage("CPU Always-On Voltage Rail", 5));
                         v.Add(new Voltage("CPU System Agent", 6));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -5363,7 +5363,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("+12V", 2, 5f, 1));
                         v.Add(new Voltage("+5V", 3, 1.5f, 1));
                         v.Add(new Voltage("iGPU VAXG", 4));
-                        v.Add(new Voltage("CPU VNNAON", 5));
+                        v.Add(new Voltage("CPU Always-On Voltage Rail", 5));
                         v.Add(new Voltage("CPU System Agent", 6));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -5396,7 +5396,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("+12V", 2, 5f, 1));
                         v.Add(new Voltage("+5V", 3, 1.5f, 1));
                         v.Add(new Voltage("iGPU VAXG", 4));
-                        v.Add(new Voltage("CPU VNNAON", 5));
+                        v.Add(new Voltage("CPU Always-On Voltage Rail", 5));
                         v.Add(new Voltage("CPU System Agent", 6));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -5425,7 +5425,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("+12V", 2, 5f, 1));
                         v.Add(new Voltage("+5V", 3, 1.5f, 1));
                         v.Add(new Voltage("iGPU VAXG", 4));
-                        v.Add(new Voltage("CPU VNNAON", 5));
+                        v.Add(new Voltage("CPU Always-On Voltage Rail", 5));
                         v.Add(new Voltage("CPU System Agent", 6));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -5457,7 +5457,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("+12V", 2, 5f, 1));
                         v.Add(new Voltage("+5V", 3, 1.5f, 1));
                         v.Add(new Voltage("iGPU VAXG", 4));
-                        v.Add(new Voltage("CPU VNNAON", 5));
+                        v.Add(new Voltage("CPU Always-On Voltage Rail", 5));
                         v.Add(new Voltage("CPU System Agent", 6));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -5482,7 +5482,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("+12V", 2, 5f, 1));
                         v.Add(new Voltage("+5V", 3, 1.5f, 1));
                         v.Add(new Voltage("iGPU VAXG", 4));
-                        v.Add(new Voltage("CPU VNNAON", 5));
+                        v.Add(new Voltage("CPU Always-On Voltage Rail", 5));
                         v.Add(new Voltage("CPU System Agent", 6));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -5513,7 +5513,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("+12V", 2, 5f, 1));
                         v.Add(new Voltage("+5V", 3, 1.5f, 1));
                         v.Add(new Voltage("iGPU VAXG", 4));
-                        v.Add(new Voltage("CPU VNNAON", 5));
+                        v.Add(new Voltage("CPU Always-On Voltage Rail", 5));
                         v.Add(new Voltage("CPU System Agent", 6));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -5546,7 +5546,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("+12V", 2, 5f, 1));
                         v.Add(new Voltage("+5V", 3, 1.5f, 1));
                         v.Add(new Voltage("iGPU VAXG", 4));
-                        v.Add(new Voltage("CPU VNNAON", 5));
+                        v.Add(new Voltage("CPU Always-On Voltage Rail", 5));
                         v.Add(new Voltage("CPU System Agent", 6));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -6913,11 +6913,11 @@ internal sealed class SuperIOHardware : Hardware
                         break;
 
                     case Model.W790_AI_TOP: // ITE IT8696E
-                        v.Add(new Voltage("VCCIN", 0));
+                        v.Add(new Voltage("CPU Input", 0));
                         v.Add(new Voltage("+3.3V", 1, 6.49f, 10));
                         v.Add(new Voltage("+12V", 2, 5f, 1));
                         v.Add(new Voltage("+5V", 3, 1.5f, 1));
-                        v.Add(new Voltage("VCCVNN", 4));
+                        v.Add(new Voltage("CPU GPIO", 4));
                         v.Add(new Voltage("PCH +0.82V", 5));
                         v.Add(new Voltage("PCH +1.8V", 6));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
@@ -7124,11 +7124,11 @@ internal sealed class SuperIOHardware : Hardware
                     case Model.AX370_Gaming_K7: // IT8792E
                     case Model.AX370_Gaming_5: // IT8792E
                         v.Add(new Voltage("Voltage #0", 0));
-                        v.Add(new Voltage("DDR VTT A/B", 1));
+                        v.Add(new Voltage("DIMM Termination A/B", 1));
                         v.Add(new Voltage("Chipset Core", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VDD 1.8V", 4));
-                        v.Add(new Voltage("DDR VPP A/B", 5, 6.49f, 10f));
+                        v.Add(new Voltage("Memory VPP A/B", 5, 6.49f, 10f));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 1f, 1f));
                         v.Add(new Voltage("CMOS Battery", 8, 1f, 1f));
@@ -7148,7 +7148,7 @@ internal sealed class SuperIOHardware : Hardware
                     case Model.X570_AORUS_PRO:
                     case Model.X570_AORUS_ULTRA:
                         v.Add(new Voltage("Voltage #0", 0));
-                        v.Add(new Voltage("DDRVTT AB", 1));
+                        v.Add(new Voltage("DIMM Termination A/B", 1));
                         v.Add(new Voltage("Chipset Core", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VDD 1.8V", 4));
@@ -7174,7 +7174,7 @@ internal sealed class SuperIOHardware : Hardware
                     case Model.B550_AORUS_PRO_AX:
                     case Model.B550_VISION_D:
                         v.Add(new Voltage("Voltage #0", 0));
-                        v.Add(new Voltage("DDRVTT AB", 1));
+                        v.Add(new Voltage("DIMM Termination A/B", 1));
                         v.Add(new Voltage("Chipset Core", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VDD 1.8V", 4));
@@ -7196,7 +7196,7 @@ internal sealed class SuperIOHardware : Hardware
 
                     case Model.X470_AORUS_GAMING_7_WIFI: // ITE IT8792
                         v.Add(new Voltage("Voltage #0", 0, 0, 1));
-                        v.Add(new Voltage("DDR VTT", 1, 0, 1));
+                        v.Add(new Voltage("DIMM Termination", 1, 0, 1));
                         v.Add(new Voltage("Chipset Core", 2, 0, 1));
                         v.Add(new Voltage("Voltage #3", 3, 0, 1));
                         v.Add(new Voltage("CPU VDD 1.8V", 4, 0, 1));
@@ -7219,11 +7219,11 @@ internal sealed class SuperIOHardware : Hardware
 
                     case Model.Z390_AORUS_PRO: // IT879XE
                         v.Add(new Voltage("VCore", 0));
-                        v.Add(new Voltage("DDRVTT AB", 1));
+                        v.Add(new Voltage("DIMM Termination A/B", 1));
                         v.Add(new Voltage("Chipset Core", 2));
                         v.Add(new Voltage("Voltage #3", 3, true));
                         v.Add(new Voltage("VCCIO", 4));
-                        v.Add(new Voltage("DDR VPP", 5, 6.5F, 10));
+                        v.Add(new Voltage("Memory VPP", 5, 6.5F, 10));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 1f, 1f));
                         v.Add(new Voltage("CMOS Battery", 8, 1f, 1f));
@@ -7309,11 +7309,11 @@ internal sealed class SuperIOHardware : Hardware
 
                     case Model.Z170X_DESIGNARE:
                         v.Add(new Voltage("Voltage #1", 0, true));
-                        v.Add(new Voltage("DDR VTT A/B", 1));
+                        v.Add(new Voltage("DIMM Termination A/B", 1));
                         v.Add(new Voltage("PCH Core", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VCCIO", 4));
-                        v.Add(new Voltage("DDR VPP A/B", 5));
+                        v.Add(new Voltage("Memory VPP A/B", 5));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -7324,11 +7324,11 @@ internal sealed class SuperIOHardware : Hardware
                     case Model.Z170X_GAMINGG1:
                     case Model.Z170X_SOC_FORCE:
                         v.Add(new Voltage("Voltage #1", 0, true));
-                        v.Add(new Voltage("DDR VTT A/B", 1));
+                        v.Add(new Voltage("DIMM Termination A/B", 1));
                         v.Add(new Voltage("PCH Core", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VCCIO", 4));
-                        v.Add(new Voltage("DDR VPP A/B", 5));
+                        v.Add(new Voltage("Memory VPP A/B", 5));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -7345,11 +7345,11 @@ internal sealed class SuperIOHardware : Hardware
 
                     case Model.C246_WU4: // ITE IT8792E
                         v.Add(new Voltage("Voltage #1", 0, true));
-                        v.Add(new Voltage("DDR VTT A/B", 1));
+                        v.Add(new Voltage("DIMM Termination A/B", 1));
                         v.Add(new Voltage("PCH Core", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VCCIO", 4));
-                        v.Add(new Voltage("DDR VPP A/B", 5, 6.49f, 10));
+                        v.Add(new Voltage("Memory VPP A/B", 5, 6.49f, 10));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -7369,11 +7369,11 @@ internal sealed class SuperIOHardware : Hardware
                     case Model.Z270X_GAMING_K7: // ITE IT8792E
                     case Model.Z270X_GAMING_SOC: // ITE IT8792E
                         v.Add(new Voltage("Voltage #1", 0, true));
-                        v.Add(new Voltage("DDR VTT A/B", 1));
+                        v.Add(new Voltage("DIMM Termination A/B", 1));
                         v.Add(new Voltage("PCH Core", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VCCIO", 4));
-                        v.Add(new Voltage("DDR VPP A/B", 5, 6.49f, 10));
+                        v.Add(new Voltage("Memory VPP A/B", 5, 6.49f, 10));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -7383,11 +7383,11 @@ internal sealed class SuperIOHardware : Hardware
                     case Model.Z270X_GAMING_7: // ITE IT8792E
                     case Model.Z270X_GAMING_8: // ITE IT8792E
                         v.Add(new Voltage("Voltage #1", 0, true));
-                        v.Add(new Voltage("DDR VTT A/B", 1));
+                        v.Add(new Voltage("DIMM Termination A/B", 1));
                         v.Add(new Voltage("PCH Core", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VCCIO", 4));
-                        v.Add(new Voltage("DDR VPP A/B", 5, 6.49f, 10));
+                        v.Add(new Voltage("Memory VPP A/B", 5, 6.49f, 10));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -7405,11 +7405,11 @@ internal sealed class SuperIOHardware : Hardware
 
                     case Model.Z270X_GAMING_9: // ITE IT8792E
                         v.Add(new Voltage("Voltage #1", 0, true));
-                        v.Add(new Voltage("DDR VTT A/B", 1));
+                        v.Add(new Voltage("DIMM Termination A/B", 1));
                         v.Add(new Voltage("PCH Core", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VCCIO", 4));
-                        v.Add(new Voltage("DDR VPP A/B", 5, 6.49f, 10));
+                        v.Add(new Voltage("Memory VPP A/B", 5, 6.49f, 10));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -7427,11 +7427,11 @@ internal sealed class SuperIOHardware : Hardware
 
                     case Model.Z270X_UD5: // ITE IT8792E
                         v.Add(new Voltage("Voltage #1", 0, true));
-                        v.Add(new Voltage("DDR VTT A/B", 1));
+                        v.Add(new Voltage("DIMM Termination A/B", 1));
                         v.Add(new Voltage("PCH Core", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VCCIO", 4));
-                        v.Add(new Voltage("DDR VPP A/B", 5, 6.49f, 10));
+                        v.Add(new Voltage("Memory VPP A/B", 5, 6.49f, 10));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -7450,11 +7450,11 @@ internal sealed class SuperIOHardware : Hardware
                     case Model.Z370_AORUS_GAMING_5: // ITE IT8792E
                     case Model.Z370_AORUS_GAMING_7: // ITE IT8792E
                         v.Add(new Voltage("Voltage #1", 0, true));
-                        v.Add(new Voltage("DDR VTT A/B", 1));
+                        v.Add(new Voltage("DIMM Termination A/B", 1));
                         v.Add(new Voltage("PCH Core", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VCCIO", 4));
-                        v.Add(new Voltage("DDR VPP A/B", 5, 6.49f, 10));
+                        v.Add(new Voltage("Memory VPP A/B", 5, 6.49f, 10));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -7472,11 +7472,11 @@ internal sealed class SuperIOHardware : Hardware
 
                     case Model.Z370_AORUS_GAMING_7_OP: // ITE IT8792E
                         v.Add(new Voltage("Voltage #1", 0, true));
-                        v.Add(new Voltage("DDR VTT A/B", 1));
+                        v.Add(new Voltage("DIMM Termination A/B", 1));
                         v.Add(new Voltage("PCH Core", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VCCIO", 4));
-                        v.Add(new Voltage("DDR VPP A/B", 5, 6.49f, 10));
+                        v.Add(new Voltage("Memory VPP A/B", 5, 6.49f, 10));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -7497,11 +7497,11 @@ internal sealed class SuperIOHardware : Hardware
                     case Model.Z390_AORUS_ULTRA: // ITE IT8792E
                     case Model.Z390_AORUS_XTREME: // ITE IT8792E
                         v.Add(new Voltage("Voltage #1", 0, true));
-                        v.Add(new Voltage("DDR VTT A/B", 1));
+                        v.Add(new Voltage("DIMM Termination A/B", 1));
                         v.Add(new Voltage("PCH Core", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VCCIO", 4));
-                        v.Add(new Voltage("DDR VPP A/B", 5, 6.49f, 10));
+                        v.Add(new Voltage("Memory VPP A/B", 5, 6.49f, 10));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -7524,7 +7524,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("PCH Core", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VCCIO", 4));
-                        v.Add(new Voltage("DDR VPP A/B", 5, 6.49f, 10));
+                        v.Add(new Voltage("Memory VPP A/B", 5, 6.49f, 10));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -7549,11 +7549,11 @@ internal sealed class SuperIOHardware : Hardware
                     case Model.Z490_AORUS_XTREME: // ITE IT8792E
                     case Model.Z490_VISION_D: // ITE IT8792E
                         v.Add(new Voltage("Voltage #1", 0, true));
-                        v.Add(new Voltage("DDR VTT A/B", 1));
+                        v.Add(new Voltage("DIMM Termination A/B", 1));
                         v.Add(new Voltage("PCH Core", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VCCIO", 4));
-                        v.Add(new Voltage("DDR VPP A/B", 5, 6.49f, 10));
+                        v.Add(new Voltage("Memory VPP A/B", 5, 6.49f, 10));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -7571,11 +7571,11 @@ internal sealed class SuperIOHardware : Hardware
 
                     case Model.W480_VISION_W: // ITE IT8792E
                         v.Add(new Voltage("Voltage #1", 0, true));
-                        v.Add(new Voltage("DDR VTT A/B", 1));
+                        v.Add(new Voltage("DIMM Termination A/B", 1));
                         v.Add(new Voltage("PCH Core", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VCCIO", 4));
-                        v.Add(new Voltage("DDR VPP A/B", 5, 6.49f, 10));
+                        v.Add(new Voltage("Memory VPP A/B", 5, 6.49f, 10));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -7597,7 +7597,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("PCH Core", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VCCIO", 4));
-                        v.Add(new Voltage("DDR VPP A/B", 5, 6.49f, 10));
+                        v.Add(new Voltage("Memory VPP A/B", 5, 6.49f, 10));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -7619,7 +7619,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("PCH +1.8V", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VCCIO", 4));
-                        v.Add(new Voltage("DDR VPP A/B", 5, 6.49f, 10));
+                        v.Add(new Voltage("Memory VPP A/B", 5, 6.49f, 10));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -7637,11 +7637,11 @@ internal sealed class SuperIOHardware : Hardware
 
                     case Model.Z590_AORUS_PRO_AX: // ITE IT87952E
                         v.Add(new Voltage("Voltage #1", 0, true));
-                        v.Add(new Voltage("DDR VTT A/B", 1));
+                        v.Add(new Voltage("DIMM Termination A/B", 1));
                         v.Add(new Voltage("PCH +1.8V", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VCCIO", 4));
-                        v.Add(new Voltage("DDR VPP A/B", 5, 6.49f, 10));
+                        v.Add(new Voltage("Memory VPP A/B", 5, 6.49f, 10));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -7661,11 +7661,11 @@ internal sealed class SuperIOHardware : Hardware
                     case Model.Z590_AORUS_XTREME: // ITE IT87952E
                     case Model.Z590_VISION_D: // ITE IT87952E
                         v.Add(new Voltage("Voltage #1", 0, true));
-                        v.Add(new Voltage("DDR VTT A/B", 1));
+                        v.Add(new Voltage("DIMM Termination A/B", 1));
                         v.Add(new Voltage("PCH +1.8V", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VCCIO", 4));
-                        v.Add(new Voltage("DDR VPP A/B", 5, 6.49f, 10));
+                        v.Add(new Voltage("Memory VPP A/B", 5, 6.49f, 10));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -7683,11 +7683,11 @@ internal sealed class SuperIOHardware : Hardware
 
                     case Model.Z590_AORUS_ULTRA: // ITE IT87952E
                         v.Add(new Voltage("Voltage #1", 0, true));
-                        v.Add(new Voltage("DDR VTT A/B", 1));
+                        v.Add(new Voltage("DIMM Termination A/B", 1));
                         v.Add(new Voltage("PCH +1.8V", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VCCIO", 4));
-                        v.Add(new Voltage("DDR VPP A/B", 5, 6.49f, 10));
+                        v.Add(new Voltage("Memory VPP A/B", 5, 6.49f, 10));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -7705,11 +7705,11 @@ internal sealed class SuperIOHardware : Hardware
 
                     case Model.Z590_VISION_G: // ITE IT87952E
                         v.Add(new Voltage("Voltage #1", 0, true));
-                        v.Add(new Voltage("DDR VTT A/B", 1));
+                        v.Add(new Voltage("DIMM Termination A/B", 1));
                         v.Add(new Voltage("PCH +1.8V", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VCCIO", 4));
-                        v.Add(new Voltage("DDR VPP A/B", 5, 6.49f, 10));
+                        v.Add(new Voltage("Memory VPP A/B", 5, 6.49f, 10));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -7727,7 +7727,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("PCH Core", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VCCIO", 4));
-                        v.Add(new Voltage("DDR VPP A/B/C", 5, 6.49f, 10));
+                        v.Add(new Voltage("Memory VPP A/B/C", 5, 6.49f, 10));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -7747,11 +7747,11 @@ internal sealed class SuperIOHardware : Hardware
                     case Model.TRX40_AORUS_PRO_WIFI: // ITE IT8792E
                     case Model.TRX40_DESIGNARE: // ITE IT8792E
                         v.Add(new Voltage("Voltage #1", 0, true));
-                        v.Add(new Voltage("DDR VPP A/B", 1, 6.49f, 10));
+                        v.Add(new Voltage("Memory VPP A/B", 1, 6.49f, 10));
                         v.Add(new Voltage("Chipset Core", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VDD 1.8V", 4));
-                        v.Add(new Voltage("DDR VPP C/D", 5, 6.49f, 10));
+                        v.Add(new Voltage("Memory VPP C/D", 5, 6.49f, 10));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -7769,11 +7769,11 @@ internal sealed class SuperIOHardware : Hardware
 
                     case Model.TRX40_AORUS_XTREME: // ITE IT8792E
                         v.Add(new Voltage("Voltage #1", 0, true));
-                        v.Add(new Voltage("DDR VPP A/B", 1, 6.49f, 10));
+                        v.Add(new Voltage("Memory VPP A/B", 1, 6.49f, 10));
                         v.Add(new Voltage("Chipset Core", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VDD 1.8V", 4));
-                        v.Add(new Voltage("DDR VPP C/D", 5, 6.49f, 10));
+                        v.Add(new Voltage("Memory VPP C/D", 5, 6.49f, 10));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -7842,11 +7842,11 @@ internal sealed class SuperIOHardware : Hardware
 
                     case Model.X299_AORUS_GAMING: // ITE IT8792E
                         v.Add(new Voltage("Voltage #1", 0, true));
-                        v.Add(new Voltage("DDR VPP A/B", 1, 6.49f, 10));
+                        v.Add(new Voltage("Memory VPP A/B", 1, 6.49f, 10));
                         v.Add(new Voltage("PCH Core", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VCCIO", 4));
-                        v.Add(new Voltage("DDR VPP C/D", 5, 6.49f, 10));
+                        v.Add(new Voltage("Memory VPP C/D", 5, 6.49f, 10));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -8059,11 +8059,11 @@ internal sealed class SuperIOHardware : Hardware
                     case Model.X470_AORUS_GAMING_5_WIFI: // ITE IT8792E
                     case Model.X470_AORUS_ULTRA_GAMING: // ITE IT8792E
                         v.Add(new Voltage("Voltage #1", 0, true));
-                        v.Add(new Voltage("DDR VTT A/B", 1));
+                        v.Add(new Voltage("DIMM Termination A/B", 1));
                         v.Add(new Voltage("Chipset Core", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VDD 1.8V", 4));
-                        v.Add(new Voltage("DDR VPP A/B", 5, 6.49f, 10));
+                        v.Add(new Voltage("Memory VPP A/B", 5, 6.49f, 10));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
@@ -8081,7 +8081,7 @@ internal sealed class SuperIOHardware : Hardware
 
                     case Model.X470_AORUS_GAMING_7_WIFI_50: // ITE IT8792E
                         v.Add(new Voltage("Voltage #1", 0, true));
-                        v.Add(new Voltage("DDR VTT A/B", 1));
+                        v.Add(new Voltage("DIMM Termination A/B", 1));
                         v.Add(new Voltage("Chipset Core", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VDD 1.8V", 4));
@@ -8103,7 +8103,7 @@ internal sealed class SuperIOHardware : Hardware
 
                     case Model.X570_AORUS_PRO_WIFI: // ITE IT8792E
                         v.Add(new Voltage("Voltage #1", 0, true));
-                        v.Add(new Voltage("DDR VTT A/B", 1));
+                        v.Add(new Voltage("DIMM Termination A/B", 1));
                         v.Add(new Voltage("Chipset Core", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VDD 1.8V", 4));
@@ -8306,11 +8306,11 @@ internal sealed class SuperIOHardware : Hardware
 
                     case Model.W790_AI_TOP: // ITE IT87952E
                         v.Add(new Voltage("Voltage #1", 0, true));
-                        v.Add(new Voltage("VCCDHV", 1));
-                        v.Add(new Voltage("VCCINFAON", 2));
+                        v.Add(new Voltage("VCCD High Voltage", 1));
+                        v.Add(new Voltage("CPU Always-On Infrastructure", 2));
                         v.Add(new Voltage("Voltage #4", 3, true));
-                        v.Add(new Voltage("VCCFAEHV", 4));
-                        v.Add(new Voltage("VCCFAFIVRA", 5));
+                        v.Add(new Voltage("CPU PCIe/UPI I/O", 4));
+                        v.Add(new Voltage("CPU Analog I/O", 5));
                         v.Add(new Voltage("Voltage #7", 6, true));
                         v.Add(new Voltage("+3V Standby", 7, 1, 1));
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
