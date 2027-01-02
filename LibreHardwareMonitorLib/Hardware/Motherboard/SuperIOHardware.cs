@@ -6622,14 +6622,14 @@ internal sealed class SuperIOHardware : Hardware
                         // The parameters are extracted from the Biostar app config file.
                         v.Add(new Voltage("Vcore", 0, 0, 1));
                         v.Add(new Voltage("DIMM", 1, 0, 1));
-                        v.Add(new Voltage("+12V", 2, 5, 1)); // Reads higher than it should.
-                        v.Add(new Voltage("+5V", 3, 147, 100)); // Reads higher than it should.
+                        v.Add(new Voltage("+12V", 2, 5, 1));
+                        v.Add(new Voltage("+5V", 3, 147, 100));
                         // Commented because I don't know if it makes sense.
                         //v.Add(new Voltage("VCC ST", 4)); // Reads 4.2V.
                         //v.Add(new Voltage("CPU Input Auxiliary", 5)); // Reads 2.2V.
                         //v.Add(new Voltage("CPU GT", 6)); // Reads 2.6V.
                         //v.Add(new Voltage("+3V Standby", 7, 10, 10)); // Reads 5.8V ?
-                        v.Add(new Voltage("CMOS Battery", 8, 10, 10)); // Reads higher than it should at 3.4V.
+                        v.Add(new Voltage("CMOS Battery", 8, 10, 10));
                         t.Add(new Temperature("System 1", 0));
                         t.Add(new Temperature("System 2", 1)); // Not sure what sensor is this.
                         t.Add(new Temperature("CPU", 2));
