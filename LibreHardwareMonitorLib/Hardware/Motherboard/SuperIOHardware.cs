@@ -27541,7 +27541,20 @@ internal sealed class SuperIOHardware : Hardware
 
                 break;
 
-            case Manufacturer.NZXT when model is Model.N9_X870E && superIO.Chip != Chip.NCT6796DR:
+            case Manufacturer.NZXT when model is Model.N9_X870E && superIO.Chip == Chip.NCT6796DR: // second chip, an NCT5585D
+                v.Add(new Voltage("AVCC", 2, 34, 34));
+                v.Add(new Voltage("+3.3V", 3, 34, 34));
+                v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                for (int i = 0; i < superIO.Temperatures.Length; i++)
+                    t.Add(new Temperature("Temperature #" + (i + 1), i));
+
+                f.Add(new Fan("MOS Fan", 1));
+                c.Add(new Control("MOS Fan", 1));
+
+                break;
+
+            case Manufacturer.NZXT when model is Model.N9_X870E:
                 v.Add(new Voltage("Vcore", 0));
                 v.Add(new Voltage("+12V", 1, 56, 10));
                 v.Add(new Voltage("AVCC", 2, 34, 34));
