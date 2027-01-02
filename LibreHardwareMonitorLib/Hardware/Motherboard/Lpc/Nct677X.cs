@@ -593,6 +593,27 @@ internal class Nct677X : ISuperIO
                 WriteByte(0x1BD, 0x63);
                 WriteByte(0x1BE, 0x64);
                 WriteByte(0x1BF, 0x65);
+
+                if (chip is Chip.NCT6683D or Chip.NCT6686D)
+                {
+                    // Each of the 16 readings at 0x100 - 0x11E is a temperature or a voltage. The BIOS selects its source in 0x1A0 - 0x1AF.
+                    // The ones with a voltage become voltage inputs 14 - 29 and are not read as temperatures, address 0 = not read.
+                    ushort[] voltageReadings = new ushort[16];
+                    for (int i = 0; i < voltageReadings.Length; i++)
+                    {
+                        if (!_register.TryReadRegister((ushort)(0x1A0 + i), out byte monitorSource) || (monitorSource & 0x7F) is < 0x60 or > 0x76)
+                            continue;
+
+                        voltageReadings[i] = (ushort)(0x100 + (i << 1));
+
+                        if (i < _temperaturesSource.Length)
+                            _temperaturesSource[i] = new TemperatureSourceData(null, 0);
+                    }
+
+                    _voltageRegisters = [.. _voltageRegisters, .. voltageReadings];
+                    Voltages = new float?[_voltageRegisters.Length];
+                }
+
                 break;
 
             case Chip.NCT6687DR:
@@ -784,7 +805,7 @@ internal class Nct677X : ISuperIO
 
         for (int i = 0; i < Voltages.Length; i++)
         {
-            if (!_register.TryReadRegister(_voltageRegisters[i], out byte high))
+            if (_voltageRegisters[i] == 0 || !_register.TryReadRegister(_voltageRegisters[i], out byte high))
                 continue;
 
             if (Chip is not Chip.NCT6683D and not Chip.NCT6686D and not Chip.NCT6687D and not Chip.NCT6687DR)
@@ -902,7 +923,7 @@ internal class Nct677X : ISuperIO
                 case Chip.NCT6687DR:
                 case Chip.NCT6686D:
                 case Chip.NCT6683D:
-                    if (TryReadPair(ts.Register, out byte integer668X, out byte fractional668X))
+                    if (ts.Register > 0 && TryReadPair(ts.Register, out byte integer668X, out byte fractional668X))
                         Temperatures[i] = (sbyte)integer668X + 0.5f * (fractional668X >> 7);
 
                     break;
