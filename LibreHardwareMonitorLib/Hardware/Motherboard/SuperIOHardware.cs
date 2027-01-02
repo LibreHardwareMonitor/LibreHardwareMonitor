@@ -10184,20 +10184,6 @@ internal sealed class SuperIOHardware : Hardware
                 break;
 
             case Model.N7_Z890:
-                v.Add(new Voltage("Voltage #1", 0, true));
-                v.Add(new Voltage("Voltage #2", 1, true));
-                v.Add(new Voltage("Voltage #3", 2, true));
-                v.Add(new Voltage("Voltage #4", 3, true));
-                v.Add(new Voltage("Voltage #5", 4, true));
-                v.Add(new Voltage("Voltage #6", 5, true));
-                v.Add(new Voltage("Voltage #7", 6, true));
-                v.Add(new Voltage("Voltage #8", 7, true));
-                v.Add(new Voltage("Voltage #9", 8, true));
-                v.Add(new Voltage("Voltage #10", 9, true));
-                v.Add(new Voltage("Voltage #11", 10, true));
-                v.Add(new Voltage("Voltage #12", 11, true));
-                v.Add(new Voltage("Voltage #13", 12, true));
-                v.Add(new Voltage("Voltage #14", 13, true));
                 v.Add(new Voltage("CPU Input", 18));
                 v.Add(new Voltage("Vcore", 19));
                 v.Add(new Voltage("+5V", 20, 4.02f, 1));
@@ -10230,20 +10216,7 @@ internal sealed class SuperIOHardware : Hardware
                 break;
 
             case Model.N9_Z890:
-                v.Add(new Voltage("Voltage #1", 0, true));
-                v.Add(new Voltage("Voltage #2", 1, true));
-                v.Add(new Voltage("Voltage #3", 2, true));
-                v.Add(new Voltage("Voltage #4", 3, true));
                 v.Add(new Voltage("CPU System Agent", 4, -1, 2));
-                v.Add(new Voltage("Voltage #6", 5, true));
-                v.Add(new Voltage("Voltage #7", 6, true));
-                v.Add(new Voltage("Voltage #8", 7, true));
-                v.Add(new Voltage("Voltage #9", 8, true));
-                v.Add(new Voltage("Voltage #10", 9, true));
-                v.Add(new Voltage("Voltage #11", 10, true));
-                v.Add(new Voltage("Voltage #12", 11, true));
-                v.Add(new Voltage("Voltage #13", 12, true));
-                v.Add(new Voltage("Voltage #14", 13, true));
                 v.Add(new Voltage("Vcore", 19));
                 v.Add(new Voltage("+5V", 20, 4.02f, 1));
                 v.Add(new Voltage("+12V", 21, 11, 1));
