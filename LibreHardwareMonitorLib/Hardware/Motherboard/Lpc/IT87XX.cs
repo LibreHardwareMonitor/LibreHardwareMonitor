@@ -129,7 +129,7 @@ internal class IT87XX : ISuperIO
 
             case Chip.IT8625E:
                 Voltages = new float?[7];
-                Temperatures = new float?[3];
+                Temperatures = new float?[6];
                 Fans = new float?[6];
                 Controls = new float?[6];
                 break;
@@ -267,7 +267,7 @@ internal class IT87XX : ISuperIO
 
             if (Fans.Length >= 6)
             {
-                if (chip == Chip.IT8665E)
+                if (chip is Chip.IT8665E or Chip.IT8625E)
                 {
                     modes = ReadByte(FAN_TACHOMETER_16BIT_REGISTER_ALT, out valid);
                     if (valid)
