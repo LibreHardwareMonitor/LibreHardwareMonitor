@@ -8949,7 +8949,7 @@ internal sealed class SuperIOHardware : Hardware
                 v.Add(new Voltage("DIMM", 4, -1, 2));
                 v.Add(new Voltage("Voltage #6", 5, true));
                 v.Add(new Voltage("CPU SoC", 6));
-                v.Add(new Voltage("VPPM", 7, 1, 1));
+                v.Add(new Voltage("Memory VPP", 7, 1, 1));
                 v.Add(new Voltage("+3.3V", 8));
                 v.Add(new Voltage("Voltage #10", 9, true));
                 v.Add(new Voltage("Voltage #11", 10, true));
@@ -9407,7 +9407,7 @@ internal sealed class SuperIOHardware : Hardware
                 v.Add(new Voltage("DIMM", 3));
                 v.Add(new Voltage("Auxiliary SoC", 4, -1, 2));
                 v.Add(new Voltage("CPU SoC", 5));
-                v.Add(new Voltage("VPPM", 6, 1, 1));
+                v.Add(new Voltage("Memory VPP", 6, 1, 1));
                 v.Add(new Voltage("+3.3V", 7));
                 v.Add(new Voltage("Voltage #9", 8, true));
                 v.Add(new Voltage("Voltage #10", 9, true));
@@ -9442,7 +9442,7 @@ internal sealed class SuperIOHardware : Hardware
                 v.Add(new Voltage("DIMM", 3));
                 v.Add(new Voltage("Voltage #5", 4, true));
                 v.Add(new Voltage("CPU System Agent", 5));
-                v.Add(new Voltage("VPPM", 6, 1, 1));
+                v.Add(new Voltage("Memory VPP", 6, 1, 1));
                 v.Add(new Voltage("CPU PLL", 7));
                 v.Add(new Voltage("+3.3V", 8));
                 v.Add(new Voltage("Voltage #10", 9, true));
@@ -9526,7 +9526,7 @@ internal sealed class SuperIOHardware : Hardware
                 v.Add(new Voltage("DIMM", 3));
                 v.Add(new Voltage("Auxiliary SoC", 4, -1, 2));
                 v.Add(new Voltage("CPU SoC", 5));
-                v.Add(new Voltage("VPPM", 6, 1, 1));
+                v.Add(new Voltage("Memory VPP", 6, 1, 1));
                 v.Add(new Voltage("+3.3V", 7));
                 v.Add(new Voltage("Voltage #9", 8, true));
                 v.Add(new Voltage("Voltage #10", 9, true));
@@ -9557,7 +9557,7 @@ internal sealed class SuperIOHardware : Hardware
                 v.Add(new Voltage("DIMM", 3));
                 v.Add(new Voltage("Auxiliary SoC", 4, -1, 2));
                 v.Add(new Voltage("CPU SoC", 5));
-                v.Add(new Voltage("VPPM", 6, 1, 1));
+                v.Add(new Voltage("Memory VPP", 6, 1, 1));
                 v.Add(new Voltage("+3.3V", 7));
                 v.Add(new Voltage("Voltage #9", 8, true));
                 v.Add(new Voltage("Voltage #10", 9, true));
@@ -9662,7 +9662,7 @@ internal sealed class SuperIOHardware : Hardware
                 v.Add(new Voltage("DIMM", 4, -1, 2));
                 v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
                 v.Add(new Voltage("Voltage #7", 6, true));
-                v.Add(new Voltage("VPPM", 7, 1, 1));
+                v.Add(new Voltage("Memory VPP", 7, 1, 1));
                 v.Add(new Voltage("Voltage #9", 8, true));
                 v.Add(new Voltage("Voltage #10", 9, true));
                 v.Add(new Voltage("Voltage #11", 10, true));
@@ -10291,7 +10291,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("DIMM", 6, 0, 1, 0));
                         v.Add(new Voltage("+3V Standby", 7, 10, 10));
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
-                        v.Add(new Voltage("VPPM", 11, 3, 1));
+                        v.Add(new Voltage("Memory VPP", 11, 3, 1));
                         v.Add(new Voltage("+1.8V", 14, 1, 1));
 
                         t.Add(new Temperature("Motherboard", 2));
@@ -10355,7 +10355,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
                         v.Add(new Voltage("CPU Termination", 9));
                         v.Add(new Voltage("Voltage #11", 10, true));
-                        v.Add(new Voltage("VPPM", 11, 3, 1));
+                        v.Add(new Voltage("Memory VPP", 11, 3, 1));
                         v.Add(new Voltage("Auxiliary SoC", 12));
                         v.Add(new Voltage("CPU VDDP", 13));
                         v.Add(new Voltage("CPU VDD 1.8V", 14, 1, 1));
@@ -10389,7 +10389,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CPU VDD 1.8V", 3, 1, 1));
                         v.Add(new Voltage("DIMM", 4, -12, 24));
                         v.Add(new Voltage("CPU SoC", 5));
-                        v.Add(new Voltage("VPPM", 6, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 6, 1, 1));
                         v.Add(new Voltage("+3.3V", 7));
                         v.Add(new Voltage("AVCC3", 8));
                         v.Add(new Voltage("CPU Termination", 9));
@@ -10547,7 +10547,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CMOS Battery", 8, 1, 1));
                         v.Add(new Voltage("DIMM Termination", 9));
                         //v.Add(new Voltage("Voltage #11", 10, true)); // unknown. VIN5 pin
-                        v.Add(new Voltage("VPPM", 11, 3, 1));
+                        v.Add(new Voltage("Memory VPP", 11, 3, 1));
                         v.Add(new Voltage("Auxiliary SoC", 12));
                         v.Add(new Voltage("CPU VDDP", 13));
                         v.Add(new Voltage("+1.8V", 14, 1, 1));
@@ -10908,7 +10908,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("CPU VCCIO", 11));
                         v.Add(new Voltage("DIMM", 12));
-                        v.Add(new Voltage("DIMM VPP", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("CPU System Agent", 14));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -10975,7 +10975,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("CPU VCCIO", 11));
                         v.Add(new Voltage("DIMM", 12));
-                        v.Add(new Voltage("DIMM VPP", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("CPU System Agent", 14));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -11005,7 +11005,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("Voltage #12", 11, true));
                         v.Add(new Voltage("DIMM", 12));
-                        v.Add(new Voltage("DIMM VPP", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("CPU VCCIO", 14));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -11033,7 +11033,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("Chipset 1.0V", 11));
                         v.Add(new Voltage("DIMM", 12));
-                        v.Add(new Voltage("DIMM VPP", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("Voltage #15", 14, true));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -11066,7 +11066,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("CPU VCCIO", 11));
                         v.Add(new Voltage("DIMM", 12));
-                        v.Add(new Voltage("DIMM VPP", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("CPU System Agent", 14));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -11111,7 +11111,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("CPU VCCIO", 11));
                         v.Add(new Voltage("DIMM", 12));
-                        v.Add(new Voltage("DIMM VPP", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("CPU System Agent", 14));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -11146,7 +11146,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("CPU VCCIO", 11));
                         v.Add(new Voltage("DIMM", 12));
-                        v.Add(new Voltage("DIMM VPP", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("CPU System Agent", 14));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -11208,7 +11208,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("Voltage #12", 11, true));
                         v.Add(new Voltage("DIMM", 12));
-                        v.Add(new Voltage("DIMM VPP", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("CPU System Agent", 14));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -11353,7 +11353,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("CPU VCCIO", 11));
                         v.Add(new Voltage("DIMM", 12));
-                        v.Add(new Voltage("DIMM VPP", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("CPU System Agent", 14));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -11441,7 +11441,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("CPU VCCIO", 11));
                         v.Add(new Voltage("DIMM", 12));
-                        v.Add(new Voltage("DIMM VPP", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("CPU System Agent", 14));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -11474,7 +11474,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("CPU VCCIO", 11));
                         v.Add(new Voltage("DIMM", 12));
-                        v.Add(new Voltage("DIMM VPP", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("CPU System Agent", 14));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -11507,7 +11507,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("CPU VCCIO", 11));
                         v.Add(new Voltage("DIMM", 12));
-                        v.Add(new Voltage("DIMM VPP", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("CPU System Agent", 14));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -11537,7 +11537,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("CPU VCCIO", 11));
                         v.Add(new Voltage("DIMM", 12));
-                        v.Add(new Voltage("DIMM VPP", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("CPU System Agent", 14));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -11571,7 +11571,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("CPU VCCIO", 11));
                         v.Add(new Voltage("DIMM", 12));
-                        v.Add(new Voltage("DIMM VPP", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("CPU System Agent", 14));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -11608,7 +11608,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("CPU VCCIO", 11));
                         v.Add(new Voltage("DIMM", 12));
-                        v.Add(new Voltage("DIMM VPP", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("CPU System Agent", 14));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -11640,7 +11640,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("CPU VCCIO", 11));
                         v.Add(new Voltage("DIMM", 12));
-                        v.Add(new Voltage("DIMM VPP", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("CPU System Agent", 14));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -11681,7 +11681,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("CPU VCCIO", 11));
                         v.Add(new Voltage("DIMM", 12));
-                        v.Add(new Voltage("DIMM VPP", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("CPU System Agent", 14));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -11712,7 +11712,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("CPU VCCIO", 11));
                         v.Add(new Voltage("DIMM", 12));
-                        v.Add(new Voltage("DIMM VPP", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("Voltage #15", 14, true));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -11739,7 +11739,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("CPU VCCIO", 11, 1, 1));
                         v.Add(new Voltage("Chipset", 12));
-                        v.Add(new Voltage("VPPM", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("CPU System Agent", 14));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -11774,7 +11774,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("Voltage #12", 11, true));
                         v.Add(new Voltage("Chipset", 12));
-                        v.Add(new Voltage("VPPM", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("CPU System Agent", 14));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -11809,7 +11809,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("CPU VCCIO", 11, 1, 1));
                         v.Add(new Voltage("Chipset", 12));
-                        v.Add(new Voltage("VPPM", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("CPU System Agent", 14));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -11845,7 +11845,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("Voltage #12", 11, true));
                         v.Add(new Voltage("Chipset", 12));
-                        v.Add(new Voltage("VPPM", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("CPU System Agent", 14));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -11876,7 +11876,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("Voltage #12", 11, true));
                         v.Add(new Voltage("Chipset", 12));
-                        v.Add(new Voltage("VPPM", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("CPU System Agent", 14));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -11907,7 +11907,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("Voltage #12", 11, true));
                         v.Add(new Voltage("Chipset", 12));
-                        v.Add(new Voltage("VPPM", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("CPU System Agent", 14));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -11943,7 +11943,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("CPU VCCIO", 11, 1, 1));
                         v.Add(new Voltage("Chipset", 12));
-                        v.Add(new Voltage("VPPM", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("Voltage #15", 14, true));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -12012,7 +12012,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CPU System Agent", 10, 1, 1));
                         v.Add(new Voltage("CPU VCCIO", 11, 1, 1));
                         v.Add(new Voltage("CPU Input Auxiliary", 12, 1, 1));
-                        v.Add(new Voltage("VPPM", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("Voltage #15", 14, true));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -12050,7 +12050,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CPU System Agent", 10, 1, 1));
                         v.Add(new Voltage("CPU VCCIO", 11, 1, 1));
                         v.Add(new Voltage("CPU Input Auxiliary", 12, 1, 1));
-                        v.Add(new Voltage("VPPM", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("Voltage #15", 14, true));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -12081,7 +12081,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CPU System Agent", 10, 1, 1));
                         v.Add(new Voltage("CPU VCCIO", 11, 1, 1));
                         v.Add(new Voltage("CPU Input Auxiliary", 12, 1, 1));
-                        v.Add(new Voltage("VPPM", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("Voltage #15", 14, true));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -12113,7 +12113,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("CPU VCCIO", 11, 1, 1));
                         v.Add(new Voltage("CPU Input Auxiliary", 12, 1, 1));
-                        v.Add(new Voltage("VPPM", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("Voltage #15", 14, true));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -12216,7 +12216,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("CPU VCCIO", 11, 1, 1));
                         v.Add(new Voltage("Chipset", 12));
-                        v.Add(new Voltage("VPPM", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("CPU System Agent", 14));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -12250,7 +12250,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("CPU VCCIO", 11, 1, 1));
                         v.Add(new Voltage("Chipset", 12));
-                        v.Add(new Voltage("VPPM", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("CPU System Agent", 14));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -12286,7 +12286,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("CPU VCCIO", 11, 1, 1));
                         v.Add(new Voltage("Chipset", 12));
-                        v.Add(new Voltage("VPPM", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("CPU System Agent", 14));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -12347,7 +12347,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CPU System Agent", 10, 1, 1));
                         v.Add(new Voltage("CPU VCCIO", 11, 1, 1));
                         v.Add(new Voltage("CPU Input Auxiliary", 12, 1, 1));
-                        v.Add(new Voltage("VPPM", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("Voltage #15", 14, true));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -12440,7 +12440,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("CPU VCCIO", 11, 1, 1));
                         v.Add(new Voltage("Chipset", 12));
-                        v.Add(new Voltage("VPPM", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("CPU System Agent", 14));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -12480,7 +12480,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CPU System Agent", 10, 1, 1));
                         v.Add(new Voltage("CPU VCCIO", 11, 1, 1));
                         v.Add(new Voltage("CPU Input Auxiliary", 12, 1, 1));
-                        v.Add(new Voltage("VPPM", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("Voltage #15", 14, true));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -12569,7 +12569,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("CPU VCCIO", 11, 1, 1));
                         v.Add(new Voltage("Chipset", 12));
-                        v.Add(new Voltage("VPPM", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("CPU System Agent", 14));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -12618,7 +12618,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("CPU VCCIO", 11, 1, 1));
                         v.Add(new Voltage("Chipset", 12));
-                        v.Add(new Voltage("VPPM", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("CPU System Agent", 14));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -12654,7 +12654,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("CPU VCCIO", 11, 1, 1));
                         v.Add(new Voltage("Chipset", 12));
-                        v.Add(new Voltage("VPPM", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("CPU System Agent", 14));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -12701,7 +12701,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("CPU VCCIO", 11, 1, 1));
                         v.Add(new Voltage("Chipset", 12));
-                        v.Add(new Voltage("VPPM", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("CPU System Agent", 14));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -12766,7 +12766,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CPU System Agent", 10, 1, 1));
                         v.Add(new Voltage("CPU VCCIO", 11, 1, 1));
                         v.Add(new Voltage("CPU Input Auxiliary", 12, 1, 1));
-                        v.Add(new Voltage("VPPM", 13, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 13, 1, 1));
                         v.Add(new Voltage("Voltage #15", 14, true));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
                         AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
@@ -14230,7 +14230,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Vcore", 0));
                         v.Add(new Voltage("CPU System Agent", 5));
                         v.Add(new Voltage("Chipset 0.82V", 6));
-                        v.Add(new Voltage("CPU VNNAON", 10, 3, 1));
+                        v.Add(new Voltage("CPU Always-On Voltage Rail", 10, 3, 1));
                         v.Add(new Voltage("+1.8V", 11, 3, 1));
                         v.Add(new Voltage("CPU VCCIO", 13, 1, 1));
 
@@ -14246,7 +14246,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Vcore", 0));
                         v.Add(new Voltage("CPU System Agent", 5));
                         v.Add(new Voltage("Chipset 0.82V", 6));
-                        v.Add(new Voltage("CPU VNNAON", 10, 3, 1));
+                        v.Add(new Voltage("CPU Always-On Voltage Rail", 10, 3, 1));
                         v.Add(new Voltage("+1.8V", 11, 3, 1));
                         v.Add(new Voltage("CPU VCCIO", 13, 1, 1));
                         f.Add(new Fan("MOS Fan", 1));
@@ -14418,7 +14418,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
                         v.Add(new Voltage("Voltage #10", 9, true));
                         v.Add(new Voltage("Voltage #11", 10, true));
-                        v.Add(new Voltage("VPPM", 11, 3, 1));
+                        v.Add(new Voltage("Memory VPP", 11, 3, 1));
                         v.Add(new Voltage("Voltage #13", 12, true));
                         v.Add(new Voltage("Voltage #14", 13, true));
                         v.Add(new Voltage("CPU VDD 1.8V", 14, 1, 1));
@@ -14450,7 +14450,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
                         v.Add(new Voltage("Voltage #10", 9, true));
                         v.Add(new Voltage("Voltage #11", 10, true));
-                        v.Add(new Voltage("VPPM", 11, 3, 1));
+                        v.Add(new Voltage("Memory VPP", 11, 3, 1));
                         v.Add(new Voltage("Voltage #13", 12, true));
                         v.Add(new Voltage("Voltage #14", 13, true));
                         v.Add(new Voltage("CPU VDD 1.8V", 14, 1, 1));
@@ -14740,7 +14740,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
                         v.Add(new Voltage("Voltage #10", 9, true));
                         v.Add(new Voltage("Voltage #11", 10, true));
-                        v.Add(new Voltage("VPPM", 11, 3, 1));
+                        v.Add(new Voltage("Memory VPP", 11, 3, 1));
                         v.Add(new Voltage("Voltage #13", 12, true));
                         v.Add(new Voltage("Voltage #14", 13, true));
                         v.Add(new Voltage("CPU VDD 1.8V", 14, 1, 1));
@@ -14777,7 +14777,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
                         v.Add(new Voltage("Voltage #10", 9, true));
                         v.Add(new Voltage("Voltage #11", 10, true));
-                        v.Add(new Voltage("VPPM", 11, 3, 1));
+                        v.Add(new Voltage("Memory VPP", 11, 3, 1));
                         v.Add(new Voltage("Voltage #13", 12, true));
                         v.Add(new Voltage("Voltage #14", 13, true));
                         v.Add(new Voltage("CPU VDD 1.8V", 14, 1, 1));
@@ -14837,7 +14837,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
                         v.Add(new Voltage("Voltage #10", 9, true));
                         v.Add(new Voltage("Voltage #11", 10, true));
-                        v.Add(new Voltage("VPPM", 11, 3, 1));
+                        v.Add(new Voltage("Memory VPP", 11, 3, 1));
                         v.Add(new Voltage("Voltage #13", 12, true));
                         v.Add(new Voltage("Voltage #14", 13, true));
                         v.Add(new Voltage("CPU VDD 1.8V", 14, 1, 1));
@@ -14869,7 +14869,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
                         v.Add(new Voltage("Voltage #10", 9, true));
                         v.Add(new Voltage("Voltage #11", 10, true));
-                        v.Add(new Voltage("VPPM", 11, 3, 1));
+                        v.Add(new Voltage("Memory VPP", 11, 3, 1));
                         v.Add(new Voltage("Voltage #13", 12, true));
                         v.Add(new Voltage("Voltage #14", 13, true));
                         v.Add(new Voltage("CPU VDD 1.8V", 14, 1, 1));
@@ -14901,7 +14901,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
                         v.Add(new Voltage("Voltage #10", 9, true));
                         v.Add(new Voltage("Voltage #11", 10, true));
-                        v.Add(new Voltage("VPPM", 11, 3, 1));
+                        v.Add(new Voltage("Memory VPP", 11, 3, 1));
                         v.Add(new Voltage("Voltage #13", 12, true));
                         v.Add(new Voltage("Voltage #14", 13, true));
                         v.Add(new Voltage("CPU VDD 1.8V", 14, 1, 1));
@@ -14930,7 +14930,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
                         v.Add(new Voltage("Voltage #10", 9, true));
                         v.Add(new Voltage("Voltage #11", 10, true));
-                        v.Add(new Voltage("VPPM", 11, 3, 1));
+                        v.Add(new Voltage("Memory VPP", 11, 3, 1));
                         v.Add(new Voltage("Voltage #13", 12, true));
                         v.Add(new Voltage("Voltage #14", 13, true));
                         v.Add(new Voltage("CPU VDD 1.8V", 14, 1, 1));
@@ -14950,7 +14950,7 @@ internal sealed class SuperIOHardware : Hardware
                     case Model.X370_KILLER_SLI:
                     case Model.X370_KILLER_SLI_AC:
                         v.Add(new Voltage("Vcore", 0, 1, 1));
-                        v.Add(new Voltage("VPPM", 1, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 1, 1, 1));
                         v.Add(new Voltage("AVCC", 2, 34, 34));
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
                         v.Add(new Voltage("+12V", 4, 56, 10));
@@ -14983,7 +14983,7 @@ internal sealed class SuperIOHardware : Hardware
                     case Model.X370_PROFESSIONAL_GAMING:
                     case Model.X370_TAICHI:
                         v.Add(new Voltage("Vcore", 0, 1, 1));
-                        v.Add(new Voltage("VPPM", 1, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 1, 1, 1));
                         v.Add(new Voltage("AVCC", 2, 34, 34));
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
                         v.Add(new Voltage("+12V", 4, 56, 10));
@@ -15042,7 +15042,7 @@ internal sealed class SuperIOHardware : Hardware
                     case Model.X470_MASTER_SLI:
                     case Model.X470_MASTER_SLI_AC:
                         v.Add(new Voltage("Vcore", 0, 1, 1));
-                        v.Add(new Voltage("VPPM", 1, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 1, 1, 1));
                         v.Add(new Voltage("AVCC", 2, 34, 34));
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
                         v.Add(new Voltage("+12V", 4, 56, 10));
@@ -15102,7 +15102,7 @@ internal sealed class SuperIOHardware : Hardware
                     case Model.X470_TAICHI:
                     case Model.X470_TAICHI_ULTIMATE:
                         v.Add(new Voltage("Vcore", 0, 1, 1));
-                        v.Add(new Voltage("VPPM", 1, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 1, 1, 1));
                         v.Add(new Voltage("AVCC", 2, 34, 34));
                         v.Add(new Voltage("+3.3V", 3, 34, 34));
                         v.Add(new Voltage("+12V", 4, 56, 10));
@@ -15150,7 +15150,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
                         v.Add(new Voltage("Voltage #10", 9, true));
                         v.Add(new Voltage("Voltage #11", 10, true));
-                        v.Add(new Voltage("VPPM", 11, 3, 1));
+                        v.Add(new Voltage("Memory VPP", 11, 3, 1));
                         v.Add(new Voltage("Auxiliary SoC", 12));
                         v.Add(new Voltage("CPU VDDP", 13));
                         v.Add(new Voltage("CPU VDD 1.8V", 14, 1, 1));
@@ -15188,7 +15188,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
                         v.Add(new Voltage("Voltage #10", 9, true));
                         v.Add(new Voltage("Voltage #11", 10, true));
-                        v.Add(new Voltage("VPPM", 11, 3, 1));
+                        v.Add(new Voltage("Memory VPP", 11, 3, 1));
                         v.Add(new Voltage("Auxiliary SoC", 12));
                         v.Add(new Voltage("CPU VDDP", 13));
                         v.Add(new Voltage("CPU VDD 1.8V", 14, 1, 1));
@@ -15221,7 +15221,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
                         v.Add(new Voltage("Voltage #10", 9, true));
                         v.Add(new Voltage("Voltage #11", 10, true));
-                        v.Add(new Voltage("VPPM", 11, 3, 1));
+                        v.Add(new Voltage("Memory VPP", 11, 3, 1));
                         v.Add(new Voltage("Auxiliary SoC", 12));
                         v.Add(new Voltage("CPU VDDP", 13));
                         v.Add(new Voltage("CPU VDD 1.8V", 14, 1, 1));
@@ -16018,7 +16018,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("CMOS Battery", 8, 34, 34));
                         v.Add(new Voltage("Voltage #10", 9, true));
                         v.Add(new Voltage("Voltage #11", 10, true));
-                        v.Add(new Voltage("VPPM", 11, 3, 1));
+                        v.Add(new Voltage("Memory VPP", 11, 3, 1));
                         v.Add(new Voltage("Auxiliary SoC", 12));
                         v.Add(new Voltage("Voltage #14", 13, true));
                         v.Add(new Voltage("CPU VDD 1.8V", 14, 1, 1));
@@ -16310,7 +16310,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #10", 9, true));
                         v.Add(new Voltage("Voltage #11", 10, true));
                         v.Add(new Voltage("Voltage #12", 11, true));
-                        v.Add(new Voltage("DIMM VPP", 12, 1, 1));
+                        v.Add(new Voltage("Memory VPP", 12, 1, 1));
                         v.Add(new Voltage("+1.05V", 13));
                         v.Add(new Voltage("Voltage #15", 14, true));
                         AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
