@@ -129,7 +129,7 @@ internal class IT87XX : ISuperIO
 
             case Chip.IT8625E:
                 Voltages = new float?[7];
-                Temperatures = new float?[3];
+                Temperatures = new float?[6];
                 Fans = new float?[6];
                 Controls = new float?[6];
                 break;
