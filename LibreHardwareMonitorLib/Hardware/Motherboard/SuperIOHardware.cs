@@ -618,6 +618,2728 @@ internal sealed class SuperIOHardware : Hardware
 
                         break;
 
+                    case Manufacturer.MSI when model is Model.B460M_BOMBER
+                                                 or Model.B460M_PRO
+                                                 or Model.B460M_A_PRO
+                                                 or Model.B460M_X
+                                                 or Model.H410M_BOMBER
+                                                 or Model.H410M_PRO
+                                                 or Model.H410M_PRO_VH
+                                                 or Model.H410M_A_PRO:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Voltage #3", 2, true));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("Vcore", 4, -1, 2));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+
+                        f.Add(new Fan("CPU Fan", 4));
+                        f.Add(new Fan("System Fan #1", 6));
+
+                        c.Add(new Control("CPU Fan", 4));
+                        c.Add(new Control("System Fan #1", 6));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.B460M_PRO_VDH
+                                                 or Model.B460M_PRO_VDH_WIFI
+                                                 or Model.MAG_B460M_BAZOOKA
+                                                 or Model.MAG_B460M_MORTAR
+                                                 or Model.MAG_B460M_MORTAR_WIFI:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("DIMM", 4));
+                        v.Add(new Voltage("CPU I/O", 5));
+                        v.Add(new Voltage("CPU System Agent", 6));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.B560_A_PRO
+                                                 or Model.MAG_B560_TOMAHAWK_WIFI
+                                                 or Model.MAG_B560_TORPEDO:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("CPU I/O #2", 1, -4, 5));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("DIMM", 4));
+                        v.Add(new Voltage("CPU I/O", 5));
+                        v.Add(new Voltage("CPU System Agent", 6));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.B560M_BOMBER
+                                                 or Model.B560M_PLUS
+                                                 or Model.B560M_PRO
+                                                 or Model.B560M_PRO_E
+                                                 or Model.B560M_A_PRO
+                                                 or Model.H510M_BOMBER
+                                                 or Model.H510M_PRO
+                                                 or Model.H510M_PRO_WIFI_6
+                                                 or Model.H510M_PRO_E
+                                                 or Model.H510M_A_PRO:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("CPU I/O #2", 1, -4, 5));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("CPU Socket", 3));
+                        v.Add(new Voltage("DIMM", 4));
+                        v.Add(new Voltage("CPU I/O", 5));
+                        v.Add(new Voltage("CPU System Agent", 6));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 2));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 2));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.B560M_PRO_VDH
+                                                 or Model.B560M_PRO_VDH_WIFI
+                                                 or Model.MAG_B560M_BAZOOKA:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("CPU I/O #2", 1, -4, 5));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("CPU Socket", 3));
+                        v.Add(new Voltage("DIMM", 4));
+                        v.Add(new Voltage("CPU I/O", 5));
+                        v.Add(new Voltage("CPU System Agent", 6));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.H410I_PRO_WIFI
+                                                 or Model.MPG_B460I_GAMING_EDGE_WIFI:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("DIMM", 4));
+                        v.Add(new Voltage("CPU I/O", 5));
+                        v.Add(new Voltage("CPU System Agent", 6));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.H410M_PRO_C:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("DIMM", 4));
+                        v.Add(new Voltage("CPU I/O", 5));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 2));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 2));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.H510I_PRO_WIFI
+                                                 or Model.MPG_B560I_GAMING_EDGE
+                                                 or Model.MPG_B560I_GAMING_EDGE_WIFI:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("CPU I/O #2", 1, -4, 5));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("CPU Socket", 3));
+                        v.Add(new Voltage("DIMM", 4));
+                        v.Add(new Voltage("CPU I/O", 5));
+                        v.Add(new Voltage("CPU System Agent", 6));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.H510M_PLUS
+                                                 or Model.PRO_H410M_B:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("Voltage #2", 1, true));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("CPU Socket", 3));
+                        v.Add(new Voltage("DIMM", 4));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU System Agent", 6));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 2));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 2));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.H510TI_S01
+                                                 or Model.H510TI_S03
+                                                 or Model.H510TI_S05
+                                                 or Model.H510TI_S09:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("CPU I/O #2", 1, -4, 5));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("DIMM", 4));
+                        v.Add(new Voltage("CPU I/O", 5));
+                        v.Add(new Voltage("CPU System Agent", 6));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 2));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 2));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MAG_B460_TOMAHAWK
+                                                 or Model.MAG_B460_TORPEDO
+                                                 or Model.MPG_Z490_GAMING_CARBON_WIFI
+                                                 or Model.MPG_Z490_GAMING_PLUS
+                                                 or Model.Z490_A_PRO:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("DIMM", 4));
+                        v.Add(new Voltage("CPU I/O", 5));
+                        v.Add(new Voltage("CPU System Agent", 6));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+                        f.Add(new Fan("System Fan #6", 7));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+                        c.Add(new Control("System Fan #6", 7));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MAG_B560M_MORTAR
+                                                 or Model.MAG_B560M_MORTAR_WIFI:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("CPU I/O #2", 1, -4, 5));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("DIMM", 4));
+                        v.Add(new Voltage("CPU I/O", 5));
+                        v.Add(new Voltage("CPU System Agent", 6));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MAG_Z490_TOMAHAWK
+                                                 or Model.MPG_Z490_GAMING_EDGE_WIFI:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("DIMM", 4));
+                        v.Add(new Voltage("CPU I/O", 5));
+                        v.Add(new Voltage("CPU System Agent", 6));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+                        f.Add(new Fan("System Fan #6", 7));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+                        c.Add(new Control("System Fan #6", 7));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MAG_Z590_TOMAHAWK_WIFI
+                                                 or Model.MAG_Z590_TORPEDO
+                                                 or Model.MPG_Z590_CARBON_EK_X
+                                                 or Model.MPG_Z590_GAMING_CARBON_WIFI
+                                                 or Model.MPG_Z590_GAMING_EDGE_WIFI
+                                                 or Model.MPG_Z590_GAMING_FORCE
+                                                 or Model.MPG_Z590_GAMING_PLUS:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("CPU I/O #2", 1, -4, 5));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("DIMM", 4));
+                        v.Add(new Voltage("CPU I/O", 5));
+                        v.Add(new Voltage("CPU System Agent", 6));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+                        f.Add(new Fan("System Fan #6", 7));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+                        c.Add(new Control("System Fan #6", 7));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MEG_Z490_UNIFY:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("DIMM", 4));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+                        t.Add(new Temperature("PCIe Slot #1", 5));
+                        t.Add(new Temperature("M.2", 6));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+                        f.Add(new Fan("System Fan #6", 7));
+                        f.Add(new Fan("VRM MOS Fan", 8));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+                        c.Add(new Control("System Fan #6", 7));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MEG_Z490I_UNIFY:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("CPU Termination #2", 3));
+                        v.Add(new Voltage("DIMM", 4));
+                        v.Add(new Voltage("CPU I/O", 5));
+                        v.Add(new Voltage("CPU System Agent", 6));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("VRM MOS Fan", 3));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("VRM MOS Fan", 3));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MEG_Z590_ACE
+                                                 or Model.MEG_Z590_ACE_GOLD_EDITION
+                                                 or Model.MEG_Z590_UNIFY
+                                                 or Model.Z590_PRO_WIFI
+                                                 or Model.Z590_A_PRO:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("CPU I/O #2", 1, -4, 5));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("DIMM", 4));
+                        v.Add(new Voltage("CPU I/O", 5));
+                        v.Add(new Voltage("CPU System Agent", 6));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+                        f.Add(new Fan("System Fan #6", 7));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+                        c.Add(new Control("System Fan #6", 7));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MPG_Z490M_GAMING_EDGE_WIFI:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("DIMM", 4));
+                        v.Add(new Voltage("CPU I/O", 5));
+                        v.Add(new Voltage("CPU System Agent", 6));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.Z590_PLUS
+                                                 or Model.Z590_S01:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("CPU I/O #2", 1, -4, 5));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("CPU Socket", 3));
+                        v.Add(new Voltage("DIMM", 4));
+                        v.Add(new Voltage("CPU I/O", 5));
+                        v.Add(new Voltage("CPU System Agent", 6));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.B660M_BOMBER_DDR4
+                                                 or Model.B660M_PLUS_DDR4
+                                                 or Model.H610M_BOMBER_DDR4
+                                                 or Model.MB_SI_H610V3
+                                                 or Model.PRO_B660M_E_DDR4
+                                                 or Model.PRO_H610M_B_DDR4
+                                                 or Model.PRO_H610M_G_DDR4
+                                                 or Model.PRO_H610M_G_WIFI_DDR4:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Voltage #3", 2, true));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("Vcore", 4, -1, 2));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 4));
+                        f.Add(new Fan("System Fan #1", 6));
+
+                        c.Add(new Control("CPU Fan", 4));
+                        c.Add(new Control("System Fan #1", 6));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.B760_GAMING_PLUS_WIFI
+                                                 or Model.PRO_B760_P_WIFI
+                                                 or Model.PRO_B760_VC
+                                                 or Model.PRO_B760_VC_WIFI_7_BULK
+                                                 or Model.PRO_B760_VC_WIFI
+                                                 or Model.PRO_B760_VC_WIFI_II
+                                                 or Model.PRO_B760_VC_WIFI_III
+                                                 or Model.PRO_B760_VC_WIFI_II_MIA_WHITE
+                                                 or Model.PRO_B760_VC_WIFI_IV
+                                                 or Model.Z790_GAMING_PRO_WIFI:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("CPU VDD2", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.B760M_BOMBER
+                                                 or Model.B760M_BOMBER_WIFI
+                                                 or Model.B760M_X
+                                                 or Model.PRO_B760M_B
+                                                 or Model.PRO_B760M_G
+                                                 or Model.PRO_B760M_P:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("CPU VDD2", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.B760M_BOMBER_DDR4
+                                                 or Model.PRO_B660M_B_DDR4
+                                                 or Model.PRO_B660M_G_DDR4
+                                                 or Model.PRO_B760M_G_DDR4
+                                                 or Model.PRO_B760M_G_WIFI_DDR4
+                                                 or Model.PRO_B760M_P_DDR4
+                                                 or Model.PRO_H610M_E_DDR4:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("DIMM", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.B760M_GAMING_PLUS_WIFI
+                                                 or Model.MAG_B660M_MORTAR
+                                                 or Model.MAG_B660M_MORTAR_WIFI
+                                                 or Model.PRO_B660M_A
+                                                 or Model.PRO_B660M_A_WIFI
+                                                 or Model.PRO_B760M_A_WIFI:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("CPU VDD2", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.B760M_GAMING_PLUS_WIFI_DDR4_II
+                                                 or Model.MAG_B660M_BAZOOKA_DDR4
+                                                 or Model.MAG_B660M_MORTAR_DDR4
+                                                 or Model.MAG_B660M_MORTAR_WIFI_DDR4
+                                                 or Model.PRO_B660M_A_CEC_WIFI_DDR4
+                                                 or Model.PRO_B660M_A_DDR4
+                                                 or Model.PRO_B660M_A_WIFI_DDR4
+                                                 or Model.PRO_B660M_VC_WIFI_DDR4
+                                                 or Model.PRO_B760M_A_DDR4
+                                                 or Model.PRO_B760M_A_DDR4_II
+                                                 or Model.PRO_B760M_A_WIFI_DDR4
+                                                 or Model.PRO_B760M_A_WIFI_DDR4_II:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("DIMM", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MAG_B660_TOMAHAWK_WIFI_DDR4
+                                                 or Model.MAG_B760_TOMAHAWK_WIFI_DDR4
+                                                 or Model.PRO_B660_A_DDR4
+                                                 or Model.PRO_B760_P_DDR4
+                                                 or Model.PRO_B760_P_WIFI_DDR4:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("DIMM", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MAG_B660M_MORTAR_MAX_WIFI_DDR4
+                                                 or Model.MAG_B760M_MORTAR_DDR4
+                                                 or Model.MAG_B760M_MORTAR_WIFI_DDR4
+                                                 or Model.PRO_Z690_P_DDR4:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("DIMM", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MAG_B760_TOMAHAWK_WIFI:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("DIMM", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("Voltage #9", 8, true));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MAG_B760M_MORTAR
+                                                 or Model.MAG_B760M_MORTAR_II
+                                                 or Model.MAG_B760M_MORTAR_MAX_WIFI
+                                                 or Model.MAG_B760M_MORTAR_WIFI
+                                                 or Model.MAG_B760M_MORTAR_WIFI_II
+                                                 or Model.PRO_Z790_S_WIFI
+                                                 or Model.PRO_Z790_VC_WIFI
+                                                 or Model.PRO_Z790_VC_WIFI_II
+                                                 or Model.PRO_Z790_VC_WIFI_MIA_WHITE
+                                                 or Model.Z790_S01
+                                                 or Model.Z790MPOWER:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("CPU VDD2", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MAG_H670_TOMAHAWK_WIFI_DDR4
+                                                 or Model.PRO_Z690_A
+                                                 or Model.PRO_Z690_A_DDR4
+                                                 or Model.PRO_Z690_A_WIFI
+                                                 or Model.PRO_Z690_A_WIFI_DDR4:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("CPU Socket", 3));
+                        v.Add(new Voltage("DIMM", 4));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("VRM MOS", 1));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("System / CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+                        f.Add(new Fan("System Fan #6", 7));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+                        c.Add(new Control("System Fan #6", 7));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MAG_Z690_TOMAHAWK_WIFI
+                                                 or Model.MAG_Z690_TORPEDO
+                                                 or Model.MAG_Z790_TOMAHAWK_MAX_WIFI
+                                                 or Model.MAG_Z790_TOMAHAWK_WIFI
+                                                 or Model.MPG_Z690_CARBON_EK_X
+                                                 or Model.MPG_Z690_CARBON_WIFI
+                                                 or Model.MPG_Z690_EDGE_WIFI
+                                                 or Model.MPG_Z690_FORCE_WIFI
+                                                 or Model.MPG_Z790_EDGE_WIFI
+                                                 or Model.PRO_Z790_A_MAX_WIFI
+                                                 or Model.PRO_Z790_A_WIFI
+                                                 or Model.PRO_Z790_P
+                                                 or Model.PRO_Z790_P_WIFI
+                                                 or Model.Z790_GAMING_PLUS_WIFI7
+                                                 or Model.Z790_GAMING_PLUS_WIFI:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("CPU VDD2", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+                        f.Add(new Fan("System Fan #6", 7));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+                        c.Add(new Control("System Fan #6", 7));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MAG_Z690_TOMAHAWK_WIFI_DDR4
+                                                 or Model.MAG_Z790_TOMAHAWK_WIFI_DDR4
+                                                 or Model.MPG_Z690_EDGE_TI_WIFI_DDR4
+                                                 or Model.MPG_Z690_EDGE_WIFI_DDR4
+                                                 or Model.MPG_Z790_EDGE_WIFI_DDR4
+                                                 or Model.PRO_Z790_A_WIFI_DDR4
+                                                 or Model.PRO_Z790_P_DDR4
+                                                 or Model.PRO_Z790_P_WIFI_DDR4:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("DIMM", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+                        f.Add(new Fan("System Fan #6", 7));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+                        c.Add(new Control("System Fan #6", 7));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MEG_Z690_UNIFY:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("CPU VDD2", 4));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+                        t.Add(new Temperature("Thermistor Sensor #1", 5));
+                        t.Add(new Temperature("Thermistor Sensor #2", 6));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+                        f.Add(new Fan("System Fan #6", 7));
+                        f.Add(new Fan("Water Flow", 8));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+                        c.Add(new Control("System Fan #6", 7));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MEG_Z690I_UNIFY
+                                                 or Model.MPG_Z790I_EDGE_WIFI:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("CPU VDD2", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("VRM MOS Fan", 3));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("VRM MOS Fan", 3));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MEG_Z790_ACE:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("CPU VDD2", 4));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+                        t.Add(new Temperature("Thermistor Sensor #1", 5));
+                        t.Add(new Temperature("Thermistor Sensor #2", 6));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan #1", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+                        f.Add(new Fan("Pump Fan #2", 8));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan #1", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MEG_Z790_ACE_MAX:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("CPU VDD2", 4));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+                        t.Add(new Temperature("Thermistor Sensor #1", 5));
+                        t.Add(new Temperature("Thermistor Sensor #2", 6));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan #1", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+                        f.Add(new Fan("Pump Fan #2", 8));
+                        f.Add(new Fan("EZ-Connect Fan", 9));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan #1", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MEG_Z790_GODLIKE:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("CPU VDD2", 4));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+                        t.Add(new Temperature("Thermistor Sensor #1", 5));
+                        t.Add(new Temperature("Thermistor Sensor #2", 6));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan #1", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+                        f.Add(new Fan("System Fan #6", 7));
+                        f.Add(new Fan("Pump Fan #2", 8));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan #1", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+                        c.Add(new Control("System Fan #6", 7));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MPG_B760I_EDGE_WIFI_DDR4:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("DIMM", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MPG_Z790_CARBON_MAX_WIFI_II
+                                                 or Model.MPG_Z790_CARBON_WIFI_II:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("CPU VDD2", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+                        f.Add(new Fan("EZ-Connect Fan", 9));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MPG_Z790_CARBON_WIFI:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("CPU VDD2", 4));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MPG_Z790_EDGE_MH_EDITION
+                                                 or Model.MPG_Z790_EDGE_MONSTER_HUNTER_EDITION
+                                                 or Model.MPG_Z790_EDGE_TI_MAX_WIFI:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("CPU VDD2", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+                        f.Add(new Fan("System Fan #6", 7));
+                        f.Add(new Fan("EZ-Connect Fan", 8));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+                        c.Add(new Control("System Fan #6", 7));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.PRO_B660M_P_DDR4
+                                                 or Model.PRO_B660M_P_WIFI_DDR4
+                                                 or Model.PRO_H610M_S_DDR4:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("DIMM", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("CPU Auxiliary", 6, 1, 1));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 2));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 2));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.A520M_PRO
+                                                 or Model.A520M_PRO_VH
+                                                 or Model.A520M_A_PRO
+                                                 or Model.B550M_PRO
+                                                 or Model.B550M_A_PRO
+                                                 or Model.MAG_A520M_VECTOR_WIFI:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                        v.Add(new Voltage("DIMM", 3, 1, 1));
+                        v.Add(new Voltage("Vcore", 4, -1, 2));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("Chipset", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+                        t.Add(new Temperature("PCIe", 5));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 2));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 2));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.B450M_A_PRO_MAX_II:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("Vcore", 4, -1, 2));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 2));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 2));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.B550_GAMING_WIFI
+                                                 or Model.MEG_B550_UNIFY
+                                                 or Model.MEG_B550_UNIFY_X
+                                                 or Model.MPG_B550_GAMING_CARBON_WIFI:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                        v.Add(new Voltage("DIMM", 3, 1, 1));
+                        v.Add(new Voltage("Vcore", 4, -1, 2));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("Chipset", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+                        t.Add(new Temperature("PCIe", 5));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+                        f.Add(new Fan("System Fan #6", 7));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+                        c.Add(new Control("System Fan #6", 7));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.B550M_PRO_DASH:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                        v.Add(new Voltage("DIMM", 3, 1, 1));
+                        v.Add(new Voltage("Vcore", 4, -1, 2));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("CPU Socket", 4));
+                        t.Add(new Temperature("PCIe Slot #1", 5));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.B550M_PRO_VDH
+                                                 or Model.B550M_PRO_VDH_WIFI6
+                                                 or Model.B550M_PRO_VDH_WIFI
+                                                 or Model.B550M_PRO_VDH_WIFI_CEC
+                                                 or Model.MAG_B550M_BAZOOKA
+                                                 or Model.PRO_B550M_VC_WIFI:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                        v.Add(new Voltage("DIMM", 3, 1, 1));
+                        v.Add(new Voltage("Vcore", 4, -1, 2));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("Chipset", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+                        t.Add(new Temperature("PCIe", 5));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MAG_B550_TOMAHAWK
+                                                 or Model.MAG_B550_TOMAHAWK_MAX_WIFI
+                                                 or Model.MAG_B550_TORPEDO
+                                                 or Model.MPG_B550_GAMING_EDGE_WIFI:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                        v.Add(new Voltage("DIMM", 3, 1, 1));
+                        v.Add(new Voltage("Vcore", 4, -1, 2));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("Chipset", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+                        t.Add(new Temperature("PCIe Slot #1", 5));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+                        f.Add(new Fan("System Fan #6", 7));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+                        c.Add(new Control("System Fan #6", 7));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MAG_B550M_MORTAR
+                                                 or Model.MAG_B550M_MORTAR_MAX
+                                                 or Model.MAG_B550M_MORTAR_MAX_WIFI
+                                                 or Model.MAG_B550M_MORTAR_WIFI:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                        v.Add(new Voltage("DIMM", 3, 1, 1));
+                        v.Add(new Voltage("Vcore", 4, -1, 2));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("Chipset", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+                        t.Add(new Temperature("PCIe Slot #1", 5));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MEG_X570S_ACE_MAX:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                        v.Add(new Voltage("DIMM", 3, 1, 1));
+                        v.Add(new Voltage("Vcore", 4, -1, 2));
+                        v.Add(new Voltage("CPU VDDP", 5));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("Chipset", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+                        f.Add(new Fan("System Fan #6", 7));
+                        f.Add(new Fan("Water Flow", 9));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+                        c.Add(new Control("System Fan #6", 7));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MPG_B550I_GAMING_EDGE_MAX_WIFI
+                                                 or Model.MPG_B550I_GAMING_EDGE_WIFI:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                        v.Add(new Voltage("DIMM", 3, 1, 1));
+                        v.Add(new Voltage("Vcore", 4, -1, 2));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("Chipset", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+                        t.Add(new Temperature("PCIe", 5));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("Chipset Fan", 3));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("Chipset Fan", 3));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MPG_X570S_CARBON_MAX_WIFI:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                        v.Add(new Voltage("DIMM", 3, 1, 1));
+                        v.Add(new Voltage("Vcore", 4, -1, 2));
+                        v.Add(new Voltage("CPU VDDP", 5));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("Chipset", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+                        f.Add(new Fan("System Fan #6", 7));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+                        c.Add(new Control("System Fan #6", 7));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MPG_X570S_EDGE_MAX_WIFI:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                        v.Add(new Voltage("DIMM", 3, 1, 1));
+                        v.Add(new Voltage("Vcore", 4, -1, 2));
+                        v.Add(new Voltage("Chipset", 5));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("Chipset", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+                        f.Add(new Fan("System Fan #6", 7));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+                        c.Add(new Control("System Fan #6", 7));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.B650_GAMING_PLUS
+                                                 or Model.B650_GAMING_PLUS_WIFI
+                                                 or Model.PRO_B650_S
+                                                 or Model.PRO_B650_S_WIFI:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                        v.Add(new Voltage("DIMM", 3, 1, 1));
+                        v.Add(new Voltage("Vcore", 4, -1, 2));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("Chipset", 3));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.B650M_APE_WIFI
+                                                 or Model.B650M_PROJECT_ZERO:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                        v.Add(new Voltage("DIMM", 3, 1, 1));
+                        v.Add(new Voltage("Vcore", 4, -1, 2));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("Chipset", 3));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.B650M_BOMBER_WIFI:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                        v.Add(new Voltage("DIMM", 3, 1, 1));
+                        v.Add(new Voltage("Vcore", 4, -1, 2));
+                        v.Add(new Voltage("CPU 1.8V", 5, 1, 1));
+                        v.Add(new Voltage("CPU VDDP", 6));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("Chipset", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.B650_TOMAHAWK_WIFI
+                                                 or Model.MPG_B650_EDGE_WIFI
+                                                 or Model.PRO_B650_A_WIFI:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                        v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
+                        v.Add(new Voltage("Vcore", 4, -1, 2));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("Chipset", 3));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+                        f.Add(new Fan("System Fan #6", 7));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+                        c.Add(new Control("System Fan #6", 7));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MAG_B650M_MORTAR
+                                                 or Model.MAG_B650M_MORTAR_WIFI:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                        v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
+                        v.Add(new Voltage("Vcore", 4, -1, 2));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("Chipset", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MAG_X670E_TOMAHAWK_WIFI
+                                                 or Model.PRO_X670_P_WIFI
+                                                 or Model.X670E_GAMING_PLUS_WIFI:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                        v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
+                        v.Add(new Voltage("Vcore", 4, -1, 2));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("Chipset #1", 3));
+                        t.Add(new Temperature("Chipset #2", 5));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+                        f.Add(new Fan("System Fan #6", 7));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+                        c.Add(new Control("System Fan #6", 7));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MEG_X670E_ACE:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                        v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
+                        v.Add(new Voltage("Vcore", 4, -1, 2));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("Chipset #1", 3));
+                        t.Add(new Temperature("Chipset #2", 5));
+                        t.Add(new Temperature("Thermistor Sensor #1", 6));
+                        t.Add(new Temperature("Thermistor Sensor #2", 7));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan #1", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+                        f.Add(new Fan("Pump Fan #2", 8));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan #1", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MPG_B650_CARBON_WIFI:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                        v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
+                        v.Add(new Voltage("Vcore", 4, -1, 2));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("Chipset", 3));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MPG_B650I_EDGE_WIFI:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                        v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
+                        v.Add(new Voltage("Vcore", 4, -1, 2));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("Chipset", 3));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("Chipset Fan", 3));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("Chipset Fan", 3));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.MPG_X670E_CARBON_WIFI:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                        v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
+                        v.Add(new Voltage("Vcore", 4, -1, 2));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("Chipset #1", 3));
+                        t.Add(new Temperature("Chipset #2", 5));
+                        t.Add(new Temperature("Thermistor Sensor #1", 6));
+                        t.Add(new Temperature("Thermistor Sensor #2", 7));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.PRO_A620M_E
+                                                 or Model.PRO_A620M_E_II
+                                                 or Model.PRO_B650M_B:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                        v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
+                        v.Add(new Voltage("Vcore", 4, -1, 2));
+                        v.Add(new Voltage("CPU 1.8V", 5, 1, 1));
+                        v.Add(new Voltage("CPU VDD Misc", 6));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("Chipset", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.PRO_B650_P_WIFI
+                                                 or Model.PRO_B650_VC_WIFI:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                        v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
+                        v.Add(new Voltage("Vcore", 4, -1, 2));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.PRO_B650M_A
+                                                 or Model.PRO_B650M_A_WIFI
+                                                 or Model.PRO_B650M_P:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                        v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
+                        v.Add(new Voltage("Vcore", 4, -1, 2));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("Chipset", 3));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.H810M_GAMING_WIFI6E
+                                                 or Model.PRO_H810M_B
+                                                 or Model.PRO_H810M_B_WIFI6E
+                                                 or Model.PRO_H810M_E
+                                                 or Model.PRO_H810M_E_WIFI6E:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("CPU VDD2", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("CPU Always-On Voltage Rail", 6));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+                        c.Add(new Control("System Fan #2", 2));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.PRO_H810I_WIFI:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("CPU VDD2", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("CPU Always-On Voltage Rail", 6));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("Pump Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("Pump Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+
+                        break;
+
+                    case Manufacturer.MSI when model is Model.PRO_H810M_C_EX:
+                        v.Add(new Voltage("+12V", 0));
+                        v.Add(new Voltage("+5V", 1));
+                        v.Add(new Voltage("Vcore", 2));
+                        v.Add(new Voltage("Voltage #4", 3, true));
+                        v.Add(new Voltage("CPU VDD2", 4));
+                        v.Add(new Voltage("CPU System Agent", 5));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("Voltage #8", 7, true));
+                        v.Add(new Voltage("+3.3V", 8));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("VRef", 10));
+                        v.Add(new Voltage("+3V Standby", 11));
+                        v.Add(new Voltage("AVSB", 12));
+                        v.Add(new Voltage("CMOS Battery", 13));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("System", 1));
+                        t.Add(new Temperature("VRM MOS", 2));
+                        t.Add(new Temperature("PCH", 3));
+                        t.Add(new Temperature("CPU Socket", 4));
+
+                        f.Add(new Fan("CPU Fan", 0));
+                        f.Add(new Fan("System Fan #1", 1));
+
+                        c.Add(new Control("CPU Fan", 0));
+                        c.Add(new Control("System Fan #1", 1));
+
+                        break;
+
                     default:
                         v.Add(new Voltage("+12V", 0));
                         v.Add(new Voltage("+5V", 1));
@@ -665,6 +3387,911 @@ internal sealed class SuperIOHardware : Hardware
 
                         break;
                 }
+
+                break;
+
+            case Chip.NCT6687DR when model is Model.B860_GAMING_PLUS_WIFI
+                                      or Model.MAG_B860M_MORTAR
+                                      or Model.MAG_B860M_MORTAR_WIFI:
+                v.Add(new Voltage("+12V", 0));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("Vcore", 2));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("CPU VDD2", 4));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("CPU Termination", 9));
+                v.Add(new Voltage("VRef", 10));
+                v.Add(new Voltage("+3V Standby", 11));
+                v.Add(new Voltage("AVSB", 12));
+                v.Add(new Voltage("CMOS Battery", 13));
+
+                t.Add(new Temperature("CPU Core", 0));
+                t.Add(new Temperature("System", 1));
+                t.Add(new Temperature("VRM MOS", 2));
+                t.Add(new Temperature("PCH", 3));
+                t.Add(new Temperature("CPU Socket", 4));
+
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("Pump Fan", 1));
+                f.Add(new Fan("EZ-Connect Fan", 3));
+                f.Add(new Fan("System Fan #1", 10));
+                f.Add(new Fan("System Fan #2", 11));
+                f.Add(new Fan("System Fan #3", 12));
+                f.Add(new Fan("System Fan #4", 13));
+
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("Pump Fan", 1));
+                c.Add(new Control("EZ-Connect Fan", 3));
+                c.Add(new Control("System Fan #1", 10));
+                c.Add(new Control("System Fan #2", 11));
+                c.Add(new Control("System Fan #3", 12));
+                c.Add(new Control("System Fan #4", 13));
+
+                break;
+
+            case Chip.NCT6687DR when model is Model.B860M_GAMING_PLUS_WIFI:
+                v.Add(new Voltage("+12V", 0));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("Vcore", 2));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("CPU VDD2", 4));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("CPU Termination", 9));
+                v.Add(new Voltage("VRef", 10));
+                v.Add(new Voltage("+3V Standby", 11));
+                v.Add(new Voltage("AVSB", 12));
+                v.Add(new Voltage("CMOS Battery", 13));
+
+                t.Add(new Temperature("CPU Core", 0));
+                t.Add(new Temperature("System", 1));
+                t.Add(new Temperature("VRM MOS", 2));
+                t.Add(new Temperature("PCH", 3));
+                t.Add(new Temperature("CPU Socket", 4));
+
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("Pump Fan", 1));
+                f.Add(new Fan("EZ-Connect Fan", 3));
+                f.Add(new Fan("System Fan #1", 10));
+                f.Add(new Fan("System Fan #2", 11));
+                f.Add(new Fan("System Fan #3", 12));
+
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("Pump Fan", 1));
+                c.Add(new Control("EZ-Connect Fan", 3));
+                c.Add(new Control("System Fan #1", 10));
+                c.Add(new Control("System Fan #2", 11));
+                c.Add(new Control("System Fan #3", 12));
+
+                break;
+
+            case Chip.NCT6687DR when model is Model.B860M_GAMING_WIFI
+                                      or Model.PRO_B860M_X
+                                      or Model.PRO_B860M_X_WIFI:
+                v.Add(new Voltage("+12V", 0));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("Vcore", 2));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("CPU VDD2", 4));
+                v.Add(new Voltage("CPU System Agent", 5));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("CPU Termination", 9));
+                v.Add(new Voltage("VRef", 10));
+                v.Add(new Voltage("+3V Standby", 11));
+                v.Add(new Voltage("AVSB", 12));
+                v.Add(new Voltage("CMOS Battery", 13));
+
+                t.Add(new Temperature("CPU Core", 0));
+                t.Add(new Temperature("System", 1));
+                t.Add(new Temperature("VRM MOS", 2));
+                t.Add(new Temperature("PCH", 3));
+                t.Add(new Temperature("CPU Socket", 4));
+
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("Pump Fan", 1));
+                f.Add(new Fan("System Fan #1", 2));
+                f.Add(new Fan("System Fan #2", 3));
+
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("Pump Fan", 1));
+                c.Add(new Control("System Fan #1", 2));
+                c.Add(new Control("System Fan #2", 3));
+
+                break;
+
+            case Chip.NCT6687DR when model is Model.MAG_B860_TOMAHAWK_WIFI
+                                      or Model.PRO_Z890_P
+                                      or Model.Z890_GAMING_PLUS_TOY_STORY_EDITION
+                                      or Model.Z890_GAMING_PLUS_WIFI6E
+                                      or Model.Z890_W_WIFI:
+                v.Add(new Voltage("+12V", 0));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("Vcore", 2));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("CPU VDD2", 4));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("CPU Termination", 9));
+                v.Add(new Voltage("VRef", 10));
+                v.Add(new Voltage("+3V Standby", 11));
+                v.Add(new Voltage("AVSB", 12));
+                v.Add(new Voltage("CMOS Battery", 13));
+
+                t.Add(new Temperature("CPU Core", 0));
+                t.Add(new Temperature("System", 1));
+                t.Add(new Temperature("VRM MOS", 2));
+                t.Add(new Temperature("PCH", 3));
+                t.Add(new Temperature("CPU Socket", 4));
+
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("Pump Fan", 1));
+                f.Add(new Fan("EZ-Connect Fan", 3));
+                f.Add(new Fan("System Fan #1", 10));
+                f.Add(new Fan("System Fan #2", 11));
+                f.Add(new Fan("System Fan #3", 12));
+                f.Add(new Fan("System Fan #4", 13));
+                f.Add(new Fan("System Fan #5", 14));
+
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("Pump Fan", 1));
+                c.Add(new Control("EZ-Connect Fan", 3));
+                c.Add(new Control("System Fan #1", 10));
+                c.Add(new Control("System Fan #2", 11));
+                c.Add(new Control("System Fan #3", 12));
+                c.Add(new Control("System Fan #4", 13));
+                c.Add(new Control("System Fan #5", 14));
+
+                break;
+
+            case Chip.NCT6687DR when model is Model.MEG_Z890_GODLIKE:
+                v.Add(new Voltage("+12V", 0));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("Vcore", 2, 1, 5));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("CPU VDD2", 4));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("CPU Termination", 9));
+                v.Add(new Voltage("VRef", 10));
+                v.Add(new Voltage("+3V Standby", 11));
+                v.Add(new Voltage("AVSB", 12));
+                v.Add(new Voltage("CMOS Battery", 13));
+
+                t.Add(new Temperature("CPU Core", 0));
+                t.Add(new Temperature("System", 1));
+                t.Add(new Temperature("VRM MOS", 2));
+                t.Add(new Temperature("PCH", 3));
+                t.Add(new Temperature("CPU Socket", 4));
+                t.Add(new Temperature("Thermistor Sensor #1", 5));
+                t.Add(new Temperature("Thermistor Sensor #2", 6));
+
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("Pump Fan #2", 1));
+                f.Add(new Fan("Pump Fan #1", 2));
+                f.Add(new Fan("EZ-Connect Fan", 3));
+                f.Add(new Fan("System Fan #7", 9));
+                f.Add(new Fan("System Fan #1", 10));
+                f.Add(new Fan("System Fan #2", 11));
+                f.Add(new Fan("System Fan #3", 12));
+                f.Add(new Fan("System Fan #4", 13));
+                f.Add(new Fan("System Fan #5", 14));
+                f.Add(new Fan("System Fan #6", 15));
+
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("Pump Fan #2", 1));
+                c.Add(new Control("Pump Fan #1", 2));
+                c.Add(new Control("EZ-Connect Fan", 3));
+                c.Add(new Control("System Fan #7", 9));
+                c.Add(new Control("System Fan #1", 10));
+                c.Add(new Control("System Fan #2", 11));
+                c.Add(new Control("System Fan #3", 12));
+                c.Add(new Control("System Fan #4", 13));
+                c.Add(new Control("System Fan #5", 14));
+                c.Add(new Control("System Fan #6", 15));
+
+                break;
+
+            case Chip.NCT6687DR when model is Model.MPG_B860I_EDGE_TI_WIFI:
+                v.Add(new Voltage("+12V", 0));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("Vcore", 2));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("CPU VDD2", 4));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("CPU Termination", 9));
+                v.Add(new Voltage("VRef", 10));
+                v.Add(new Voltage("+3V Standby", 11));
+                v.Add(new Voltage("AVSB", 12));
+                v.Add(new Voltage("CMOS Battery", 13));
+
+                t.Add(new Temperature("CPU Core", 0));
+                t.Add(new Temperature("System", 1));
+                t.Add(new Temperature("VRM MOS", 2));
+                t.Add(new Temperature("PCH", 3));
+                t.Add(new Temperature("CPU Socket", 4));
+
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("Pump Fan", 1));
+                f.Add(new Fan("System Fan #1", 10));
+
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("Pump Fan", 1));
+                c.Add(new Control("System Fan #1", 10));
+
+                break;
+
+            case Chip.NCT6687DR when model is Model.MPG_Z890_CARBON_WIFI_II:
+                v.Add(new Voltage("+12V", 0));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("Vcore", 2));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("CPU VDD2", 4));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("CPU Termination", 9));
+                v.Add(new Voltage("VRef", 10));
+                v.Add(new Voltage("+3V Standby", 11));
+                v.Add(new Voltage("AVSB", 12));
+                v.Add(new Voltage("CMOS Battery", 13));
+
+                t.Add(new Temperature("CPU Core", 0));
+                t.Add(new Temperature("System", 1));
+                t.Add(new Temperature("VRM MOS", 2));
+                t.Add(new Temperature("PCH", 3));
+                t.Add(new Temperature("CPU Socket", 4));
+                t.Add(new Temperature("Thermistor Sensor #1", 5));
+
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("Pump Fan", 1));
+                f.Add(new Fan("EZ-Connect Fan", 3));
+                f.Add(new Fan("System Fan #1", 10));
+                f.Add(new Fan("System Fan #2", 11));
+                f.Add(new Fan("System Fan #3", 12));
+                f.Add(new Fan("System Fan #4", 13));
+                f.Add(new Fan("System Fan #5", 14));
+
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("Pump Fan", 1));
+                c.Add(new Control("EZ-Connect Fan", 3));
+                c.Add(new Control("System Fan #1", 10));
+                c.Add(new Control("System Fan #2", 11));
+                c.Add(new Control("System Fan #3", 12));
+                c.Add(new Control("System Fan #4", 13));
+                c.Add(new Control("System Fan #5", 14));
+
+                break;
+
+            case Chip.NCT6687DR when model is Model.PRO_B860_P
+                                      or Model.PRO_B860_P_WIFI
+                                      or Model.PRO_B860_P_WIFI_II
+                                      or Model.PRO_B860_VC_WIFI6E
+                                      or Model.PRO_B860_VC_WIFI:
+                v.Add(new Voltage("+12V", 0));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("Vcore", 2));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("CPU VDD2", 4));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("CPU Termination", 9));
+                v.Add(new Voltage("VRef", 10));
+                v.Add(new Voltage("+3V Standby", 11));
+                v.Add(new Voltage("AVSB", 12));
+                v.Add(new Voltage("CMOS Battery", 13));
+
+                t.Add(new Temperature("CPU Core", 0));
+                t.Add(new Temperature("System", 1));
+                t.Add(new Temperature("VRM MOS", 2));
+                t.Add(new Temperature("PCH", 3));
+                t.Add(new Temperature("CPU Socket", 4));
+
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("Pump Fan", 1));
+                f.Add(new Fan("System Fan #1", 10));
+                f.Add(new Fan("System Fan #2", 11));
+                f.Add(new Fan("System Fan #3", 12));
+                f.Add(new Fan("System Fan #4", 13));
+
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("Pump Fan", 1));
+                c.Add(new Control("System Fan #1", 10));
+                c.Add(new Control("System Fan #2", 11));
+                c.Add(new Control("System Fan #3", 12));
+                c.Add(new Control("System Fan #4", 13));
+
+                break;
+
+            case Chip.NCT6687DR when model is Model.PRO_B860M_A_WIFI
+                                      or Model.PRO_B860M_VC_WIFI6E
+                                      or Model.PRO_B860M_VC_WIFI6E_II
+                                      or Model.PRO_B860M_VC_WIFI:
+                v.Add(new Voltage("+12V", 0));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("Vcore", 2));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("CPU VDD2", 4));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("CPU Termination", 9));
+                v.Add(new Voltage("VRef", 10));
+                v.Add(new Voltage("+3V Standby", 11));
+                v.Add(new Voltage("AVSB", 12));
+                v.Add(new Voltage("CMOS Battery", 13));
+
+                t.Add(new Temperature("CPU Core", 0));
+                t.Add(new Temperature("System", 1));
+                t.Add(new Temperature("VRM MOS", 2));
+                t.Add(new Temperature("PCH", 3));
+                t.Add(new Temperature("CPU Socket", 4));
+
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("Pump Fan", 1));
+                f.Add(new Fan("System Fan #1", 10));
+                f.Add(new Fan("System Fan #2", 11));
+                f.Add(new Fan("System Fan #3", 12));
+
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("Pump Fan", 1));
+                c.Add(new Control("System Fan #1", 10));
+                c.Add(new Control("System Fan #2", 11));
+                c.Add(new Control("System Fan #3", 12));
+
+                break;
+
+            case Chip.NCT6687DR when model is Model.PRO_B860M_B
+                                      or Model.PRO_B860M_B_WIFI
+                                      or Model.PRO_B860M_C_EX:
+                v.Add(new Voltage("+12V", 0));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("Vcore", 2));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("CPU VDD2", 4));
+                v.Add(new Voltage("CPU System Agent", 5));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("CPU Termination", 9));
+                v.Add(new Voltage("VRef", 10));
+                v.Add(new Voltage("+3V Standby", 11));
+                v.Add(new Voltage("AVSB", 12));
+                v.Add(new Voltage("CMOS Battery", 13));
+
+                t.Add(new Temperature("CPU Core", 0));
+                t.Add(new Temperature("System", 1));
+                t.Add(new Temperature("VRM MOS", 2));
+                t.Add(new Temperature("PCH", 3));
+                t.Add(new Temperature("CPU Socket", 4));
+
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("System Fan #1", 1));
+                f.Add(new Fan("System Fan #2", 2));
+
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("System Fan #1", 1));
+                c.Add(new Control("System Fan #2", 2));
+
+                break;
+
+            case Chip.NCT6687DR when model is Model.PRO_Z890_A_WIFI6E:
+                v.Add(new Voltage("+12V", 0));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("Vcore", 2));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("CPU VDD2", 4));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("CPU Termination", 9));
+                v.Add(new Voltage("VRef", 10));
+                v.Add(new Voltage("+3V Standby", 11));
+                v.Add(new Voltage("AVSB", 12));
+                v.Add(new Voltage("CMOS Battery", 13));
+
+                t.Add(new Temperature("CPU Core", 0));
+                t.Add(new Temperature("System", 1));
+                t.Add(new Temperature("VRM MOS", 2));
+                t.Add(new Temperature("PCH", 3));
+                t.Add(new Temperature("CPU Socket", 4));
+
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("Pump Fan", 1));
+                f.Add(new Fan("EZ-Connect Fan", 3));
+                f.Add(new Fan("System Fan #1", 10));
+                f.Add(new Fan("System Fan #2", 11));
+                f.Add(new Fan("System Fan #3", 12));
+                f.Add(new Fan("System Fan #4", 13));
+                f.Add(new Fan("System Fan #5", 14));
+                f.Add(new Fan("System Fan #6", 15));
+
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("Pump Fan", 1));
+                c.Add(new Control("EZ-Connect Fan", 3));
+                c.Add(new Control("System Fan #1", 10));
+                c.Add(new Control("System Fan #2", 11));
+                c.Add(new Control("System Fan #3", 12));
+                c.Add(new Control("System Fan #4", 13));
+                c.Add(new Control("System Fan #5", 14));
+                c.Add(new Control("System Fan #6", 15));
+
+                break;
+
+            case Chip.NCT6687DR when model is Model.PRO_Z890_S_WIFI_WHITE
+                                      or Model.PRO_Z890_VC_WIFI6E
+                                      or Model.PRO_Z890_VC_WIFI6E_W
+                                      or Model.Z890_GAMING_WIFI6E
+                                      or Model.Z890_GAMING_WIFI:
+                v.Add(new Voltage("+12V", 0));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("Vcore", 2));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("CPU VDD2", 4));
+                v.Add(new Voltage("CPU System Agent", 5));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("CPU Termination", 9));
+                v.Add(new Voltage("VRef", 10));
+                v.Add(new Voltage("+3V Standby", 11));
+                v.Add(new Voltage("AVSB", 12));
+                v.Add(new Voltage("CMOS Battery", 13));
+
+                t.Add(new Temperature("CPU Core", 0));
+                t.Add(new Temperature("System", 1));
+                t.Add(new Temperature("VRM MOS", 2));
+                t.Add(new Temperature("PCH", 3));
+                t.Add(new Temperature("CPU Socket", 4));
+
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("Pump Fan", 1));
+                f.Add(new Fan("EZ-Connect Fan", 3));
+                f.Add(new Fan("System Fan #1", 10));
+                f.Add(new Fan("System Fan #2", 11));
+                f.Add(new Fan("System Fan #3", 12));
+                f.Add(new Fan("System Fan #4", 13));
+
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("Pump Fan", 1));
+                c.Add(new Control("EZ-Connect Fan", 3));
+                c.Add(new Control("System Fan #1", 10));
+                c.Add(new Control("System Fan #2", 11));
+                c.Add(new Control("System Fan #3", 12));
+                c.Add(new Control("System Fan #4", 13));
+
+                break;
+
+            case Chip.NCT6687DR when model is Model.B650E_GAMING_WIFI
+                                      or Model.B840P_PRO_WIFI
+                                      or Model.PRO_B840_VC_WIFI
+                                      or Model.B850P_PRO_WIFI
+                                      or Model.PRO_B850_VC_WIFI6E
+                                      or Model.PRO_B850_VC_WIFI:
+                v.Add(new Voltage("+12V", 0));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
+                v.Add(new Voltage("Vcore", 4, -1, 2));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("VRef", 10));
+                v.Add(new Voltage("+3V Standby", 11));
+                v.Add(new Voltage("AVSB", 12));
+                v.Add(new Voltage("CMOS Battery", 13));
+
+                t.Add(new Temperature("CPU Core", 0));
+                t.Add(new Temperature("System", 1));
+                t.Add(new Temperature("VRM MOS", 2));
+                t.Add(new Temperature("Chipset", 3));
+
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("Pump Fan", 1));
+                f.Add(new Fan("System Fan #1", 10));
+                f.Add(new Fan("System Fan #2", 11));
+                f.Add(new Fan("System Fan #3", 12));
+                f.Add(new Fan("System Fan #4", 13));
+
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("Pump Fan", 1));
+                c.Add(new Control("System Fan #1", 10));
+                c.Add(new Control("System Fan #2", 11));
+                c.Add(new Control("System Fan #3", 12));
+                c.Add(new Control("System Fan #4", 13));
+
+                break;
+
+            case Chip.NCT6687DR when model is Model.B840_GAMING_PLUS_WIFI
+                                      or Model.B850_GAMING_PLUS_WIFI6E
+                                      or Model.B850_GAMING_PLUS_WIFI
+                                      or Model.B850_GAMING_PLUS_WIFI_PZ
+                                      or Model.B850_GAMING_PRO_WIFI6E
+                                      or Model.B850MPOWER
+                                      or Model.B850M_MORTAR
+                                      or Model.MAG_B850M_MORTAR_MAX
+                                      or Model.MAG_B850M_MORTAR_MAX_WIFI
+                                      or Model.B850M_MORTAR_WIFI
+                                      or Model.MPG_B850M_EDGE_TI_MAX_WIFI:
+                v.Add(new Voltage("+12V", 0));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
+                v.Add(new Voltage("Vcore", 4, -1, 2));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("VRef", 10));
+                v.Add(new Voltage("+3V Standby", 11));
+                v.Add(new Voltage("AVSB", 12));
+                v.Add(new Voltage("CMOS Battery", 13));
+
+                t.Add(new Temperature("CPU Core", 0));
+                t.Add(new Temperature("System", 1));
+                t.Add(new Temperature("VRM MOS", 2));
+                t.Add(new Temperature("Chipset", 3));
+
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("Pump Fan", 1));
+                f.Add(new Fan("EZ-Connect Fan", 3));
+                f.Add(new Fan("System Fan #1", 10));
+                f.Add(new Fan("System Fan #2", 11));
+                f.Add(new Fan("System Fan #3", 12));
+                f.Add(new Fan("System Fan #4", 13));
+
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("Pump Fan", 1));
+                c.Add(new Control("EZ-Connect Fan", 3));
+                c.Add(new Control("System Fan #1", 10));
+                c.Add(new Control("System Fan #2", 11));
+                c.Add(new Control("System Fan #3", 12));
+                c.Add(new Control("System Fan #4", 13));
+
+                break;
+
+            case Chip.NCT6687DR when model is Model.B840M_GAMING_PLUS_WIFI6E
+                                      or Model.B850M_GAMING_PLUS_WIFI6E
+                                      or Model.B850M_GAMING_PLUS_WIFI
+                                      or Model.B850M_GAMING_PRO_WIFI6E
+                                      or Model.B850M_GAMING_WIFI6E
+                                      or Model.MAG_B850M_GAMING_PRO_MAX_WIFI:
+                v.Add(new Voltage("+12V", 0));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
+                v.Add(new Voltage("Vcore", 4, -1, 2));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("VRef", 10));
+                v.Add(new Voltage("+3V Standby", 11));
+                v.Add(new Voltage("AVSB", 12));
+                v.Add(new Voltage("CMOS Battery", 13));
+
+                t.Add(new Temperature("CPU Core", 0));
+                t.Add(new Temperature("System", 1));
+                t.Add(new Temperature("VRM MOS", 2));
+                t.Add(new Temperature("Chipset", 3));
+
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("Pump Fan", 1));
+                f.Add(new Fan("EZ-Connect Fan", 3));
+                f.Add(new Fan("System Fan #1", 10));
+                f.Add(new Fan("System Fan #2", 11));
+                f.Add(new Fan("System Fan #3", 12));
+
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("Pump Fan", 1));
+                c.Add(new Control("EZ-Connect Fan", 3));
+                c.Add(new Control("System Fan #1", 10));
+                c.Add(new Control("System Fan #2", 11));
+                c.Add(new Control("System Fan #3", 12));
+
+                break;
+
+            case Chip.NCT6687DR when model is Model.B840M_GAMING_WIFI6E
+                                      or Model.PRO_B840M_B
+                                      or Model.PRO_B840M_B_WIFI6E:
+                v.Add(new Voltage("+12V", 0));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
+                v.Add(new Voltage("Vcore", 4, -1, 2));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("VRef", 10));
+                v.Add(new Voltage("+3V Standby", 11));
+                v.Add(new Voltage("AVSB", 12));
+                v.Add(new Voltage("CMOS Battery", 13));
+
+                t.Add(new Temperature("CPU Core", 0));
+                t.Add(new Temperature("System", 1));
+                t.Add(new Temperature("VRM MOS", 2));
+                t.Add(new Temperature("Chipset", 3));
+
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("System Fan #1", 10));
+                f.Add(new Fan("System Fan #2", 11));
+
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("System Fan #1", 10));
+                c.Add(new Control("System Fan #2", 11));
+
+                break;
+
+            case Chip.NCT6687DR when model is Model.B850M_GAMING_WIFI:
+                v.Add(new Voltage("+12V", 0));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
+                v.Add(new Voltage("Vcore", 4, -1, 2));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("VRef", 10));
+                v.Add(new Voltage("+3V Standby", 11));
+                v.Add(new Voltage("AVSB", 12));
+                v.Add(new Voltage("CMOS Battery", 13));
+
+                t.Add(new Temperature("CPU Core", 0));
+                t.Add(new Temperature("System", 1));
+                t.Add(new Temperature("VRM MOS", 2));
+                t.Add(new Temperature("Chipset", 3));
+
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("Pump Fan", 1));
+                f.Add(new Fan("System Fan #1", 10));
+                f.Add(new Fan("System Fan #2", 11));
+
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("Pump Fan", 1));
+                c.Add(new Control("System Fan #1", 10));
+                c.Add(new Control("System Fan #2", 11));
+
+                break;
+
+            case Chip.NCT6687DR when model is Model.B850_TOMAHAWK_MAX_WIFI
+                                      or Model.MAG_B850_TOMAHAWK_MAX_WIFI_II
+                                      or Model.B850_TOMAHAWK_WIFI
+                                      or Model.X870_TOMAHAWK_WIFI
+                                      or Model.B850_EDGE_TI_WIFI
+                                      or Model.X870P_PRO_WIFI
+                                      or Model.X870_GAMING_PLUS_WIFI:
+                v.Add(new Voltage("+12V", 0));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
+                v.Add(new Voltage("Vcore", 4, -1, 2));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("VRef", 10));
+                v.Add(new Voltage("+3V Standby", 11));
+                v.Add(new Voltage("AVSB", 12));
+                v.Add(new Voltage("CMOS Battery", 13));
+
+                t.Add(new Temperature("CPU Core", 0));
+                t.Add(new Temperature("System", 1));
+                t.Add(new Temperature("VRM MOS", 2));
+                t.Add(new Temperature("Chipset", 3));
+
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("Pump Fan", 1));
+                f.Add(new Fan("EZ-Connect Fan", 3));
+                f.Add(new Fan("System Fan #1", 10));
+                f.Add(new Fan("System Fan #2", 11));
+                f.Add(new Fan("System Fan #3", 12));
+                f.Add(new Fan("System Fan #4", 13));
+                f.Add(new Fan("System Fan #5", 14));
+                f.Add(new Fan("System Fan #6", 15));
+
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("Pump Fan", 1));
+                c.Add(new Control("EZ-Connect Fan", 3));
+                c.Add(new Control("System Fan #1", 10));
+                c.Add(new Control("System Fan #2", 11));
+                c.Add(new Control("System Fan #3", 12));
+                c.Add(new Control("System Fan #4", 13));
+                c.Add(new Control("System Fan #5", 14));
+                c.Add(new Control("System Fan #6", 15));
+
+                break;
+
+            case Chip.NCT6687DR when model is Model.MAG_X870E_TOMAHAWK_MAX_WIFI
+                                      or Model.X870EP_PRO_WIFI
+                                      or Model.PRO_X870E_S_EVO_WIFI
+                                      or Model.PRO_X870E_X_EVO
+                                      or Model.X870E_GAMING_PLUS_WIFI:
+                v.Add(new Voltage("+12V", 0));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
+                v.Add(new Voltage("Vcore", 4, -1, 2));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("VRef", 10));
+                v.Add(new Voltage("+3V Standby", 11));
+                v.Add(new Voltage("AVSB", 12));
+                v.Add(new Voltage("CMOS Battery", 13));
+
+                t.Add(new Temperature("CPU Core", 0));
+                t.Add(new Temperature("System", 1));
+                t.Add(new Temperature("VRM MOS", 2));
+                t.Add(new Temperature("Chipset #1", 3));
+                t.Add(new Temperature("Chipset #2", 4));
+
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("Pump Fan", 1));
+                f.Add(new Fan("EZ-Connect Fan", 3));
+                f.Add(new Fan("System Fan #1", 10));
+                f.Add(new Fan("System Fan #2", 11));
+                f.Add(new Fan("System Fan #3", 12));
+                f.Add(new Fan("System Fan #4", 13));
+                f.Add(new Fan("System Fan #5", 14));
+                f.Add(new Fan("System Fan #6", 15));
+
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("Pump Fan", 1));
+                c.Add(new Control("EZ-Connect Fan", 3));
+                c.Add(new Control("System Fan #1", 10));
+                c.Add(new Control("System Fan #2", 11));
+                c.Add(new Control("System Fan #3", 12));
+                c.Add(new Control("System Fan #4", 13));
+                c.Add(new Control("System Fan #5", 14));
+                c.Add(new Control("System Fan #6", 15));
+
+                break;
+
+            case Chip.NCT6687DR when model is Model.MPG_X870E_CARBON_MAX_PTT_EDITION
+                                      or Model.MPG_X870E_CARBON_MAX_WIFI:
+                v.Add(new Voltage("+12V", 0));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
+                v.Add(new Voltage("Vcore", 4, -1, 2));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("VRef", 10));
+                v.Add(new Voltage("+3V Standby", 11));
+                v.Add(new Voltage("AVSB", 12));
+                v.Add(new Voltage("CMOS Battery", 13));
+
+                t.Add(new Temperature("CPU Core", 0));
+                t.Add(new Temperature("System", 1));
+                t.Add(new Temperature("VRM MOS", 2));
+                t.Add(new Temperature("Chipset #1", 3));
+                t.Add(new Temperature("Chipset #2", 5));
+                t.Add(new Temperature("Thermistor Sensor #1", 6));
+
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("Pump Fan", 1));
+                f.Add(new Fan("EZ-Connect Fan", 3));
+                f.Add(new Fan("System Fan #1", 10));
+                f.Add(new Fan("System Fan #2", 11));
+                f.Add(new Fan("System Fan #3", 12));
+                f.Add(new Fan("System Fan #4", 13));
+                f.Add(new Fan("System Fan #5", 14));
+
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("Pump Fan", 1));
+                c.Add(new Control("EZ-Connect Fan", 3));
+                c.Add(new Control("System Fan #1", 10));
+                c.Add(new Control("System Fan #2", 11));
+                c.Add(new Control("System Fan #3", 12));
+                c.Add(new Control("System Fan #4", 13));
+                c.Add(new Control("System Fan #5", 14));
+
+                break;
+
+            case Chip.NCT6687DR when model is Model.MPG_X870I_EDGE_TI_EVO_WIFI:
+                v.Add(new Voltage("+12V", 0));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
+                v.Add(new Voltage("Vcore", 4, -1, 2));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("VRef", 10));
+                v.Add(new Voltage("+3V Standby", 11));
+                v.Add(new Voltage("AVSB", 12));
+                v.Add(new Voltage("CMOS Battery", 13));
+
+                t.Add(new Temperature("CPU Core", 0));
+                t.Add(new Temperature("System", 1));
+                t.Add(new Temperature("VRM MOS", 2));
+                t.Add(new Temperature("Chipset", 3));
+
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("Pump Fan", 1));
+                f.Add(new Fan("VRM MOS Fan", 2));
+                f.Add(new Fan("EZ-Connect Fan", 3));
+                f.Add(new Fan("System Fan #1", 10));
+
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("Pump Fan", 1));
+                c.Add(new Control("VRM MOS Fan", 2));
+                c.Add(new Control("EZ-Connect Fan", 3));
+                c.Add(new Control("System Fan #1", 10));
+
+                break;
+
+            case Chip.NCT6687DR when model is Model.PRO_B850M_A
+                                      or Model.B850MA_PRO_WIFI
+                                      or Model.B850MA_PRO_WIFI_PZ
+                                      or Model.PRO_B850M_P
+                                      or Model.B850MP_PRO_WIFI
+                                      or Model.PRO_B850M_VC_WIFI6E:
+                v.Add(new Voltage("+12V", 0));
+                v.Add(new Voltage("+5V", 1));
+                v.Add(new Voltage("CPU Northbridge/SoC", 2));
+                v.Add(new Voltage("CPU VDDIO", 3, 1, 1));
+                v.Add(new Voltage("Vcore", 4, -1, 2));
+                v.Add(new Voltage("Voltage #6", 5, true));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("Voltage #8", 7, true));
+                v.Add(new Voltage("+3.3V", 8));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("VRef", 10));
+                v.Add(new Voltage("+3V Standby", 11));
+                v.Add(new Voltage("AVSB", 12));
+                v.Add(new Voltage("CMOS Battery", 13));
+
+                t.Add(new Temperature("CPU Core", 0));
+                t.Add(new Temperature("System", 1));
+                t.Add(new Temperature("VRM MOS", 2));
+                t.Add(new Temperature("Chipset", 3));
+
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("Pump Fan", 1));
+                f.Add(new Fan("System Fan #1", 10));
+                f.Add(new Fan("System Fan #2", 11));
+                f.Add(new Fan("System Fan #3", 12));
+
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("Pump Fan", 1));
+                c.Add(new Control("System Fan #1", 10));
+                c.Add(new Control("System Fan #2", 11));
+                c.Add(new Control("System Fan #3", 12));
 
                 break;
 
@@ -19924,6 +23551,2957 @@ internal sealed class SuperIOHardware : Hardware
                         f.Add(new Fan("System Fan #5", 6));
                         break;
 
+                    case Model.B360_GAMING_ARCTIC:
+                    case Model.B360_GAMING_PLUS:
+                    case Model.B360_A_PRO:
+                    case Model.H370_GAMING_ARCTIC:
+                    case Model.H370_GAMING_PLUS:
+                    case Model.H370_A_PRO:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU I/O", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU System Agent", 10));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+
+                        break;
+
+                    case Model.B360_GAMING_PRO_CARBON:
+                    case Model.H370_GAMING_PRO_CARBON:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("Voltage #2", 1, true));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("PCH", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("VRM MOS", 1));
+                        t.Add(new Temperature("System", 2));
+                        t.Add(new Temperature("M.2 #1", 3));
+                        t.Add(new Temperature("PCIe Slot #1", 4));
+                        t.Add(new Temperature("PCH", GetNuvotonPchIndex(superIO)));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #4", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #2", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #4", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #2", 5));
+                        c.Add(new Control("System Fan #5", 6));
+
+                        break;
+
+                    case Model.B360M_BAZOOKA:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU I/O", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU System Agent", 10));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("PCH", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+
+                        break;
+
+                    case Model.B360M_FIRE:
+                    case Model.B360M_ICAFE:
+                    case Model.B360M_PRO_VD:
+                    case Model.B360M_PRO_VH:
+                    case Model.B360M_WIND:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+12V", 1, 11, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+5V", 4, 4, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+
+                        f.Add(new Fan("System Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+
+                        c.Add(new Control("System Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+
+                        break;
+
+                    case Model.B360M_GAMING_PLUS:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU I/O", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU System Agent", 10));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("PCH", 12));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+
+                        break;
+
+                    case Model.B360M_MORTAR:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU I/O", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU System Agent", 10));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("PCH", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+
+                        break;
+
+                    case Model.B360M_MORTAR_ILYA_MUROMETS:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU I/O", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU System Agent", 10));
+                        v.Add(new Voltage("CPU Graphics", 11));
+                        v.Add(new Voltage("PCH", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+
+                        break;
+
+                    case Model.B365M_FIRE:
+                    case Model.B365M_PLUS:
+                    case Model.B365M_PRO_VD:
+                    case Model.B365M_PRO_VH:
+                    case Model.B365M_WIND:
+                    case Model.H310M_PRO_M2:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 3));
+
+                        f.Add(new Fan("System Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+
+                        c.Add(new Control("System Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+
+                        break;
+
+                    case Model.B365M_PRO_VDH:
+                    case Model.MAG_B365M_MORTAR:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU I/O", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU System Agent", 10));
+                        v.Add(new Voltage("CPU Graphics", 11));
+                        v.Add(new Voltage("PCH", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("VRM MOS", 1));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+
+                        break;
+
+                    case Model.CREATOR_X299:
+                        v.Add(new Voltage("VCCIN", 0, 1, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("DIMM C/D", 12, 1, 1));
+                        v.Add(new Voltage("CPU Uncore", 13));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("VRM MOS", 1));
+                        t.Add(new Temperature("System", 2));
+                        t.Add(new Temperature("PCIe Slot #1", 3));
+                        t.Add(new Temperature("PCIe Slot #3", 4));
+                        t.Add(new Temperature("Thermistor Sensor #1", 5));
+                        t.Add(new Temperature("PCH", GetNuvotonPchIndex(superIO)));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+
+                        break;
+
+                    case Model.H310_F_PRO:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+12V", 1, 11, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+5V", 4, 4, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 3));
+
+                        f.Add(new Fan("System Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+
+                        c.Add(new Control("System Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+
+                        break;
+
+                    case Model.H310M_FIRE_PLUS:
+                    case Model.H310M_PRO_D:
+                    case Model.H310M_PRO_M2_PLUS:
+                    case Model.H310M_PRO_VD:
+                    case Model.H310M_PRO_VD_PLUS:
+                    case Model.H310M_PRO_VDH:
+                    case Model.H310M_PRO_VDH_PLUS:
+                    case Model.H310M_PRO_VH:
+                    case Model.H310M_PRO_VH_PLUS:
+                    case Model.H310M_PRO_VH_V2:
+                    case Model.H310M_WATER_PLUS:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+
+                        f.Add(new Fan("System Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+
+                        c.Add(new Control("System Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+
+                        break;
+
+                    case Model.H510M_PLUS_V3:
+                    case Model.PRO_H510M_B:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU System Agent", 10));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU Core", 0));
+                        t.Add(new Temperature("VRM MOS", 1));
+                        t.Add(new Temperature("System", 2));
+                        t.Add(new Temperature("CPU Socket", 5));
+                        t.Add(new Temperature("PCH", GetNuvotonPchIndex(superIO)));
+
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+
+                        break;
+
+                    case Model.MAG_Z390_TOMAHAWK:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU I/O", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU System Agent", 10));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("PCH", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("VRM MOS", 1));
+                        t.Add(new Temperature("System", 2));
+                        t.Add(new Temperature("PCH", GetNuvotonPchIndex(superIO)));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+                        f.Add(new Fan("System Fan #4", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #1", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #2", 2));
+                        c.Add(new Control("System Fan #4", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #1", 5));
+                        c.Add(new Control("System Fan #5", 6));
+
+                        break;
+
+                    case Model.MAG_Z390M_MORTAR:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU I/O", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU System Agent", 10));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("PCH", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("Pump Fan", 3));
+                        f.Add(new Fan("System Fan #2", 4));
+
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("Pump Fan", 3));
+                        c.Add(new Control("System Fan #2", 4));
+
+                        break;
+
+                    case Model.MEG_X299_CREATION:
+                        v.Add(new Voltage("Vcore", 0, 1, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("DIMM", 12, 1, 1));
+                        v.Add(new Voltage("CPU Uncore", 13));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("VRM MOS", 1));
+                        t.Add(new Temperature("System", 2));
+                        t.Add(new Temperature("PCIe Slot #1", 3));
+                        t.Add(new Temperature("PCIe Slot #3", 4));
+                        t.Add(new Temperature("Thermistor Sensor #1", 5));
+                        t.Add(new Temperature("PCH", GetNuvotonPchIndex(superIO)));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+
+                        break;
+
+                    case Model.MEG_Z390_ACE:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("PCH", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+
+                        break;
+
+                    case Model.MEG_Z390_GODLIKE:
+                        v.Add(new Voltage("Vcore", 0, 1, 8));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("PCH", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("VRM MOS", 1));
+                        t.Add(new Temperature("System", 2));
+                        t.Add(new Temperature("Thermistor Sensor #1", 3));
+                        t.Add(new Temperature("Thermistor Sensor #2", 4));
+                        t.Add(new Temperature("PCH", GetNuvotonPchIndex(superIO)));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+
+                        break;
+
+                    case Model.MPG_Z390_GAMING_PLUS:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU I/O", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU System Agent", 10));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("PCH", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+
+                        break;
+
+                    case Model.MPG_Z390_GAMING_PRO_CARBON:
+                    case Model.MPG_Z390_GAMING_PRO_CARBON_AC:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("PCH", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+                        f.Add(new Fan("System Fan #4", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #1", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #2", 2));
+                        c.Add(new Control("System Fan #4", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #1", 5));
+                        c.Add(new Control("System Fan #5", 6));
+
+                        break;
+
+                    case Model.MPG_Z390I_GAMING_EDGE_AC:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU I/O", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU System Agent", 10));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("PCH", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+
+                        break;
+
+                    case Model.MPG_Z390M_GAMING_EDGE_AC:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU I/O", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU System Agent", 10));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("PCH", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+
+                        break;
+
+                    case Model.X299_GAMING_M7_ACK:
+                    case Model.X299_RAIDER:
+                    case Model.X299_TOMAHAWK:
+                    case Model.X299_TOMAHAWK_AC:
+                    case Model.X299_S01:
+                        v.Add(new Voltage("Vcore", 0, 1, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("DIMM C/D", 12, 1, 1));
+                        v.Add(new Voltage("DIMM A/B", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("VRM MOS", 1));
+                        t.Add(new Temperature("System", 2));
+                        t.Add(new Temperature("PCIe Slot #1", 3));
+                        t.Add(new Temperature("M.2 #1", 4));
+                        t.Add(new Temperature("M.2 #2", 5));
+                        t.Add(new Temperature("PCH", GetNuvotonPchIndex(superIO)));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+
+                        break;
+
+                    case Model.X299_GAMING_PRO_CARBON:
+                    case Model.X299_GAMING_PRO_CARBON_AC:
+                        v.Add(new Voltage("Vcore", 0, 1, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("DIMM C/D", 12, 1, 1));
+                        v.Add(new Voltage("DIMM A/B", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("VRM MOS", 1));
+                        t.Add(new Temperature("System", 2));
+                        t.Add(new Temperature("M.2 #2", 3));
+                        t.Add(new Temperature("M.2 #1", 4));
+                        t.Add(new Temperature("PCIe Slot #1", 5));
+                        t.Add(new Temperature("PCH", GetNuvotonPchIndex(superIO)));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+
+                        break;
+
+                    case Model.X299_PRO_10G:
+                    case Model.X299_PRO:
+                        v.Add(new Voltage("Vcore", 0, 1, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("DIMM", 12, 1, 1));
+                        v.Add(new Voltage("CPU Uncore", 13));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("VRM MOS", 1));
+                        t.Add(new Temperature("System", 2));
+                        t.Add(new Temperature("PCIe Slot #1", 3));
+                        t.Add(new Temperature("M.2 #1", 4));
+                        t.Add(new Temperature("M.2 #2", 5));
+                        t.Add(new Temperature("PCH", GetNuvotonPchIndex(superIO)));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+
+                        break;
+
+                    case Model.X299_SLI_PLUS:
+                        v.Add(new Voltage("Vcore", 0, 1, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("DIMM C/D", 12, 1, 1));
+                        v.Add(new Voltage("DIMM A/B", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("VRM MOS", 1));
+                        t.Add(new Temperature("System", 2));
+                        t.Add(new Temperature("PCIe Slot #1", 3));
+                        t.Add(new Temperature("M.2 #1", 4));
+                        t.Add(new Temperature("M.2 #2", 5));
+                        t.Add(new Temperature("PCH", GetNuvotonPchIndex(superIO)));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #4", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #2", 5));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #4", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #2", 5));
+
+                        break;
+
+                    case Model.X299_XPOWER_GAMING_AC:
+                        v.Add(new Voltage("Vcore", 0, 1, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("DIMM C/D", 12, 1, 1));
+                        v.Add(new Voltage("DIMM A/B", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("VRM MOS", 1));
+                        t.Add(new Temperature("System", 2));
+                        t.Add(new Temperature("PCIe Slot #1", 3));
+                        t.Add(new Temperature("PCIe Slot #3", 4));
+                        t.Add(new Temperature("Thermistor Sensor #1", 5));
+                        t.Add(new Temperature("PCH", GetNuvotonPchIndex(superIO)));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+
+                        break;
+
+                    case Model.X299M_A_PRO:
+                        v.Add(new Voltage("Vcore", 0, 1, 1));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("DIMM", 12, 1, 1));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("VRM MOS", 1));
+                        t.Add(new Temperature("System", 2));
+                        t.Add(new Temperature("PCIe Slot #1", 3));
+                        t.Add(new Temperature("M.2 #1", 4));
+                        t.Add(new Temperature("M.2 #2", 5));
+                        t.Add(new Temperature("PCH", GetNuvotonPchIndex(superIO)));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+
+                        break;
+
+                    case Model.Z370_GAMING_M5:
+                    case Model.Z370_TOMAHAWK:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU I/O", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU System Agent", 10));
+                        v.Add(new Voltage("CPU Graphics", 11));
+                        v.Add(new Voltage("PCH", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("VRM MOS", 1));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+
+                        break;
+
+                    case Model.Z370_GAMING_PLUS:
+                    case Model.Z370_GAMING_PRO_CARBON:
+                    case Model.Z370_GAMING_PRO_CARBON_AC:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU I/O", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU System Agent", 10));
+                        v.Add(new Voltage("CPU Graphics", 11));
+                        v.Add(new Voltage("PCH", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+
+                        break;
+
+                    case Model.Z370_KRAIT_GAMING:
+                    case Model.Z370_OC_GAMING:
+                    case Model.Z370_SLI_PLUS:
+                    case Model.Z370_A_PRO:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU I/O", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU System Agent", 10));
+                        v.Add(new Voltage("CPU Graphics", 11));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+
+                        break;
+
+                    case Model.Z370_PC_PRO:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU I/O", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU System Agent", 10));
+                        v.Add(new Voltage("CPU Graphics", 11));
+                        v.Add(new Voltage("PCH", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("VRM MOS", 1));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #3", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #4", 4));
+                        f.Add(new Fan("System Fan #1", 5));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #3", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #4", 4));
+                        c.Add(new Control("System Fan #1", 5));
+
+                        break;
+
+                    case Model.Z370I_GAMING_PRO_CARBON_AC:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("DIMM", 12, 1, 1));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 3));
+
+                        f.Add(new Fan("System Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+
+                        c.Add(new Control("System Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+
+                        break;
+
+                    case Model.Z370M_GAMING_PRO_AC:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU I/O", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU System Agent", 10));
+                        v.Add(new Voltage("CPU Graphics", 11));
+                        v.Add(new Voltage("PCH", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("VRM MOS", 1));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+
+                        break;
+
+                    case Model.Z370M_MORTAR:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU I/O", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU System Agent", 10));
+                        v.Add(new Voltage("CPU Graphics", 11));
+                        v.Add(new Voltage("PCH", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("Pump Fan", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #1", 4));
+
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("Pump Fan", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #1", 4));
+
+                        break;
+
+                    case Model.Z390_A_PRO:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU I/O", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU System Agent", 10));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("PCH", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("VRM MOS", 1));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+
+                        break;
+
+                    case Model.B150_GAMING_M3:
+                    case Model.B150_PC_MATE:
+                    case Model.B150A_GAMING_PRO:
+                    case Model.C236A_WORKSTATION:
+                    case Model.H110_PC_MATE:
+                    case Model.H170_GAMING_M3:
+                    case Model.H170A_GAMING_PRO:
+                    case Model.H170A_PC_MATE:
+                    case Model.Z170_KRAIT_GAMING:
+                    case Model.Z170_A_PRO:
+                    case Model.Z170_S01:
+                    case Model.Z170A_GAMING_M3:
+                    case Model.Z170A_GAMING_M5:
+                    case Model.Z170A_GAMING_M7:
+                    case Model.Z170A_GAMING_M9_ACK:
+                    case Model.Z170A_GAMING_PRO:
+                    case Model.Z170A_GAMING_PRO_CARBON:
+                    case Model.Z170A_KRAIT_GAMING_3X:
+                    case Model.Z170A_KRAIT_GAMING:
+                    case Model.Z170A_PC_MATE:
+                    case Model.Z170A_SLI:
+                    case Model.Z170A_SLI_PLUS:
+                    case Model.Z170A_TOMAHAWK:
+                    case Model.Z170A_TOMAHAWK_AC:
+                    case Model.Z170A_XPOWER_GAMING_TITANIUM_EDITION:
+                    case Model.Z170A_G43_PLUS:
+                    case Model.Z170A_G45_GAMING:
+                    case Model.Z170A_S02:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU I/O", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU System Agent", 10));
+                        v.Add(new Voltage("CPU Graphics", 11));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("CPU Fan #2", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+
+                        c.Add(new Control("CPU Fan #2", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+
+                        break;
+
+                    case Model.B150I_GAMING_PRO:
+                    case Model.B150I_GAMING_PRO_AC:
+                    case Model.B150M_G1_GAMER:
+                    case Model.B150M_NANO:
+                    case Model.B150M_NIGHT_ELF:
+                    case Model.B150M_PRO_NANO:
+                    case Model.B150M_PRO_D:
+                    case Model.B150M_PRO_VD:
+                    case Model.B150M_PRO_VD_D3:
+                    case Model.B150M_PRO_VH:
+                    case Model.B150M_PRO_VH_D3:
+                    case Model.B150M_ICAFE:
+                    case Model.B150M_ICAFE_D3:
+                    case Model.B150M_VP:
+                    case Model.E3M_WORKSTATION_V5:
+                    case Model.H110I_PRO:
+                    case Model.H110I_PRO_AC:
+                    case Model.H110I_S01:
+                    case Model.H110M_NANO:
+                    case Model.H110M_PRO_A:
+                    case Model.H110M_PRO_D:
+                    case Model.H110M_PRO_V:
+                    case Model.H110M_PRO_VD:
+                    case Model.H110M_PRO_VD_PLUS:
+                    case Model.H110M_PRO_VH:
+                    case Model.H110M_PRO_VH_PLUS:
+                    case Model.H110M_WATER:
+                    case Model.H170I_PRO_AC:
+                    case Model.Z170I_GAMING_PRO_AC:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 3));
+
+                        f.Add(new Fan("System Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+
+                        c.Add(new Control("System Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+
+                        break;
+
+                    case Model.B150M_BAZOOKA:
+                    case Model.B150M_ECO:
+                    case Model.B150M_GAMING_PRO:
+                    case Model.B150M_MORTAR:
+                    case Model.B150M_PRO_DDP:
+                    case Model.B150M_PRO_DH:
+                    case Model.B150M_PRO_VDH:
+                    case Model.B150M_PRO_VDH_D3:
+                    case Model.CSM_B150M_PRO_VDH:
+                    case Model.H110M_ECO:
+                    case Model.H110M_GAMING:
+                    case Model.H170M_PRO_DH:
+                    case Model.H170M_PRO_VDH:
+                    case Model.Z170M_MORTAR:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU I/O", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU System Agent", 10));
+                        v.Add(new Voltage("CPU Graphics", 11));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("System Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+
+                        c.Add(new Control("System Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #2", 2));
+
+                        break;
+
+                    case Model.B150M_BAZOOKA_PLUS:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU I/O", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU System Agent", 10));
+                        v.Add(new Voltage("CPU Graphics", 11));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+                        f.Add(new Fan("System Fan #3", 3));
+
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #2", 2));
+                        c.Add(new Control("System Fan #3", 3));
+
+                        break;
+
+                    case Model.B150M_MORTAR_ARCTIC:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU I/O", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU System Agent", 10));
+                        v.Add(new Voltage("CPU Graphics", 11));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("System Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+                        f.Add(new Fan("System Fan #3", 3));
+
+                        c.Add(new Control("System Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #2", 2));
+                        c.Add(new Control("System Fan #3", 3));
+
+                        break;
+
+                    case Model.B250_GAMING_M3:
+                    case Model.B250_GAMING_PRO_CARBON:
+                    case Model.B250_PC_MATE:
+                    case Model.H270_GAMING_M3:
+                    case Model.H270_GAMING_PRO_CARBON:
+                    case Model.H270_PC_MATE:
+                    case Model.H270_TOMAHAWK_ARCTIC:
+                    case Model.H270_A_PRO:
+                    case Model.Z270_CAMO_SQUAD:
+                    case Model.Z270_GAMING_M3:
+                    case Model.Z270_GAMING_M5:
+                    case Model.Z270_GAMING_M6_AC:
+                    case Model.Z270_GAMING_PLUS:
+                    case Model.Z270_GAMING_PRO:
+                    case Model.Z270_GAMING_PRO_CARBON:
+                    case Model.Z270_KRAIT_GAMING:
+                    case Model.Z270_SLI:
+                    case Model.Z270_SLI_PLUS:
+                    case Model.Z270_TOMAHAWK:
+                    case Model.Z270_TOMAHAWK_ARCTIC:
+                    case Model.Z270_TOMAHAWK_OPT_BOOST:
+                    case Model.Z270_XPOWER_GAMING_TITANIUM:
+                    case Model.Z270_A_PRO:
+                    case Model.Z270_S02:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU I/O", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU System Agent", 10));
+                        v.Add(new Voltage("CPU Graphics", 11));
+                        v.Add(new Voltage("PCH", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+
+                        break;
+
+                    case Model.B250I_GAMING_PRO_AC:
+                    case Model.B250I_PRO:
+                    case Model.B250M_G1_GAMER:
+                    case Model.B250M_ICAFE:
+                    case Model.B250M_NANO:
+                    case Model.B250M_PRO_V:
+                    case Model.B250M_PRO_VD:
+                    case Model.B250M_PRO_VH:
+                    case Model.B250M_D:
+                    case Model.B250M_E:
+                    case Model.B250M_F:
+                    case Model.H270I_GAMING_PRO_AC:
+                    case Model.Z270I_GAMING_PRO_CARBON_AC:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("PCH", 12));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 3));
+
+                        f.Add(new Fan("System Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+
+                        c.Add(new Control("System Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+
+                        break;
+
+                    case Model.B250M_BAZOOKA:
+                    case Model.B250M_BAZOOKA_PLUS:
+                    case Model.B250M_PRO_VDH:
+                    case Model.H270M_BAZOOKA:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU I/O", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU System Agent", 10));
+                        v.Add(new Voltage("CPU Graphics", 11));
+                        v.Add(new Voltage("PCH", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+
+                        break;
+
+                    case Model.B250M_GAMING_PRO:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU I/O", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU System Agent", 10));
+                        v.Add(new Voltage("CPU Graphics", 11));
+                        v.Add(new Voltage("PCH", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("System Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+
+                        c.Add(new Control("System Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #2", 2));
+
+                        break;
+
+                    case Model.B250M_MORTAR:
+                    case Model.Z270M_MORTAR:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU I/O", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU System Agent", 10));
+                        v.Add(new Voltage("CPU Graphics", 11));
+                        v.Add(new Voltage("PCH", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+                        f.Add(new Fan("System Fan #3", 3));
+                        f.Add(new Fan("System Fan #1", 4));
+
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #2", 2));
+                        c.Add(new Control("System Fan #3", 3));
+                        c.Add(new Control("System Fan #1", 4));
+
+                        break;
+
+                    case Model.H110M_PRO_VHL:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU I/O", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU System Agent", 10));
+                        v.Add(new Voltage("CPU Graphics", 11));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+
+                        break;
+
+                    case Model.X99_S02:
+                    case Model.X99A_GAMING_7:
+                    case Model.X99A_GAMING_9_ACK:
+                    case Model.X99A_GODLIKE_GAMING:
+                    case Model.X99A_GODLIKE_GAMING_CARBON:
+                    case Model.X99A_MPOWER:
+                    case Model.X99A_RAIDER:
+                    case Model.X99A_SLI_KRAIT_EDITION:
+                    case Model.X99A_SLI_PLUS:
+                    case Model.X99S_GAMING_7:
+                    case Model.X99S_GAMING_9_AC:
+                    case Model.X99S_MPOWER:
+                    case Model.X99S_SLI_KRAIT_EDITION:
+                    case Model.X99S_SLI_PLUS:
+                    case Model.X99S_XPOWER_AC:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("Voltage #2", 1, true));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("Voltage #5", 4, true));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("CPU Fan #2", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+
+                        c.Add(new Control("CPU Fan #2", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+
+                        break;
+
+                    case Model.X99A_GAMING_PRO_CARBON:
+                    case Model.X99A_XPOWER_GAMING_TITANIUM:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("Voltage #2", 1, true));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("Voltage #5", 4, true));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("System Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #2", 2));
+                        f.Add(new Fan("System Fan #3", 3));
+                        f.Add(new Fan("System Fan #4", 4));
+
+                        c.Add(new Control("System Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #2", 2));
+                        c.Add(new Control("System Fan #3", 3));
+                        c.Add(new Control("System Fan #4", 4));
+
+                        break;
+
+                    case Model.X99A_TOMAHAWK:
+                    case Model.X99A_WORKSTATION:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("Voltage #2", 1, true));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("Voltage #5", 4, true));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("System Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #3", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #4", 4));
+
+                        c.Add(new Control("System Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #3", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #4", 4));
+
+                        break;
+
+                    case Model.Z270_GAMING_M7:
+                    case Model.Z270_MPOWER_GAMING_TITANIUM:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU I/O", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU System Agent", 10));
+                        v.Add(new Voltage("CPU Graphics", 11));
+                        v.Add(new Voltage("PCH", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 0));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #4", 4));
+                        f.Add(new Fan("System Fan #3", 5));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #4", 4));
+                        c.Add(new Control("System Fan #3", 5));
+
+                        break;
+
+                    case Model.A320M_BAZOOKA:
+                    case Model.A320M_GAMING_PRO:
+                    case Model.A320M_GRENADE:
+                    case Model.B350M_BAZOOKA:
+                    case Model.B350M_GAMING_PRO:
+                    case Model.B350M_PRO_VDH:
+                    case Model.B450M_GAMING_PLUS:
+                    case Model.B450M_PRO_VDH_V2:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU VDDP", 10));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 1));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+
+                        break;
+
+                    case Model.A320M_PRO_E:
+                    case Model.A320M_PRO_VD_S:
+                    case Model.A320M_PRO_VD_S_V2:
+                    case Model.A320M_WATER:
+                    case Model.A320M_WATER_PLUS:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU VDDP", 10));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 1));
+                        t.Add(new Temperature("System", 3));
+
+                        f.Add(new Fan("System Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+
+                        c.Add(new Control("System Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+
+                        break;
+
+                    case Model.A320M_PRO_M2:
+                    case Model.A320M_PRO_M2_V2:
+                    case Model.B450M_PRO_M2_V2:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU I/O", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU VDDP", 10));
+                        v.Add(new Voltage("CPU Graphics", 11));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 1));
+                        t.Add(new Temperature("System", 3));
+
+                        f.Add(new Fan("System Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+
+                        c.Add(new Control("System Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+
+                        break;
+
+                    case Model.A320M_PRO_VD_PLUS:
+                    case Model.B350I_PRO_AC:
+                    case Model.B350M_PRO_VD_PLUS:
+                    case Model.B450I_GAMING_PLUS_AC:
+                    case Model.B450I_GAMING_PLUS_MAX_WIFI:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU VDDP", 10));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 1));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+
+                        break;
+
+                    case Model.A320M_PRO_VH:
+                    case Model.A320M_A_PRO:
+                    case Model.A320M_A_PRO_M2:
+                    case Model.A320M_A_PRO_MAX:
+                    case Model.B450M_A_PRO_MAX:
+                    case Model.B450M_X:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 12));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 1));
+                        t.Add(new Temperature("System", 3));
+
+                        f.Add(new Fan("System Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+
+                        c.Add(new Control("System Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+
+                        break;
+
+                    case Model.A320M_PRO_VH_PLUS:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU I/O", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU VDDP", 10));
+                        v.Add(new Voltage("CPU Graphics", 11));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 1));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+
+                        break;
+
+                    case Model.B350_Gaming_Plus:
+                    case Model.B350_PC_MATE:
+                    case Model.B350_TOMAHAWK:
+                    case Model.B350_TOMAHAWK_ARCTIC:
+                    case Model.X370_GAMING_PLUS:
+                    case Model.X370_GAMING_PRO_CARBON:
+                    case Model.X370_SLI_PLUS:
+                    case Model.X370_XPOWER_GAMING_TITANIUM:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU VDDP", 10));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 1));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+
+                        break;
+
+                    case Model.B350_GAMING_PRO_CARBON:
+                    case Model.B350_KRAIT_GAMING:
+                    case Model.B350_TOMAHAWK_PLUS:
+                    case Model.B450_GAMING_PLUS:
+                    case Model.X370_GAMING_M7_ACK:
+                    case Model.X370_GAMING_PRO:
+                    case Model.X370_GAMING_PRO_CARBON_AC:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU VDDP", 10));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 1));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+
+                        break;
+
+                    case Model.B350M_MORTAR:
+                    case Model.B350M_MORTAR_ARCTIC:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU VDDP", 10));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 1));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+
+                        break;
+
+                    case Model.B450_GAMING_PLUS_MAX:
+                    case Model.B450_TOMAHAWK_MAX:
+                    case Model.B450_TOMAHAWK_MAX_II:
+                    case Model.B450_A_PRO_MAX:
+                    case Model.MAG_X570S_TOMAHAWK_MAX_WIFI:
+                    case Model.MAG_X570S_TORPEDO_MAX:
+                    case Model.X470_GAMING_PLUS_MAX:
+                    case Model.X470_GAMING_PRO_MAX:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU VDDP", 10));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 1));
+                        t.Add(new Temperature("System", 2));
+                        t.Add(new Temperature("VRM MOS", 3));
+                        t.Add(new Temperature("Chipset", 5));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+
+                        break;
+
+                    case Model.B450_GAMING_PRO_CARBON_AC:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU VDDP", 10));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 1));
+                        t.Add(new Temperature("System", 2));
+                        t.Add(new Temperature("VRM MOS", 3));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #4", 4));
+                        f.Add(new Fan("System Fan #3", 5));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #4", 4));
+                        c.Add(new Control("System Fan #3", 5));
+
+                        break;
+
+                    case Model.B450_GAMING_PRO_CARBON_MAX_WIFI:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU VDDP", 10));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 1));
+                        t.Add(new Temperature("System", 2));
+                        t.Add(new Temperature("VRM MOS", 3));
+                        t.Add(new Temperature("Chipset", 5));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #4", 4));
+                        f.Add(new Fan("System Fan #3", 5));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #4", 4));
+                        c.Add(new Control("System Fan #3", 5));
+
+                        break;
+
+                    case Model.B450_TOMAHAWK:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU VDDP", 10));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 1));
+                        t.Add(new Temperature("System", 2));
+                        t.Add(new Temperature("VRM MOS", 3));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+
+                        break;
+
+                    case Model.B450M_BAZOOKA:
+                    case Model.B450M_BAZOOKA_PLUS:
+                    case Model.B450M_BAZOOKA_V2:
+                    case Model.B450M_PRO_VDH:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU VDDP", 10));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 1));
+                        t.Add(new Temperature("System", 2));
+                        t.Add(new Temperature("VRM MOS", 3));
+
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+
+                        break;
+
+                    case Model.B450M_BAZOOKA_MAX_WIFI:
+                    case Model.B450M_PRO_VDH_MAX:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU VDDP", 10));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 1));
+                        t.Add(new Temperature("System", 2));
+                        t.Add(new Temperature("VRM MOS", 3));
+                        t.Add(new Temperature("Chipset", 5));
+
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+
+                        break;
+
+                    case Model.B450M_MORTAR:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU VDDP", 10));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 1));
+                        t.Add(new Temperature("System", 2));
+                        t.Add(new Temperature("VRM MOS", 3));
+
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+
+                        break;
+
+                    case Model.B450M_MORTAR_MAX:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU VDDP", 10));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 1));
+                        t.Add(new Temperature("System", 2));
+                        t.Add(new Temperature("VRM MOS", 3));
+                        t.Add(new Temperature("Chipset", 5));
+
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+
+                        break;
+
+                    case Model.B450M_MORTAR_TITANIUM:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU VDDP", 10));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 1));
+                        t.Add(new Temperature("System", 2));
+                        t.Add(new Temperature("VRM MOS", 3));
+
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+
+                        break;
+
+                    case Model.B450M_PRO_M2:
+                    case Model.B450M_THUNDER:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU VDDP", 10));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 1));
+                        t.Add(new Temperature("System", 3));
+
+                        f.Add(new Fan("System Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+
+                        c.Add(new Control("System Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+
+                        break;
+
+                    case Model.B450M_PRO_M2_MAX:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("Voltage #11", 10, true));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("Voltage #14", 13, true));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 1));
+                        t.Add(new Temperature("System", 3));
+
+                        f.Add(new Fan("System Fan #1", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+
+                        c.Add(new Control("System Fan #1", 0));
+                        c.Add(new Control("CPU Fan", 1));
+
+                        break;
+
+                    case Model.B450M_PRO_VDH_PLUS:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU VDDP", 10));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 1));
+                        t.Add(new Temperature("System", 2));
+                        t.Add(new Temperature("VRM MOS", 3));
+
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+
+                        break;
+
+                    case Model.B550_GAMING_GEN3:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU VDDP", 10));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU Socket", 1));
+                        t.Add(new Temperature("System", 2));
+                        t.Add(new Temperature("VRM MOS", 3));
+                        t.Add(new Temperature("Chipset", 5));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+
+                        break;
+
+                    case Model.CREATOR_TRX40:
+                    case Model.TRX40_PRO_10G:
+                    case Model.TRX40_PRO_WIFI:
+                    case Model.TRX40_A_PRO:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("DIMM C/D", 10, 1, 1));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 12));
+                        v.Add(new Voltage("DIMM A/B", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("System", 2));
+                        t.Add(new Temperature("VRM MOS", 3));
+                        t.Add(new Temperature("Chipset", 5));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("Chipset Fan", 6));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("Chipset Fan", 6));
+
+                        break;
+
+                    case Model.MAG_X570_TOMAHAWK_WIFI:
+                    case Model.MEG_X570_GODLIKE:
+                    case Model.MPG_X570_GAMING_EDGE_WIFI:
+                    case Model.MPG_X570_GAMING_PRO_CARBON_WIFI:
+                    case Model.PRESTIGE_X570_CREATION:
+                    case Model.X570_A_PRO:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU VDDP", 10));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 1));
+                        t.Add(new Temperature("System", 2));
+                        t.Add(new Temperature("VRM MOS", 3));
+                        t.Add(new Temperature("Chipset", 5));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("Chipset Fan", 6));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("Chipset Fan", 6));
+
+                        break;
+
+                    case Model.MEG_X399_CREATION:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("DIMM C/D", 10, 1, 1));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 12));
+                        v.Add(new Voltage("DIMM A/B", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 1));
+                        t.Add(new Temperature("System", 2));
+                        t.Add(new Temperature("VRM MOS", 3));
+                        t.Add(new Temperature("PCH", 5));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+                        f.Add(new Fan("System Fan #5", 6));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+                        c.Add(new Control("System Fan #5", 6));
+
+                        break;
+
+                    case Model.PRO_B550M_P_GEN3:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU VDDP", 10));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU Socket", 1));
+                        t.Add(new Temperature("System", 2));
+                        t.Add(new Temperature("VRM MOS", 3));
+                        t.Add(new Temperature("Chipset", 5));
+
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+
+                        break;
+
+                    case Model.X370_KRAIT_GAMING:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("CPU I/O", 6));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU VDDP", 10));
+                        v.Add(new Voltage("CPU Graphics", 11));
+                        v.Add(new Voltage("Voltage #13", 12, true));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 1));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+
+                        break;
+
+                    case Model.X399_GAMING_PRO_CARBON_AC:
+                    case Model.X399_SLI_PLUS:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("DIMM C/D", 10, 1, 1));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 12));
+                        v.Add(new Voltage("DIMM A/B", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 1));
+                        t.Add(new Temperature("System", 2));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+
+                        break;
+
+                    case Model.X470_GAMING_M7_AC:
+                    case Model.X470_GAMING_PLUS:
+                    case Model.X470_GAMING_PRO:
+                    case Model.X470_GAMING_PRO_CARBON:
+                    case Model.X470_GAMING_PRO_CARBON_AC:
+                        v.Add(new Voltage("Vcore", 0));
+                        v.Add(new Voltage("+5V", 1, 4, 1));
+                        v.Add(new Voltage("AVCC", 2, 34, 34));
+                        v.Add(new Voltage("+3.3V", 3, 34, 34));
+                        v.Add(new Voltage("+12V", 4, 11, 1));
+                        v.Add(new Voltage("Voltage #6", 5, true));
+                        v.Add(new Voltage("Voltage #7", 6, true));
+                        v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                        v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                        v.Add(new Voltage("CPU Termination", 9));
+                        v.Add(new Voltage("CPU VDDP", 10));
+                        v.Add(new Voltage("Voltage #12", 11, true));
+                        v.Add(new Voltage("CPU Northbridge/SoC", 12));
+                        v.Add(new Voltage("DIMM", 13, 1, 1));
+                        v.Add(new Voltage("Voltage #15", 14, true));
+
+                        t.Add(new Temperature("CPU", 1));
+                        t.Add(new Temperature("System", 2));
+                        t.Add(new Temperature("VRM MOS", 3));
+
+                        f.Add(new Fan("Pump Fan", 0));
+                        f.Add(new Fan("CPU Fan", 1));
+                        f.Add(new Fan("System Fan #1", 2));
+                        f.Add(new Fan("System Fan #2", 3));
+                        f.Add(new Fan("System Fan #3", 4));
+                        f.Add(new Fan("System Fan #4", 5));
+
+                        c.Add(new Control("Pump Fan", 0));
+                        c.Add(new Control("CPU Fan", 1));
+                        c.Add(new Control("System Fan #1", 2));
+                        c.Add(new Control("System Fan #2", 3));
+                        c.Add(new Control("System Fan #3", 4));
+                        c.Add(new Control("System Fan #4", 5));
+
+                        break;
+
                     default:
                         v.Add(new Voltage("Vcore", 0));
                         v.Add(new Voltage("Voltage #2", 1, true));
@@ -20642,4 +27220,17 @@ internal sealed class SuperIOHardware : Hardware
     private delegate float? ReadValueDelegate(int index);
 
     private delegate void UpdateDelegate();
+
+    /// <summary>
+    /// Number of the PCH temperature (register 0x400) in the list of temperatures, which differs between the chips.
+    /// </summary>
+    private static int GetNuvotonPchIndex(ISuperIO superIO)
+    {
+        return superIO.Chip switch
+        {
+            Chip.NCT6791D or Chip.NCT6792D or Chip.NCT6793D or Chip.NCT6795D => 9,
+            Chip.NCT6798D or Chip.NCT6799D => 12,
+            _ => 11
+        };
+    }
 }

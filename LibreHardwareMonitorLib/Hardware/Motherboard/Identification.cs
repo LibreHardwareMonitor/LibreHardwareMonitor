@@ -439,6 +439,7 @@ internal class Identification
             case var _ when name.Equals("B550-A PRO (MS-7C56)", StringComparison.OrdinalIgnoreCase):
             case var _ when name.Equals("PRO B550-VC (MS-7C56)", StringComparison.OrdinalIgnoreCase):
             case var _ when name.Equals("MPG B550 GAMING PLUS (MS-7C56)", StringComparison.OrdinalIgnoreCase):
+            case var _ when name.Equals("B550-A PRO[CEC] (MS-7C56)", StringComparison.OrdinalIgnoreCase):
                 return Model.B550A_PRO;
             case var _ when name.Equals("B450-A PRO (MS-7B86)", StringComparison.OrdinalIgnoreCase):
                 return Model.B450A_PRO;
@@ -810,6 +811,1230 @@ internal class Identification
                 return Model.Z890_GAMING_PLUS_WIFI;
             case var _ when name.Equals("PRO Z890-S WIFI PZ (MS-7E58)", StringComparison.OrdinalIgnoreCase):
                 return Model.Z890S_PRO_WIFI_PROJECT_ZERO;
+            case var _ when name.Equals("B460M-A PRO (MS-7C88)", StringComparison.OrdinalIgnoreCase):
+                return Model.B460M_A_PRO;
+            case var _ when name.Equals("B460M BOMBER (MS-7C88)", StringComparison.OrdinalIgnoreCase):
+                return Model.B460M_BOMBER;
+            case var _ when name.Equals("B460M PRO (MS-7C88)", StringComparison.OrdinalIgnoreCase):
+                return Model.B460M_PRO;
+            case var _ when name.Equals("B460M PRO-VDH (MS-7C83)", StringComparison.OrdinalIgnoreCase):
+                return Model.B460M_PRO_VDH;
+            case var _ when name.Equals("B460M PRO-VDH WIFI (MS-7C83)", StringComparison.OrdinalIgnoreCase):
+                return Model.B460M_PRO_VDH_WIFI;
+            case var _ when name.Equals("B460M-X (MS-7C88)", StringComparison.OrdinalIgnoreCase):
+                return Model.B460M_X;
+            case var _ when name.Equals("B560M-A PRO (MS-7D20)", StringComparison.OrdinalIgnoreCase):
+                return Model.B560M_A_PRO;
+            case var _ when name.Equals("B560M BOMBER (MS-7D20)", StringComparison.OrdinalIgnoreCase):
+                return Model.B560M_BOMBER;
+            case var _ when name.Equals("B560M PLUS (MS-7D22)", StringComparison.OrdinalIgnoreCase):
+                return Model.B560M_PLUS;
+            case var _ when name.Equals("B560M PRO (MS-7D20)", StringComparison.OrdinalIgnoreCase):
+                return Model.B560M_PRO;
+            case var _ when name.Equals("B560M PRO-E (MS-7D22)", StringComparison.OrdinalIgnoreCase):
+                return Model.B560M_PRO_E;
+            case var _ when name.Equals("B560M PRO-VDH (MS-7D18)", StringComparison.OrdinalIgnoreCase):
+                return Model.B560M_PRO_VDH;
+            case var _ when name.Equals("B560M PRO-VDH WIFI (MS-7D18)", StringComparison.OrdinalIgnoreCase):
+                return Model.B560M_PRO_VDH_WIFI;
+            case var _ when name.Equals("B560-A PRO (MS-7D15)", StringComparison.OrdinalIgnoreCase):
+                return Model.B560_A_PRO;
+            case var _ when name.Equals("H410I PRO WIFI (MS-7C86)", StringComparison.OrdinalIgnoreCase):
+                return Model.H410I_PRO_WIFI;
+            case var _ when name.Equals("H410M-A PRO (MS-7C89)", StringComparison.OrdinalIgnoreCase):
+                return Model.H410M_A_PRO;
+            case var _ when name.Equals("H410M BOMBER (MS-7C89)", StringComparison.OrdinalIgnoreCase):
+                return Model.H410M_BOMBER;
+            case var _ when name.Equals("H410M PRO (MS-7C89)", StringComparison.OrdinalIgnoreCase):
+                return Model.H410M_PRO;
+            case var _ when name.Equals("H410M PRO-C (MS-7D01)", StringComparison.OrdinalIgnoreCase):
+                return Model.H410M_PRO_C;
+            case var _ when name.Equals("H410M PRO-VH (MS-7C89)", StringComparison.OrdinalIgnoreCase):
+                return Model.H410M_PRO_VH;
+            case var _ when name.Equals("H510I PRO WIFI (MS-7D16)", StringComparison.OrdinalIgnoreCase):
+                return Model.H510I_PRO_WIFI;
+            case var _ when name.Equals("H510M-A PRO (MS-7D22)", StringComparison.OrdinalIgnoreCase):
+                return Model.H510M_A_PRO;
+            case var _ when name.Equals("H510M BOMBER (MS-7D22)", StringComparison.OrdinalIgnoreCase):
+                return Model.H510M_BOMBER;
+            case var _ when name.Equals("H510M PLUS (MS-7D82)", StringComparison.OrdinalIgnoreCase):
+                return Model.H510M_PLUS;
+            case var _ when name.Equals("H510M PRO (MS-7D22)", StringComparison.OrdinalIgnoreCase):
+                return Model.H510M_PRO;
+            case var _ when name.Equals("H510M PRO-E (MS-7D23)", StringComparison.OrdinalIgnoreCase):
+                return Model.H510M_PRO_E;
+            case var _ when name.Equals("H510M PRO WIFI 6 (MS-7D22)", StringComparison.OrdinalIgnoreCase):
+                return Model.H510M_PRO_WIFI_6;
+            case var _ when name.Equals("H510TI-S01 (MS-7D35)", StringComparison.OrdinalIgnoreCase):
+                return Model.H510TI_S01;
+            case var _ when name.Equals("H510TI-S03 (MS-7D35)", StringComparison.OrdinalIgnoreCase):
+                return Model.H510TI_S03;
+            case var _ when name.Equals("H510TI-S05 (MS-7D35)", StringComparison.OrdinalIgnoreCase):
+                return Model.H510TI_S05;
+            case var _ when name.Equals("H510TI-S09 (MS-7D35)", StringComparison.OrdinalIgnoreCase):
+                return Model.H510TI_S09;
+            case var _ when name.Equals("MAG B460M BAZOOKA (MS-7C83)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B460M_BAZOOKA;
+            case var _ when name.Equals("MAG B460M MORTAR (MS-7C82)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B460M_MORTAR;
+            case var _ when name.Equals("MAG B460M MORTAR WIFI (MS-7C82)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B460M_MORTAR_WIFI;
+            case var _ when name.Equals("MAG B460 TOMAHAWK (MS-7C81)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B460_TOMAHAWK;
+            case var _ when name.Equals("MAG B460 TORPEDO (MS-7C81)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B460_TORPEDO;
+            case var _ when name.Equals("MAG B560M BAZOOKA (MS-7D18)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B560M_BAZOOKA;
+            case var _ when name.Equals("MAG B560M MORTAR (MS-7D17)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B560M_MORTAR;
+            case var _ when name.Equals("MAG B560M MORTAR WIFI (MS-7D17)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B560M_MORTAR_WIFI;
+            case var _ when name.Equals("MAG B560 TOMAHAWK WIFI (MS-7D15)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B560_TOMAHAWK_WIFI;
+            case var _ when name.Equals("MAG B560 TORPEDO (MS-7D15)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B560_TORPEDO;
+            case var _ when name.Equals("MAG Z490 TOMAHAWK (MS-7C80)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_Z490_TOMAHAWK;
+            case var _ when name.Equals("MAG Z590 TOMAHAWK WIFI (MS-7D08)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_Z590_TOMAHAWK_WIFI;
+            case var _ when name.Equals("MAG Z590 TORPEDO (MS-7D08)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_Z590_TORPEDO;
+            case var _ when name.Equals("MEG Z490I UNIFY (MS-7C77)", StringComparison.OrdinalIgnoreCase):
+                return Model.MEG_Z490I_UNIFY;
+            case var _ when name.Equals("MEG Z490 UNIFY (MS-7C71)", StringComparison.OrdinalIgnoreCase):
+                return Model.MEG_Z490_UNIFY;
+            case var _ when name.Equals("MEG Z590 ACE (MS-7D04)", StringComparison.OrdinalIgnoreCase):
+                return Model.MEG_Z590_ACE;
+            case var _ when name.Equals("MEG Z590 ACE GOLD EDITION (MS-7D04)", StringComparison.OrdinalIgnoreCase):
+                return Model.MEG_Z590_ACE_GOLD_EDITION;
+            case var _ when name.Equals("MEG Z590 UNIFY (MS-7D38)", StringComparison.OrdinalIgnoreCase):
+                return Model.MEG_Z590_UNIFY;
+            case var _ when name.Equals("MPG B460I GAMING EDGE WIFI (MS-7C86)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_B460I_GAMING_EDGE_WIFI;
+            case var _ when name.Equals("MPG B560I GAMING EDGE (MS-7D19)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_B560I_GAMING_EDGE;
+            case var _ when name.Equals("MPG B560I GAMING EDGE WIFI (MS-7D19)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_B560I_GAMING_EDGE_WIFI;
+            case var _ when name.Equals("MPG Z490M GAMING EDGE WIFI (MS-7C76)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_Z490M_GAMING_EDGE_WIFI;
+            case var _ when name.Equals("MPG Z490 GAMING CARBON WIFI (MS-7C73)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_Z490_GAMING_CARBON_WIFI;
+            case var _ when name.Equals("MPG Z490 GAMING EDGE WIFI (MS-7C79)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_Z490_GAMING_EDGE_WIFI;
+            case var _ when name.Equals("MPG Z490 GAMING PLUS (MS-7C75)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_Z490_GAMING_PLUS;
+            case var _ when name.Equals("MPG Z590 CARBON EK X (MS-7D06)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_Z590_CARBON_EK_X;
+            case var _ when name.Equals("MPG Z590 GAMING CARBON WIFI (MS-7D06)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_Z590_GAMING_CARBON_WIFI;
+            case var _ when name.Equals("MPG Z590 GAMING EDGE WIFI (MS-7D07)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_Z590_GAMING_EDGE_WIFI;
+            case var _ when name.Equals("MPG Z590 GAMING FORCE (MS-7D06)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_Z590_GAMING_FORCE;
+            case var _ when name.Equals("MPG Z590 GAMING PLUS (MS-7D07)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_Z590_GAMING_PLUS;
+            case var _ when name.Equals("PRO H410M-B (MS-7D82)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_H410M_B;
+            case var _ when name.Equals("Z490-A PRO (MS-7C75)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z490_A_PRO;
+            case var _ when name.Equals("Z590-A PRO (MS-7D09)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z590_A_PRO;
+            case var _ when name.Equals("Z590 PLUS (MS-7D11)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z590_PLUS;
+            case var _ when name.Equals("Z590 PRO WIFI (MS-7D09)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z590_PRO_WIFI;
+            case var _ when name.Equals("Z590-S01 (MS-7D11)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z590_S01;
+            case var _ when name.Equals("B660M BOMBER DDR4 (MS-7D46)", StringComparison.OrdinalIgnoreCase):
+                return Model.B660M_BOMBER_DDR4;
+            case var _ when name.Equals("B660M PLUS DDR4 (MS-7D46)", StringComparison.OrdinalIgnoreCase):
+                return Model.B660M_PLUS_DDR4;
+            case var _ when name.Equals("B760M BOMBER (MS-7D90)", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_BOMBER;
+            case var _ when name.Equals("B760M BOMBER DDR4 (MS-7D90)", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_BOMBER_DDR4;
+            case var _ when name.Equals("B760M BOMBER WIFI (MS-7D90)", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_BOMBER_WIFI;
+            case var _ when name.Equals("B760M GAMING PLUS WIFI (MS-7D99)", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_GAMING_PLUS_WIFI;
+            case var _ when name.Equals("B760M GAMING PLUS WIFI DDR4 II (MS-7D99)", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_GAMING_PLUS_WIFI_DDR4_II;
+            case var _ when name.Equals("B760M-X (MS-7D90)", StringComparison.OrdinalIgnoreCase):
+                return Model.B760M_X;
+            case var _ when name.Equals("B760 GAMING PLUS WIFI (MS-7D98)", StringComparison.OrdinalIgnoreCase):
+                return Model.B760_GAMING_PLUS_WIFI;
+            case var _ when name.Equals("H610M BOMBER DDR4 (MS-7D46)", StringComparison.OrdinalIgnoreCase):
+                return Model.H610M_BOMBER_DDR4;
+            case var _ when name.Equals("MAG B660M BAZOOKA DDR4 (MS-7D43)", StringComparison.OrdinalIgnoreCase):
+            case var _ when name.Equals("MAG B660M BAZOOKA DDR4(MS-7D43)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B660M_BAZOOKA_DDR4;
+            case var _ when name.Equals("MAG B660M MORTAR (MS-7D42)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B660M_MORTAR;
+            case var _ when name.Equals("MAG B660M MORTAR DDR4 (MS-7D42)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B660M_MORTAR_DDR4;
+            case var _ when name.Equals("MAG B660M MORTAR MAX WIFI DDR4 (MS-7D97)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B660M_MORTAR_MAX_WIFI_DDR4;
+            case var _ when name.Equals("MAG B660M MORTAR WIFI (MS-7D42)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B660M_MORTAR_WIFI;
+            case var _ when name.Equals("MAG B660M MORTAR WIFI DDR4 (MS-7D42)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B660M_MORTAR_WIFI_DDR4;
+            case var _ when name.Equals("MAG B660 TOMAHAWK WIFI DDR4 (MS-7D41)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B660_TOMAHAWK_WIFI_DDR4;
+            case var _ when name.Equals("MAG B760M MORTAR (MS-7E01)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B760M_MORTAR;
+            case var _ when name.Equals("MAG B760M MORTAR DDR4 (MS-7E01)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B760M_MORTAR_DDR4;
+            case var _ when name.Equals("MAG B760M MORTAR II (MS-7E13)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B760M_MORTAR_II;
+            case var _ when name.Equals("MAG B760M MORTAR MAX WIFI (MS-7E01)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B760M_MORTAR_MAX_WIFI;
+            case var _ when name.Equals("MAG B760M MORTAR WIFI (MS-7E01)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B760M_MORTAR_WIFI;
+            case var _ when name.Equals("MAG B760M MORTAR WIFI DDR4 (MS-7E01)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B760M_MORTAR_WIFI_DDR4;
+            case var _ when name.Equals("MAG B760M MORTAR WIFI II (MS-7E13)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B760M_MORTAR_WIFI_II;
+            case var _ when name.Equals("MAG B760 TOMAHAWK WIFI (MS-7D96)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B760_TOMAHAWK_WIFI;
+            case var _ when name.Equals("MAG B760 TOMAHAWK WIFI DDR4 (MS-7D96)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B760_TOMAHAWK_WIFI_DDR4;
+            case var _ when name.Equals("MAG H670 TOMAHAWK WIFI DDR4 (MS-7D25)", StringComparison.OrdinalIgnoreCase):
+            case var _ when name.Equals("MAG H670 TOMAHAWK WIFI DDR4(MS-7D25)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_H670_TOMAHAWK_WIFI_DDR4;
+            case var _ when name.Equals("MAG Z690 TOMAHAWK WIFI (MS-7D32)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_Z690_TOMAHAWK_WIFI;
+            case var _ when name.Equals("MAG Z690 TOMAHAWK WIFI DDR4 (MS-7D32)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_Z690_TOMAHAWK_WIFI_DDR4;
+            case var _ when name.Equals("MAG Z690 TORPEDO (MS-7D32)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_Z690_TORPEDO;
+            case var _ when name.Equals("MAG Z790 TOMAHAWK MAX WIFI (MS-7E25)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_Z790_TOMAHAWK_MAX_WIFI;
+            case var _ when name.Equals("MAG Z790 TOMAHAWK WIFI (MS-7D91)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_Z790_TOMAHAWK_WIFI;
+            case var _ when name.Equals("MAG Z790 TOMAHAWK WIFI DDR4 (MS-7D91)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_Z790_TOMAHAWK_WIFI_DDR4;
+            case var _ when name.Equals("MB-SI-H610V3 (MS-7D46)", StringComparison.OrdinalIgnoreCase):
+                return Model.MB_SI_H610V3;
+            case var _ when name.Equals("MEG Z690I UNIFY (MS-7D29)", StringComparison.OrdinalIgnoreCase):
+                return Model.MEG_Z690I_UNIFY;
+            case var _ when name.Equals("MEG Z690 UNIFY (MS-7D28)", StringComparison.OrdinalIgnoreCase):
+                return Model.MEG_Z690_UNIFY;
+            case var _ when name.Equals("MEG Z790 ACE (MS-7D86)", StringComparison.OrdinalIgnoreCase):
+                return Model.MEG_Z790_ACE;
+            case var _ when name.Equals("MEG Z790 ACE MAX (MS-7D86)", StringComparison.OrdinalIgnoreCase):
+                return Model.MEG_Z790_ACE_MAX;
+            case var _ when name.Equals("MEG Z790 GODLIKE (MS-7D85)", StringComparison.OrdinalIgnoreCase):
+                return Model.MEG_Z790_GODLIKE;
+            case var _ when name.Equals("MPG B760I EDGE WIFI DDR4 (MS-7D40)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_B760I_EDGE_WIFI_DDR4;
+            case var _ when name.Equals("MPG Z690 CARBON EK X (MS-7D30)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_Z690_CARBON_EK_X;
+            case var _ when name.Equals("MPG Z690 CARBON WIFI (MS-7D30)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_Z690_CARBON_WIFI;
+            case var _ when name.Equals("MPG Z690 EDGE TI WIFI DDR4 (MS-7D31)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_Z690_EDGE_TI_WIFI_DDR4;
+            case var _ when name.Equals("MPG Z690 EDGE WIFI (MS-7D31)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_Z690_EDGE_WIFI;
+            case var _ when name.Equals("MPG Z690 EDGE WIFI DDR4 (MS-7D31)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_Z690_EDGE_WIFI_DDR4;
+            case var _ when name.Equals("MPG Z690 FORCE WIFI (MS-7D30)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_Z690_FORCE_WIFI;
+            case var _ when name.Equals("MPG Z790I EDGE WIFI (MS-7E03)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_Z790I_EDGE_WIFI;
+            case var _ when name.Equals("MPG Z790 CARBON MAX WIFI II (MS-7D89)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_Z790_CARBON_MAX_WIFI_II;
+            case var _ when name.Equals("MPG Z790 CARBON WIFI (MS-7D89)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_Z790_CARBON_WIFI;
+            case var _ when name.Equals("MPG Z790 CARBON WIFI II (MS-7D89)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_Z790_CARBON_WIFI_II;
+            case var _ when name.Equals("MPG Z790 EDGE MH EDITION (MS-7E25)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_Z790_EDGE_MH_EDITION;
+            case var _ when name.Equals("MPG Z790 EDGE MONSTER HUNTER EDITION (MS-7E25)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_Z790_EDGE_MONSTER_HUNTER_EDITION;
+            case var _ when name.Equals("MPG Z790 EDGE TI MAX WIFI (MS-7E25)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_Z790_EDGE_TI_MAX_WIFI;
+            case var _ when name.Equals("MPG Z790 EDGE WIFI (MS-7D91)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_Z790_EDGE_WIFI;
+            case var _ when name.Equals("MPG Z790 EDGE WIFI DDR4 (MS-7D91)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_Z790_EDGE_WIFI_DDR4;
+            case var _ when name.Equals("PRO B660M-A (MS-7D43)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B660M_A;
+            case var _ when name.Equals("PRO B660M-A CEC WIFI DDR4 (MS-7D37)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B660M_A_CEC_WIFI_DDR4;
+            case var _ when name.Equals("PRO B660M-A DDR4 (MS-7D43)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B660M_A_DDR4;
+            case var _ when name.Equals("PRO B660M-A WIFI (MS-7D43)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B660M_A_WIFI;
+            case var _ when name.Equals("PRO B660M-A WIFI DDR4 (MS-7D43)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B660M_A_WIFI_DDR4;
+            case var _ when name.Equals("PRO B660M-B DDR4 (MS-7D45)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B660M_B_DDR4;
+            case var _ when name.Equals("PRO B660M-E DDR4 (MS-7D46)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B660M_E_DDR4;
+            case var _ when name.Equals("PRO B660M-G DDR4 (MS-7D45)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B660M_G_DDR4;
+            case var _ when name.Equals("PRO B660M-P DDR4 (MS-7D24)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B660M_P_DDR4;
+            case var _ when name.Equals("PRO B660M-P WIFI DDR4 (MS-7D24)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B660M_P_WIFI_DDR4;
+            case var _ when name.Equals("PRO B660M-VC WIFI DDR4 (MS-7D37)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B660M_VC_WIFI_DDR4;
+            case var _ when name.Equals("PRO B660-A DDR4 (MS-7D59)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B660_A_DDR4;
+            case var _ when name.Equals("PRO B760M-A DDR4 (MS-7D99)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B760M_A_DDR4;
+            case var _ when name.Equals("PRO B760M-A DDR4 II (MS-7D99)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B760M_A_DDR4_II;
+            case var _ when name.Equals("PRO B760M-A WIFI (MS-7D99)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B760M_A_WIFI;
+            case var _ when name.Equals("PRO B760M-A WIFI DDR4 (MS-7D99)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B760M_A_WIFI_DDR4;
+            case var _ when name.Equals("PRO B760M-A WIFI DDR4 II (MS-7D99)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B760M_A_WIFI_DDR4_II;
+            case var _ when name.Equals("PRO B760M-B (MS-7D90)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B760M_B;
+            case var _ when name.Equals("PRO B760M-G (MS-7D90)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B760M_G;
+            case var _ when name.Equals("PRO B760M-G DDR4 (MS-7D90)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B760M_G_DDR4;
+            case var _ when name.Equals("PRO B760M-G WIFI DDR4 (MS-7D90)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B760M_G_WIFI_DDR4;
+            case var _ when name.Equals("PRO B760M-P (MS-7E02)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B760M_P;
+            case var _ when name.Equals("PRO B760M-P DDR4 (MS-7E02)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B760M_P_DDR4;
+            case var _ when name.Equals("PRO B760-P DDR4 (MS-7D98)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B760_P_DDR4;
+            case var _ when name.Equals("PRO B760-P WIFI (MS-7D98)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B760_P_WIFI;
+            case var _ when name.Equals("PRO B760-P WIFI DDR4 (MS-7D98)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B760_P_WIFI_DDR4;
+            case var _ when name.Equals("PRO B760-VC (MS-7D98)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B760_VC;
+            case var _ when name.Equals("PRO B760-VC WIFI (MS-7D98)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B760_VC_WIFI;
+            case var _ when name.Equals("PRO B760-VC WIFI 7 BULK (MS-7D98)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B760_VC_WIFI_7_BULK;
+            case var _ when name.Equals("PRO B760-VC WIFI II (MS-7D98)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B760_VC_WIFI_II;
+            case var _ when name.Equals("PRO B760-VC WIFI III (MS-7D98)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B760_VC_WIFI_III;
+            case var _ when name.Equals("PRO B760-VC WIFI II[MIA WHITE] (MS-7D98)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B760_VC_WIFI_II_MIA_WHITE;
+            case var _ when name.Equals("PRO B760-VC WIFI IV (MS-7D98)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B760_VC_WIFI_IV;
+            case var _ when name.Equals("PRO H610M-B DDR4 (MS-7D46)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_H610M_B_DDR4;
+            case var _ when name.Equals("PRO H610M-E DDR4 (MS-7D48)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_H610M_E_DDR4;
+            case var _ when name.Equals("PRO H610M-G DDR4 (MS-7D46)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_H610M_G_DDR4;
+            case var _ when name.Equals("PRO H610M-G WIFI DDR4 (MS-7D46)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_H610M_G_WIFI_DDR4;
+            case var _ when name.Equals("PRO H610M-S DDR4 (MS-7E44)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_H610M_S_DDR4;
+            case var _ when name.Equals("PRO Z690-A (MS-7D25)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_Z690_A;
+            case var _ when name.Equals("PRO Z690-A DDR4 (MS-7D25)", StringComparison.OrdinalIgnoreCase):
+            case var _ when name.Equals("PRO Z690-A DDR4(MS-7D25)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_Z690_A_DDR4;
+            case var _ when name.Equals("PRO Z690-A WIFI (MS-7D25)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_Z690_A_WIFI;
+            case var _ when name.Equals("PRO Z690-A WIFI DDR4 (MS-7D25)", StringComparison.OrdinalIgnoreCase):
+            case var _ when name.Equals("PRO Z690-A WIFI DDR4(MS-7D25)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_Z690_A_WIFI_DDR4;
+            case var _ when name.Equals("PRO Z690-P DDR4 (MS-7D36)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_Z690_P_DDR4;
+            case var _ when name.Equals("PRO Z790-A MAX WIFI (MS-7E07)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_Z790_A_MAX_WIFI;
+            case var _ when name.Equals("PRO Z790-A WIFI (MS-7E07)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_Z790_A_WIFI;
+            case var _ when name.Equals("PRO Z790-A WIFI DDR4 (MS-7E07)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_Z790_A_WIFI_DDR4;
+            case var _ when name.Equals("PRO Z790-P (MS-7E06)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_Z790_P;
+            case var _ when name.Equals("PRO Z790-P DDR4 (MS-7E06)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_Z790_P_DDR4;
+            case var _ when name.Equals("PRO Z790-P WIFI (MS-7E06)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_Z790_P_WIFI;
+            case var _ when name.Equals("PRO Z790-P WIFI DDR4 (MS-7E06)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_Z790_P_WIFI_DDR4;
+            case var _ when name.Equals("PRO Z790-S WIFI (MS-7D88)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_Z790_S_WIFI;
+            case var _ when name.Equals("PRO Z790-VC WIFI (MS-7D33)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_Z790_VC_WIFI;
+            case var _ when name.Equals("PRO Z790-VC WIFI II (MS-7D33)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_Z790_VC_WIFI_II;
+            case var _ when name.Equals("PRO Z790-VC WIFI[MIA WHITE] (MS-7D33)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_Z790_VC_WIFI_MIA_WHITE;
+            case var _ when name.Equals("Z790MPOWER (MS-7E01)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790MPOWER;
+            case var _ when name.Equals("Z790 GAMING PLUS WIFI (MS-7E06)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_GAMING_PLUS_WIFI;
+            case var _ when name.Equals("Z790 GAMING PLUS WIFI7 (MS-7E06)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_GAMING_PLUS_WIFI7;
+            case var _ when name.Equals("Z790 GAMING PRO WIFI (MS-7D93)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_GAMING_PRO_WIFI;
+            case var _ when name.Equals("Z790-S01 (MS-7D88)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z790_S01;
+            case var _ when name.Equals("A520M-A PRO (MS-7C96)", StringComparison.OrdinalIgnoreCase):
+                return Model.A520M_A_PRO;
+            case var _ when name.Equals("A520M PRO (MS-7D14)", StringComparison.OrdinalIgnoreCase):
+                return Model.A520M_PRO;
+            case var _ when name.Equals("A520M PRO-VH (MS-7C96)", StringComparison.OrdinalIgnoreCase):
+                return Model.A520M_PRO_VH;
+            case var _ when name.Equals("B450M-A PRO MAX II (MS-7C52)", StringComparison.OrdinalIgnoreCase):
+                return Model.B450M_A_PRO_MAX_II;
+            case var _ when name.Equals("B550M-A PRO (MS-7C96)", StringComparison.OrdinalIgnoreCase):
+                return Model.B550M_A_PRO;
+            case var _ when name.Equals("B550M PRO (MS-7D14)", StringComparison.OrdinalIgnoreCase):
+                return Model.B550M_PRO;
+            case var _ when name.Equals("B550M PRO-DASH (MS-7C95)", StringComparison.OrdinalIgnoreCase):
+                return Model.B550M_PRO_DASH;
+            case var _ when name.Equals("B550M PRO-VDH (MS-7C95)", StringComparison.OrdinalIgnoreCase):
+                return Model.B550M_PRO_VDH;
+            case var _ when name.Equals("B550M PRO-VDH WIFI (MS-7C95)", StringComparison.OrdinalIgnoreCase):
+                return Model.B550M_PRO_VDH_WIFI;
+            case var _ when name.Equals("B550M PRO-VDH WIFI6 (MS-7C95)", StringComparison.OrdinalIgnoreCase):
+                return Model.B550M_PRO_VDH_WIFI6;
+            case var _ when name.Equals("B550M PRO-VDH WIFI [CEC] (MS-7C95)", StringComparison.OrdinalIgnoreCase):
+                return Model.B550M_PRO_VDH_WIFI_CEC;
+            case var _ when name.Equals("B550 GAMING WIFI (MS-7C56)", StringComparison.OrdinalIgnoreCase):
+                return Model.B550_GAMING_WIFI;
+            case var _ when name.Equals("MAG A520M VECTOR WIFI (MS-7D14)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_A520M_VECTOR_WIFI;
+            case var _ when name.Equals("MAG B550M BAZOOKA (MS-7C95)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B550M_BAZOOKA;
+            case var _ when name.Equals("MAG B550M MORTAR (MS-7C94)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B550M_MORTAR;
+            case var _ when name.Equals("MAG B550M MORTAR MAX (MS-7C94)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B550M_MORTAR_MAX;
+            case var _ when name.Equals("MAG B550M MORTAR MAX WIFI (MS-7C94)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B550M_MORTAR_MAX_WIFI;
+            case var _ when name.Equals("MAG B550M MORTAR WIFI (MS-7C94)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B550M_MORTAR_WIFI;
+            case var _ when name.Equals("MAG B550 TOMAHAWK (MS-7C91)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B550_TOMAHAWK;
+            case var _ when name.Equals("MAG B550 TOMAHAWK MAX WIFI (MS-7C91)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B550_TOMAHAWK_MAX_WIFI;
+            case var _ when name.Equals("MAG B550 TORPEDO (MS-7C91)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B550_TORPEDO;
+            case var _ when name.Equals("MEG B550 UNIFY (MS-7D13)", StringComparison.OrdinalIgnoreCase):
+                return Model.MEG_B550_UNIFY;
+            case var _ when name.Equals("MEG B550 UNIFY-X (MS-7D13)", StringComparison.OrdinalIgnoreCase):
+                return Model.MEG_B550_UNIFY_X;
+            case var _ when name.Equals("MEG X570S ACE MAX (MS-7D50)", StringComparison.OrdinalIgnoreCase):
+                return Model.MEG_X570S_ACE_MAX;
+            case var _ when name.Equals("MPG B550I GAMING EDGE MAX WIFI (MS-7C92)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_B550I_GAMING_EDGE_MAX_WIFI;
+            case var _ when name.Equals("MPG B550I GAMING EDGE WIFI (MS-7C92)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_B550I_GAMING_EDGE_WIFI;
+            case var _ when name.Equals("MPG B550 GAMING CARBON WIFI (MS-7C90)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_B550_GAMING_CARBON_WIFI;
+            case var _ when name.Equals("MPG B550 GAMING EDGE WIFI (MS-7C91)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_B550_GAMING_EDGE_WIFI;
+            case var _ when name.Equals("MPG X570S CARBON MAX WIFI (MS-7D52)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_X570S_CARBON_MAX_WIFI;
+            case var _ when name.Equals("MPG X570S EDGE MAX WIFI (MS-7D53)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_X570S_EDGE_MAX_WIFI;
+            case var _ when name.Equals("PRO B550M-VC WIFI (MS-7C95)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B550M_VC_WIFI;
+            case var _ when name.Equals("B650M APE WIFI (MS-7E09)", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_APE_WIFI;
+            case var _ when name.Equals("B650M BOMBER WIFI (MS-7E30)", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_BOMBER_WIFI;
+            case var _ when name.Equals("B650M PROJECT ZERO (MS-7E09)", StringComparison.OrdinalIgnoreCase):
+                return Model.B650M_PROJECT_ZERO;
+            case var _ when name.Equals("B650 GAMING PLUS (MS-7E26)", StringComparison.OrdinalIgnoreCase):
+                return Model.B650_GAMING_PLUS;
+            case var _ when name.Equals("B650 GAMING PLUS WIFI (MS-7E26)", StringComparison.OrdinalIgnoreCase):
+                return Model.B650_GAMING_PLUS_WIFI;
+            case var _ when name.Equals("MAG B650M MORTAR (MS-7D76)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B650M_MORTAR;
+            case var _ when name.Equals("MAG B650M MORTAR WIFI (MS-7D76)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B650M_MORTAR_WIFI;
+            case var _ when name.Equals("MAG X670E TOMAHAWK WIFI (MS-7E12)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_X670E_TOMAHAWK_WIFI;
+            case var _ when name.Equals("MEG X670E ACE (MS-7D69)", StringComparison.OrdinalIgnoreCase):
+                return Model.MEG_X670E_ACE;
+            case var _ when name.Equals("MPG B650I EDGE WIFI (MS-7D73)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_B650I_EDGE_WIFI;
+            case var _ when name.Equals("MPG B650 CARBON WIFI (MS-7D74)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_B650_CARBON_WIFI;
+            case var _ when name.Equals("MPG B650 EDGE WIFI (MS-7E10)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_B650_EDGE_WIFI;
+            case var _ when name.Equals("MPG X670E CARBON WIFI (MS-7D70)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_X670E_CARBON_WIFI;
+            case var _ when name.Equals("PRO A620M-E (MS-7E28)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_A620M_E;
+            case var _ when name.Equals("PRO A620M-E II (MS-7E28)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_A620M_E_II;
+            case var _ when name.Equals("PRO B650M-A (MS-7D77)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B650M_A;
+            case var _ when name.Equals("PRO B650M-A WIFI (MS-7D77)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B650M_A_WIFI;
+            case var _ when name.Equals("PRO B650M-B (MS-7E28)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B650M_B;
+            case var _ when name.Equals("PRO B650M-P (MS-7E27)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B650M_P;
+            case var _ when name.Equals("PRO B650-A WIFI (MS-7D75)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B650_A_WIFI;
+            case var _ when name.Equals("PRO B650-P WIFI (MS-7D78)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B650_P_WIFI;
+            case var _ when name.Equals("PRO B650-S (MS-7E26)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B650_S;
+            case var _ when name.Equals("PRO B650-S WIFI (MS-7E26)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B650_S_WIFI;
+            case var _ when name.Equals("PRO B650-VC WIFI (MS-7D78)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B650_VC_WIFI;
+            case var _ when name.Equals("PRO X670-P WIFI (MS-7D67)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_X670_P_WIFI;
+            case var _ when name.Equals("X670E GAMING PLUS WIFI (MS-7E16)", StringComparison.OrdinalIgnoreCase):
+                return Model.X670E_GAMING_PLUS_WIFI;
+            case var _ when name.Equals("B360M BAZOOKA (MS-7B24)", StringComparison.OrdinalIgnoreCase):
+                return Model.B360M_BAZOOKA;
+            case var _ when name.Equals("B360M FIRE (MS-7B53)", StringComparison.OrdinalIgnoreCase):
+                return Model.B360M_FIRE;
+            case var _ when name.Equals("B360M GAMING PLUS (MS-7B19)", StringComparison.OrdinalIgnoreCase):
+                return Model.B360M_GAMING_PLUS;
+            case var _ when name.Equals("B360M ICAFE (MS-7B53)", StringComparison.OrdinalIgnoreCase):
+                return Model.B360M_ICAFE;
+            case var _ when name.Equals("B360M MORTAR (MS-7B23)", StringComparison.OrdinalIgnoreCase):
+                return Model.B360M_MORTAR;
+            case var _ when name.Equals("B360M MORTAR ILYA MUROMETS (MS-7B23)", StringComparison.OrdinalIgnoreCase):
+                return Model.B360M_MORTAR_ILYA_MUROMETS;
+            case var _ when name.Equals("B360M PRO-VD (MS-7B53)", StringComparison.OrdinalIgnoreCase):
+                return Model.B360M_PRO_VD;
+            case var _ when name.Equals("B360M PRO-VH (MS-7B53)", StringComparison.OrdinalIgnoreCase):
+                return Model.B360M_PRO_VH;
+            case var _ when name.Equals("B360M WIND (MS-7B53)", StringComparison.OrdinalIgnoreCase):
+                return Model.B360M_WIND;
+            case var _ when name.Equals("B360-A PRO (MS-7B22)", StringComparison.OrdinalIgnoreCase):
+                return Model.B360_A_PRO;
+            case var _ when name.Equals("B360 GAMING ARCTIC (MS-7B22)", StringComparison.OrdinalIgnoreCase):
+                return Model.B360_GAMING_ARCTIC;
+            case var _ when name.Equals("B360 GAMING PLUS (MS-7B22)", StringComparison.OrdinalIgnoreCase):
+                return Model.B360_GAMING_PLUS;
+            case var _ when name.Equals("B360 GAMING PRO CARBON (MS-7B16)", StringComparison.OrdinalIgnoreCase):
+                return Model.B360_GAMING_PRO_CARBON;
+            case var _ when name.Equals("B365M FIRE (MS-7C31)", StringComparison.OrdinalIgnoreCase):
+                return Model.B365M_FIRE;
+            case var _ when name.Equals("B365M PLUS (MS-7C31)", StringComparison.OrdinalIgnoreCase):
+                return Model.B365M_PLUS;
+            case var _ when name.Equals("B365M PRO-VD (MS-7C31)", StringComparison.OrdinalIgnoreCase):
+                return Model.B365M_PRO_VD;
+            case var _ when name.Equals("B365M PRO-VDH (MS-7C39)", StringComparison.OrdinalIgnoreCase):
+            case var _ when name.Equals("B365M PRO-VDH(MS-7C39)", StringComparison.OrdinalIgnoreCase):
+                return Model.B365M_PRO_VDH;
+            case var _ when name.Equals("B365M PRO-VH (MS-7C31)", StringComparison.OrdinalIgnoreCase):
+                return Model.B365M_PRO_VH;
+            case var _ when name.Equals("B365M WIND (MS-7C31)", StringComparison.OrdinalIgnoreCase):
+                return Model.B365M_WIND;
+            case var _ when name.Equals("Creator X299 (MS-7B96)", StringComparison.OrdinalIgnoreCase):
+                return Model.CREATOR_X299;
+            case var _ when name.Equals("H310M FIRE PLUS (MS-7C13)", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_FIRE_PLUS;
+            case var _ when name.Equals("H310M PRO-D (MS-7B33)", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_PRO_D;
+            case var _ when name.Equals("H310M PRO-M2 (MS-7B28)", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_PRO_M2;
+            case var _ when name.Equals("H310M PRO-M2 PLUS (MS-7C08)", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_PRO_M2_PLUS;
+            case var _ when name.Equals("H310M PRO-VD (MS-7B33)", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_PRO_VD;
+            case var _ when name.Equals("H310M PRO-VDH (MS-7B29)", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_PRO_VDH;
+            case var _ when name.Equals("H310M PRO-VDH PLUS (MS-7C09)", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_PRO_VDH_PLUS;
+            case var _ when name.Equals("H310M PRO-VD PLUS (MS-7C13)", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_PRO_VD_PLUS;
+            case var _ when name.Equals("H310M PRO-VH (MS-7B33)", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_PRO_VH;
+            case var _ when name.Equals("H310M PRO-VH PLUS (MS-7C13)", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_PRO_VH_PLUS;
+            case var _ when name.Equals("H310M PRO-VH V2 (MS-7C13)", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_PRO_VH_V2;
+            case var _ when name.Equals("H310M WATER PLUS (MS-7C13)", StringComparison.OrdinalIgnoreCase):
+                return Model.H310M_WATER_PLUS;
+            case var _ when name.Equals("H310-F PRO (MS-7B25)", StringComparison.OrdinalIgnoreCase):
+                return Model.H310_F_PRO;
+            case var _ when name.Equals("H370-A PRO (MS-7B22)", StringComparison.OrdinalIgnoreCase):
+                return Model.H370_A_PRO;
+            case var _ when name.Equals("H370 GAMING ARCTIC (MS-7B22)", StringComparison.OrdinalIgnoreCase):
+                return Model.H370_GAMING_ARCTIC;
+            case var _ when name.Equals("H370 GAMING PLUS (MS-7B22)", StringComparison.OrdinalIgnoreCase):
+                return Model.H370_GAMING_PLUS;
+            case var _ when name.Equals("H370 GAMING PRO CARBON (MS-7B16)", StringComparison.OrdinalIgnoreCase):
+                return Model.H370_GAMING_PRO_CARBON;
+            case var _ when name.Equals("H510M PLUS V3 (MS-7E05)", StringComparison.OrdinalIgnoreCase):
+                return Model.H510M_PLUS_V3;
+            case var _ when name.Equals("MAG B365M MORTAR (MS-7C67)", StringComparison.OrdinalIgnoreCase):
+            case var _ when name.Equals("MAG B365M MORTAR(MS-7C67)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B365M_MORTAR;
+            case var _ when name.Equals("MAG Z390M MORTAR (MS-7C00)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_Z390M_MORTAR;
+            case var _ when name.Equals("MAG Z390 TOMAHAWK (MS-7B18)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_Z390_TOMAHAWK;
+            case var _ when name.Equals("MEG X299 CREATION (MS-7C06)", StringComparison.OrdinalIgnoreCase):
+                return Model.MEG_X299_CREATION;
+            case var _ when name.Equals("MEG Z390 ACE (MS-7B12)", StringComparison.OrdinalIgnoreCase):
+                return Model.MEG_Z390_ACE;
+            case var _ when name.Equals("MEG Z390 GODLIKE (MS-7B10)", StringComparison.OrdinalIgnoreCase):
+                return Model.MEG_Z390_GODLIKE;
+            case var _ when name.Equals("MPG Z390I GAMING EDGE AC (MS-7C04)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_Z390I_GAMING_EDGE_AC;
+            case var _ when name.Equals("MPG Z390M GAMING EDGE AC (MS-7B50)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_Z390M_GAMING_EDGE_AC;
+            case var _ when name.Equals("MPG Z390 GAMING PLUS (MS-7B51)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_Z390_GAMING_PLUS;
+            case var _ when name.Equals("MPG Z390 GAMING PRO CARBON (MS-7B17)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_Z390_GAMING_PRO_CARBON;
+            case var _ when name.Equals("MPG Z390 GAMING PRO CARBON AC (MS-7B17)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_Z390_GAMING_PRO_CARBON_AC;
+            case var _ when name.Equals("PRO H510M-B (MS-7E05)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_H510M_B;
+            case var _ when name.Equals("X299M-A PRO (MS-7B40)", StringComparison.OrdinalIgnoreCase):
+                return Model.X299M_A_PRO;
+            case var _ when name.Equals("X299 GAMING M7 ACK (MS-7A90)", StringComparison.OrdinalIgnoreCase):
+                return Model.X299_GAMING_M7_ACK;
+            case var _ when name.Equals("X299 GAMING PRO CARBON (MS-7A95)", StringComparison.OrdinalIgnoreCase):
+                return Model.X299_GAMING_PRO_CARBON;
+            case var _ when name.Equals("X299 GAMING PRO CARBON AC (MS-7A95)", StringComparison.OrdinalIgnoreCase):
+                return Model.X299_GAMING_PRO_CARBON_AC;
+            case var _ when name.Equals("X299 PRO (MS-7B94)", StringComparison.OrdinalIgnoreCase):
+                return Model.X299_PRO;
+            case var _ when name.Equals("X299 PRO 10G (MS-7B94)", StringComparison.OrdinalIgnoreCase):
+                return Model.X299_PRO_10G;
+            case var _ when name.Equals("X299 RAIDER (MS-7A94)", StringComparison.OrdinalIgnoreCase):
+                return Model.X299_RAIDER;
+            case var _ when name.Equals("X299-S01 (MS-7A94)", StringComparison.OrdinalIgnoreCase):
+                return Model.X299_S01;
+            case var _ when name.Equals("X299 SLI PLUS (MS-7A93)", StringComparison.OrdinalIgnoreCase):
+                return Model.X299_SLI_PLUS;
+            case var _ when name.Equals("X299 TOMAHAWK (MS-7B05)", StringComparison.OrdinalIgnoreCase):
+                return Model.X299_TOMAHAWK;
+            case var _ when name.Equals("X299 TOMAHAWK AC (MS-7B05)", StringComparison.OrdinalIgnoreCase):
+                return Model.X299_TOMAHAWK_AC;
+            case var _ when name.Equals("X299 XPOWER GAMING AC (MS-7A91)", StringComparison.OrdinalIgnoreCase):
+                return Model.X299_XPOWER_GAMING_AC;
+            case var _ when name.Equals("Z370I GAMING PRO CARBON AC (MS-7B43)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370I_GAMING_PRO_CARBON_AC;
+            case var _ when name.Equals("Z370M GAMING PRO AC (MS-7B44)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370M_GAMING_PRO_AC;
+            case var _ when name.Equals("Z370M MORTAR (MS-7B54)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370M_MORTAR;
+            case var _ when name.Equals("Z370-A PRO (MS-7B48)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370_A_PRO;
+            case var _ when name.Equals("Z370 GAMING M5 (MS-7B58)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370_GAMING_M5;
+            case var _ when name.Equals("Z370 GAMING PLUS (MS-7B61)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370_GAMING_PLUS;
+            case var _ when name.Equals("Z370 GAMING PRO CARBON (MS-7B45)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370_GAMING_PRO_CARBON;
+            case var _ when name.Equals("Z370 GAMING PRO CARBON AC (MS-7B45)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370_GAMING_PRO_CARBON_AC;
+            case var _ when name.Equals("Z370 KRAIT GAMING (MS-7B46)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370_KRAIT_GAMING;
+            case var _ when name.Equals("Z370 OC GAMING (MS-7B73)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370_OC_GAMING;
+            case var _ when name.Equals("Z370 PC PRO (MS-7B49)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370_PC_PRO;
+            case var _ when name.Equals("Z370 SLI PLUS (MS-7B46)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370_SLI_PLUS;
+            case var _ when name.Equals("Z370 TOMAHAWK (MS-7B47)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z370_TOMAHAWK;
+            case var _ when name.Equals("Z390-A PRO (MS-7B98)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z390_A_PRO;
+            case var _ when name.Equals("B150A GAMING PRO (MS-7978)", StringComparison.OrdinalIgnoreCase):
+                return Model.B150A_GAMING_PRO;
+            case var _ when name.Equals("B150I GAMING PRO (MS-7995)", StringComparison.OrdinalIgnoreCase):
+                return Model.B150I_GAMING_PRO;
+            case var _ when name.Equals("B150I GAMING PRO AC (MS-7995)", StringComparison.OrdinalIgnoreCase):
+                return Model.B150I_GAMING_PRO_AC;
+            case var _ when name.Equals("B150M BAZOOKA (MS-7982)", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_BAZOOKA;
+            case var _ when name.Equals("B150M BAZOOKA PLUS (MS-7A46)", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_BAZOOKA_PLUS;
+            case var _ when name.Equals("B150M ECO (MS-7994)", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_ECO;
+            case var _ when name.Equals("B150M G1 GAMER (MS-7996)", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_G1_GAMER;
+            case var _ when name.Equals("B150M GAMING PRO (MS-7994)", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_GAMING_PRO;
+            case var _ when name.Equals("B150M-ICAFE (MS-7996)", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_ICAFE;
+            case var _ when name.Equals("B150M-ICAFE D3 (MS-7981)", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_ICAFE_D3;
+            case var _ when name.Equals("B150M MORTAR (MS-7972)", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_MORTAR;
+            case var _ when name.Equals("B150M MORTAR ARCTIC (MS-7A45)", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_MORTAR_ARCTIC;
+            case var _ when name.Equals("B150M NANO (MS-7996)", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_NANO;
+            case var _ when name.Equals("B150M Night Elf (MS-7979)", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_NIGHT_ELF;
+            case var _ when name.Equals("B150M PRO-D (MS-7996)", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_PRO_D;
+            case var _ when name.Equals("B150M PRO-DDP (MS-7975)", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_PRO_DDP;
+            case var _ when name.Equals("B150M PRO-DH (MS-7982)", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_PRO_DH;
+            case var _ when name.Equals("B150M PRO Nano (MS-7996)", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_PRO_NANO;
+            case var _ when name.Equals("B150M PRO-VD (MS-7996)", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_PRO_VD;
+            case var _ when name.Equals("B150M PRO-VDH (MS-7982)", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_PRO_VDH;
+            case var _ when name.Equals("B150M PRO-VDH D3 (MS-7982)", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_PRO_VDH_D3;
+            case var _ when name.Equals("B150M PRO-VD D3 (MS-7981)", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_PRO_VD_D3;
+            case var _ when name.Equals("B150M PRO-VH (MS-7996)", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_PRO_VH;
+            case var _ when name.Equals("B150M PRO-VH D3 (MS-7981)", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_PRO_VH_D3;
+            case var _ when name.Equals("B150M-VP (MS-7996)", StringComparison.OrdinalIgnoreCase):
+                return Model.B150M_VP;
+            case var _ when name.Equals("B150 GAMING M3 (MS-7978)", StringComparison.OrdinalIgnoreCase):
+                return Model.B150_GAMING_M3;
+            case var _ when name.Equals("B150 PC MATE (MS-7971)", StringComparison.OrdinalIgnoreCase):
+                return Model.B150_PC_MATE;
+            case var _ when name.Equals("B250I GAMING PRO AC (MS-7A67)", StringComparison.OrdinalIgnoreCase):
+                return Model.B250I_GAMING_PRO_AC;
+            case var _ when name.Equals("B250I PRO (MS-7A67)", StringComparison.OrdinalIgnoreCase):
+                return Model.B250I_PRO;
+            case var _ when name.Equals("B250M BAZOOKA (MS-7A70)", StringComparison.OrdinalIgnoreCase):
+                return Model.B250M_BAZOOKA;
+            case var _ when name.Equals("B250M BAZOOKA PLUS (MS-7A70)", StringComparison.OrdinalIgnoreCase):
+                return Model.B250M_BAZOOKA_PLUS;
+            case var _ when name.Equals("B250M-D (MS-7A74)", StringComparison.OrdinalIgnoreCase):
+                return Model.B250M_D;
+            case var _ when name.Equals("B250M-E (MS-7A74)", StringComparison.OrdinalIgnoreCase):
+                return Model.B250M_E;
+            case var _ when name.Equals("B250M-F (MS-7A74)", StringComparison.OrdinalIgnoreCase):
+                return Model.B250M_F;
+            case var _ when name.Equals("B250M G1 GAMER (MS-7A74)", StringComparison.OrdinalIgnoreCase):
+                return Model.B250M_G1_GAMER;
+            case var _ when name.Equals("B250M GAMING PRO (MS-7A65)", StringComparison.OrdinalIgnoreCase):
+                return Model.B250M_GAMING_PRO;
+            case var _ when name.Equals("B250M ICAFE (MS-7A74)", StringComparison.OrdinalIgnoreCase):
+                return Model.B250M_ICAFE;
+            case var _ when name.Equals("B250M MORTAR (MS-7A69)", StringComparison.OrdinalIgnoreCase):
+                return Model.B250M_MORTAR;
+            case var _ when name.Equals("B250M NANO (MS-7A74)", StringComparison.OrdinalIgnoreCase):
+                return Model.B250M_NANO;
+            case var _ when name.Equals("B250M PRO-V (MS-7A74)", StringComparison.OrdinalIgnoreCase):
+                return Model.B250M_PRO_V;
+            case var _ when name.Equals("B250M PRO-VD (MS-7A74)", StringComparison.OrdinalIgnoreCase):
+                return Model.B250M_PRO_VD;
+            case var _ when name.Equals("B250M PRO-VDH (MS-7A70)", StringComparison.OrdinalIgnoreCase):
+                return Model.B250M_PRO_VDH;
+            case var _ when name.Equals("B250M PRO-VH (MS-7A74)", StringComparison.OrdinalIgnoreCase):
+                return Model.B250M_PRO_VH;
+            case var _ when name.Equals("B250 GAMING M3 (MS-7A62)", StringComparison.OrdinalIgnoreCase):
+                return Model.B250_GAMING_M3;
+            case var _ when name.Equals("B250 GAMING PRO CARBON (MS-7A64)", StringComparison.OrdinalIgnoreCase):
+                return Model.B250_GAMING_PRO_CARBON;
+            case var _ when name.Equals("B250 PC MATE (MS-7A72)", StringComparison.OrdinalIgnoreCase):
+                return Model.B250_PC_MATE;
+            case var _ when name.Equals("C236A WORKSTATION (MS-7998)", StringComparison.OrdinalIgnoreCase):
+                return Model.C236A_WORKSTATION;
+            case var _ when name.Equals("CSM-B150M PRO-VDH (MS-7982)", StringComparison.OrdinalIgnoreCase):
+                return Model.CSM_B150M_PRO_VDH;
+            case var _ when name.Equals("E3M WORKSTATION V5 (MS-7A44)", StringComparison.OrdinalIgnoreCase):
+                return Model.E3M_WORKSTATION_V5;
+            case var _ when name.Equals("H110I PRO (MS-7995)", StringComparison.OrdinalIgnoreCase):
+                return Model.H110I_PRO;
+            case var _ when name.Equals("H110I PRO AC (MS-7995)", StringComparison.OrdinalIgnoreCase):
+                return Model.H110I_PRO_AC;
+            case var _ when name.Equals("H110I-S01 (MS-7995)", StringComparison.OrdinalIgnoreCase):
+                return Model.H110I_S01;
+            case var _ when name.Equals("H110M ECO (MS-7994)", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_ECO;
+            case var _ when name.Equals("H110M GAMING (MS-7994)", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_GAMING;
+            case var _ when name.Equals("H110M NANO (MS-7996)", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_NANO;
+            case var _ when name.Equals("H110M PRO-A (MS-7A15)", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_PRO_A;
+            case var _ when name.Equals("H110M PRO-D (MS-7996)", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_PRO_D;
+            case var _ when name.Equals("H110M PRO-V (MS-7A15)", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_PRO_V;
+            case var _ when name.Equals("H110M PRO-VD (MS-7996)", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_PRO_VD;
+            case var _ when name.Equals("H110M PRO-VD PLUS (MS-7A15)", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_PRO_VD_PLUS;
+            case var _ when name.Equals("H110M PRO-VH (MS-7996)", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_PRO_VH;
+            case var _ when name.Equals("H110M PRO-VHL (MS-7990)", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_PRO_VHL;
+            case var _ when name.Equals("H110M PRO-VH PLUS (MS-7A15)", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_PRO_VH_PLUS;
+            case var _ when name.Equals("H110M WATER (MS-7A15)", StringComparison.OrdinalIgnoreCase):
+                return Model.H110M_WATER;
+            case var _ when name.Equals("H110 PC MATE (MS-7991)", StringComparison.OrdinalIgnoreCase):
+                return Model.H110_PC_MATE;
+            case var _ when name.Equals("H170A GAMING PRO (MS-7978)", StringComparison.OrdinalIgnoreCase):
+                return Model.H170A_GAMING_PRO;
+            case var _ when name.Equals("H170A PC MATE (MS-7971)", StringComparison.OrdinalIgnoreCase):
+                return Model.H170A_PC_MATE;
+            case var _ when name.Equals("H170I PRO AC (MS-7995)", StringComparison.OrdinalIgnoreCase):
+                return Model.H170I_PRO_AC;
+            case var _ when name.Equals("H170M PRO-DH (MS-7982)", StringComparison.OrdinalIgnoreCase):
+                return Model.H170M_PRO_DH;
+            case var _ when name.Equals("H170M PRO-VDH (MS-7982)", StringComparison.OrdinalIgnoreCase):
+                return Model.H170M_PRO_VDH;
+            case var _ when name.Equals("H170 GAMING M3 (MS-7978)", StringComparison.OrdinalIgnoreCase):
+                return Model.H170_GAMING_M3;
+            case var _ when name.Equals("H270I GAMING PRO AC (MS-7A67)", StringComparison.OrdinalIgnoreCase):
+                return Model.H270I_GAMING_PRO_AC;
+            case var _ when name.Equals("H270M BAZOOKA (MS-7A70)", StringComparison.OrdinalIgnoreCase):
+                return Model.H270M_BAZOOKA;
+            case var _ when name.Equals("H270-A PRO (MS-7A71)", StringComparison.OrdinalIgnoreCase):
+                return Model.H270_A_PRO;
+            case var _ when name.Equals("H270 GAMING M3 (MS-7A62)", StringComparison.OrdinalIgnoreCase):
+                return Model.H270_GAMING_M3;
+            case var _ when name.Equals("H270 GAMING PRO CARBON (MS-7A64)", StringComparison.OrdinalIgnoreCase):
+                return Model.H270_GAMING_PRO_CARBON;
+            case var _ when name.Equals("H270 PC MATE (MS-7A72)", StringComparison.OrdinalIgnoreCase):
+                return Model.H270_PC_MATE;
+            case var _ when name.Equals("H270 TOMAHAWK ARCTIC (MS-7A68)", StringComparison.OrdinalIgnoreCase):
+                return Model.H270_TOMAHAWK_ARCTIC;
+            case var _ when name.Equals("X99A GAMING 7 (MS-7885)", StringComparison.OrdinalIgnoreCase):
+                return Model.X99A_GAMING_7;
+            case var _ when name.Equals("X99A GAMING 9 ACK (MS-7882)", StringComparison.OrdinalIgnoreCase):
+                return Model.X99A_GAMING_9_ACK;
+            case var _ when name.Equals("X99A GAMING PRO CARBON (MS-7A20)", StringComparison.OrdinalIgnoreCase):
+                return Model.X99A_GAMING_PRO_CARBON;
+            case var _ when name.Equals("X99A GODLIKE GAMING (MS-7883)", StringComparison.OrdinalIgnoreCase):
+                return Model.X99A_GODLIKE_GAMING;
+            case var _ when name.Equals("X99A GODLIKE GAMING CARBON (MS-7883)", StringComparison.OrdinalIgnoreCase):
+                return Model.X99A_GODLIKE_GAMING_CARBON;
+            case var _ when name.Equals("X99A MPOWER (MS-7885)", StringComparison.OrdinalIgnoreCase):
+                return Model.X99A_MPOWER;
+            case var _ when name.Equals("X99A RAIDER (MS-7885)", StringComparison.OrdinalIgnoreCase):
+                return Model.X99A_RAIDER;
+            case var _ when name.Equals("X99A SLI Krait Edition (MS-7885)", StringComparison.OrdinalIgnoreCase):
+                return Model.X99A_SLI_KRAIT_EDITION;
+            case var _ when name.Equals("X99A SLI PLUS (MS-7885)", StringComparison.OrdinalIgnoreCase):
+            case var _ when name.Equals("X99A SLI PLUS(MS-7885)", StringComparison.OrdinalIgnoreCase):
+                return Model.X99A_SLI_PLUS;
+            case var _ when name.Equals("X99A TOMAHAWK (MS-7A54)", StringComparison.OrdinalIgnoreCase):
+                return Model.X99A_TOMAHAWK;
+            case var _ when name.Equals("X99A WORKSTATION (MS-7A54)", StringComparison.OrdinalIgnoreCase):
+                return Model.X99A_WORKSTATION;
+            case var _ when name.Equals("X99A XPOWER GAMING TITANIUM (MS-7A21)", StringComparison.OrdinalIgnoreCase):
+                return Model.X99A_XPOWER_GAMING_TITANIUM;
+            case var _ when name.Equals("X99S GAMING 7 (MS-7885)", StringComparison.OrdinalIgnoreCase):
+                return Model.X99S_GAMING_7;
+            case var _ when name.Equals("X99S GAMING 9 AC (MS-7882)", StringComparison.OrdinalIgnoreCase):
+                return Model.X99S_GAMING_9_AC;
+            case var _ when name.Equals("X99S MPOWER (MS-7885)", StringComparison.OrdinalIgnoreCase):
+                return Model.X99S_MPOWER;
+            case var _ when name.Equals("X99S SLI Krait Edition (MS-7885)", StringComparison.OrdinalIgnoreCase):
+                return Model.X99S_SLI_KRAIT_EDITION;
+            case var _ when name.Equals("X99S SLI PLUS (MS-7885)", StringComparison.OrdinalIgnoreCase):
+                return Model.X99S_SLI_PLUS;
+            case var _ when name.Equals("X99S XPOWER AC (MS-7881)", StringComparison.OrdinalIgnoreCase):
+                return Model.X99S_XPOWER_AC;
+            case var _ when name.Equals("X99-S02 (MS-7885)", StringComparison.OrdinalIgnoreCase):
+                return Model.X99_S02;
+            case var _ when name.Equals("Z170A-G43 PLUS (MS-7970)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170A_G43_PLUS;
+            case var _ when name.Equals("Z170A-G45 GAMING (MS-7977)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170A_G45_GAMING;
+            case var _ when name.Equals("Z170A GAMING M3 (MS-7978)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170A_GAMING_M3;
+            case var _ when name.Equals("Z170A GAMING M5 (MS-7977)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170A_GAMING_M5;
+            case var _ when name.Equals("Z170A GAMING M7 (MS-7976)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170A_GAMING_M7;
+            case var _ when name.Equals("Z170A GAMING M9 ACK (MS-7966)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170A_GAMING_M9_ACK;
+            case var _ when name.Equals("Z170A GAMING PRO (MS-7984)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170A_GAMING_PRO;
+            case var _ when name.Equals("Z170A GAMING PRO CARBON (MS-7A12)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170A_GAMING_PRO_CARBON;
+            case var _ when name.Equals("Z170A KRAIT GAMING (MS-7984)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170A_KRAIT_GAMING;
+            case var _ when name.Equals("Z170A KRAIT GAMING 3X (MS-7A11)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170A_KRAIT_GAMING_3X;
+            case var _ when name.Equals("Z170A PC MATE (MS-7971)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170A_PC_MATE;
+            case var _ when name.Equals("Z170A-S02 (MS-7998)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170A_S02;
+            case var _ when name.Equals("Z170A SLI (MS-7998)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170A_SLI;
+            case var _ when name.Equals("Z170A SLI PLUS (MS-7998)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170A_SLI_PLUS;
+            case var _ when name.Equals("Z170A TOMAHAWK (MS-7970)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170A_TOMAHAWK;
+            case var _ when name.Equals("Z170A TOMAHAWK AC (MS-7970)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170A_TOMAHAWK_AC;
+            case var _ when name.Equals("Z170A XPOWER GAMING TITANIUM EDITION (MS-7968)", StringComparison.OrdinalIgnoreCase):
+            case var _ when name.Equals("Z170A XPOWER GAMING TITANIUM EDITION(MS-7968)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170A_XPOWER_GAMING_TITANIUM_EDITION;
+            case var _ when name.Equals("Z170I GAMING PRO AC (MS-7980)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170I_GAMING_PRO_AC;
+            case var _ when name.Equals("Z170M MORTAR (MS-7972)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170M_MORTAR;
+            case var _ when name.Equals("Z170-A PRO (MS-7971)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170_A_PRO;
+            case var _ when name.Equals("Z170 KRAIT GAMING (MS-7984)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170_KRAIT_GAMING;
+            case var _ when name.Equals("Z170-S01 (MS-7971)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z170_S01;
+            case var _ when name.Equals("Z270I GAMING PRO CARBON AC (MS-7A66)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270I_GAMING_PRO_CARBON_AC;
+            case var _ when name.Equals("Z270M MORTAR (MS-7A69)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270M_MORTAR;
+            case var _ when name.Equals("Z270-A PRO (MS-7A71)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270_A_PRO;
+            case var _ when name.Equals("Z270 CAMO SQUAD (MS-7A68)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270_CAMO_SQUAD;
+            case var _ when name.Equals("Z270 GAMING M3 (MS-7A62)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270_GAMING_M3;
+            case var _ when name.Equals("Z270 GAMING M5 (MS-7A78)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270_GAMING_M5;
+            case var _ when name.Equals("Z270 GAMING M6 AC (MS-7A78)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270_GAMING_M6_AC;
+            case var _ when name.Equals("Z270 GAMING M7 (MS-7A57)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270_GAMING_M7;
+            case var _ when name.Equals("Z270 GAMING PLUS (MS-7A75)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270_GAMING_PLUS;
+            case var _ when name.Equals("Z270 GAMING PRO (MS-7A59)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270_GAMING_PRO;
+            case var _ when name.Equals("Z270 GAMING PRO CARBON (MS-7A63)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270_GAMING_PRO_CARBON;
+            case var _ when name.Equals("Z270 KRAIT GAMING (MS-7A59)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270_KRAIT_GAMING;
+            case var _ when name.Equals("Z270 MPOWER GAMING TITANIUM (MS-7A57)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270_MPOWER_GAMING_TITANIUM;
+            case var _ when name.Equals("Z270-S02 (MS-7A59)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270_S02;
+            case var _ when name.Equals("Z270 SLI (MS-7A59)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270_SLI;
+            case var _ when name.Equals("Z270 SLI PLUS (MS-7A59)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270_SLI_PLUS;
+            case var _ when name.Equals("Z270 TOMAHAWK (MS-7A68)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270_TOMAHAWK;
+            case var _ when name.Equals("Z270 TOMAHAWK ARCTIC (MS-7A68)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270_TOMAHAWK_ARCTIC;
+            case var _ when name.Equals("Z270 TOMAHAWK OPT BOOST (MS-7A68)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270_TOMAHAWK_OPT_BOOST;
+            case var _ when name.Equals("Z270 XPOWER GAMING TITANIUM (MS-7A58)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z270_XPOWER_GAMING_TITANIUM;
+            case var _ when name.Equals("A320M-A PRO (MS-7C51)", StringComparison.OrdinalIgnoreCase):
+                return Model.A320M_A_PRO;
+            case var _ when name.Equals("A320M-A PRO M2 (MS-7C52)", StringComparison.OrdinalIgnoreCase):
+                return Model.A320M_A_PRO_M2;
+            case var _ when name.Equals("A320M-A PRO MAX (MS-7C52)", StringComparison.OrdinalIgnoreCase):
+                return Model.A320M_A_PRO_MAX;
+            case var _ when name.Equals("A320M BAZOOKA (MS-7A38)", StringComparison.OrdinalIgnoreCase):
+                return Model.A320M_BAZOOKA;
+            case var _ when name.Equals("A320M GAMING PRO (MS-7A39)", StringComparison.OrdinalIgnoreCase):
+                return Model.A320M_GAMING_PRO;
+            case var _ when name.Equals("A320M GRENADE (MS-7A39)", StringComparison.OrdinalIgnoreCase):
+                return Model.A320M_GRENADE;
+            case var _ when name.Equals("A320M PRO-E (MS-7A36)", StringComparison.OrdinalIgnoreCase):
+                return Model.A320M_PRO_E;
+            case var _ when name.Equals("A320M PRO-M2 (MS-7B84)", StringComparison.OrdinalIgnoreCase):
+                return Model.A320M_PRO_M2;
+            case var _ when name.Equals("A320M PRO-M2 V2 (MS-7B84)", StringComparison.OrdinalIgnoreCase):
+                return Model.A320M_PRO_M2_V2;
+            case var _ when name.Equals("A320M PRO-VD PLUS (MS-7B38)", StringComparison.OrdinalIgnoreCase):
+                return Model.A320M_PRO_VD_PLUS;
+            case var _ when name.Equals("A320M PRO-VD/S (MS-7A36)", StringComparison.OrdinalIgnoreCase):
+                return Model.A320M_PRO_VD_S;
+            case var _ when name.Equals("A320M PRO-VD/S V2 (MS-7A36)", StringComparison.OrdinalIgnoreCase):
+                return Model.A320M_PRO_VD_S_V2;
+            case var _ when name.Equals("A320M PRO-VH (MS-7C52)", StringComparison.OrdinalIgnoreCase):
+                return Model.A320M_PRO_VH;
+            case var _ when name.Equals("A320M PRO-VH PLUS (MS-7B07)", StringComparison.OrdinalIgnoreCase):
+                return Model.A320M_PRO_VH_PLUS;
+            case var _ when name.Equals("A320M WATER (MS-7A36)", StringComparison.OrdinalIgnoreCase):
+                return Model.A320M_WATER;
+            case var _ when name.Equals("A320M Water Plus (MS-7A36)", StringComparison.OrdinalIgnoreCase):
+                return Model.A320M_WATER_PLUS;
+            case var _ when name.Equals("B350I PRO AC (MS-7A40)", StringComparison.OrdinalIgnoreCase):
+                return Model.B350I_PRO_AC;
+            case var _ when name.Equals("B350M BAZOOKA (MS-7A38)", StringComparison.OrdinalIgnoreCase):
+                return Model.B350M_BAZOOKA;
+            case var _ when name.Equals("B350M GAMING PRO (MS-7A39)", StringComparison.OrdinalIgnoreCase):
+                return Model.B350M_GAMING_PRO;
+            case var _ when name.Equals("B350M MORTAR (MS-7A37)", StringComparison.OrdinalIgnoreCase):
+                return Model.B350M_MORTAR;
+            case var _ when name.Equals("B350M MORTAR ARCTIC (MS-7A37)", StringComparison.OrdinalIgnoreCase):
+                return Model.B350M_MORTAR_ARCTIC;
+            case var _ when name.Equals("B350M PRO-VDH (MS-7A38)", StringComparison.OrdinalIgnoreCase):
+                return Model.B350M_PRO_VDH;
+            case var _ when name.Equals("B350M PRO-VD PLUS (MS-7B38)", StringComparison.OrdinalIgnoreCase):
+                return Model.B350M_PRO_VD_PLUS;
+            case var _ when name.Equals("B350 GAMING PRO CARBON (MS-7B00)", StringComparison.OrdinalIgnoreCase):
+                return Model.B350_GAMING_PRO_CARBON;
+            case var _ when name.Equals("B350 KRAIT GAMING (MS-7B08)", StringComparison.OrdinalIgnoreCase):
+                return Model.B350_KRAIT_GAMING;
+            case var _ when name.Equals("B350 PC MATE (MS-7A34)", StringComparison.OrdinalIgnoreCase):
+                return Model.B350_PC_MATE;
+            case var _ when name.Equals("B350 TOMAHAWK (MS-7A34)", StringComparison.OrdinalIgnoreCase):
+                return Model.B350_TOMAHAWK;
+            case var _ when name.Equals("B350 TOMAHAWK ARCTIC (MS-7A34)", StringComparison.OrdinalIgnoreCase):
+                return Model.B350_TOMAHAWK_ARCTIC;
+            case var _ when name.Equals("B350 TOMAHAWK PLUS (MS-7B36)", StringComparison.OrdinalIgnoreCase):
+                return Model.B350_TOMAHAWK_PLUS;
+            case var _ when name.Equals("B450I GAMING PLUS AC (MS-7A40)", StringComparison.OrdinalIgnoreCase):
+                return Model.B450I_GAMING_PLUS_AC;
+            case var _ when name.Equals("B450I GAMING PLUS MAX WIFI (MS-7A40)", StringComparison.OrdinalIgnoreCase):
+                return Model.B450I_GAMING_PLUS_MAX_WIFI;
+            case var _ when name.Equals("B450M-A PRO MAX (MS-7C52)", StringComparison.OrdinalIgnoreCase):
+                return Model.B450M_A_PRO_MAX;
+            case var _ when name.Equals("B450M BAZOOKA (MS-7A38)", StringComparison.OrdinalIgnoreCase):
+                return Model.B450M_BAZOOKA;
+            case var _ when name.Equals("B450M BAZOOKA MAX WIFI (MS-7C87)", StringComparison.OrdinalIgnoreCase):
+                return Model.B450M_BAZOOKA_MAX_WIFI;
+            case var _ when name.Equals("B450M BAZOOKA PLUS (MS-7B90)", StringComparison.OrdinalIgnoreCase):
+                return Model.B450M_BAZOOKA_PLUS;
+            case var _ when name.Equals("B450M BAZOOKA V2 (MS-7A38)", StringComparison.OrdinalIgnoreCase):
+                return Model.B450M_BAZOOKA_V2;
+            case var _ when name.Equals("B450M GAMING PLUS (MS-7B87)", StringComparison.OrdinalIgnoreCase):
+                return Model.B450M_GAMING_PLUS;
+            case var _ when name.Equals("B450M MORTAR (MS-7B89)", StringComparison.OrdinalIgnoreCase):
+                return Model.B450M_MORTAR;
+            case var _ when name.Equals("B450M MORTAR MAX (MS-7B89)", StringComparison.OrdinalIgnoreCase):
+                return Model.B450M_MORTAR_MAX;
+            case var _ when name.Equals("B450M MORTAR TITANIUM (MS-7B89)", StringComparison.OrdinalIgnoreCase):
+                return Model.B450M_MORTAR_TITANIUM;
+            case var _ when name.Equals("B450M PRO-M2 (MS-7B84)", StringComparison.OrdinalIgnoreCase):
+                return Model.B450M_PRO_M2;
+            case var _ when name.Equals("B450M PRO-M2 MAX (MS-7B84)", StringComparison.OrdinalIgnoreCase):
+                return Model.B450M_PRO_M2_MAX;
+            case var _ when name.Equals("B450M PRO-M2 V2 (MS-7B84)", StringComparison.OrdinalIgnoreCase):
+                return Model.B450M_PRO_M2_V2;
+            case var _ when name.Equals("B450M PRO-VDH (MS-7A38)", StringComparison.OrdinalIgnoreCase):
+                return Model.B450M_PRO_VDH;
+            case var _ when name.Equals("B450M PRO-VDH MAX (MS-7A38)", StringComparison.OrdinalIgnoreCase):
+                return Model.B450M_PRO_VDH_MAX;
+            case var _ when name.Equals("B450M PRO-VDH PLUS (MS-7A38)", StringComparison.OrdinalIgnoreCase):
+                return Model.B450M_PRO_VDH_PLUS;
+            case var _ when name.Equals("B450M PRO-VDH V2 (MS-7A38)", StringComparison.OrdinalIgnoreCase):
+                return Model.B450M_PRO_VDH_V2;
+            case var _ when name.Equals("B450M THUNDER (MS-7B84)", StringComparison.OrdinalIgnoreCase):
+                return Model.B450M_THUNDER;
+            case var _ when name.Equals("B450M-X (MS-7C52)", StringComparison.OrdinalIgnoreCase):
+                return Model.B450M_X;
+            case var _ when name.Equals("B450-A PRO MAX (MS-7B86)", StringComparison.OrdinalIgnoreCase):
+                return Model.B450_A_PRO_MAX;
+            case var _ when name.Equals("B450 GAMING PLUS (MS-7B86)", StringComparison.OrdinalIgnoreCase):
+                return Model.B450_GAMING_PLUS;
+            case var _ when name.Equals("B450 GAMING PLUS MAX (MS-7B86)", StringComparison.OrdinalIgnoreCase):
+                return Model.B450_GAMING_PLUS_MAX;
+            case var _ when name.Equals("B450 GAMING PRO CARBON AC (MS-7B85)", StringComparison.OrdinalIgnoreCase):
+                return Model.B450_GAMING_PRO_CARBON_AC;
+            case var _ when name.Equals("B450 GAMING PRO CARBON MAX WIFI (MS-7B85)", StringComparison.OrdinalIgnoreCase):
+                return Model.B450_GAMING_PRO_CARBON_MAX_WIFI;
+            case var _ when name.Equals("B450 TOMAHAWK (MS-7C02)", StringComparison.OrdinalIgnoreCase):
+                return Model.B450_TOMAHAWK;
+            case var _ when name.Equals("B450 TOMAHAWK MAX (MS-7C02)", StringComparison.OrdinalIgnoreCase):
+                return Model.B450_TOMAHAWK_MAX;
+            case var _ when name.Equals("B450 TOMAHAWK MAX II (MS-7C02)", StringComparison.OrdinalIgnoreCase):
+                return Model.B450_TOMAHAWK_MAX_II;
+            case var _ when name.Equals("B550 GAMING GEN3 (MS-7B86)", StringComparison.OrdinalIgnoreCase):
+                return Model.B550_GAMING_GEN3;
+            case var _ when name.Equals("Creator TRX40 (MS-7C59)", StringComparison.OrdinalIgnoreCase):
+                return Model.CREATOR_TRX40;
+            case var _ when name.Equals("MAG X570S TOMAHAWK MAX WIFI (MS-7D54)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_X570S_TOMAHAWK_MAX_WIFI;
+            case var _ when name.Equals("MAG X570S TORPEDO MAX (MS-7D54)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_X570S_TORPEDO_MAX;
+            case var _ when name.Equals("MAG X570 TOMAHAWK WIFI (MS-7C84)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_X570_TOMAHAWK_WIFI;
+            case var _ when name.Equals("MEG X399 CREATION (MS-7B92)", StringComparison.OrdinalIgnoreCase):
+                return Model.MEG_X399_CREATION;
+            case var _ when name.Equals("MEG X570 GODLIKE (MS-7C34)", StringComparison.OrdinalIgnoreCase):
+                return Model.MEG_X570_GODLIKE;
+            case var _ when name.Equals("MPG X570 GAMING EDGE WIFI (MS-7C37)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_X570_GAMING_EDGE_WIFI;
+            case var _ when name.Equals("MPG X570 GAMING PRO CARBON WIFI (MS-7B93)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_X570_GAMING_PRO_CARBON_WIFI;
+            case var _ when name.Equals("PRESTIGE X570 CREATION (MS-7C36)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRESTIGE_X570_CREATION;
+            case var _ when name.Equals("PRO B550M-P GEN3 (MS-7D95)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B550M_P_GEN3;
+            case var _ when name.Equals("TRX40-A PRO (MS-7C60)", StringComparison.OrdinalIgnoreCase):
+                return Model.TRX40_A_PRO;
+            case var _ when name.Equals("TRX40 PRO 10G (MS-7C60)", StringComparison.OrdinalIgnoreCase):
+                return Model.TRX40_PRO_10G;
+            case var _ when name.Equals("TRX40 PRO WIFI (MS-7C60)", StringComparison.OrdinalIgnoreCase):
+                return Model.TRX40_PRO_WIFI;
+            case var _ when name.Equals("X370 GAMING M7 ACK (MS-7A35)", StringComparison.OrdinalIgnoreCase):
+                return Model.X370_GAMING_M7_ACK;
+            case var _ when name.Equals("X370 GAMING PLUS (MS-7A33)", StringComparison.OrdinalIgnoreCase):
+                return Model.X370_GAMING_PLUS;
+            case var _ when name.Equals("X370 GAMING PRO (MS-7A33)", StringComparison.OrdinalIgnoreCase):
+                return Model.X370_GAMING_PRO;
+            case var _ when name.Equals("X370 GAMING PRO CARBON (MS-7A32)", StringComparison.OrdinalIgnoreCase):
+                return Model.X370_GAMING_PRO_CARBON;
+            case var _ when name.Equals("X370 GAMING PRO CARBON AC (MS-7A32)", StringComparison.OrdinalIgnoreCase):
+                return Model.X370_GAMING_PRO_CARBON_AC;
+            case var _ when name.Equals("X370 KRAIT GAMING (MS-7A33)", StringComparison.OrdinalIgnoreCase):
+                return Model.X370_KRAIT_GAMING;
+            case var _ when name.Equals("X370 SLI PLUS (MS-7A33)", StringComparison.OrdinalIgnoreCase):
+                return Model.X370_SLI_PLUS;
+            case var _ when name.Equals("X370 XPOWER GAMING TITANIUM (MS-7A31)", StringComparison.OrdinalIgnoreCase):
+                return Model.X370_XPOWER_GAMING_TITANIUM;
+            case var _ when name.Equals("X399 GAMING PRO CARBON AC (MS-7B09)", StringComparison.OrdinalIgnoreCase):
+                return Model.X399_GAMING_PRO_CARBON_AC;
+            case var _ when name.Equals("X399 SLI PLUS (MS-7B09)", StringComparison.OrdinalIgnoreCase):
+                return Model.X399_SLI_PLUS;
+            case var _ when name.Equals("X470 GAMING M7 AC (MS-7B77)", StringComparison.OrdinalIgnoreCase):
+                return Model.X470_GAMING_M7_AC;
+            case var _ when name.Equals("X470 GAMING PLUS (MS-7B79)", StringComparison.OrdinalIgnoreCase):
+                return Model.X470_GAMING_PLUS;
+            case var _ when name.Equals("X470 GAMING PLUS MAX (MS-7B79)", StringComparison.OrdinalIgnoreCase):
+                return Model.X470_GAMING_PLUS_MAX;
+            case var _ when name.Equals("X470 GAMING PRO (MS-7B79)", StringComparison.OrdinalIgnoreCase):
+                return Model.X470_GAMING_PRO;
+            case var _ when name.Equals("X470 GAMING PRO CARBON (MS-7B78)", StringComparison.OrdinalIgnoreCase):
+                return Model.X470_GAMING_PRO_CARBON;
+            case var _ when name.Equals("X470 GAMING PRO CARBON AC (MS-7B78)", StringComparison.OrdinalIgnoreCase):
+                return Model.X470_GAMING_PRO_CARBON_AC;
+            case var _ when name.Equals("X470 GAMING PRO MAX (MS-7B79)", StringComparison.OrdinalIgnoreCase):
+                return Model.X470_GAMING_PRO_MAX;
+            case var _ when name.Equals("X570-A PRO (MS-7C37)", StringComparison.OrdinalIgnoreCase):
+                return Model.X570_A_PRO;
+            case var _ when name.Equals("B860M GAMING PLUS WIFI (MS-7E42)", StringComparison.OrdinalIgnoreCase):
+                return Model.B860M_GAMING_PLUS_WIFI;
+            case var _ when name.Equals("B860M GAMING WIFI (MS-7E68)", StringComparison.OrdinalIgnoreCase):
+                return Model.B860M_GAMING_WIFI;
+            case var _ when name.Equals("B860 GAMING PLUS WIFI (MS-7E41)", StringComparison.OrdinalIgnoreCase):
+                return Model.B860_GAMING_PLUS_WIFI;
+            case var _ when name.Equals("H810M GAMING WIFI6E (MS-7E64)", StringComparison.OrdinalIgnoreCase):
+                return Model.H810M_GAMING_WIFI6E;
+            case var _ when name.Equals("MAG B860M MORTAR (MS-7E40)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B860M_MORTAR;
+            case var _ when name.Equals("MAG B860M MORTAR WIFI (MS-7E40)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B860M_MORTAR_WIFI;
+            case var _ when name.Equals("MAG B860 TOMAHAWK WIFI (MS-7E39)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B860_TOMAHAWK_WIFI;
+            case var _ when name.Equals("MEG Z890 GODLIKE (MS-7E21)", StringComparison.OrdinalIgnoreCase):
+                return Model.MEG_Z890_GODLIKE;
+            case var _ when name.Equals("MPG B860I EDGE TI WIFI (MS-7E43)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_B860I_EDGE_TI_WIFI;
+            case var _ when name.Equals("MPG Z890 CARBON WIFI II(MS-7E17)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_Z890_CARBON_WIFI_II;
+            case var _ when name.Equals("PRO B860M-A WIFI (MS-7E42)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B860M_A_WIFI;
+            case var _ when name.Equals("PRO B860M-B (MS-7E45)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B860M_B;
+            case var _ when name.Equals("PRO B860M-B WIFI (MS-7E45)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B860M_B_WIFI;
+            case var _ when name.Equals("PRO B860M-C EX (MS-7E35)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B860M_C_EX;
+            case var _ when name.Equals("PRO B860M-VC WIFI (MS-7E42)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B860M_VC_WIFI;
+            case var _ when name.Equals("PRO B860M-VC WIFI6E (MS-7E42)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B860M_VC_WIFI6E;
+            case var _ when name.Equals("PRO B860M-VC WIFI6E II (MS-7E42)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B860M_VC_WIFI6E_II;
+            case var _ when name.Equals("PRO B860M-X (MS-7E68)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B860M_X;
+            case var _ when name.Equals("PRO B860M-X WIFI (MS-7E68)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B860M_X_WIFI;
+            case var _ when name.Equals("PRO B860-P (MS-7E41)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B860_P;
+            case var _ when name.Equals("PRO B860-P WIFI (MS-7E41)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B860_P_WIFI;
+            case var _ when name.Equals("PRO B860-P WIFI II (MS-7E41)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B860_P_WIFI_II;
+            case var _ when name.Equals("PRO B860-VC WIFI (MS-7E41)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B860_VC_WIFI;
+            case var _ when name.Equals("PRO B860-VC WIFI6E (MS-7E41)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B860_VC_WIFI6E;
+            case var _ when name.Equals("PRO H810I WIFI (MS-7E65)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_H810I_WIFI;
+            case var _ when name.Equals("PRO H810M-B (MS-7E64)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_H810M_B;
+            case var _ when name.Equals("PRO H810M-B WIFI6E (MS-7E64)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_H810M_B_WIFI6E;
+            case var _ when name.Equals("PRO H810M-C EX (MS-7E38)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_H810M_C_EX;
+            case var _ when name.Equals("PRO H810M-E (MS-7E72)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_H810M_E;
+            case var _ when name.Equals("PRO H810M-E WIFI6E (MS-7E72)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_H810M_E_WIFI6E;
+            case var _ when name.Equals("PRO Z890-A WIFI6E (MS-7E32)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_Z890_A_WIFI6E;
+            case var _ when name.Equals("PRO Z890-P (MS-7E34)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_Z890_P;
+            case var _ when name.Equals("PRO Z890-S WIFI WHITE (MS-7E54)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_Z890_S_WIFI_WHITE;
+            case var _ when name.Equals("PRO Z890-VC WIFI6E (MS-7E54)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_Z890_VC_WIFI6E;
+            case var _ when name.Equals("PRO Z890-VC WIFI6E W (MS-7E54)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_Z890_VC_WIFI6E_W;
+            case var _ when name.Equals("Z890 GAMING PLUS TOY STORY EDITION (MS-7E34)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z890_GAMING_PLUS_TOY_STORY_EDITION;
+            case var _ when name.Equals("Z890 GAMING PLUS WIFI6E (MS-7E34)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z890_GAMING_PLUS_WIFI6E;
+            case var _ when name.Equals("Z890 GAMING WIFI (MS-7E54)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z890_GAMING_WIFI;
+            case var _ when name.Equals("Z890 GAMING WIFI6E (MS-7E54)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z890_GAMING_WIFI6E;
+            case var _ when name.Equals("Z890-W WIFI (MS-7E34)", StringComparison.OrdinalIgnoreCase):
+                return Model.Z890_W_WIFI;
+            case var _ when name.Equals("B650E GAMING WIFI (MS-7E97)", StringComparison.OrdinalIgnoreCase):
+                return Model.B650E_GAMING_WIFI;
+            case var _ when name.Equals("B840M GAMING WIFI6E (MS-7E76)", StringComparison.OrdinalIgnoreCase):
+                return Model.B840M_GAMING_WIFI6E;
+            case var _ when name.Equals("B840 GAMING PLUS WIFI (MS-7E57)", StringComparison.OrdinalIgnoreCase):
+                return Model.B840_GAMING_PLUS_WIFI;
+            case var _ when name.Equals("B850M GAMING PRO WIFI6E (MS-7E88)", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_GAMING_PRO_WIFI6E;
+            case var _ when name.Equals("B850M GAMING WIFI (MS-7E82)", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_GAMING_WIFI;
+            case var _ when name.Equals("B850M GAMING WIFI6E (MS-7E87)", StringComparison.OrdinalIgnoreCase):
+                return Model.B850M_GAMING_WIFI6E;
+            case var _ when name.Equals("B850 GAMING PRO WIFI6E (MS-7E89)", StringComparison.OrdinalIgnoreCase):
+                return Model.B850_GAMING_PRO_WIFI6E;
+            case var _ when name.Equals("MAG B850M GAMING PRO MAX WIFI (MS-7E66)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B850M_GAMING_PRO_MAX_WIFI;
+            case var _ when name.Equals("MAG B850M MORTAR MAX (MS-7E92)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B850M_MORTAR_MAX;
+            case var _ when name.Equals("MAG B850M MORTAR MAX WIFI (MS-7E92)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B850M_MORTAR_MAX_WIFI;
+            case var _ when name.Equals("MAG B850 TOMAHAWK MAX WIFI II (MS-7E62)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_B850_TOMAHAWK_MAX_WIFI_II;
+            case var _ when name.Equals("MAG X870E TOMAHAWK MAX WIFI (MS-7E59)", StringComparison.OrdinalIgnoreCase):
+                return Model.MAG_X870E_TOMAHAWK_MAX_WIFI;
+            case var _ when name.Equals("MPG B850M EDGE TI MAX WIFI (MS-7E92)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_B850M_EDGE_TI_MAX_WIFI;
+            case var _ when name.Equals("MPG X870E CARBON MAX PTT EDITION (MS-7E49)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_X870E_CARBON_MAX_PTT_EDITION;
+            case var _ when name.Equals("MPG X870E CARBON MAX WIFI (MS-7E49)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_X870E_CARBON_MAX_WIFI;
+            case var _ when name.Equals("MPG X870I EDGE TI EVO WIFI (MS-7E50)", StringComparison.OrdinalIgnoreCase):
+                return Model.MPG_X870I_EDGE_TI_EVO_WIFI;
+            case var _ when name.Equals("PRO B840M-B (MS-7E76)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B840M_B;
+            case var _ when name.Equals("PRO B840M-B WIFI6E (MS-7E76)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B840M_B_WIFI6E;
+            case var _ when name.Equals("PRO B840-VC WIFI (MS-7E57)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B840_VC_WIFI;
+            case var _ when name.Equals("PRO B850M-A (MS-7E66)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B850M_A;
+            case var _ when name.Equals("PRO B850M-P (MS-7E71)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B850M_P;
+            case var _ when name.Equals("PRO B850M-VC WIFI6E (MS-7E71)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B850M_VC_WIFI6E;
+            case var _ when name.Equals("PRO B850-VC WIFI (MS-7E56)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B850_VC_WIFI;
+            case var _ when name.Equals("PRO B850-VC WIFI6E (MS-7E56)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_B850_VC_WIFI6E;
+            case var _ when name.Equals("PRO X870E-S EVO WIFI (MS-7E86)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_X870E_S_EVO_WIFI;
+            case var _ when name.Equals("PRO X870E-X EVO (MS-7E86)", StringComparison.OrdinalIgnoreCase):
+                return Model.PRO_X870E_X_EVO;
             case var _ when name.Equals("B850M Steel Legend WiFi", StringComparison.OrdinalIgnoreCase):
                 return Model.B850M_STEEL_LEGEND_WIFI;
             case var _ when name.Equals("X870E Taichi", StringComparison.OrdinalIgnoreCase):
