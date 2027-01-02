@@ -119,7 +119,8 @@ internal sealed class KrakenV2 : Hardware
                 //value will be updated at next Update()
                 sensor.Value = control.SoftwareValue;
                 _lastUpdate = DateTime.MinValue;
-                Update();
+                if (IsValid)
+                    Update();
             }
             else
             {
@@ -139,11 +140,13 @@ internal sealed class KrakenV2 : Hardware
         {
             using HidStream stream = _device.Open();
 
-            stream.Read(_rawData);
-
-            // if not 0x04, it is not temperature data
-            if (_rawData[0] != 0x04)
+            if (!TryReadStatus(stream))
+            {
+                _liquidTemperature.Value = null;
+                _fanRpm.Value = null;
+                _pumpRpm.Value = null;
                 return;
+            }
 
             // some packet may have 0 as temperature, don't know why just ignore it
             if (_rawData[1] == 0x00)
@@ -170,6 +173,19 @@ internal sealed class KrakenV2 : Hardware
         catch (ObjectDisposedException)
         {
             // Could be unplugged, or the app is stopping...
+        }
+    }
+
+    private bool TryReadStatus(HidStream stream)
+    {
+        try
+        {
+            return stream.Read(_rawData) >= 7 && _rawData[0] == 0x04;
+        }
+        catch (TimeoutException)
+        {
+            // The first status report after resume may not arrive in time.
+            return false;
         }
     }
 

@@ -199,17 +199,69 @@ internal sealed class KrakenV3 : Hardware
         _stream?.Close();
     }
 
+    private bool DrainPendingReports()
+    {
+        // Other monitoring tools can leave old status reports queued on our handle.
+        // Drain only immediately available reports and bound the work per update.
+        int timeout = _stream.ReadTimeout;
+        try
+        {
+            _stream.ReadTimeout = 0;
+            for (int i = 0; i < 32; i++)
+            {
+                if (_stream.Read(_rawData) == 0)
+                    return true;
+            }
+
+            return false;
+        }
+        catch (TimeoutException)
+        {
+            return true;
+        }
+        finally
+        {
+            _stream.ReadTimeout = timeout;
+        }
+    }
+
+    private bool TryReadStatus()
+    {
+        if (!DrainPendingReports())
+            return false;
+
+        try
+        {
+            _stream.Write(_statusRequest);
+            for (int i = 0; i < 10; i++)
+            {
+                int length = _stream.Read(_rawData);
+                if (length >= (_fanControl ? 26 : 20) && _rawData[0] == 0x75 && _rawData[1] == 0x01)
+                    return true;
+            }
+        }
+        catch (TimeoutException)
+        {
+            // Retry on the next update.
+            return false;
+        }
+
+        return false;
+    }
+
     public override void Update()
     {
         try
         {
-            _stream.Write(_statusRequest);
-
-            do
+            if (!TryReadStatus())
             {
-                _stream.Read(_rawData);
+                _temperature.Value = null;
+                _pumpRpm.Value = null;
+                if (_fanControl)
+                    _fanRpm.Value = null;
+
+                return;
             }
-            while (_rawData[0] != 0x75 || _rawData[1] != 0x1);
 
             _temperature.Value = _rawData[15] + (_rawData[16] / 10.0f);
             _pumpRpm.Value = (_rawData[18] << 8) | _rawData[17];
