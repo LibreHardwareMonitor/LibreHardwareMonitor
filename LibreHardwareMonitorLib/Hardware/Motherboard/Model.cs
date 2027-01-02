@@ -2808,6 +2808,8 @@ public enum Model
     N7_B550,
     N7_B650E,
     N7_B850,
+    N7_Z370,
+    N7_Z390,
     N7_Z490,
     N7_Z590,
     N7_Z690,

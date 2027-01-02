@@ -5723,6 +5723,10 @@ internal class Identification
                 return Model.N7_B650E;
             case var _ when name.Equals("N7 B850", StringComparison.OrdinalIgnoreCase):
                 return Model.N7_B850;
+            case var _ when name.Equals("N7 Z370", StringComparison.OrdinalIgnoreCase):
+                return Model.N7_Z370;
+            case var _ when name.Equals("N7 Z390", StringComparison.OrdinalIgnoreCase):
+                return Model.N7_Z390;
             case var _ when name.Equals("N7 Z490", StringComparison.OrdinalIgnoreCase):
                 return Model.N7_Z490;
             case var _ when name.Equals("N7 Z590", StringComparison.OrdinalIgnoreCase):

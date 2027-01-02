@@ -7047,6 +7047,42 @@ internal sealed class SuperIOHardware : Hardware
                 }
 
                 break;
+            case Manufacturer.NZXT when model == Model.N7_Z370: // IT8625E
+                v.Add(new Voltage("Vcore", 0, 0.02f, 1));
+                v.Add(new Voltage("DIMM", 1, 0.025f, 1));
+                v.Add(new Voltage("Voltage #3", 2, true));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("Voltage #5", 4, true));
+                v.Add(new Voltage("CPU System Agent", 5, 0.013f, 1));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                t.Add(new Temperature("System", 0));
+                t.Add(new Temperature("CPU", 3));
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("AIO Pump", 1));
+                f.Add(new Fan("Water Pump", 2));
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("AIO Pump", 1));
+                c.Add(new Control("Water Pump", 2));
+
+                break;
+
+            case Manufacturer.NZXT when model == Model.N7_Z390: // IT8625E
+                v.Add(new Voltage("Vcore", 0));
+                v.Add(new Voltage("DIMM", 1));
+                v.Add(new Voltage("Voltage #3", 2, true));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("Voltage #5", 4, true));
+                v.Add(new Voltage("CPU System Agent", 5));
+                v.Add(new Voltage("CPU VCCIO", 6));
+                t.Add(new Temperature("System", 0));
+                t.Add(new Temperature("CPU", 3));
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("AIO Pump", 1));
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("AIO Pump", 1));
+
+                break;
+
             case Manufacturer.Shuttle:
                 switch (model)
                 {
