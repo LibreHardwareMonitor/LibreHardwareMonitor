@@ -3241,7 +3241,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VDD2", 4));
                         v.Add(new Voltage("CPU System Agent", 5));
-                        v.Add(new Voltage("CPU VNNAON", 6));
+                        v.Add(new Voltage("CPU Always-On Voltage Rail", 6));
                         v.Add(new Voltage("Voltage #8", 7, true));
                         v.Add(new Voltage("+3.3V", 8));
                         v.Add(new Voltage("CPU Termination", 9));
@@ -3273,7 +3273,7 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("Voltage #4", 3, true));
                         v.Add(new Voltage("CPU VDD2", 4));
                         v.Add(new Voltage("CPU System Agent", 5));
-                        v.Add(new Voltage("CPU VNNAON", 6));
+                        v.Add(new Voltage("CPU Always-On Voltage Rail", 6));
                         v.Add(new Voltage("Voltage #8", 7, true));
                         v.Add(new Voltage("+3.3V", 8));
                         v.Add(new Voltage("CPU Termination", 9));
