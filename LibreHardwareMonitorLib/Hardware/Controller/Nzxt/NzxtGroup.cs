@@ -42,6 +42,7 @@ internal class NzxtGroup : IGroup
                 case 0x300C: // Kraken 2023 elite
                 case 0x300E: // Kraken 2023 standard
                 case 0x3012: // Kraken elite v2
+                case 0x3014: // Kraken Plus
                     // NZXT KrakenV3 Devices
                     var krakenV3 = new KrakenV3(dev, settings);
                     _report.AppendLine($"Device name: {productName}");
@@ -51,6 +52,25 @@ internal class NzxtGroup : IGroup
 
                     if (krakenV3.IsValid)
                         _hardware.Add(krakenV3);
+
+                    break;
+                case 0x2006: // Smart Device V2
+                case 0x200D:
+                case 0x200F:
+                case 0x2009: // RGB & Fan Controller
+                case 0x200E:
+                case 0x2010:
+                case 0x2011: // RGB & Fan Controller (six RGB channels)
+                case 0x2019:
+                case 0x201F:
+                case 0x2020:
+                    var controller = new SmartDeviceV2(dev, settings);
+                    _report.AppendLine($"Device name: {productName}");
+                    _report.AppendLine($"Fan controller initialized: {controller.IsValid}");
+                    _report.AppendLine();
+
+                    if (controller.IsValid)
+                        _hardware.Add(controller);
 
                     break;
                 case 0x1711:

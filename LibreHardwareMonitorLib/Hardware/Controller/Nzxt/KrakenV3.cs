@@ -9,8 +9,6 @@ namespace LibreHardwareMonitor.Hardware.Controller.Nzxt;
 internal sealed class KrakenV3 : Hardware
 {
     private static readonly byte[] _getFirmwareInfo = [0x10, 0x01];
-    private static readonly byte[] _setFanTarget = new byte[64];
-    private static readonly byte[] _setPumpTarget = new byte[64];
     private static readonly byte[] _statusRequest = [0x74, 0x01];
 
     private readonly Sensor _fan;
@@ -19,6 +17,8 @@ internal sealed class KrakenV3 : Hardware
     private readonly Sensor _pump;
     private readonly Sensor _pumpRpm;
     private readonly byte[] _rawData = new byte[64];
+    private readonly byte[] _setFanTarget = new byte[64];
+    private readonly byte[] _setPumpTarget = new byte[64];
     private readonly HidStream _stream;
     private readonly string _supportedFirmware;
     private readonly Sensor _temperature;
@@ -44,9 +44,10 @@ internal sealed class KrakenV3 : Hardware
                 Array.Copy(new byte[] { 0x72, 0x02, 0x01, 0x01 }, 0, _setFanTarget, 0, 4);
                 break;
             case 0x3012:
-                Name = "NZXT Kraken Elite v2";
+            case 0x3014:
+                Name = dev.ProductID == 0x3014 ? "NZXT Kraken Plus" : "NZXT Kraken Elite v2";
                 _fanControl = true;
-                _supportedFirmware = "1.2.1";
+                _supportedFirmware = dev.ProductID == 0x3014 ? null : "1.2.1";
                 Array.Copy(new byte[] { 0x72, 0x01, 0x01, 0x00 }, 0, _setPumpTarget, 0, 4);
                 Array.Copy(new byte[] { 0x72, 0x02, 0x01, 0x01 }, 0, _setFanTarget, 0, 4);
                 break;
@@ -130,7 +131,9 @@ internal sealed class KrakenV3 : Hardware
 
     public bool IsValid { get; }
 
-    public string Status => FirmwareVersion != _supportedFirmware ? $"Status: Untested firmware version {FirmwareVersion}! Please consider updating to version {_supportedFirmware}" : "Status: OK";
+    public string Status => _supportedFirmware == null
+        ? "Status: No verified firmware version"
+        : FirmwareVersion != _supportedFirmware ? $"Status: Untested firmware version {FirmwareVersion}! Please consider updating to version {_supportedFirmware}" : "Status: OK";
 
     private static void FillTargetArray(byte[] targetArray, byte value)
     {
