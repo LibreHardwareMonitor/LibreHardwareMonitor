@@ -404,7 +404,7 @@ internal sealed class SuperIOHardware : Hardware
 
                 break;
 
-            case Chip.NCT6683D or Chip.NCT6686D when manufacturer == Manufacturer.ASRock && TryGetASRockNct668XConfiguration(model, v, t, f, c):
+            case Chip.NCT6683D or Chip.NCT6686D when manufacturer is Manufacturer.ASRock or Manufacturer.NZXT && TryGetASRockNct668XConfiguration(model, v, t, f, c):
                 break;
 
             case Chip.NCT6779D:
@@ -7047,6 +7047,42 @@ internal sealed class SuperIOHardware : Hardware
                 }
 
                 break;
+            case Manufacturer.NZXT when model == Model.N7_Z370: // IT8625E
+                v.Add(new Voltage("Vcore", 0, 0.02f, 1));
+                v.Add(new Voltage("DIMM", 1, 0.025f, 1));
+                v.Add(new Voltage("Voltage #3", 2, true));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("Voltage #5", 4, true));
+                v.Add(new Voltage("CPU System Agent", 5, 0.013f, 1));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                t.Add(new Temperature("System", 0));
+                t.Add(new Temperature("CPU", 3));
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("AIO Pump", 1));
+                f.Add(new Fan("Water Pump", 2));
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("AIO Pump", 1));
+                c.Add(new Control("Water Pump", 2));
+
+                break;
+
+            case Manufacturer.NZXT when model == Model.N7_Z390: // IT8625E
+                v.Add(new Voltage("Vcore", 0));
+                v.Add(new Voltage("DIMM", 1));
+                v.Add(new Voltage("Voltage #3", 2, true));
+                v.Add(new Voltage("Voltage #4", 3, true));
+                v.Add(new Voltage("Voltage #5", 4, true));
+                v.Add(new Voltage("CPU System Agent", 5));
+                v.Add(new Voltage("CPU VCCIO", 6));
+                t.Add(new Temperature("System", 0));
+                t.Add(new Temperature("CPU", 3));
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("AIO Pump", 1));
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("AIO Pump", 1));
+
+                break;
+
             case Manufacturer.Shuttle:
                 switch (model)
                 {
@@ -8887,7 +8923,7 @@ internal sealed class SuperIOHardware : Hardware
     }
 
     /// <summary>
-    /// ASRock boards with an NCT6683D or NCT6686D. On some of them it is a second chip next to an NCT679x, which has its own settings in <see cref="GetNuvotonConfigurationD" />.
+    /// ASRock boards (and NZXT's, which have an ASRock BIOS) with an NCT6683D or NCT6686D. On some of them it is a second chip next to an NCT679x, which has its own settings in <see cref="GetNuvotonConfigurationD" />.
     /// </summary>
     /// <returns><see langword="true" /> if the board is known.</returns>
     private static bool TryGetASRockNct668XConfiguration(Model model, ICollection<Voltage> v, ICollection<Temperature> t, ICollection<Fan> f, ICollection<Control> c)
@@ -10144,6 +10180,71 @@ internal sealed class SuperIOHardware : Hardware
                 c.Add(new Control("Chassis Fan #2", 4));
                 c.Add(new Control("Water Pump", 6));
                 c.Add(new Control("AIO Pump", 7));
+
+                break;
+
+            case Model.N7_Z890:
+                v.Add(new Voltage("CPU Input", 18));
+                v.Add(new Voltage("Vcore", 19));
+                v.Add(new Voltage("+5V", 20, 4.02f, 1));
+                v.Add(new Voltage("+12V", 21, 11, 1));
+                v.Add(new Voltage("+5V Standby", 22, 2.32f, 1));
+                v.Add(new Voltage("CPU System Agent", 23));
+                v.Add(new Voltage("CPU VDD", 24));
+                v.Add(new Voltage("+3.3V", 25));
+                t.Add(new Temperature("Temperature #1", 0));
+                t.Add(new Temperature("Temperature #2", 1));
+                t.Add(new Temperature("Temperature #3", 2));
+                t.Add(new Temperature("Temperature #4", 3));
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("System Fan #3", 1));
+                f.Add(new Fan("AIO Pump", 2));
+                f.Add(new Fan("System Fan #1", 3));
+                f.Add(new Fan("System Fan #2", 4));
+                f.Add(new Fan("Water Pump", 5));
+                f.Add(new Fan("NZXT 8-Pin #1", 6));
+                f.Add(new Fan("NZXT 8-Pin #2", 7));
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("System Fan #3", 1));
+                c.Add(new Control("AIO Pump", 2));
+                c.Add(new Control("System Fan #1", 3));
+                c.Add(new Control("System Fan #2", 4));
+                c.Add(new Control("Water Pump", 5));
+                c.Add(new Control("NZXT 8-Pin #1", 6));
+                c.Add(new Control("NZXT 8-Pin #2", 7));
+
+                break;
+
+            case Model.N9_Z890:
+                v.Add(new Voltage("CPU System Agent", 4, -1, 2));
+                v.Add(new Voltage("Vcore", 19));
+                v.Add(new Voltage("+5V", 20, 4.02f, 1));
+                v.Add(new Voltage("+12V", 21, 11, 1));
+                v.Add(new Voltage("+5V Standby", 22, 2.32f, 1));
+                v.Add(new Voltage("CPU VDD", 24));
+                v.Add(new Voltage("+3.3V", 25));
+                v.Add(new Voltage("CPU Input", 26));
+                t.Add(new Temperature("Temperature #1", 0));
+                t.Add(new Temperature("Temperature #2", 1));
+                t.Add(new Temperature("Temperature #3", 2));
+                t.Add(new Temperature("Temperature #4", 3));
+                t.Add(new Temperature("Temperature #5", 4));
+                f.Add(new Fan("CPU Fan", 0));
+                f.Add(new Fan("MOS Fan", 1));
+                f.Add(new Fan("AIO Pump", 2));
+                f.Add(new Fan("System Fan #1", 3));
+                f.Add(new Fan("System Fan #2", 4));
+                f.Add(new Fan("System Fan #3", 5));
+                f.Add(new Fan("NZXT 8-Pin #1", 6));
+                f.Add(new Fan("NZXT 8-Pin #2", 7));
+                c.Add(new Control("CPU Fan", 0));
+                c.Add(new Control("MOS Fan", 1));
+                c.Add(new Control("AIO Pump", 2));
+                c.Add(new Control("System Fan #1", 3));
+                c.Add(new Control("System Fan #2", 4));
+                c.Add(new Control("System Fan #3", 5));
+                c.Add(new Control("NZXT 8-Pin #1", 6));
+                c.Add(new Control("NZXT 8-Pin #2", 7));
 
                 break;
 
@@ -27193,6 +27294,298 @@ internal sealed class SuperIOHardware : Hardware
                 c.Add(new Control("Chassis Fan #2", 2));
                 c.Add(new Control("CPU Fan", 5));
                 c.Add(new Control("AIO Pump", 6));
+
+                break;
+
+            case Manufacturer.NZXT when model is Model.N7_Z490:
+                v.Add(new Voltage("CPU Input", 0));
+                v.Add(new Voltage("+5V", 1, 2, 1));
+                v.Add(new Voltage("AVCC", 2, 34, 34));
+                v.Add(new Voltage("+3.3V", 3, 34, 34));
+                v.Add(new Voltage("+12V", 4, 11, 1));
+                v.Add(new Voltage("CPU PLL", 5));
+                v.Add(new Voltage("DIMM", 6));
+                v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("CPU VCCIO", 11, 1, 1));
+                v.Add(new Voltage("Chipset", 12));
+                v.Add(new Voltage("Memory VPP", 13, 1, 1));
+                v.Add(new Voltage("CPU System Agent", 14));
+                AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                AddNuvotonTemperature(superIO, t, "VRM", NuvotonTemperature.CPUTIN);
+                f.Add(new Fan("System Fan #3", 0));
+                f.Add(new Fan("CPU Fan", 1));
+                f.Add(new Fan("AIO Pump", 2));
+                f.Add(new Fan("System Fan #1", 3));
+                f.Add(new Fan("System Fan #2", 4));
+                f.Add(new Fan("System Fan #5", 5));
+                f.Add(new Fan("System Fan #4", 6));
+                c.Add(new Control("System Fan #3", 0));
+                c.Add(new Control("CPU Fan", 1));
+                c.Add(new Control("AIO Pump", 2));
+                c.Add(new Control("System Fan #1", 3));
+                c.Add(new Control("System Fan #2", 4));
+                c.Add(new Control("System Fan #5", 5));
+                c.Add(new Control("System Fan #4", 6));
+
+                break;
+
+            case Manufacturer.NZXT when model is Model.N7_Z590:
+                v.Add(new Voltage("Vcore", 0));
+                v.Add(new Voltage("+5V", 1, 2, 1));
+                v.Add(new Voltage("AVCC", 2, 34, 34));
+                v.Add(new Voltage("+3.3V", 3, 34, 34));
+                v.Add(new Voltage("+12V", 4, 11, 1));
+                v.Add(new Voltage("CPU PLL", 5));
+                v.Add(new Voltage("DIMM", 6));
+                v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("CPU System Agent", 10, 1, 1));
+                v.Add(new Voltage("CPU VCCIO", 11, 1, 1));
+                v.Add(new Voltage("CPU Input Auxiliary", 12, 1, 1));
+                v.Add(new Voltage("Memory VPP", 13, 1, 1));
+                v.Add(new Voltage("Voltage #15", 14, true));
+                AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                f.Add(new Fan("System Fan #3", 0));
+                f.Add(new Fan("CPU Fan", 1));
+                f.Add(new Fan("AIO Pump", 2));
+                f.Add(new Fan("System Fan #1", 3));
+                f.Add(new Fan("System Fan #2", 4));
+                f.Add(new Fan("System Fan #5", 5));
+                f.Add(new Fan("System Fan #4", 6));
+                c.Add(new Control("System Fan #3", 0));
+                c.Add(new Control("CPU Fan", 1));
+                c.Add(new Control("AIO Pump", 2));
+                c.Add(new Control("System Fan #1", 3));
+                c.Add(new Control("System Fan #2", 4));
+                c.Add(new Control("System Fan #5", 5));
+                c.Add(new Control("System Fan #4", 6));
+
+                break;
+
+            case Manufacturer.NZXT when model is Model.N5_Z690:
+                v.Add(new Voltage("Vcore", 0));
+                v.Add(new Voltage("+5V", 1, 2, 1));
+                v.Add(new Voltage("AVCC", 2, 34, 34));
+                v.Add(new Voltage("+3.3V", 3, 34, 34));
+                v.Add(new Voltage("+12V", 4, 11, 1));
+                v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                v.Add(new Voltage("DIMM", 6));
+                v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("CPU 1.05V", 10, 1, 1));
+                v.Add(new Voltage("Chipset 0.82V", 11, 1, 1));
+                v.Add(new Voltage("Chipset 1.05V", 12, 0.05f, 1));
+                v.Add(new Voltage("CPU System Agent", 13, 1, 1));
+                v.Add(new Voltage("+5V Standby", 14, 2.35f, 1));
+                AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                f.Add(new Fan("System Fan #3", 0));
+                f.Add(new Fan("CPU Fan", 1));
+                f.Add(new Fan("AIO Pump", 2));
+                f.Add(new Fan("System Fan #1", 3));
+                f.Add(new Fan("System Fan #2", 4));
+                f.Add(new Fan("System Fan #4", 5));
+                c.Add(new Control("System Fan #3", 0));
+                c.Add(new Control("CPU Fan", 1));
+                c.Add(new Control("AIO Pump", 2));
+                c.Add(new Control("System Fan #1", 3));
+                c.Add(new Control("System Fan #2", 4));
+                c.Add(new Control("System Fan #4", 5));
+
+                break;
+
+            case Manufacturer.NZXT when model is Model.N7_Z690 or Model.N7_Z790:
+                v.Add(new Voltage("Vcore", 0));
+                v.Add(new Voltage("+5V", 1, 2, 1));
+                v.Add(new Voltage("AVCC", 2, 34, 34));
+                v.Add(new Voltage("+3.3V", 3, 34, 34));
+                v.Add(new Voltage("+12V", 4, 11, 1));
+                v.Add(new Voltage("CPU Input Auxiliary", 5, 1, 1));
+                v.Add(new Voltage("DIMM", 6));
+                v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("CPU 1.05V", 10, 1, 1));
+                v.Add(new Voltage("Chipset 0.82V", 11, 1, 1));
+                v.Add(new Voltage("Chipset 1.05V", 12, 0.05f, 1));
+                v.Add(new Voltage("CPU System Agent", 13, 1, 1));
+                v.Add(new Voltage("+5V Standby", 14, 2.35f, 1));
+                AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.PECI0);
+                f.Add(new Fan("System Fan #3", 0));
+                f.Add(new Fan("CPU Fan", 1));
+                f.Add(new Fan("AIO Pump", 2));
+                f.Add(new Fan("System Fan #1", 3));
+                f.Add(new Fan("System Fan #2", 4));
+                f.Add(new Fan("System Fan #5", 5));
+                f.Add(new Fan("System Fan #4", 6));
+                c.Add(new Control("System Fan #3", 0));
+                c.Add(new Control("CPU Fan", 1));
+                c.Add(new Control("AIO Pump", 2));
+                c.Add(new Control("System Fan #1", 3));
+                c.Add(new Control("System Fan #2", 4));
+                c.Add(new Control("System Fan #5", 5));
+                c.Add(new Control("System Fan #4", 6));
+
+                break;
+
+            case Manufacturer.NZXT when model is Model.N7_B550:
+                v.Add(new Voltage("Vcore", 0, 1, 1));
+                v.Add(new Voltage("+5V", 1, 2, 1));
+                v.Add(new Voltage("AVCC", 2, 34, 34));
+                v.Add(new Voltage("+3.3V", 3, 34, 34));
+                v.Add(new Voltage("+12V", 4, 56, 10));
+                v.Add(new Voltage("CPU SoC", 5));
+                v.Add(new Voltage("DIMM", 6));
+                v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Memory VPP", 11, 3, 1));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                v.Add(new Voltage("CPU VDD 1.8V", 14, 1, 1));
+                AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.SMBUSMASTER0);
+                f.Add(new Fan("System Fan #3", 0));
+                f.Add(new Fan("CPU Fan", 1));
+                f.Add(new Fan("AIO Pump", 2));
+                f.Add(new Fan("System Fan #1", 3));
+                f.Add(new Fan("System Fan #2", 4));
+                f.Add(new Fan("System Fan #5", 5));
+                f.Add(new Fan("System Fan #4", 6));
+                c.Add(new Control("System Fan #3", 0));
+                c.Add(new Control("CPU Fan", 1));
+                c.Add(new Control("AIO Pump", 2));
+                c.Add(new Control("System Fan #1", 3));
+                c.Add(new Control("System Fan #2", 4));
+                c.Add(new Control("System Fan #5", 5));
+                c.Add(new Control("System Fan #4", 6));
+
+                break;
+
+            case Manufacturer.NZXT when model is Model.N7_B650E:
+                v.Add(new Voltage("Vcore", 0));
+                v.Add(new Voltage("+12V", 1, 56, 10));
+                v.Add(new Voltage("AVCC", 2, 34, 34));
+                v.Add(new Voltage("+3.3V", 3, 34, 34));
+                v.Add(new Voltage("+5V", 4, 2, 1));
+                v.Add(new Voltage("+1.05V Standby", 5));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("CPU SoC", 10, 1, 1));
+                v.Add(new Voltage("VDD Misc", 11, 1, 1));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("+1.8V", 13, 1, 1));
+                v.Add(new Voltage("DIMM", 14));
+                AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.SMBUSMASTER0);
+                f.Add(new Fan("AIO Pump", 0));
+                f.Add(new Fan("CPU Fan", 1));
+                f.Add(new Fan("System Fan #4", 2));
+                f.Add(new Fan("System Fan #1", 3));
+                f.Add(new Fan("System Fan #2", 4));
+                f.Add(new Fan("System Fan #5", 5));
+                f.Add(new Fan("System Fan #3", 6));
+                c.Add(new Control("AIO Pump", 0));
+                c.Add(new Control("CPU Fan", 1));
+                c.Add(new Control("System Fan #4", 2));
+                c.Add(new Control("System Fan #1", 3));
+                c.Add(new Control("System Fan #2", 4));
+                c.Add(new Control("System Fan #5", 5));
+                c.Add(new Control("System Fan #3", 6));
+
+                break;
+
+            case Manufacturer.NZXT when model is Model.N7_B850:
+                v.Add(new Voltage("Vcore", 0));
+                v.Add(new Voltage("+12V", 1, 56, 10));
+                v.Add(new Voltage("AVCC", 2, 34, 34));
+                v.Add(new Voltage("+3.3V", 3, 34, 34));
+                v.Add(new Voltage("+5V", 4, 2, 1));
+                v.Add(new Voltage("+1.05V Standby", 5));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("CPU SoC", 10, 1, 1));
+                v.Add(new Voltage("VDD Misc", 11, 1, 1));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("+1.8V", 13, 1, 1));
+                v.Add(new Voltage("DIMM", 14));
+                AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.SMBUSMASTER0);
+                f.Add(new Fan("AIO Pump", 0));
+                f.Add(new Fan("CPU Fan", 1));
+                f.Add(new Fan("NZXT 8-Pin #1", 2));
+                f.Add(new Fan("System Fan #1", 3));
+                f.Add(new Fan("System Fan #2", 4));
+                f.Add(new Fan("NZXT 8-Pin #2", 5));
+                f.Add(new Fan("System Fan #3", 6));
+                c.Add(new Control("AIO Pump", 0));
+                c.Add(new Control("CPU Fan", 1));
+                c.Add(new Control("NZXT 8-Pin #1", 2));
+                c.Add(new Control("System Fan #1", 3));
+                c.Add(new Control("System Fan #2", 4));
+                c.Add(new Control("NZXT 8-Pin #2", 5));
+                c.Add(new Control("System Fan #3", 6));
+
+                break;
+
+            case Manufacturer.NZXT when model is Model.N9_X870E && superIO.Chip == Chip.NCT6796DR: // second chip, an NCT5585D
+                v.Add(new Voltage("AVCC", 2, 34, 34));
+                v.Add(new Voltage("+3.3V", 3, 34, 34));
+                v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                for (int i = 0; i < superIO.Temperatures.Length; i++)
+                    t.Add(new Temperature("Temperature #" + (i + 1), i));
+
+                f.Add(new Fan("MOS Fan", 1));
+                c.Add(new Control("MOS Fan", 1));
+
+                break;
+
+            case Manufacturer.NZXT when model is Model.N9_X870E:
+                v.Add(new Voltage("Vcore", 0));
+                v.Add(new Voltage("+12V", 1, 56, 10));
+                v.Add(new Voltage("AVCC", 2, 34, 34));
+                v.Add(new Voltage("+3.3V", 3, 34, 34));
+                v.Add(new Voltage("+5V", 4, 2, 1));
+                v.Add(new Voltage("+1.05V Standby", 5));
+                v.Add(new Voltage("Voltage #7", 6, true));
+                v.Add(new Voltage("+3V Standby", 7, 34, 34));
+                v.Add(new Voltage("CMOS Battery", 8, 34, 34));
+                v.Add(new Voltage("Voltage #10", 9, true));
+                v.Add(new Voltage("Voltage #11", 10, true));
+                v.Add(new Voltage("Voltage #12", 11, true));
+                v.Add(new Voltage("Voltage #13", 12, true));
+                v.Add(new Voltage("Voltage #14", 13, true));
+                v.Add(new Voltage("Voltage #15", 14, true));
+                AddNuvotonTemperature(superIO, t, "Motherboard", NuvotonTemperature.SYSTIN);
+                AddNuvotonTemperature(superIO, t, "CPU", NuvotonTemperature.SMBUSMASTER0);
+                f.Add(new Fan("System Fan #1", 0));
+                f.Add(new Fan("CPU Fan", 1));
+                f.Add(new Fan("AIO Pump", 2));
+                f.Add(new Fan("NZXT 8-Pin #2", 3));
+                f.Add(new Fan("NZXT 8-Pin #1", 4));
+                f.Add(new Fan("System Fan #2", 5));
+                f.Add(new Fan("System Fan #3", 6));
+                c.Add(new Control("System Fan #1", 0));
+                c.Add(new Control("CPU Fan", 1));
+                c.Add(new Control("AIO Pump", 2));
+                c.Add(new Control("NZXT 8-Pin #2", 3));
+                c.Add(new Control("NZXT 8-Pin #1", 4));
+                c.Add(new Control("System Fan #2", 5));
+                c.Add(new Control("System Fan #3", 6));
 
                 break;
 
