@@ -9081,10 +9081,8 @@ internal sealed class SuperIOHardware : Hardware
                         v.Add(new Voltage("+1.8V", 13, 10, 10));
                         v.Add(new Voltage("CPU VDDIO", 14, 0, 1)); // VDDIO
                         v.Add(new Voltage("Voltage #9", 15, 0, 1));
-                        // These volates are displayed in HwInfo, but there are only 16 voltage registers currenty defined
-                        // They sit at registers 0x470, 0x471
-                        //v.Add(new Voltage("VHIF", 16, 34, 34));
-                        //v.Add(new Voltage("Voltage #18", 17, 0, 1)); // VIN10
+                        v.Add(new Voltage("VHIF", 16, 34, 34));
+                        v.Add(new Voltage("Voltage #18", 17, 0, 1)); // VIN10
 
                         t.Add(new Temperature("CPU Socket", 0)); // CPUTIN
                         t.Add(new Temperature("Motherboard", 1)); // SYSTIN
