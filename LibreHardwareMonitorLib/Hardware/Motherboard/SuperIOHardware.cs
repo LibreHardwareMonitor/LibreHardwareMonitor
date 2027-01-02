@@ -9471,8 +9471,8 @@ internal sealed class SuperIOHardware : Hardware
                 v.Add(new Voltage("+5V", 19, 4.02f, 1));
                 v.Add(new Voltage("+12V", 20, 11, 1));
                 v.Add(new Voltage("+5V Standby", 21, 2, 1));
-                v.Add(new Voltage("VCCFAFIVRA", 22, 1, 1));
-                v.Add(new Voltage("VCCFAEHV", 23, 1, 1));
+                v.Add(new Voltage("CPU Analog I/O", 22, 1, 1));
+                v.Add(new Voltage("CPU PCIe/UPI I/O", 23, 1, 1));
                 v.Add(new Voltage("VCCD High Voltage", 24));
                 v.Add(new Voltage("+3.3V", 25));
                 t.Add(new Temperature("CPU", 0));
@@ -9499,8 +9499,8 @@ internal sealed class SuperIOHardware : Hardware
                 v.Add(new Voltage("+5V", 19, 4.02f, 1));
                 v.Add(new Voltage("+12V", 20, 11, 1));
                 v.Add(new Voltage("+5V Standby", 21, 2, 1));
-                v.Add(new Voltage("VCCFAFIVRA", 22, 1, 1));
-                v.Add(new Voltage("VCCFAEHV", 23, 1, 1));
+                v.Add(new Voltage("CPU Analog I/O", 22, 1, 1));
+                v.Add(new Voltage("CPU PCIe/UPI I/O", 23, 1, 1));
                 v.Add(new Voltage("VCCD High Voltage", 24));
                 v.Add(new Voltage("+3.3V", 25));
                 t.Add(new Temperature("CPU", 0));
