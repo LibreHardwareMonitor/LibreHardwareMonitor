@@ -413,7 +413,7 @@ internal class IT87XX : ISuperIO
             finally
             {
                 if (SupportsMultipleBanks)
-                    RestoreBankZero();
+                    RestoreBankZero(forceWrite: true);
             }
         }
         finally
@@ -611,7 +611,8 @@ internal class IT87XX : ISuperIO
     /// Bank selection is reset after power cycle.
     /// </summary>
     /// <param name="bankIndex">New bank index. Can be a value of 0-3.</param>
-    private bool SelectBank(byte bankIndex)
+    /// <param name="forceWrite">Write the selector even when the bank bits already match.</param>
+    private bool SelectBank(byte bankIndex, bool forceWrite = false)
     {
         if (bankIndex >= _bankCount)
             return false;
@@ -624,7 +625,7 @@ internal class IT87XX : ISuperIO
             return false;
 
         int bankBits = bankIndex << 5;
-        if (SupportsMultipleBanks && (value & 0x60) == bankBits)
+        if (!forceWrite && SupportsMultipleBanks && (value & 0x60) == bankBits)
             return true;
 
         WriteByte(BANK_REGISTER, (byte)((value & 0x9F) | bankBits));
@@ -636,11 +637,11 @@ internal class IT87XX : ISuperIO
         return valid && (selected & 0x60) == bankBits;
     }
 
-    private bool RestoreBankZero()
+    private bool RestoreBankZero(bool forceWrite = false)
     {
         for (int i = 0; i < 5; i++)
         {
-            if (SelectBank(0))
+            if (SelectBank(0, forceWrite))
                 return true;
         }
 
@@ -667,7 +668,8 @@ internal class IT87XX : ISuperIO
         }
         finally
         {
-            restored = RestoreBankZero();
+            // The bank switch may have worked even if the selector reads back as zero.
+            restored = RestoreBankZero(forceWrite: true);
         }
 
         return restored;
